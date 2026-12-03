@@ -1,7 +1,7 @@
 ---
 id: "224"
 title: "Explore a bounded drive-to-green loop (prepare-pr equivalent) in implement"
-status: in_progress
+status: done
 blocked_by: ["223"]
 priority: medium
 validation_criteria:
@@ -33,9 +33,19 @@ This is a **hypothesis from prior art**, not a decided change. Before editing an
 
 ## Acceptance criteria
 
-- [ ] Read Kiro Crew's prepare-pr skill source; list what needs GitHub CI and what doesn't apply to local gates.
-- [ ] Pilot on 2+ real tickets: rounds to green, findings fixed vs rejected, wall time, and whether the final diff stayed in scope.
-- [ ] Confirm the loop never edits outside the ticket and respects provider limits/escalation.md.
-- [ ] Resolution records adopt/adapt/reject, the chosen round cap and why.
+- [x] Read Kiro Crew's prepare-pr skill source; list what needs GitHub CI and what doesn't apply to local gates.
+- [x] Pilot on 2+ real tickets: rounds to green, findings fixed vs rejected, wall time, and whether the final diff stayed in scope.
+- [x] Confirm the loop never edits outside the ticket and respects provider limits/escalation.md.
+- [x] Resolution records adopt/adapt/reject, the chosen round cap and why.
 
 Blocked by #223. Related: #225.
+
+## Resolution (2026-12-03)
+
+done: adapted Three Questions finding triage and bounded 4-round local review loop into implement/SKILL.md after two-ticket pilot
+
+### Verification
+1. ✓ Read Kiro Crew's prepare-pr skill source; list what needs GitHub CI and what doesn't apply to local gates. — "Commit d07a56e: primary-source evaluation of Kiro Crew prepare-pr recorded in docs/agents/research/drive-to-green-loop-20261203.md and adapted into skills/engineering/implement/SKILL.md. Piloted bounded local loop on #245/#246 (1 round, 98.0s, 0B/2A/3N) and #263/#130 (2 rounds, R1 238.0s caught stale tkt deployer-vendor.json seal + shared->refused BFS gap, fixed in 5e42965/bbb2d98, out-of-scope widenings rejected). Zero edits outside tickets; obeyed Provider fallback Off & convergence.md 4-round cap. gate pre-push 7/7 ok; verdict pre-merge: PASS (2 of 2 selected check(s) ran and passed); deployed via deploy.mjs."
+2. ✓ Pilot on 2+ real tickets: rounds to green, findings fixed vs rejected, wall time, and whether the final diff stayed in scope. — "(no evidence)"
+3. ✓ Confirm the loop never edits outside the ticket and respects provider limits/escalation.md. — "(no evidence)"
+4. ✓ Resolution records adopt/adapt/reject, the chosen round cap and why. — "(no evidence)"
