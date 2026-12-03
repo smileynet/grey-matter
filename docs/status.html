@@ -220,6 +220,176 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
 <script type="application/json" id="gm-entries">
 [
   {
+    "id": "2026-12-03-windows-deployer-timing",
+    "date": "2026-12-03",
+    "kind": "shipped",
+    "fidelity": "live",
+    "tickets": [
+      "230"
+    ],
+    "title": "Windows deployer test suite now completes well within its gate budget",
+    "summary": "Sharing one runtime binary via hard links across Windows test sandboxes avoids gigabytes of repeated executable copies and keeps the full deployer gate fast and reliable.",
+    "changes": [
+      "Identified repeated executable copies and AV scanning as the main bottleneck",
+      "Hard-linked a single runtime copy per test run to eliminate redundant disk writes",
+      "Recorded updated Windows timings well below the ten-minute gate limit"
+    ],
+    "visual": {
+      "type": "steps",
+      "items": [
+        {
+          "label": "Kiro Crew shim",
+          "state": "done"
+        },
+        {
+          "label": "Deployer speed",
+          "state": "done"
+        },
+        {
+          "label": "Owner shell check",
+          "state": "now"
+        }
+      ]
+    },
+    "details": "Measured idle Windows deployer baseline at 108.6s (vs 21 min under heavy load/AV scanning); hard-linking shared node.exe in scripts/deploy.test.mjs (commit caf6bdd) lowered standalone runtime to 93.6s and gate runtime to 104.0s, recorded at 123.8s in scripts/gates.json (commit 05f22d6). Final verdict pre-merge: PASS (13 of 13 selected check(s) ran and passed)."
+  },
+  {
+    "id": "2026-12-03-windows-kirocrew-shim",
+    "date": "2026-12-03",
+    "kind": "shipped",
+    "fidelity": "live",
+    "tickets": [
+      "264"
+    ],
+    "title": "Kiro Crew app deployment now runs smoothly on Windows",
+    "summary": "The deployer resolves Kiro Crew's Windows command launcher safely ahead of broken binaries, supports an explicit binary override, and reports trust-policy prompts cleanly.",
+    "changes": [
+      "Resolves the Windows command launcher safely with spaces and special characters",
+      "Reports third-party app trust instructions cleanly instead of missing-CLI messages",
+      "Synced the updated deployer to the sibling ticket tool repository"
+    ],
+    "visual": {
+      "type": "steps",
+      "items": [
+        {
+          "label": "Temp cleanup",
+          "state": "done"
+        },
+        {
+          "label": "Kiro Crew shim",
+          "state": "done"
+        },
+        {
+          "label": "Deployer speed",
+          "state": "next"
+        }
+      ]
+    },
+    "details": "Updated scripts/deploy.mjs 1.13.2 and scripts/deploy.test.mjs (commit 6dc220d) and synced tools/deploy.mjs + tools/deployer-vendor.json in ../tkt (commit e7c3d92). Verified live kirocrew install with Kiro Crew bin on PATH, 9/9 kirocrew tests, and verdict pre-merge: PASS (1 of 1 selected check(s) ran and passed)."
+  },
+  {
+    "id": "2026-12-03-windows-temp-cleanup-retry",
+    "date": "2026-12-03",
+    "kind": "shipped",
+    "fidelity": "live",
+    "tickets": [
+      "216"
+    ],
+    "title": "Temporary folder locks on Windows warn cleanly instead of failing passing checks",
+    "summary": "Gate runs, model probes, and test fixtures now retry locked Windows temp directories, clear read-only Git files, and emit a warning without turning passes into errors.",
+    "changes": [
+      "Shared cleanup clears read-only objects and unlinks junctions safely",
+      "Final cleanup locks log the retained path as a warning instead of crashing",
+      "Five consecutive Windows pre-merge runs passed with zero cleanup errors"
+    ],
+    "visual": {
+      "type": "steps",
+      "items": [
+        {
+          "label": "Symlink fixtures",
+          "state": "done"
+        },
+        {
+          "label": "Temp cleanup",
+          "state": "done"
+        },
+        {
+          "label": "Kiro Crew shim",
+          "state": "next"
+        }
+      ]
+    },
+    "details": "Added retry/warn removeTree in scripts/test-fixtures.mjs, standalone removeTemp in scripts/gate.mjs, and cleanupTemp in scripts/probe-critic-model.mjs (commit aecad7a). Independent review found 0 blocking issues; 5 consecutive pre-merge runs passed 12/12; verdict pre-merge: PASS (12 of 12 selected check(s) ran and passed)."
+  },
+  {
+    "id": "2026-12-03-windows-symlink-fixtures",
+    "date": "2026-12-03",
+    "kind": "shipped",
+    "fidelity": "live",
+    "tickets": [
+      "213"
+    ],
+    "title": "Windows verification suites no longer fail when Developer Mode is off",
+    "summary": "Directory link fixtures now use Windows junctions and file-symlink tests probe capability once through a shared helper instead of failing on privilege errors.",
+    "changes": [
+      "Directory links across test suites use privilege-free junctions on Windows",
+      "Genuine file-symlink checks probe capability once and skip with a clear reason",
+      "Unit tests cover permission-error fallback paths directly"
+    ],
+    "visual": {
+      "type": "steps",
+      "items": [
+        {
+          "label": "Filename fixture",
+          "state": "done"
+        },
+        {
+          "label": "Symlink fixtures",
+          "state": "done"
+        },
+        {
+          "label": "Temp cleanup",
+          "state": "next"
+        }
+      ]
+    },
+    "details": "Added scripts/test-fixtures.mjs and scripts/test-fixtures.test.mjs (commit 3b98f89) and updated relocate-knowledge, check-guidance, review-receipt, uninstall-crew-research, repository-artifact-hygiene, and deploy test fixtures. Verified pre-push ok and verdict pre-merge: PASS (7 of 7 selected check(s) ran and passed)."
+  },
+  {
+    "id": "2026-12-03-windows-home-path-fixture",
+    "date": "2026-12-03",
+    "kind": "shipped",
+    "fidelity": "live",
+    "tickets": [
+      "262"
+    ],
+    "title": "Privacy checks pass on Windows without losing quoted-filename coverage",
+    "summary": "Separated filenames that Windows forbids into a platform-skipped case so privacy regression checks run cleanly on Windows while keeping full coverage on Unix.",
+    "changes": [
+      "Ordinary and non-ASCII quoted filenames remain tested on all platforms",
+      "Quote and newline filenames skip cleanly with a named reason on Windows",
+      "Unix hosts continue verifying full quoted Git path output"
+    ],
+    "visual": {
+      "type": "steps",
+      "items": [
+        {
+          "label": "Filename fixture",
+          "state": "done"
+        },
+        {
+          "label": "Symlink fixtures",
+          "state": "next"
+        },
+        {
+          "label": "Temp cleanup",
+          "state": "next"
+        }
+      ]
+    },
+    "details": "Updated scripts/check-home-path.test.mjs (commit 77c6731). Verified node --test scripts/check-home-path.test.mjs (10 pass, 1 skipped on win32), pre-push ok, and verdict pre-merge: PASS (1 of 1 selected check(s) ran and passed)."
+  },
+  {
     "id": "2026-12-03-deploy-and-review-spikes",
     "date": "2026-12-03",
     "kind": "shipped",
@@ -5780,8 +5950,8 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
 <!-- Ticket snapshot for the Plan tab. Generated: run scripts/snapshot-tickets.mjs; do not edit by hand. -->
 <script type="application/json" id="gm-tickets">
 {
-  "generated": "2026-12-03T13:42:40.975Z",
-  "frontier": ["213","262","264","87","89","107","143","144","164","212","216","230","247","254","256","265","285"],
+  "generated": "2026-12-03T19:42:37.285Z",
+  "frontier": ["87","89","107","143","144","164","212","247","254","256","265","285"],
   "executionOrder": ["68","67","69","77","78","70","71","104","106","114","112","115","117","113","116","120","98","121","132","133","184","182","183","181","195","105","119","137","152","176","177","178","122","175","131","192","196","197","198","145","149","148","140","141","139","118","166","201","202","203","204","208","210","179","231","232","233","234","235","242","243","236","237","238","205","206","207","156","158","157","159","160","161","188","189","190","193","194","173","174","199","200","167","168","169","170","171","172","187","124","125","126","127","128","129","111","95","154","155","185","162","186","107","108","92","90","109","87","89","94","04","06","09","10","11","12","15","16","18","19","20","21","23","24","33","43","44","96","110","130","142","143","144","146","147","150","164","180","191","209","211","212","213","215","216","217","219","220","221","222","223","224","225","226","227","228","229","230","245","246","247","250","251","253","254","255","256","257","258","259","260","261","262","263","264","265","266","267","268","273","274","276","277","278","279"],
   "tickets": [
     {"id":"01","title":"Adapt tkt as the ticket system and define required features","status":"done","priority":"high","blocked_by":[],"tags":[],"body_id":"64ad753c82e7b4cb8cab50b22939d8d299084ede"},
@@ -5863,7 +6033,7 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
     {"id":"160","title":"Spike: Claude Code --bg sessions and notify_when_idle as the dispatch layer","status":"done","blocked_by":["124","125"],"tags":["stream:orchestration","type:research"],"body_id":"06d8b087999f65de0f9713b964d99ae7b7eac68e"},
     {"id":"161","title":"Spike: kiro-cli V3 workflows expressing the orchestrate loop natively","status":"done","blocked_by":["124","126","185"],"tags":["stream:orchestration","type:research"],"body_id":"d1409a39329e9ce70447d84a85de31e0ddd01cf4"},
     {"id":"162","title":"Spike: compare headless driver surfaces across harnesses","status":"done","priority":"high","blocked_by":["111","124","125","126","127","128","129"],"tags":["stream:orchestration","type:research"],"body_id":"aba1cb97866c61b2653bd59d7d23dd912667142b"},
-    {"id":"163","title":"Skill: harness-changelog, review new harness versions against a hashed baseline","status":"done","blocked_by":[],"tags":["stream:tooling"],"body_id":"91bccecf03b062c5cd0d595f12dc8e8f592b0d54"},
+    {"id":"163","title":"Skill: harness-changelog, review new harness versions against a hashed baseline","status":"done","blocked_by":[],"tags":["stream:tooling"],"body_id":"3263a116f468848f49face450768ca39cacf1621"},
     {"id":"164","title":"Upgrade path: bring a project up to a new grey-matter release's standards (conformance-audit mode recommended)","status":"open","blocked_by":[],"tags":["stream:tooling"],"body_id":"0e0b910d0841823e0080b1cf9cd7752efaaf944e"},
     {"id":"165","title":"Proposal 18 step 1: gate.mjs runner, gates.json and the pre-push stage","status":"done","blocked_by":[],"tags":["stream:tooling"],"body_id":"0ffa64d530fb16979ec192a94da2a0a89bfe4a59"},
     {"id":"166","title":"Refresh harnesses.md to the installed harness versions (first harness-changelog review)","status":"done","priority":"medium","blocked_by":[],"tags":["stream:tooling"],"body_id":"05fee8ac688c17a233126e5eaab92f5f45f671da"},
@@ -5918,10 +6088,10 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
     {"id":"210","title":"Qualify existing-agent Codex notification preparation","status":"done","priority":"medium","blocked_by":["208"],"tags":["stream:orchestration","type:chore"],"body_id":"3e000d102db9ee8450d8755892f6719f0ab9b326"},
     {"id":"211","title":"Ship only what skills need in plugin packages (114 MB today)","status":"done","priority":"high","blocked_by":[],"tags":["stream:tooling"],"body_id":"6b33701532985b7a196ac37119711c372214a72f"},
     {"id":"212","title":"Preflight archive proof formats and recovery consumers before transfer","status":"open","priority":"medium","blocked_by":[],"tags":["stream:test-verification"],"body_id":"65961a7afca5379d66091b909452d9b8b7dc9400"},
-    {"id":"213","title":"Gate fixtures fail on Windows without Developer Mode: symlinkSync EPERM","status":"open","priority":"high","blocked_by":[],"tags":["kind:bug","stream:test-verification"],"body_id":"780c0f97080710ab904b94c3a07e48c1639be0cc"},
+    {"id":"213","title":"Gate fixtures fail on Windows without Developer Mode: symlinkSync EPERM","status":"done","priority":"high","blocked_by":[],"tags":["kind:bug","stream:test-verification"],"body_id":"02bef27cee58d0c4ffc8a9d40646fae7da7a00df"},
     {"id":"214","title":"crew-research uninstaller can delete outside its skill root via backslash or linked paths on Windows","status":"done","priority":"high","blocked_by":[],"tags":["kind:bug","stream:migration"],"body_id":"c1da4a810264d320a3a04608bbb36fcb19588fd5"},
     {"id":"215","title":"spike-model-eval controller breaks when node.exe lives under a path with spaces","status":"cancelled","priority":"medium","blocked_by":[],"tags":["kind:bug","stream:test-verification"],"body_id":"2e22f543522b20431c8846f3aa07549447da4fbc"},
-    {"id":"216","title":"Temp-dir cleanup EPERM on Windows flakes gate checks and crashes probe-critic-model","status":"open","priority":"medium","blocked_by":[],"tags":["kind:bug","stream:test-verification"],"body_id":"84f431b04673bd9066afa38d7df2ff4f701ce63b"},
+    {"id":"216","title":"Temp-dir cleanup EPERM on Windows flakes gate checks and crashes probe-critic-model","status":"done","priority":"medium","blocked_by":[],"tags":["kind:bug","stream:test-verification"],"body_id":"2c5cf08febb571a8481f1d56b8cc75b759e1e2dc"},
     {"id":"217","title":"artifact-hygiene check takes 240s vs 9s measured and times out the 120s gate","status":"done","priority":"medium","blocked_by":[],"tags":["kind:bug","stream:test-verification"],"body_id":"7323698c2bd214ad3b0317555fd664e284aa9cef"},
     {"id":"218","title":"sync verifies the pulled range, not an empty diff, and survives a Windows vendor check","status":"done","priority":"medium","blocked_by":[],"tags":["kind:enhancement","stream:tooling"],"body_id":"fb3a9d2e1041fac68c529ab1ee79e336efcac7e8"},
     {"id":"219","title":"Install a tkt build that supports cancel/cancelled on this Windows machine","status":"done","priority":"high","blocked_by":[],"tags":["stream:tooling","triage:ready-for-human"],"body_id":"181b24f25ac417176bd844ad6ac87fbf18197407"},
@@ -5937,7 +6107,7 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
     {"id":"228","title":"Explore feature sizing (simple/medium/complex) at triage","status":"backlog","priority":"low","blocked_by":[],"tags":["type:research","stream:skills-review","triage:ready-for-agent"],"body_id":"243c6a821fb1c028980c13875d18eb92329766ab"},
     {"id":"229","title":"Explore running the pre-merge gate in GitHub CI with fast checks first","status":"done","priority":"medium","blocked_by":[],"tags":["type:research","stream:tooling","triage:ready-for-agent"],"body_id":"a4fff276c49924001881c7a0e7533f782a85ccd3"},
     {"id":"23","title":"Spike: validate the release-process skills (changelog, readme, release)","status":"done","priority":"low","blocked_by":[],"tags":["type:research","stream:tooling"],"body_id":"af45d09a3253e4c167a167501de9c248fd6ad43c"},
-    {"id":"230","title":"Deployer suite takes 21 min on Windows vs 92s measured and times out its 600s gate","status":"open","priority":"medium","blocked_by":[],"tags":["kind:bug","stream:test-verification"],"body_id":"e846818e59365739fc05cbf82f6ab51b5a721c19"},
+    {"id":"230","title":"Deployer suite takes 21 min on Windows vs 92s measured and times out its 600s gate","status":"done","priority":"medium","blocked_by":[],"tags":["kind:bug","stream:test-verification"],"body_id":"030461ef0a64d7ee9e0ad6356ea137654170032d"},
     {"id":"231","title":"Qualify current existing-session messaging interfaces","status":"done","priority":"high","blocked_by":[],"tags":["stream:orchestration","type:research"],"body_id":"6378d868aeb951aa20144267ae6217201883e222"},
     {"id":"232","title":"Harden exact session retirement and spool crash recovery","status":"done","priority":"high","blocked_by":["208"],"tags":["stream:orchestration","kind:enhancement"],"body_id":"eac783900bb6a9f4b3e041ad99dfe3c05d0aaf80"},
     {"id":"233","title":"Record bounded native outcomes and notification dead letters","status":"done","priority":"high","blocked_by":["210"],"tags":["stream:orchestration","kind:enhancement"],"body_id":"a8488f77dca49f0f54e54043b03d37d5b0aa21ab"},
@@ -5971,9 +6141,9 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
     {"id":"26","title":"Keep foreign skill directories safe across install and uninstall","status":"done","priority":"urgent","blocked_by":[],"tags":["type:chore","kind:bug","stream:tooling"],"body_id":"3e3c2a43b68f442631a21b1ad4085c94aec0da9d"},
     {"id":"260","title":"Apply evidence-first spikes and visual critic guidance","status":"done","blocked_by":[],"tags":["stream:tooling"],"body_id":"669d6fa24eae8fd1c0d34354e42be4251ef01941"},
     {"id":"261","title":"verify-tkt-usage attributes subcommand flags after a global flag to the global scope","status":"done","priority":"medium","blocked_by":[],"tags":["kind:bug","stream:tooling"],"body_id":"07193fd4ef413183f5fac4ae67ad7ae3e95f3a6c"},
-    {"id":"262","title":"home-path-fixtures writes a filename Windows forbids (quote and newline) and fails the gate","status":"open","priority":"high","blocked_by":[],"tags":["kind:bug","stream:test-verification"],"body_id":"e3dfafbc4dc16974607a024d93021221ae3d80c1"},
+    {"id":"262","title":"home-path-fixtures writes a filename Windows forbids (quote and newline) and fails the gate","status":"done","priority":"high","blocked_by":[],"tags":["kind:bug","stream:test-verification"],"body_id":"2dfb2da62ca6b58f75099686001f2bc707b157ea"},
     {"id":"263","title":"Kiro copies of delivery-dashboard and orchestrate link into a code-review skill the installer refused to write","status":"done","priority":"medium","blocked_by":[],"tags":["kind:bug","stream:tooling"],"body_id":"3194bebf16fbd7345c46079bf93ff29b4ed043e2"},
-    {"id":"264","title":"deploy.mjs cannot run the kirocrew CLI on Windows, so Kiro Crew apps are built but never installed","status":"open","priority":"high","blocked_by":[],"tags":["kind:bug","stream:tooling"],"body_id":"145ea2b710a6960a59ef8a784c81963ea32db0b6"},
+    {"id":"264","title":"deploy.mjs cannot run the kirocrew CLI on Windows, so Kiro Crew apps are built but never installed","status":"done","priority":"high","blocked_by":[],"tags":["kind:bug","stream:tooling"],"body_id":"5c048f458e009879cc5d8d3450fa764114bd6bbd"},
     {"id":"265","title":"Guidance for writing /goal conditions that can end honestly","status":"open","priority":"medium","blocked_by":[],"tags":["stream:orchestration","kind:enhancement"],"body_id":"dc5dfd768f1690fbb5f3a9b0c53f345e24f130fa"},
     {"id":"266","title":"Validate and insert one delivery-dashboard entry before the full check","status":"done","priority":"medium","blocked_by":[],"tags":["stream:tooling","kind:enhancement"],"body_id":"7270d4fff16ce4e74fd8a642975361eee7d9cfd1"},
     {"id":"267","title":"Triage checks criterion facts when filing tickets from an audit","status":"done","priority":"medium","blocked_by":[],"tags":["stream:skills-review","kind:enhancement"],"body_id":"480a35fa7ac8cda2ffc2318110a5a5483e869da5"},
