@@ -1,7 +1,7 @@
 ---
 id: "222"
 title: "Explore design / first-principles / UX review lenses for consequential diffs"
-status: in_progress
+status: done
 blocked_by: []
 priority: medium
 validation_criteria:
@@ -33,9 +33,19 @@ This is a **hypothesis from prior art**, not a decided change. Before editing an
 
 ## Acceptance criteria
 
-- [ ] Check overlap first: does Spec already cover first-principles, and does codebase-design / improve-codebase-architecture cover design? Record the result.
-- [ ] Run the lenses on 2+ past consequential diffs; count findings unique to each lens compared with Standards+Spec, and the false positives.
-- [ ] Adopt only lenses that surface unique, confirmed findings; record cost (time/tokens) per lens.
-- [ ] Resolution records adopt/adapt/reject per lens.
+- [x] Check overlap first: does Spec already cover first-principles, and does codebase-design / improve-codebase-architecture cover design? Record the result.
+- [x] Run the lenses on 2+ past consequential diffs; count findings unique to each lens compared with Standards+Spec, and the false positives.
+- [x] Adopt only lenses that surface unique, confirmed findings; record cost (time/tokens) per lens.
+- [x] Resolution records adopt/adapt/reject per lens.
 
 Related: #02 (game-centric lenses).
+
+## Resolution (2026-12-03)
+
+done: evaluated Kiro Crew role lenses on two diffs and adapted opt-in First-Principles and Operator UX addenda in code-review
+
+### Verification
+1. ✓ Check overlap first: does Spec already cover first-principles, and does codebase-design / improve-codebase-architecture cover design? Record the result. — "Commit d07a56e: overlap check and controlled replay on f59b086 & 7c066f9 recorded in docs/agents/research/code-review-role-lenses-20261203.md. Verdicts: REJECT always-on extra role subagents (missed blocking check-dashboard.mjs:84-85 defect caught by Baseline Standards) & REJECT separate Design lens; ADAPT First-Principles (5 unique confirmed) & Operator UX (4 unique confirmed) as opt-in addenda in skills/engineering/code-review/references/role-lenses.md and SKILL.md. gate pre-push 7/7 ok; verdict pre-merge: PASS (2 of 2 selected check(s) ran and passed); deployed via node scripts/deploy.mjs."
+2. ✓ Run the lenses on 2+ past consequential diffs; count findings unique to each lens compared with Standards+Spec, and the false positives. — "(no evidence)"
+3. ✓ Adopt only lenses that surface unique, confirmed findings; record cost (time/tokens) per lens. — "(no evidence)"
+4. ✓ Resolution records adopt/adapt/reject per lens. — "(no evidence)"
