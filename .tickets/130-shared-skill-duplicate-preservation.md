@@ -1,7 +1,7 @@
 ---
 id: "130"
 title: "Regress shared user-managed skill duplicates without overwriting local changes"
-status: open
+status: in_progress
 blocked_by: []
 validation_criteria:
   - "Seeded shared copies remain byte-identical and unowned across deployment and audit"
