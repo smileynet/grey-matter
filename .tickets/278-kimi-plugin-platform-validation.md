@@ -1,7 +1,7 @@
 ---
 id: "278"
 title: "Validate Grey Matter Kimi installation beyond macOS"
-status: open
+status: backlog
 blocked_by: []
 validation_criteria:
   - "test -s docs/agents/research/kimi-plugin-platform-validation.md"

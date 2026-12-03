@@ -684,5 +684,5 @@ The test-verification chat's scope and current order are recorded in the dedicat
 | 274 | Add ZCode harness to deploy.mjs (copy mode) and install-agents-md | ✅ done |
 | 276 | Let release development tests use the managed npm wrapper | ✅ done |
 | 277 | Measure Grey Matter Kimi plugin update behavior | backlog |
-| 278 | Validate Grey Matter Kimi installation beyond macOS | open |
+| 278 | Validate Grey Matter Kimi installation beyond macOS | backlog |
 | 279 | Show the Grey Matter icon in Antigravity | ✅ done |
