@@ -17,8 +17,9 @@ Before review, confirm the parent ran the
 [dispatch packet preflight](dispatch-preflight.md) on this exact candidate; the helper
 checks checkout/base/scope and evidence bytes but does not authenticate reviewer identity.
 Drop duplicate findings mechanically owned by a freshly green gate on this SHA;
-check whether the gate actually selected that coverage. A blocking finding names
-a concrete trigger and observable wrong outcome tied to acceptance or material risk.
+check whether the gate actually selected that coverage. Apply
+[code-review's blocking bar](../../code-review/SKILL.md#severity-and-blocking-bar)
+for severity and `UNABLE TO REVIEW` rules.
 
 Return PASS or BLOCK plus evidence and remaining unknowns. For each material
 finding, return the confirmed trigger, recommended mitigation with its source

@@ -10,6 +10,18 @@ Two-axis review of the user's selected commit range, index or working tree:
 
 Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings and files them as tickets.
 
+## Severity and blocking bar
+
+Kiro Crew assigns per-finding severity and batches nits (prior art); grey-matter keeps Standards and Spec as separate axes and defines one shared blocking bar here.
+
+Tag every finding on each axis with one severity:
+
+- **`blocking`**: must include `file:line`, a quoted hunk, a concrete trigger, and an observable wrong outcome tied to acceptance criteria, correctness/security/data integrity, or an irreversible (one-way door) change. Design or style issues block only when they create a one-way door.
+- **`advisory`**: real defect, risk, or maintainability gap that does not meet the blocking bar (or lacks a concrete stop-ship trigger).
+- **`nit`**: minor naming, formatting, comment, or polish suggestion.
+
+If required diff, ticket, or spec inputs cannot be read, return **`UNABLE TO REVIEW`** with the missing input rather than guessing a pass.
+
 ## Process
 
 ### 1. Pin the review target
@@ -75,14 +87,14 @@ Issue both sub-agent calls together, in the foreground, and aggregate the report
 
 - The pinned target mode, captured diff command/packet and commit list when applicable.
 - The list of standards-source files you found in step 3, **plus the chosen rubric from step 3** pasted in full (the sub-agent has no other access to it).
-- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
+- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Tag each finding `blocking`, `advisory`, or `nit` per the Severity and blocking bar (design/style issues block only on a one-way door). Return `UNABLE TO REVIEW` if required inputs cannot be read. Under 400 words."
 
 **Spec sub-agent prompt** should include:
 
 - The pinned target mode, captured diff command/packet and commit list when applicable.
 - The path or fetched contents of the spec.
 - Any tickets the diff closes (their acceptance criteria and resolution), so closures are checked too.
-- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong; (d) any closed ticket whose acceptance criteria the diff doesn't actually meet. Quote the spec line or AC for each finding. Under 400 words."
+- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong; (d) any closed ticket whose acceptance criteria the diff doesn't actually meet. Quote the spec line or AC for each finding. Tag each finding `blocking`, `advisory`, or `nit` per the Severity and blocking bar. Return `UNABLE TO REVIEW` if required inputs cannot be read. Under 400 words."
 
 If the spec is missing, skip the Spec sub-agent and note this in the final report.
 
@@ -113,9 +125,9 @@ before the final verdict, since a tracker mutation may advance HEAD.
 
 Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the two axes are deliberately separate (see _Why two axes_).
 
-Then file each finding worth acting on as a **ticket** (see the issue-tracker doc for the commands), so the fix is tracked work on the frontier rather than a comment that evaporates. Each ticket carries enough context to understand and address the finding on its own: the axis (Standards or Spec), the file and the quoted hunk, the standard or spec line it breaches, and **clear acceptance criteria** stating what "fixed" means. Findings are a reviewer's **hypotheses**, so the first criterion is always: reproduce the finding and mark it confirmed, rejected, or obsolete with evidence before changing code (reject a false positive instead of "fixing" it). Tag Standards findings and Spec findings so they stay distinct. **Before filing, check existing tickets for overlap** (`tkt query`): when a finding matches or extends an open ticket, update that one rather than filing a near-duplicate. A finding the user judges not worth acting on is not filed.
+Then file findings worth acting on as **tickets** (see the issue-tracker doc for the commands), so fixes become tracked work on the frontier rather than comments that evaporate. File `blocking` and worthwhile `advisory` findings individually; batch worthwhile `nit` findings into at most one follow-up ticket per axis. Each ticket carries enough context to understand and address the finding on its own: the axis (Standards or Spec), severity, the file and quoted hunk, the standard or spec line it breaches, and **clear acceptance criteria** stating what "fixed" means. Findings are a reviewer's **hypotheses**, so the first criterion is always: reproduce the finding and mark it confirmed, rejected, or obsolete with evidence before changing code (reject a false positive instead of "fixing" it). Tag Standards findings and Spec findings so they stay distinct. **Before filing, check existing tickets for overlap** (`tkt query`): when a finding matches or extends an open ticket, update that one rather than filing a near-duplicate. A finding the user judges not worth acting on is not filed.
 
-End with a one-line summary: tickets filed per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
+End with a one-line summary: counts by severity (`blocking` / `advisory` / `nit`) and tickets filed per axis, plus the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
 
 ## Why two axes
 
