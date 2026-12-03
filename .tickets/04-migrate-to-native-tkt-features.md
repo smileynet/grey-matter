@@ -3,7 +3,7 @@ id: "04"
 title: "Migrate grey-matter conventions to native tkt features once 192-199 land"
 status: open
 blocked_by: []
-priority: medium
+priority: high
 validation_criteria:
   - "tkt native features confirmed shipped: parent field, [labels.*] namespaces, assignee (tkt tickets 192-199 closed and a tkt release installed)"
   - "Interim epic tagging migrated to native --parent; type:epic/epic: tags removed"
