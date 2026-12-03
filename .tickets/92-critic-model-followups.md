@@ -1,7 +1,7 @@
 ---
 id: "92"
 title: "Fix the gaps the critic model spike found"
-status: open
+status: backlog
 blocked_by: []
 priority: medium
 validation_criteria:
