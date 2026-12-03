@@ -49,3 +49,48 @@ For example, if a project's general `captures/` note says disposable while its r
 requires the original captures until a verified backup, report the same-scope conflict, keep the
 explicit release requirement in force, and ask the project owner to resolve it. Do not rewrite
 either instruction during the audit.
+
+## Cleanup disposition and space recovery
+
+Distinguish removing items from the workspace from reclaiming physical storage before running
+approved cleanup. Do not invent a new approval gate when exact project/user authorization already
+exists, and never substitute blanket Trash emptying for targeted disposal.
+
+| Cleanup goal | Supported executor disposition | Required reporting and constraint |
+|---|---|---|
+| Reversible workspace removal | Move approved targets into OS Trash / Recycle Bin | Report moved target paths, logical/allocated candidate bytes, and remaining Trash batch identity; do **not** claim freed disk space. |
+| Free disk capacity | Permanent disposal limited to exact approved targets/batch | Apply exact existing authorization, remove only the authorized batch, preserve all unrelated Trash entries, and measure same-volume free space before/after without exclusive physical attribution. |
+| Unknown disposition or unobserved disappearance | Report as `unknown` / `unattributed` | Do not assume Trash, purge, or agent credit; stop and verify before touching remaining data. |
+
+### Physical attribution limits
+
+Never claim "freed X GiB" solely from `du` / candidate allocation or a before/after `df` volume
+delta:
+
+- **APFS / copy-on-write clones and hard links** share physical extents until the last reference is removed; deleting one clone reclaims less than its logical size.
+- **Open file descriptors** keep unlinked blocks allocated until every holding process closes the handle.
+- **Concurrent writers or external volume activity** on the same backing filesystem change free space independently during the operation.
+
+Report candidate logical bytes, candidate allocated bytes (or unavailable), disposition taken
+(moved/purged counts and remaining batches), and observed same-volume `freeBytesBefore` /
+`freeBytesAfter` / `delta` with `volumeId` as separate fields.
+
+### Worked disposition scenarios
+
+1. **Trash-only move:** Approved executor moves `build/DerivedCache` (`3.2 GiB` allocated,
+   `3.1 GiB` logical) to OS Trash. Report: `workspaceRemoved: 1 target`,
+   `candidateLogicalBytes: 3328599654`, `candidateAllocatedBytes: 3435973836`,
+   `disposition: moved-to-trash (reversible, batch id preserved)`,
+   `observedVolumeDelta: 0 bytes on volume dev:2051` — state clearly that capacity was not freed
+   because Trash still holds the payload.
+2. **Missing batch with no observed purge:** A follow-up check finds the prior `3.2 GiB` Trash
+   batch absent, with no purge command or deletion receipt in the inspected run trace. Report:
+   `batchDisposition: unattributed (absent from Trash; no observed purge command or receipt)`. Do
+   not credit the agent or an earlier step with purging or reclaiming those bytes.
+3. **Targeted permanent disposal under exact authorization:** User/project policy authorizes
+   permanent disposal of batch `t246-old-derived` while Trash also holds unrelated `user-notes/`.
+   Permanent delete targets only `t246-old-derived`, leaves `user-notes/` untouched in Trash, and
+   reports separately: `purgedTargets: 1 (batch t246-old-derived)`,
+   `candidateLogicalBytes: 3328599654`, `candidateAllocatedBytes: 3435973836`,
+   `preservedTrashBatches: ["user-notes/"]`, and
+   `observedVolumeDelta: { volumeId: "dev:2051", beforeBytes, afterBytes, deltaBytes, note: "shared volume; includes any concurrent writers/CoW releases" }`.

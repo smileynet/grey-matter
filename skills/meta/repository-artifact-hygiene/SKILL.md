@@ -209,6 +209,21 @@ what was kept, with its scope. Deleting files outside the repo or on another hos
 the same authorization as any other deletion there. Items marked as relied on by another
 tool (for example files hard-linked into a simulator) are kept until that tool is done.
 
+### Cleanup goal and disposition
+
+Before acting on approved targets, identify both the **cleanup goal** (reversible removal from
+the workspace vs. reclaiming disk capacity) and the executor's **supported disposition** (OS Trash
+move vs. targeted permanent disposal). Apply the user's existing exact authorization without
+adding extra approval prompts, and never escalate a Trash-only request into permanent deletion
+or blanket Trash emptying. Moving files to Trash removes them from the workspace without proving
+freed capacity; targeted permanent disposal preserves unrelated Trash contents; and any
+previously moved batch missing without an observed purge command or receipt must be reported as
+**unattributed**, never credited to the agent. Report moved/candidate logical and allocated bytes,
+purged target counts, remaining Trash batches, and observed same-volume free space before/after
+separately, disclosing that APFS/CoW clones, open files, and concurrent writers prevent exclusive
+physical attribution from `du` or a volume delta; see
+[cleanup disposition and space recovery](references/retention-lifecycle.md#cleanup-disposition-and-space-recovery).
+
 ## Policy and ownership
 
 The inspector warns by default. `--warn-bytes N` adds a review signal, not a gate.

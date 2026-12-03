@@ -70,14 +70,18 @@ const inside = (child, parent) => {
 // `bytes` remains a legacy estimate; allocationKnown says whether blocks were available for every entry.
 function walk(root, seen = new Set(), stat = lstatSync, maxEntries = Infinity) {
   const out = { bytes: 0, logicalBytes: 0, knownAllocatedBytes: 0, knownAllocatedEntries: 0,
-    allocationKnown: true, files: 0, newest: 0, epochDated: 0, hardLinked: [], all: [], errors: 0, truncated: false };
+    allocationKnown: true, files: 0, newest: 0, epochDated: 0, hardLinked: [], all: [], errors: 0, unreadable: [], truncated: false };
+  const recordUnreadable = (path, error) => {
+    out.errors++;
+    if (out.unreadable.length < 256) out.unreadable.push({ path, reason: error?.message ?? "unreadable" });
+  };
   const stack = [root]; let visited = 0;
   while (stack.length) {
     if (visited >= maxEntries) { out.truncated = true; break; }
     const path = stack.pop();
     visited++;
     let st;
-    try { st = stat(path, { bigint: false }); } catch { out.errors++; continue; }
+    try { st = stat(path, { bigint: false }); } catch (error) { recordUnreadable(path, error); continue; }
     if (st.isDirectory()) {
       try {
         if (maxEntries === Infinity) for (const name of readdirSync(path)) stack.push(join(path, name));
@@ -92,23 +96,36 @@ function walk(root, seen = new Set(), stat = lstatSync, maxEntries = Infinity) {
             }
           } finally { directory.closeSync(); }
         }
-      } catch { out.errors++; }
+      } catch (error) { recordUnreadable(path, error); }
       continue;
     }
     out.files++;
     if (st.mtimeMs < EPOCH_FLOOR) out.epochDated++;
     else out.newest = Math.max(out.newest, st.mtimeMs);
+    let entryRecord = null;
     if (st.isFile()) {
-      out.all.push({ path, size: st.size, type: "file", modified: st.mtimeMs, changed: st.ctimeMs });
-      out.logicalBytes += st.size;
       if (st.blocks === undefined) out.allocationKnown = false;
       if (st.nlink > 1) out.hardLinked.push(path);
       const key = `${st.dev}:${st.ino}`;
-      if (st.nlink > 1 && seen.has(key)) continue;
+      const dupHardLink = st.nlink > 1 && seen.has(key);
+      const allocated = st.blocks === undefined ? null : dupHardLink ? 0 : st.blocks * 512;
+      entryRecord = { path, size: st.size, type: "file", modified: st.mtimeMs, changed: st.ctimeMs,
+        _allocated: allocated, _hardLinked: Boolean(st.nlink > 1) };
+      out.all.push(entryRecord);
+      out.logicalBytes += st.size;
+      if (dupHardLink) continue;
       seen.add(key);
     } else if (st.isSymbolicLink()) {
-      out.all.push({ path, size: st.size, type: "symlink", target: readlinkSync(path), modified: st.mtimeMs, changed: st.ctimeMs });
+      const allocated = st.blocks === undefined ? null : st.blocks * 512;
+      entryRecord = { path, size: st.size, type: "symlink", target: readlinkSync(path), modified: st.mtimeMs, changed: st.ctimeMs,
+        _allocated: allocated, _hardLinked: false };
+      out.all.push(entryRecord);
       out.logicalBytes += st.size;
+    } else {
+      const allocated = st.blocks === undefined ? null : st.blocks * 512;
+      entryRecord = { path, size: 0, type: "other", modified: st.mtimeMs, changed: st.ctimeMs,
+        _allocated: allocated, _hardLinked: false };
+      out.all.push(entryRecord);
     }
     if (st.blocks === undefined) {
       out.allocationKnown = false;
@@ -121,6 +138,197 @@ function walk(root, seen = new Set(), stat = lstatSync, maxEntries = Infinity) {
     }
   }
   return out;
+}
+
+const MAX_BREAKDOWN_CHILDREN = 64;
+
+function allocationStats(logicalBytes, knownAllocatedBytes, knownAllocatedEntries, allBlocksKnown, inventoryComplete) {
+  const allocationStatus = !inventoryComplete
+    ? allBlocksKnown ? "inventory-incomplete" : knownAllocatedEntries ? "inventory-and-allocation-incomplete" : "inventory-incomplete"
+    : allBlocksKnown ? "known" : knownAllocatedEntries ? "partial" : "unavailable";
+  const exact = inventoryComplete && allBlocksKnown;
+  return {
+    logicalBytes,
+    ...(inventoryComplete ? {} : { logicalBytesAtLeast: logicalBytes }),
+    allocatedBytes: exact ? knownAllocatedBytes : null,
+    ...(!exact && knownAllocatedEntries ? { allocatedBytesAtLeast: knownAllocatedBytes } : {}),
+    allocationStatus,
+  };
+}
+
+function emptyBucket() {
+  return { files: 0, logicalBytes: 0, knownAllocatedBytes: 0, knownAllocatedEntries: 0, allBlocksKnown: true,
+    hardLinkedEntries: 0, symlinkEntries: 0, unreadableEntries: 0 };
+}
+
+function mergeBucket(dst, src) {
+  dst.files += src.files;
+  dst.logicalBytes += src.logicalBytes;
+  dst.knownAllocatedBytes += src.knownAllocatedBytes;
+  dst.knownAllocatedEntries += src.knownAllocatedEntries;
+  dst.allBlocksKnown &&= src.allBlocksKnown;
+  dst.hardLinkedEntries += src.hardLinkedEntries;
+  dst.symlinkEntries += src.symlinkEntries;
+  dst.unreadableEntries += src.unreadableEntries;
+}
+
+function recordIntoBucket(bucket, entry) {
+  bucket.files++;
+  bucket.logicalBytes += entry.size;
+  if (entry._hardLinked) bucket.hardLinkedEntries++;
+  if (entry.type === "symlink") bucket.symlinkEntries++;
+  if (entry._allocated === null) bucket.allBlocksKnown = false;
+  else {
+    bucket.knownAllocatedBytes += entry._allocated;
+    bucket.knownAllocatedEntries++;
+  }
+}
+
+function summarizeBucket(bucket, inventoryComplete) {
+  const complete = inventoryComplete && bucket.unreadableEntries === 0;
+  return {
+    files: bucket.files,
+    ...allocationStats(bucket.logicalBytes, bucket.knownAllocatedBytes, bucket.knownAllocatedEntries, bucket.allBlocksKnown, complete),
+    hardLinkedEntries: bucket.hardLinkedEntries,
+    symlinkEntries: bucket.symlinkEntries,
+  };
+}
+
+function buildBreakdown(rootAbs, walkResult, { keepAbs, classified, inventoryComplete }) {
+  const byChild = new Map();
+  const ensureChild = (name, relPath, kind) => {
+    let rec = byChild.get(name);
+    if (!rec) {
+      rec = { name, path: relPath, kind, bucket: emptyBucket(), citedCount: 0, entryCount: 0, unreadableCount: 0 };
+      byChild.set(name, rec);
+    }
+    return rec;
+  };
+  for (const entry of walkResult.all) {
+    const rel = relative(rootAbs, entry.path);
+    const parts = rel ? rel.split(sep) : [];
+    const name = parts.length ? parts[0] : basename(rootAbs);
+    const relPath = parts.length ? posix(parts[0]) : ".";
+    const kind = parts.length > 1 ? "directory" : entry.type;
+    const rec = ensureChild(name, relPath, kind);
+    if (parts.length > 1) rec.kind = "directory";
+    recordIntoBucket(rec.bucket, entry);
+    rec.entryCount++;
+    if (keepAbs.some((k) => inside(entry.path, k))) rec.citedCount++;
+  }
+  const unreadable = [];
+  for (const item of walkResult.unreadable) {
+    const rel = relative(rootAbs, item.path);
+    const relPosix = rel ? posix(rel) : ".";
+    unreadable.push({ path: relPosix, reason: item.reason });
+    const parts = rel ? rel.split(sep) : [];
+    const name = parts.length ? parts[0] : basename(rootAbs);
+    const rec = ensureChild(name, parts.length ? posix(parts[0]) : ".", parts.length > 1 ? "directory" : "unknown");
+    rec.unreadableCount++;
+    rec.bucket.unreadableEntries++;
+  }
+  const allChildren = [...byChild.values()].map((rec) => {
+    const childComplete = !walkResult.truncated && rec.unreadableCount === 0;
+    const childPathAbs = rec.path === "." ? rootAbs : join(rootAbs, rec.name);
+    const allCited = (rec.entryCount > 0 && rec.citedCount === rec.entryCount) || keepAbs.some((k) => inside(childPathAbs, k));
+    const category = allCited ? "cited" : classified ? "classified" : "unknown";
+    const stats = summarizeBucket(rec.bucket, childComplete);
+    return {
+      name: rec.name,
+      path: rec.path,
+      kind: rec.kind,
+      category,
+      ...stats,
+      unreadableCount: rec.unreadableCount,
+      complete: childComplete,
+    };
+  }).sort((a, b) => (b.allocatedBytes ?? b.allocatedBytesAtLeast ?? b.logicalBytes) - (a.allocatedBytes ?? a.allocatedBytesAtLeast ?? a.logicalBytes) || a.name.localeCompare(b.name));
+
+  const children = allChildren.slice(0, MAX_BREAKDOWN_CHILDREN);
+  const rest = allChildren.slice(MAX_BREAKDOWN_CHILDREN);
+  let residual = null;
+  if (rest.length) {
+    const restNames = new Set(rest.map((item) => item.name));
+    const agg = emptyBucket();
+    let unreadableCount = 0;
+    for (const r of byChild.values()) if (restNames.has(r.name)) {
+      mergeBucket(agg, r.bucket);
+      unreadableCount += r.unreadableCount;
+    }
+    const residualComplete = !walkResult.truncated && unreadableCount === 0;
+    residual = {
+      childCount: rest.length,
+      ...summarizeBucket(agg, residualComplete),
+      unreadableCount,
+      complete: residualComplete,
+    };
+  }
+  unreadable.sort((a, b) => a.path.localeCompare(b.path));
+  return {
+    unreadable,
+    breakdown: {
+      complete: inventoryComplete,
+      maxChildren: MAX_BREAKDOWN_CHILDREN,
+      children,
+      residual,
+      unreadable,
+      totals: {
+        files: walkResult.files,
+        ...allocationStats(walkResult.logicalBytes, walkResult.knownAllocatedBytes, walkResult.knownAllocatedEntries, walkResult.allocationKnown, inventoryComplete),
+      },
+    },
+  };
+}
+
+function buildCensus(families, coverage) {
+  const buckets = { cited: emptyBucket(), classified: emptyBucket(), unknown: emptyBucket() };
+  const byKindRaw = new Map();
+  const totals = emptyBucket();
+  const unreadablePaths = [];
+  for (const f of families) {
+    const { walk: w, keepAbs, classified } = f;
+    let kindBucket = byKindRaw.get(f.kind);
+    if (!kindBucket) { kindBucket = emptyBucket(); byKindRaw.set(f.kind, kindBucket); }
+    for (const entry of w.all) {
+      const bucketName = keepAbs.some((k) => inside(entry.path, k)) ? "cited" : classified ? "classified" : "unknown";
+      recordIntoBucket(buckets[bucketName], entry);
+      recordIntoBucket(kindBucket, entry);
+      recordIntoBucket(totals, entry);
+    }
+    for (const u of w.unreadable) unreadablePaths.push({ family: f.path, path: u.path, reason: u.reason });
+    totals.unreadableEntries += w.errors;
+    kindBucket.unreadableEntries += w.errors;
+  }
+  const unreadableIssues = coverage.scopeIssues.filter((issue) => issue.kind !== "allocation-unavailable");
+  // incomplete-root scope issues summarize walk.errors per family, so exclude them from extra count.
+  const scopeOnlyIssues = unreadableIssues.filter((issue) => issue.kind !== "incomplete-root");
+  const complete = coverage.inventoryComplete;
+  const exact = complete && coverage.allocation === "complete";
+  const byKind = {};
+  for (const [kind, raw] of [...byKindRaw.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
+    byKind[kind] = summarizeBucket(raw, complete);
+  }
+  unreadablePaths.sort((a, b) => a.path.localeCompare(b.path));
+  return {
+    complete,
+    exact,
+    buckets: {
+      cited: summarizeBucket(buckets.cited, complete),
+      classified: summarizeBucket(buckets.classified, complete),
+      unknown: summarizeBucket(buckets.unknown, complete),
+      unreadable: {
+        count: totals.unreadableEntries + scopeOnlyIssues.length,
+        walkErrors: totals.unreadableEntries,
+        paths: unreadablePaths,
+        scopeIssues: [...unreadableIssues].sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b))),
+      },
+    },
+    byKind,
+    totals: {
+      ...summarizeBucket(totals, complete),
+      unreadableEntries: totals.unreadableEntries,
+    },
+  };
 }
 
 const CONFIGURED_ROOT_LIMIT = 256;
@@ -671,7 +879,7 @@ export function inspect(opts, now = Date.now(), stat = lstatSync, volumeIdentity
     }
     const w = existsSync(r.abs) ? walk(r.abs, seen, stat, r.containerAbs ? CONFIGURED_FAMILY_ENTRY_LIMIT : Infinity)
       : { bytes: 0, logicalBytes: 0, knownAllocatedBytes: 0, knownAllocatedEntries: 0, allocationKnown: true,
-        files: 0, newest: 0, epochDated: 0, hardLinked: [], all: [], errors: 0, truncated: false };
+        files: 0, newest: 0, epochDated: 0, hardLinked: [], all: [], errors: 0, unreadable: [], truncated: false };
     if (w.truncated) {
       coverage.complete = false;
       coverage.inventoryComplete = false;
@@ -715,16 +923,13 @@ export function inspect(opts, now = Date.now(), stat = lstatSync, volumeIdentity
       ? keepWalks.reduce((n, item) => n + item.bytes, 0) : null;
     const inventoryComplete = !w.errors && !w.truncated && !coverage.scopeIssues.some((issue) => issue.kind !== "allocation-unavailable"
       && (issue.path === r.abs || issue.paths?.includes(r.abs)));
-    const familyAllocationKnown = inventoryComplete && w.allocationKnown;
-    const allocationStatus = !inventoryComplete
-      ? w.allocationKnown ? "inventory-incomplete" : w.knownAllocatedEntries ? "inventory-and-allocation-incomplete" : "inventory-incomplete"
-      : w.allocationKnown ? "known" : w.knownAllocatedEntries ? "partial" : "unavailable";
+    const allocSummary = allocationStats(w.logicalBytes, w.knownAllocatedBytes, w.knownAllocatedEntries, w.allocationKnown, inventoryComplete);
+    const keepAbs = cite.keep.map((k) => join(repo, k));
+    const classified = ownership === "known" && retentionStatus !== "unknown";
+    const { unreadable: unreadablePaths, breakdown } = buildBreakdown(r.abs, w, { keepAbs, classified, inventoryComplete });
     const f = {
       path: rel ?? r.abs, kind: r.kind, bytes: w.bytes,
-      allocatedBytes: familyAllocationKnown ? w.knownAllocatedBytes : null,
-      ...(!familyAllocationKnown && w.knownAllocatedEntries ? { allocatedBytesAtLeast: w.knownAllocatedBytes } : {}),
-      allocationStatus,
-      logicalBytes: w.logicalBytes, ...(inventoryComplete ? {} : { logicalBytesAtLeast: w.logicalBytes }),
+      ...allocSummary,
       reclaimableBytes: null, files: w.files,
       newestWrite: w.newest ? new Date(w.newest).toISOString() : null, epochDatedFiles: w.epochDated,
       ticket, ticketStatus: ticket === undefined ? undefined : status.get(ticket) ?? "unknown",
@@ -732,10 +937,11 @@ export function inspect(opts, now = Date.now(), stat = lstatSync, volumeIdentity
       keepBytes, keepLogicalBytes,
       hardLinkedFiles: w.hardLinked.map((p) => posix(relative(rel ? repo : r.abs, p))),
       openFiles: openHere.map((p) => posix(relative(rel ? repo : r.abs, p))),
+      unreadablePaths, breakdown,
       inventoryComplete, configuredRoot: r.containerAbs ?? null,
       worktree, activeReasons, ownership, retentionStatus, dependencyStatus,
       inventory: w.all.map((entry) => ({ path: posix(relative(r.abs, entry.path)), size: entry.size, type: entry.type, modified: entry.modified, changed: entry.changed, ...(entry.target === undefined ? {} : { target: entry.target }) })).sort((a, b) => a.path.localeCompare(b.path)),
-      walk: w,
+      walk: w, keepAbs, classified,
     };
     f.inventoryFingerprint = inventoryFingerprint(snapshot, f);
     f.unkeptFiles = w.all.filter((x) => !cite.keep.some((k) => inside(x.path, join(repo, k)))).length;
@@ -839,7 +1045,8 @@ export function inspect(opts, now = Date.now(), stat = lstatSync, volumeIdentity
       findings.push({ kind: "preservation-changed", path: now.path, before: previous?.preservationState ?? null, now: now.preservationState });
     }
   }
-  for (const f of families) delete f.walk;
+  const census = buildCensus(families, coverage);
+  for (const f of families) { delete f.walk; delete f.keepAbs; delete f.classified; }
   families.sort((a, b) => b.bytes - a.bytes);
   const candidates = families.filter((f) => ["delete", "slim", "prune", "ask"].includes(f.outcome)).length;
   return {
@@ -848,7 +1055,7 @@ export function inspect(opts, now = Date.now(), stat = lstatSync, volumeIdentity
     status: findings.length ? "fail" : candidates || !coverage.complete ? "review" : "pass",
     repo, observedAt: new Date(now).toISOString(), freeSpace: space, freeSpaceTrend: trend,
     limits: { floor: opts.floor, cap: opts.cap ?? null, quietMinutes: opts.quietMinutes },
-    coverage, findings, families, conformance: conformance(tracked),
+    coverage, census, findings, families, conformance: conformance(tracked),
   };
 }
 

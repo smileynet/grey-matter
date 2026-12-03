@@ -829,3 +829,97 @@ test("conformance flags pytest without retention and tracked .scratch citations"
   assert.equal(conformance([{ rel: "src/app.js", text: "" }]).pytestRetention.finding, false);
   assert.match(readFileSync(join(repo, "pyproject.toml"), "utf8"), /retention/);
 });
+
+test("census accounts for unfamiliar cache children in disjoint buckets while separating logical, allocated, and authority", () => {
+  const { base: dir, repo } = fixture();
+  const cacheDir = join(dir, "derived-cache");
+  put(join(cacheDir, "Logs/build.log"), "ok");
+  put(join(cacheDir, "SDKExplicitPrecompiledModules/mod.pcm"), Buffer.concat([MiB, MiB]));
+  put(join(repo, ".scratch/t170-cited/report.json"), "{}");
+  const preservation = preservationState({ base: dir, repo }, {
+    ".scratch/t170-run-1": ownedCandidate,
+  });
+
+  const r = inspect({ ...base, repo, preservation, paths: [cacheDir] }, Date.now() + 16 * 60000);
+  const cache = family(r, cacheDir);
+  assert.ok(cache.breakdown);
+  assert.equal(cache.breakdown.complete, true);
+  assert.equal(cache.breakdown.residual, null);
+
+  const unfamiliar = cache.breakdown.children.find((c) => c.name === "SDKExplicitPrecompiledModules");
+  assert.ok(unfamiliar, "unfamiliar large child must surface in direct breakdown");
+  assert.equal(unfamiliar.kind, "directory");
+  assert.equal(unfamiliar.category, "unknown");
+  assert.equal(unfamiliar.logicalBytes, 2 * MiB.length);
+  assert.ok(Number.isSafeInteger(unfamiliar.allocatedBytes));
+  assert.equal(unfamiliar.complete, true);
+  // Completeness alone never grants deletion authority.
+  assert.equal(cache.outcome, "ask");
+  assert.equal(r.census.complete, true);
+  assert.equal(r.census.exact, true);
+
+  // Every scoped entry falls into strictly disjoint buckets summing to totals.
+  const b = r.census.buckets;
+  assert.equal(b.cited.files + b.classified.files + b.unknown.files, r.census.totals.files);
+  assert.equal(b.cited.logicalBytes + b.classified.logicalBytes + b.unknown.logicalBytes, r.census.totals.logicalBytes);
+  assert.equal(b.cited.allocatedBytes + b.classified.allocatedBytes + b.unknown.allocatedBytes, r.census.totals.allocatedBytes);
+  assert.ok(b.unknown.logicalBytes >= 2 * MiB.length);
+  assert.equal(b.unreadable.count, 0);
+
+  // Sum byKind equals totals.
+  const kindFiles = Object.values(r.census.byKind).reduce((n, k) => n + k.files, 0);
+  const kindLogical = Object.values(r.census.byKind).reduce((n, k) => n + k.logicalBytes, 0);
+  assert.equal(kindFiles, r.census.totals.files);
+  assert.equal(kindLogical, r.census.totals.logicalBytes);
+});
+
+test("breakdown and census avoid hardlink double-counting and do not traverse escaping symlinks", () => {
+  const { base: dir, repo } = fixture();
+  const root = join(dir, "cache-links"), external = join(dir, "external-target");
+  put(join(external, "huge.bin"), Buffer.concat([MiB, MiB]));
+  put(join(root, "alpha/data.bin"), MiB);
+  mkdirSync(join(root, "beta"), { recursive: true });
+  linkSync(join(root, "alpha/data.bin"), join(root, "beta/data-link.bin"));
+  symlinkSync(external, join(root, "sym-escape"), process.platform === "win32" ? "junction" : "dir");
+
+  const r = inspect({ ...base, repo, paths: [root] });
+  const fam = family(r, root);
+  assert.equal(fam.logicalBytes, 2 * MiB.length + fam.breakdown.children.find((c) => c.name === "sym-escape").logicalBytes);
+  const hardTotalAlloc = fam.breakdown.children
+    .filter((c) => c.name === "alpha" || c.name === "beta")
+    .reduce((n, c) => n + c.allocatedBytes, 0);
+  assert.equal(hardTotalAlloc, fam.breakdown.children.find((c) => c.name === "alpha").allocatedBytes + fam.breakdown.children.find((c) => c.name === "beta").allocatedBytes);
+  assert.ok(hardTotalAlloc < 2 * MiB.length + 65536, "shared hardlink inode counted once, not twice");
+  const sym = fam.breakdown.children.find((c) => c.name === "sym-escape");
+  assert.equal(sym.kind, "symlink");
+  assert.equal(sym.symlinkEntries, 1);
+  assert.ok(fam.inventory.every((entry) => !entry.path.includes("huge.bin")), "external symlink target must not be traversed");
+});
+
+test("partial, unreadable, and residual breakdown scans report lower bounds instead of exact totals", () => {
+  const { base: dir, repo } = fixture();
+  const many = join(dir, "many-children");
+  for (let i = 0; i < 70; i++) put(join(many, `child-${String(i).padStart(2, "0")}/f.txt`), "abc");
+  put(join(many, "unreadable-child/secret.txt"), "hidden payload");
+
+  const failStat = (path, opts) => {
+    if (path === join(many, "unreadable-child/secret.txt")) throw Object.assign(new Error("EACCES fixture"), { code: "EACCES" });
+    return lstatSync(path, opts);
+  };
+  const r = inspect({ ...base, repo, paths: [many] }, Date.now(), failStat);
+  const fam = family(r, many);
+  assert.equal(r.census.complete, false);
+  assert.equal(r.census.exact, false);
+  assert.equal(r.census.totals.allocatedBytes, null);
+  assert.ok(r.census.totals.logicalBytesAtLeast > 0);
+  assert.ok(r.census.totals.allocatedBytesAtLeast > 0);
+  assert.equal(r.census.buckets.unreadable.count, 1);
+  assert.equal(r.census.buckets.unreadable.walkErrors, 1);
+  assert.ok(r.census.buckets.unreadable.paths.some((u) => u.path.endsWith("secret.txt")));
+
+  assert.equal(fam.breakdown.complete, false);
+  assert.equal(fam.breakdown.children.length, 64);
+  assert.ok(fam.breakdown.residual);
+  assert.equal(fam.breakdown.residual.childCount, 7);
+  assert.ok(fam.breakdown.unreadable.some((u) => u.path === "unreadable-child/secret.txt"));
+});

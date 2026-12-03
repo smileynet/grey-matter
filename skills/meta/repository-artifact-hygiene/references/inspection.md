@@ -154,9 +154,18 @@ Ordinary `--path DIR` behavior remains one family rooted at that path.
 Output is JSON: `status` (`pass`, `review` when candidates exist or coverage is incomplete,
 `fail` when a measured limit breaks or a requested cap cannot be verified), `freeSpace`
 (under WSL, the lower of the distro and the Windows
-volume holding that distro's registered `ext4.vhdx`), `coverage`,
+volume holding that distro's registered `ext4.vhdx`), `coverage`, `census`,
 `findings`, `families` sorted by size, and `conformance` (pytest retention, tracked
-`.scratch` citations). `observedAt` records the report time. `freeSpace.volumeId` identifies
+`.scratch` citations). `census` partitions every scoped entry into disjoint `cited`,
+`classified` (known ownership and non-`unknown` retention), and `unknown` buckets plus an
+explicit `unreadable` bucket (walk errors and scope issues), alongside `byKind` and `totals`.
+`census.complete` reports whether enumeration finished without unreadable entries, limits, or
+scope errors, and `census.exact` adds whether every entry reported block allocation.
+Each family also carries `unreadablePaths` and `breakdown`: up to 64 direct children sorted
+largest first (discovering unfamiliar children without a name allowlist), with remaining
+children aggregated in `breakdown.residual`. Neither `census.complete: true` nor a family's
+category grants deletion authority; cleanup eligibility remains gated by explicit ownership,
+`released` retention, fresh dependencies, and `coverage.complete`. `observedAt` records the report time. `freeSpace.volumeId` identifies
 the uniquely limiting filesystem or volume when available, and `freeSpaceTrend` contains an
 available change/rate or an explicit unavailable reason. `coverage.inventoryComplete`
 describes whether family inventory enumeration finished; `coverage.complete` also accounts
