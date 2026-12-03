@@ -1648,7 +1648,10 @@ test("cross-skill link from installed skill into refused foreign dir projects in
     }) + "\n");
     writeFileSync(join(foreign, "SKILL.md"), "---\nname: code-review\ndescription: Review.\n---\n");
     writeFileSync(join(foreign, "references", "visual-critics.md"), "Visual critic contract.\n");
-    writeFileSync(join(consumer, "SKILL.md"), "---\nname: delivery-dashboard\ndescription: Status.\n---\nSee [visual](../../engineering/code-review/references/visual-critics.md).\n");
+    writeFileSync(join(foreign, "references", "extra.md"), "Transitive refused note.\n");
+    mkdirSync(join(pack, "docs"), { recursive: true });
+    writeFileSync(join(pack, "docs", "guide.md"), "See [extra](../skills/engineering/code-review/references/extra.md).\n");
+    writeFileSync(join(consumer, "SKILL.md"), "---\nname: delivery-dashboard\ndescription: Status.\n---\nSee [visual](../../engineering/code-review/references/visual-critics.md) and [guide](../../../docs/guide.md).\n");
 
     // Seed an unowned foreign code-review in ~/.kiro/skills lacking references/visual-critics.md.
     const kiroSkills = join(sb.home, ".kiro", "skills");
@@ -1671,6 +1674,7 @@ test("cross-skill link from installed skill into refused foreign dir projects in
     const resolvedTarget = join(kiroSkills, "delivery-dashboard", linkTarget);
     assert.ok(existsSync(resolvedTarget), `linked resource must exist at ${resolvedTarget}`);
     assert.equal(readFileSync(resolvedTarget, "utf8"), "Visual critic contract.\n");
+    assert.ok(existsSync(join(kiroSkills, ".resources-example", "skills", "engineering", "code-review", "references", "extra.md")), "transitive shared->refused link projected");
 
     // Second install stays idempotent; audit has zero 'installed resource missing' findings.
     const repeat = runWithEnv(["install", "--pack", pack, "--root", kiroSkills, "--no-agy"], sb.env);
@@ -1679,6 +1683,18 @@ test("cross-skill link from installed skill into refused foreign dir projects in
     const audited = runWithEnv(["audit", "--pack", pack, "--json"], sb.env);
     const auditData = JSON.parse(audited.stdout);
     assert.equal(auditData.findings.some((f) => f.includes("installed resource missing")), false, JSON.stringify(auditData.findings));
+
+    // When every skill is refused, shared files stay unprojected and repeat installs stay idempotent.
+    const allRefusedRoot = join(sb.home, ".agents", "skills");
+    mkdirSync(join(allRefusedRoot, "code-review"), { recursive: true });
+    mkdirSync(join(allRefusedRoot, "delivery-dashboard"), { recursive: true });
+    writeFileSync(join(allRefusedRoot, "code-review", "SKILL.md"), foreignSentinel);
+    writeFileSync(join(allRefusedRoot, "delivery-dashboard", "SKILL.md"), foreignSentinel);
+    assert.equal(runWithEnv(["install", "--pack", pack, "--root", allRefusedRoot, "--no-agy"], sb.env).status, 0);
+    assert.equal(existsSync(join(allRefusedRoot, ".resources-example")), false);
+    const allRefusedRepeat = runWithEnv(["install", "--pack", pack, "--root", allRefusedRoot, "--no-agy"], sb.env);
+    assert.equal(allRefusedRepeat.status, 0);
+    assert.match(allRefusedRepeat.stdout, /\(up to date\)/);
   } finally { rmSync(sb.home, { recursive: true, force: true }); }
 });
 
@@ -1707,8 +1723,8 @@ test("duplicate shared/antigravity discovery preserves foreign edits and resolve
 
     const agyPlugin = join(sb.home, ".gemini", "config", "plugins", "example");
     mkdirSync(join(agyPlugin, "skills"), { recursive: true });
-    cpSync(join(dmDir), join(agyPlugin, "skills", "data-modeling"), { recursive: true });
-    cpSync(join(otherDir), join(agyPlugin, "skills", "tdd"), { recursive: true });
+    cpSync(dmDir, join(agyPlugin, "skills", "data-modeling"), { recursive: true });
+    cpSync(otherDir, join(agyPlugin, "skills", "tdd"), { recursive: true });
     writeFileSync(join(agyPlugin, "plugin.json"), JSON.stringify({ name: "example", version: "1.0.0" }) + "\n");
     const agyCliCopy = join(sb.home, ".gemini", "antigravity-cli", "skills", "data-modeling");
     mkdirSync(agyCliCopy, { recursive: true });
@@ -1777,6 +1793,7 @@ test("duplicate shared/antigravity discovery preserves foreign edits and resolve
       files: {
         "shared-data-modeling/SKILL.md": sha256(join(archiveDir, "shared-data-modeling", "SKILL.md")),
         "shared-data-modeling/references/local-notes.md": sha256(join(archiveDir, "shared-data-modeling", "references", "local-notes.md")),
+        "agy-cli-data-modeling/SKILL.md": sha256(join(archiveDir, "agy-cli-data-modeling", "SKILL.md")),
       },
       diffSummary: "Retained unique edits before removal from discovery roots.",
     }) + "\n");
@@ -1786,6 +1803,8 @@ test("duplicate shared/antigravity discovery preserves foreign edits and resolve
     assert.equal(runWithEnv(["install", "--pack", pack, "--no-agy"], env).status, 0);
     const afterAudit = JSON.parse(runWithEnv(["audit", "--pack", pack, "--portfolio", portfolioFile, "--json"], env).stdout);
     assert.equal(afterAudit.findings.some((f) => /sees \d+ skill\(s\) twice/.test(f)), false, JSON.stringify(afterAudit.findings));
+    assert.ok(afterAudit.inventory.some((i) => i.harness === "codex" && i.skills.includes("data-modeling")));
+    assert.ok(afterAudit.inventory.some((i) => i.harness === "antigravity" && i.skills.includes("data-modeling")));
     assert.equal(readFileSync(join(unrelatedDir, "SKILL.md"), "utf8"), unrelatedText);
   } finally { rmSync(sb.home, { recursive: true, force: true }); }
 });
