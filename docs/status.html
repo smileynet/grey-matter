@@ -220,6 +220,40 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
 <script type="application/json" id="gm-entries">
 [
   {
+    "id": "2026-12-03-windows-fresh-shell-check",
+    "date": "2026-12-03",
+    "kind": "shipped",
+    "fidelity": "live",
+    "tickets": [
+      "285"
+    ],
+    "title": "Fresh PowerShell sessions resolve mise and the ticket CLI cleanly",
+    "summary": "Owner verification in a new PowerShell window confirmed both the tool manager and the installed ticket tracker run cleanly without shim resolution errors.",
+    "changes": [
+      "Confirmed mise resolves and prints its version in a fresh shell",
+      "Confirmed the ticket CLI resolves from local bin with current source",
+      "Completed the final Windows environment verification step"
+    ],
+    "visual": {
+      "type": "steps",
+      "items": [
+        {
+          "label": "Kiro Crew shim",
+          "state": "done"
+        },
+        {
+          "label": "Deployer speed",
+          "state": "done"
+        },
+        {
+          "label": "Owner shell check",
+          "state": "done"
+        }
+      ]
+    },
+    "details": "Fresh PowerShell 7.6.10 check on 2026-12-03: mise --version exited 0 (2026.9.11 windows-x64 via ~\\AppData\\Local\\Microsoft\\WinGet\\Links\\mise.exe); tkt --version exited 0 (tkt 0.4.0 (af88223) via ~\\.local\\bin\\tkt.exe; all commits af88223..e7c3d92 in ../tkt are tools/-only)."
+  },
+  {
     "id": "2026-12-03-windows-deployer-timing",
     "date": "2026-12-03",
     "kind": "shipped",
@@ -5950,8 +5984,8 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
 <!-- Ticket snapshot for the Plan tab. Generated: run scripts/snapshot-tickets.mjs; do not edit by hand. -->
 <script type="application/json" id="gm-tickets">
 {
-  "generated": "2026-12-03T19:42:37.285Z",
-  "frontier": ["87","89","107","143","144","164","212","247","254","256","265","285"],
+  "generated": "2026-12-03T22:02:46.855Z",
+  "frontier": ["87","89","107","143","144","164","212","247","254","256","265"],
   "executionOrder": ["68","67","69","77","78","70","71","104","106","114","112","115","117","113","116","120","98","121","132","133","184","182","183","181","195","105","119","137","152","176","177","178","122","175","131","192","196","197","198","145","149","148","140","141","139","118","166","201","202","203","204","208","210","179","231","232","233","234","235","242","243","236","237","238","205","206","207","156","158","157","159","160","161","188","189","190","193","194","173","174","199","200","167","168","169","170","171","172","187","124","125","126","127","128","129","111","95","154","155","185","162","186","107","108","92","90","109","87","89","94","04","06","09","10","11","12","15","16","18","19","20","21","23","24","33","43","44","96","110","130","142","143","144","146","147","150","164","180","191","209","211","212","213","215","216","217","219","220","221","222","223","224","225","226","227","228","229","230","245","246","247","250","251","253","254","255","256","257","258","259","260","261","262","263","264","265","266","267","268","273","274","276","277","278","279"],
   "tickets": [
     {"id":"01","title":"Adapt tkt as the ticket system and define required features","status":"done","priority":"high","blocked_by":[],"tags":[],"body_id":"64ad753c82e7b4cb8cab50b22939d8d299084ede"},
@@ -6166,7 +6200,7 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
     {"id":"282","title":"Record Windows Rust toolchain failure modes and repairs","status":"done","blocked_by":[],"tags":["stream:tooling","type:chore"],"body_id":"d96c7f69c7f6fef51cf1b81708284c7002eba3a4"},
     {"id":"283","title":"Document register_personal.sh Windows .cmd failure; capture upstream bug report","status":"done","blocked_by":[],"tags":["type:chore"],"body_id":"201bbd2adacaba8d01c61a5bac2ce14bee472025"},
     {"id":"284","title":"Document Windows register_personal.py workaround in distribution-maintenance.md","status":"done","blocked_by":[],"tags":["type:chore"],"body_id":"b9be631a763181a696061340661a3de0ebd5111d"},
-    {"id":"285","title":"Verify mise activation and tkt resolution in a fresh shell (owner)","status":"open","blocked_by":[],"tags":["triage:ready-for-human"],"body_id":"172178d7837c5ac486b479c8d5e9c763e4ffd533"},
+    {"id":"285","title":"Verify mise activation and tkt resolution in a fresh shell (owner)","status":"done","blocked_by":[],"tags":["triage:ready-for-human"],"body_id":"9e8a649e145831867391c76c14d556f8f1f7b7dd"},
     {"id":"286","title":"Disposition the 32 tkt validate findings from 2026-11-08","status":"done","blocked_by":[],"tags":["type:chore"],"body_id":"b650538ae8be53057800a2afb10866591ca2110e"},
     {"id":"287","title":"Pretty-print dashboard JSON blocks to avoid whole-file merge conflicts","status":"done","priority":"high","blocked_by":[],"tags":["stream:tooling","kind:enhancement"],"body_id":"667d17ab77fb6420c773ba62b258864480b5f4df"},
     {"id":"288","title":"deploy counts a disabled ZCode plugin install as coverage and cannot refresh it on Windows","status":"done","priority":"high","blocked_by":[],"tags":["kind:bug","stream:tooling"],"body_id":"61ece9d9f60049de06d7b22fb0610ecd8ecab7c3"},
