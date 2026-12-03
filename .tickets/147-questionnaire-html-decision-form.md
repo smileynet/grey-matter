@@ -1,7 +1,7 @@
 ---
 id: "147"
 title: "to-questionnaire offers an HTML decision form with recommendations and copy-for-chat"
-status: open
+status: done
 blocked_by: []
 priority: medium
 validation_criteria:
@@ -26,3 +26,7 @@ A review page with one fieldset per decision (radio options, the recommendation 
 - [ ] to-questionnaire documents an HTML form output beside the Markdown questionnaire, for a recipient who answers back in chat.
 - [ ] The form pre-selects and labels recommendations, keeps answers in browser storage only, and copies a numbered plain-text summary (with a fallback when clipboard access is refused).
 - [ ] The skill says to remove answered questions after recording them (#146).
+
+## Resolution (2026-12-03)
+
+superseded: interactive owner HTML decision forms live in delivery-dashboard; to-questionnaire/SKILL.md routes there explicitly

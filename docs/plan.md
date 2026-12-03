@@ -622,7 +622,7 @@ The test-verification chat's scope and current order are recorded in the dedicat
 | 144 | Artifact hygiene rewrites relative links and screens privacy and copyright when promoting scratch | open |
 | 145 | Detect another live session in the same checkout and suggest a worktree | ✅ done |
 | 146 | delivery-dashboard lists only open questions, generated from a structured source | ✅ done |
-| 147 | to-questionnaire offers an HTML decision form with recommendations and copy-for-chat | open |
+| 147 | to-questionnaire offers an HTML decision form with recommendations and copy-for-chat | ✅ done |
 | 148 | Take over another agent's worktrees and branches safely | ✅ done |
 | 149 | reconcile-tickets runs a priority review over workstreams, queue and blockers | ✅ done |
 | 150 | Add an optional product map (jobs, workflows, feature status) to the delivery dashboard | open |
