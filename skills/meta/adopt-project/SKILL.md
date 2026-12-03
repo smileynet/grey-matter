@@ -141,6 +141,7 @@ project's own agent to review first:
 - title prefix `Review migration finding:` and tag `migration-finding`;
 - a banner: filed by adopt-project, `Confirmation status: unconfirmed`, reproduce each point and
   mark it confirmed / rejected / re-scoped before changing code; rejecting every point is a valid close;
+- check every count, name, and path asserted in acceptance criteria against source or live config — or mark it *inferred* — per [triage step 3](../../engineering/triage/SKILL.md#triage-a-specific-item);
 - the first acceptance criterion is that review; proposed remedies are labeled as suggestions;
 - one line in the target's `AGENTS.md` saying what the tag means.
 

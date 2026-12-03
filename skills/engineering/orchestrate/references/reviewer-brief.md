@@ -24,6 +24,10 @@ for severity and `UNABLE TO REVIEW` rules.
 Return PASS or BLOCK plus evidence and remaining unknowns. For each material
 finding, return the confirmed trigger, recommended mitigation with its source
 and check, or a bounded follow-on spike when the remedy remains uncertain.
+When proposing follow-up tickets or reviewing audit-derived criteria, verify every
+count, name, and path asserted in acceptance criteria against source or live
+config — or mark it *inferred* — per
+[triage step 3](../../triage/SKILL.md#triage-a-specific-item).
 Send nonblocking
 findings to the parent as proposed follow-up tickets. In a read-only review,
 the parent files tickets on the reviewer's behalf; do not mutate source, tracker,

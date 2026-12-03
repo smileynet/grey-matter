@@ -84,6 +84,7 @@ Whether the maintainer names a tkt ticket or an external issue/PR, the flow is t
 3. **Verify the claim, with real evidence.** Before any grilling, check that the claim holds up, and **back it with actual command output, not prose**:
    - For a **bug**: reproduce it from the reporter's steps. Quote the real command and its output/exit code.
    - For a **PR**: check out the branch and run the relevant tests or commands. Quote the real result.
+   - For **tickets filed from an audit or review**: verify every count, identifier or pattern name, and file path that the acceptance criteria assert against source files or live config (with captured command output), or mark the unchecked fact explicitly as *inferred* (which blocks `ready-for-agent` until verified).
    - Report the outcome: *confirmed* (with the command output and the code path), *failed* (with the output), or *insufficient detail*. **An unverified claim cannot become `ready-for-agent`**; absence of real evidence is a `needs-info` signal, never a pass. A claim you say you verified without captured output is not verified.
 
 4. **Grill (if needed).** If the request needs fleshing out, call the Skill tool twice, for "grilling" and "domain-modeling" (or "game-modeling" when the subject is a game system, per the app/game split in `docs/agents/tkt-conventions.md`). Grill per the grilling skill's rhythm (one question at a time by default), sharpening domain terms and updating `GLOSSARY.md`/ADRs inline as decisions land. Capture resolved points in the ticket so the work isn't lost.
