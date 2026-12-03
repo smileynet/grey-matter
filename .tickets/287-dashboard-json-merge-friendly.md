@@ -8,6 +8,7 @@ validation_criteria:
   - "existing dashboards pass checker after reformat"
   - "concurrent single-entry appends merge cleanly"
 tags: ["stream:tooling", "kind:enhancement"]
+priority: high
 ---
 ## What to build
 
