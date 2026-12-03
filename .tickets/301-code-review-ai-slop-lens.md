@@ -1,7 +1,7 @@
 ---
 id: "301"
 title: "Explore an AI-slop and erosion review lens for code-review"
-status: open
+status: in_progress
 blocked_by: []
 priority: high
 validation_criteria:
