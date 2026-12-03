@@ -31,3 +31,10 @@ dashboards is mechanical. Renderer unchanged (JSON.parse tolerates both).
 - [ ] Dashboard template and snapshot script emit pretty-printed (multi-line) JSON data blocks
 - [ ] Existing dashboards still pass check-dashboard.mjs after reformat
 - [ ] Two concurrent single-entry appends to gm-entries merge without conflict (demonstrated or reasoned in evidence)
+
+## Note — 2026-12-03
+
+By: anonymous
+
+<!-- tkt-note:v1 1435151-1796300513249203041 -->
+#268 merged here during 2026-12-03 triage
