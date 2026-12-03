@@ -220,6 +220,56 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
 <script type="application/json" id="gm-entries">
 [
   {
+    "id": "2026-12-03-deploy-and-review-spikes",
+    "date": "2026-12-03",
+    "kind": "shipped",
+    "fidelity": "live",
+    "title": "Deployer link projection, Antigravity duplicate audit, and review/loop spikes",
+    "summary": "Safe cross-skill resource projection and Antigravity duplicate detection shipped alongside empirical adopt/adapt/reject verdicts for role review lenses and a bounded four-round local review loop.",
+    "changes": [
+      "Refused skill dirs keep foreign bytes intact while projecting linked docs cleanly",
+      "Audits now flag Antigravity CLI duplicates alongside Codex and OpenCode plugins",
+      "Added opt-in First-Principles and Operator UX review lenses plus four-round triage"
+    ],
+    "tickets": [
+      "263",
+      "130",
+      "222",
+      "224"
+    ],
+    "visual": {
+      "type": "metrics",
+      "items": [
+        {
+          "label": "Deploy suites",
+          "value": "75/75 pass"
+        },
+        {
+          "label": "tkt tools",
+          "value": "59/59 pass"
+        },
+        {
+          "label": "Lenses adapted",
+          "value": "2 opt-in"
+        },
+        {
+          "label": "Review loop cap",
+          "value": "4 rounds"
+        }
+      ]
+    },
+    "links": [
+      {
+        "label": "Role lenses research",
+        "href": "agents/research/code-review-role-lenses-20261203.md"
+      },
+      {
+        "label": "Drive-to-green research",
+        "href": "agents/research/drive-to-green-loop-20261203.md"
+      }
+    ]
+  },
+  {
     "id": "2026-12-03-cleanup-disposition-accounting",
     "date": "2026-12-03",
     "kind": "shipped",
@@ -5730,8 +5780,8 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
 <!-- Ticket snapshot for the Plan tab. Generated: run scripts/snapshot-tickets.mjs; do not edit by hand. -->
 <script type="application/json" id="gm-tickets">
 {
-  "generated": "2026-12-03T13:21:57.867Z",
-  "frontier": ["213","262","264","87","89","107","130","143","144","164","212","216","222","224","230","247","254","256","263","265","285"],
+  "generated": "2026-12-03T13:42:40.975Z",
+  "frontier": ["213","262","264","87","89","107","143","144","164","212","216","230","247","254","256","265","285"],
   "executionOrder": ["68","67","69","77","78","70","71","104","106","114","112","115","117","113","116","120","98","121","132","133","184","182","183","181","195","105","119","137","152","176","177","178","122","175","131","192","196","197","198","145","149","148","140","141","139","118","166","201","202","203","204","208","210","179","231","232","233","234","235","242","243","236","237","238","205","206","207","156","158","157","159","160","161","188","189","190","193","194","173","174","199","200","167","168","169","170","171","172","187","124","125","126","127","128","129","111","95","154","155","185","162","186","107","108","92","90","109","87","89","94","04","06","09","10","11","12","15","16","18","19","20","21","23","24","33","43","44","96","110","130","142","143","144","146","147","150","164","180","191","209","211","212","213","215","216","217","219","220","221","222","223","224","225","226","227","228","229","230","245","246","247","250","251","253","254","255","256","257","258","259","260","261","262","263","264","265","266","267","268","273","274","276","277","278","279"],
   "tickets": [
     {"id":"01","title":"Adapt tkt as the ticket system and define required features","status":"done","priority":"high","blocked_by":[],"tags":[],"body_id":"64ad753c82e7b4cb8cab50b22939d8d299084ede"},
@@ -5777,7 +5827,7 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
     {"id":"128","title":"Spike: can Kiro Crew run the orchestrate loop? (probes P1-P13 on the fixture)","status":"done","blocked_by":["124"],"tags":["stream:orchestration","type:research"],"body_id":"f025deed841219677db7c0f1cbd10b74ef37c6cf"},
     {"id":"129","title":"Spike: can Antigravity (agy) run the orchestrate loop? (probes P1-P13 on the fixture)","status":"done","blocked_by":["124"],"tags":["stream:orchestration","type:research"],"body_id":"00fd1258a11dcc270d36c490a220c9c88e36ca7e"},
     {"id":"13","title":"Decide grey-matter distribution: plugin manifest vs flatten vs build step for nested skills","status":"done","priority":"medium","blocked_by":[],"tags":["type:decision","stream:tooling"],"body_id":"9981a50dddb19b3f8f2ed9845013406be2833266"},
-    {"id":"130","title":"Regress shared user-managed skill duplicates without overwriting local changes","status":"open","blocked_by":[],"tags":["stream:tooling"],"body_id":"8f8fbd9f9c6c7d5fc18a9ac1622f0cbdedab1d30"},
+    {"id":"130","title":"Regress shared user-managed skill duplicates without overwriting local changes","status":"done","blocked_by":[],"tags":["stream:tooling"],"body_id":"5dd9c0118b765e855b5bfaa14ea74a5acf45ed72"},
     {"id":"131","title":"Validate footprint guidance and inspector on macOS","status":"backlog","priority":"high","blocked_by":[],"tags":["type:chore","stream:test-verification"],"body_id":"70ac45b3cd2db0986f328b1fe54bbfbea9707b1f"},
     {"id":"132","title":"Validate footprint guidance and inspector on Windows","status":"done","priority":"high","blocked_by":[],"tags":["type:chore","stream:test-verification"],"body_id":"0c6f183755be51debaa5fe71152b79bf074df800"},
     {"id":"133","title":"Validate footprint guidance and inspector under WSL 2","status":"done","priority":"high","blocked_by":[],"tags":["type:chore","stream:test-verification"],"body_id":"3ded236c2fe60f4c733bd388cf4f885aae44affa"},
@@ -5878,9 +5928,9 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
     {"id":"22","title":"Package grey-matter as a Claude Code plugin (plugin.json + marketplace + release)","status":"done","priority":"low","blocked_by":[],"tags":["kind:enhancement","stream:tooling"],"body_id":"e5597cdf34a6ac18e81137daafa297b48b484c60"},
     {"id":"220","title":"check-guidance flags conditional and optional paths as dead-path errors","status":"done","priority":"low","blocked_by":[],"tags":["kind:bug","stream:guidance"],"body_id":"94998a49dd38b3f0546e89e2f605f9be186969b5"},
     {"id":"221","title":"Explore severity tiers and an evidence bar for blocking code-review findings","status":"done","priority":"high","blocked_by":[],"tags":["type:research","stream:skills-review","triage:ready-for-agent"],"body_id":"279f09729886c2e19b7bb6482fceae1179652c41"},
-    {"id":"222","title":"Explore design / first-principles / UX review lenses for consequential diffs","status":"open","priority":"medium","blocked_by":[],"tags":["type:research","stream:skills-review","triage:ready-for-agent"],"body_id":"3653827abb0f434e8dd98b757682ae07296baafe"},
+    {"id":"222","title":"Explore design / first-principles / UX review lenses for consequential diffs","status":"done","priority":"medium","blocked_by":[],"tags":["type:research","stream:skills-review","triage:ready-for-agent"],"body_id":"6c5cb96ab1183017a48c082e4d0589efb1263864"},
     {"id":"223","title":"Explore a single readiness verdict (gate.mjs verdict) that means every expected check ran and passed","status":"done","priority":"high","blocked_by":[],"tags":["type:research","stream:tooling","triage:ready-for-agent"],"body_id":"9e6ed4b06ebfd9c1454903ff4779515b2771faf0"},
-    {"id":"224","title":"Explore a bounded drive-to-green loop (prepare-pr equivalent) in implement","status":"open","priority":"medium","blocked_by":["223"],"tags":["type:research","stream:skills-review","triage:ready-for-agent"],"body_id":"dd68bc54b34a210c666d37ce528a15f2fb4c4719"},
+    {"id":"224","title":"Explore a bounded drive-to-green loop (prepare-pr equivalent) in implement","status":"done","priority":"medium","blocked_by":["223"],"tags":["type:research","stream:skills-review","triage:ready-for-agent"],"body_id":"2a6cef1e46b43b8a899c5a037cc078a79abb33e4"},
     {"id":"225","title":"Explore an over-engineering convergence check for review-fix loops","status":"done","priority":"medium","blocked_by":[],"tags":["type:research","stream:skills-review","triage:ready-for-agent"],"body_id":"67a83f08c84ad0cbd0fa55526e4af84c7221d99d"},
     {"id":"226","title":"Explore a smallest-change rule for security findings","status":"backlog","priority":"low","blocked_by":[],"tags":["type:research","stream:skills-review","triage:ready-for-agent"],"body_id":"f00f9f3c0ffe8b0b1a5bba3cdc75a98e8b96e1e2"},
     {"id":"227","title":"Explore a check that the PR body matches the diff on every revision","status":"backlog","priority":"medium","blocked_by":[],"tags":["type:research","stream:skills-review","triage:ready-for-agent"],"body_id":"6c169be2d136a8631fd9be34d4e174c68ffb9ade"},
@@ -5922,7 +5972,7 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
     {"id":"260","title":"Apply evidence-first spikes and visual critic guidance","status":"done","blocked_by":[],"tags":["stream:tooling"],"body_id":"669d6fa24eae8fd1c0d34354e42be4251ef01941"},
     {"id":"261","title":"verify-tkt-usage attributes subcommand flags after a global flag to the global scope","status":"done","priority":"medium","blocked_by":[],"tags":["kind:bug","stream:tooling"],"body_id":"07193fd4ef413183f5fac4ae67ad7ae3e95f3a6c"},
     {"id":"262","title":"home-path-fixtures writes a filename Windows forbids (quote and newline) and fails the gate","status":"open","priority":"high","blocked_by":[],"tags":["kind:bug","stream:test-verification"],"body_id":"e3dfafbc4dc16974607a024d93021221ae3d80c1"},
-    {"id":"263","title":"Kiro copies of delivery-dashboard and orchestrate link into a code-review skill the installer refused to write","status":"open","priority":"medium","blocked_by":[],"tags":["kind:bug","stream:tooling"],"body_id":"3fd86078af035318bf7808e5d16dcb855ed36a34"},
+    {"id":"263","title":"Kiro copies of delivery-dashboard and orchestrate link into a code-review skill the installer refused to write","status":"done","priority":"medium","blocked_by":[],"tags":["kind:bug","stream:tooling"],"body_id":"3194bebf16fbd7345c46079bf93ff29b4ed043e2"},
     {"id":"264","title":"deploy.mjs cannot run the kirocrew CLI on Windows, so Kiro Crew apps are built but never installed","status":"open","priority":"high","blocked_by":[],"tags":["kind:bug","stream:tooling"],"body_id":"145ea2b710a6960a59ef8a784c81963ea32db0b6"},
     {"id":"265","title":"Guidance for writing /goal conditions that can end honestly","status":"open","priority":"medium","blocked_by":[],"tags":["stream:orchestration","kind:enhancement"],"body_id":"dc5dfd768f1690fbb5f3a9b0c53f345e24f130fa"},
     {"id":"266","title":"Validate and insert one delivery-dashboard entry before the full check","status":"done","priority":"medium","blocked_by":[],"tags":["stream:tooling","kind:enhancement"],"body_id":"7270d4fff16ce4e74fd8a642975361eee7d9cfd1"},
