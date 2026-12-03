@@ -1,7 +1,7 @@
 ---
 id: "23"
 title: "Spike: validate the release-process skills (changelog, readme, release)"
-status: backlog
+status: done
 blocked_by: []
 priority: low
 validation_criteria:
@@ -80,3 +80,7 @@ publication has not happened.
 
 Activate when the staged pair is published: score the 0.2.0 notes against a hand-written
 gold list (spike 1), record the publish run as spike 3, then run spikes 2 and 4.
+
+## Resolution (2026-12-03)
+
+wontfix: stale release-skills spike retired; changelog/readme/release were dogfooded through v0.2.0

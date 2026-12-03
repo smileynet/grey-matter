@@ -599,7 +599,7 @@ their release dispositions; this table does not clear any blocker.
 | 19 | Live-test teach against existing projects and related works | ✅ done |
 | 20 | Consider trimming pr's inline visual catalog to references/ (depth-bar nit) | open |
 | 21 | Review the beta (in-progress) and frozen (misc) upstream skills for adaptation | ✅ done |
-| 23 | Spike: validate the release-process skills (changelog, readme, release) | backlog |
+| 23 | Spike: validate the release-process skills (changelog, readme, release) | ✅ done |
 | 24 | Wrap tkt-provided skills (not commands); record the wrap-skills-not-commands rule | ✅ done |
 | 33 | tkt: allow checking ACs on a superseded/closed ticket (or validate --fix to repair unchecked-acs-on-done) | ✅ done |
 | 43 | Revisit adopt-project glossary seeding: (b) stage-then-write vs (c) hybrid, from real-use findings | backlog |
