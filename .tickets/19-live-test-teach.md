@@ -1,7 +1,7 @@
 ---
 id: "19"
 title: "Live-test teach against existing projects and related works"
-status: backlog
+status: done
 blocked_by: []
 priority: low
 validation_criteria:
@@ -54,3 +54,7 @@ priority until there is a real learner/topic to run against.
 - [ ] Verified against the four executor fixes: retrieval-backed citations, mastery-gated-on-retrieval records, misconception-distractor randomized quizzes, short lessons
 - [ ] Compared against related works (ITS, Anki/SRS, LLM tutors); the no-SRS-scheduler gap assessed for whether it matters
 - [ ] Findings recorded with any SKILL.md / FORMAT adjustments the runs justify
+
+## Resolution (2026-12-03)
+
+wontfix: stale v0.1 teach live-test spike retired during 2026-12-03 board triage
