@@ -649,7 +649,7 @@ The test-verification chat's scope and current order are recorded in the dedicat
 | 217 | artifact-hygiene check takes 240s vs 9s measured and times out the 120s gate | ✅ done |
 | 219 | Install a tkt build that supports cancel/cancelled on this Windows machine | ✅ done |
 | 220 | check-guidance flags conditional and optional paths as dead-path errors | open |
-| 221 | Explore severity tiers and an evidence bar for blocking code-review findings | in_progress |
+| 221 | Explore severity tiers and an evidence bar for blocking code-review findings | ✅ done |
 | 222 | Explore design / first-principles / UX review lenses for consequential diffs | open |
 | 223 | Explore a single readiness verdict (gate.mjs verdict) that means every expected check ran and passed | ✅ done |
 | 224 | Explore a bounded drive-to-green loop (prepare-pr equivalent) in implement | open |

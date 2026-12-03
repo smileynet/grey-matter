@@ -1,7 +1,7 @@
 ---
 id: "221"
 title: "Explore severity tiers and an evidence bar for blocking code-review findings"
-status: in_progress
+status: done
 blocked_by: []
 priority: high
 validation_criteria:
@@ -35,9 +35,13 @@ This is a **hypothesis from prior art**, not a decided change. Before editing an
 
 ## Acceptance criteria
 
-- [ ] Gap confirmed, partial or rejected against current code-review, reviewer-brief and #92, with evidence.
-- [ ] At least two past diffs re-reviewed with the tiered brief; findings count, blocking count and ticket count compared against the current brief.
-- [ ] If adopted: one definition of blocking, referenced (not restated) by reviewer-brief; skill-syntax and doc-links gates pass.
-- [ ] Resolution records adopt/adapt/reject and why.
+- [x] Gap confirmed, partial or rejected against current code-review, reviewer-brief and #92, with evidence.
+- [x] At least two past diffs re-reviewed with the tiered brief; findings count, blocking count and ticket count compared against the current brief.
+- [x] If adopted: one definition of blocking, referenced (not restated) by reviewer-brief; skill-syntax and doc-links gates pass.
+- [x] Resolution records adopt/adapt/reject and why.
 
 Related: #92 (critic verdict gaps), #46 (crew-research review nuggets).
+
+## Resolution (2026-12-03)
+
+adapt: gap confirmed partial (reviewer-brief had inline blocking line; code-review had no severity tiers or UNABLE TO REVIEW). Replayed Diff A (df92e73) and Diff B (c42cfd3): baseline 21 findings -> tiered 19 findings (5 blocking, 10 advisory, 4 nit, 0 blocking FPs, nit-batched to max 1 ticket/axis). Added Severity and blocking bar + UNABLE TO REVIEW + nit batching to code-review/SKILL.md and replaced reviewer-brief inline rule with a link. Research: docs/agents/research/code-review-tiers-and-slop-lens-20261203.md. verdict pre-merge: PASS (1 of 1 selected check(s) ran and passed).
