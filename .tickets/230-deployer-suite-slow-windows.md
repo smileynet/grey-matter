@@ -24,3 +24,10 @@ Related: ticket 122 (deployer intermittency), 137 (slow gate groups), 216 (temp 
 
 - [ ] Per-test timings for deploy.test.mjs and deploy-validation.test.mjs on Windows are recorded with the dominant cost named (subprocess, git, copy or AV)
 - [ ] `node scripts/gate.mjs pre-merge --include deployer` finishes inside timeout_s on an idle Windows host, or timeout_s/measured are updated with recorded evidence
+
+## Note — 2026-12-03
+
+By: anonymous
+
+<!-- tkt-note:v1 1435123-1796300513191482026 -->
+#122 merged here during 2026-12-03 triage
