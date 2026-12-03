@@ -10,7 +10,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync, spawnSync } from "node:child_process";
 import { plan } from "./uninstall-crew-research.mjs";
-import { symlinkDir } from "./test-fixtures.mjs";
+import { removeTree, symlinkDir } from "./test-fixtures.mjs";
 
 const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), "uninstall-crew-research.mjs");
 
@@ -51,7 +51,7 @@ test("dry-run removes nothing", () => {
     assert.equal(r.status, 0, r.stdout + r.stderr);
     assert.match(r.stdout, /remove .kiro\/skills\/handoff/);
     assert.ok(has(h, ".kiro/skills/handoff") && has(h, ".codex/AGENTS.md"));
-  } finally { rmSync(h, { recursive: true, force: true }); }
+  } finally { removeTree(h); }
 });
 
 test("apply removes exactly the manifest-named and crew-owned items, and snapshots first", () => {
@@ -76,7 +76,7 @@ test("apply removes exactly the manifest-named and crew-owned items, and snapsho
       ".kiro/steering/image-handling.md", "elsewhere/image-handling.md", "escape"]) {
       if (kept !== "escape") assert.ok(has(h, kept), kept);
     }
-  } finally { rmSync(h, { recursive: true, force: true }); }
+  } finally { removeTree(h); }
 });
 
 test("a grey-matter-owned dir and a non-crew codex AGENTS.md are kept", () => {
@@ -89,7 +89,7 @@ test("a grey-matter-owned dir and a non-crew codex AGENTS.md are kept", () => {
     assert.ok(has(h, ".kiro/skills/code-review"));
     assert.ok(has(h, ".codex/AGENTS.md"));
     assert.match(r.stdout, /owned by grey-matter/);
-  } finally { rmSync(h, { recursive: true, force: true }); }
+  } finally { removeTree(h); }
 });
 
 test("manifest traversal entries cannot delete directories outside the skill root", () => {
@@ -102,7 +102,7 @@ test("manifest traversal entries cannot delete directories outside the skill roo
     assert.equal(r.status, 0, r.stdout + r.stderr);
     assert.match(r.stdout, /unsafe manifest entry/);
     assert.equal(readFileSync(join(h, "escape", "sentinel"), "utf8"), "foreign");
-  } finally { rmSync(h, { recursive: true, force: true }); }
+  } finally { removeTree(h); }
 });
 
 for (const linked of [".kiro/skills", ".kiro", ".agents/skills", ".kiro/steering", ".codex"]) {
@@ -129,8 +129,8 @@ for (const linked of [".kiro/skills", ".kiro", ".agents/skills", ".kiro/steering
       assert.ok(existsSync(join(outside, ".crew-skills-codex")));
       assert.ok(existsSync(join(outside, ".crew-skills")));
     } finally {
-      rmSync(h, { recursive: true, force: true });
-      rmSync(outside, { recursive: true, force: true });
+      removeTree(h);
+      removeTree(outside);
     }
   });
 }

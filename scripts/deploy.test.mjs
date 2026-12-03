@@ -21,7 +21,7 @@ import { tmpdir } from "node:os";
 import { join, dirname, delimiter } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
-import { symlinkDir } from "./test-fixtures.mjs";
+import { symlinkDir, removeTree } from "./test-fixtures.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PACK_VERSION = JSON.parse(readFileSync(join(HERE, "..", ".claude-plugin", "plugin.json"), "utf8")).version;
@@ -50,7 +50,7 @@ test("agy reference guidance stays inert and its rewritten link resolves", () =>
     const link = markdown.match(/\[reference\]\(([^)]+)\)/)[1];
     assert.equal(readFileSync(join(out, "skills/example", link), "utf8"), "Reference only.\n");
     assert.equal(existsSync(join(out, "rules")), false);
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("rerunning a deploy preserves current roots and repairs a changed output", () => {
@@ -75,7 +75,7 @@ test("rerunning a deploy preserves current roots and repairs a changed output", 
     writeFileSync(join(pack, "AGENTS.md"), "Updated reference.\n");
     assert.equal(runWithEnv(args, sb.env).status, 0);
     assert.equal(readFileSync(join(dest, ".resources-example/AGENTS.md"), "utf8"), "Updated reference.\n");
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("package validation failure leaves every installed root untouched", { skip: process.platform === "win32" }, () => {
@@ -89,7 +89,7 @@ test("package validation failure leaves every installed root untouched", { skip:
     const result = runWithEnv(["--pack", pack], sb.env);
     assert.notEqual(result.status, 0, result.stdout);
     assert.equal(existsSync(join(sb.home, ".kiro/skills/example")), false);
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("an Antigravity retry skips an already-current owned plugin", () => {
@@ -106,7 +106,7 @@ test("an Antigravity retry skips an already-current owned plugin", () => {
     writeFileSync(join(sb.home, ".gemini/config/plugins/example/skills/example/SKILL.md"), "edited");
     assert.equal(runWithEnv(args, sb.env).status, 0);
     assert.match(readFileSync(join(sb.home, ".gemini/config/plugins/example/skills/example/SKILL.md"), "utf8"), /name: example/);
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("agy build packages logo, suggestedPrompts, agyHooks, and agyRules when declared", () => {
@@ -137,7 +137,7 @@ test("agy build packages logo, suggestedPrompts, agyHooks, and agyRules when dec
     assert.ok(existsSync(join(out, "hooks.json")));
     assert.ok(existsSync(join(out, "hooks/start.mjs")));
     assert.ok(existsSync(join(out, "rules/tickets.md")));
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("portfolio validates later packages before updating the first pack", { skip: process.platform === "win32" }, () => {
@@ -159,7 +159,7 @@ test("portfolio validates later packages before updating the first pack", { skip
     assert.notEqual(result.status, 0, result.stdout);
     assert.match(result.stdout, /later package rejected/);
     assert.equal(existsSync(join(sb.home, ".kiro/skills/example")), false);
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("a current Codex plugin is observed without another refresh; cache drift requires refresh", () => {
@@ -180,7 +180,7 @@ test("a current Codex plugin is observed without another refresh; cache drift re
     rmSync(join(cached, "skills/example/SKILL.md"));
     assert.equal(runWithEnv(["--pack", pack, "--no-agy"], env).status, 0);
     assert.ok(readFileSync(log, "utf8").trim().split("\n").map(JSON.parse).some((args) => args[1] === "add"));
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 let root;
@@ -226,7 +226,7 @@ beforeEach(() => {
 
 afterEach(() => {
   // beforeEach makes a fresh root for every test, so each one is removed after its test.
-  if (root && existsSync(root)) rmSync(root, { recursive: true, force: true });
+  if (root && existsSync(root)) removeTree(root);
 });
 
 test("refused foreign destination is absent from the written manifest (AC1)", () => {
@@ -328,7 +328,7 @@ test("plugin installed: a .claude/skills root is skipped and nothing is copied",
     assert.equal(r.status, 0, r.stdout);
     assert.match(r.stdout, /skipped: Claude plugin grey-matter@grey-matter is installed/);
     assert.ok(!existsSync(join(claudeRoot, "orient")), "no skill copied into a root Claude reads");
-  } finally { rmSync(base, { recursive: true, force: true }); }
+  } finally { removeTree(base); }
 });
 
 test("plugin installed: earlier copies are removed, a foreign dir is left alone", () => {
@@ -345,7 +345,7 @@ test("plugin installed: earlier copies are removed, a foreign dir is left alone"
     assert.ok(!existsSync(join(claudeRoot, "orient")), "our earlier copy removed");
     assert.ok(!existsSync(join(claudeRoot, MANIFEST_NAME)), "our manifest removed");
     assert.ok(existsSync(join(claudeRoot, "someone-elses")), "foreign dir untouched");
-  } finally { rmSync(base, { recursive: true, force: true }); }
+  } finally { removeTree(base); }
 });
 
 test("plugin installed: a project .agents/skills root is skipped too", () => {
@@ -355,7 +355,7 @@ test("plugin installed: a project .agents/skills root is skipped too", () => {
     const r = runWithEnv(["--root", projectRoot], env);
     assert.match(r.stdout, /skipped: Claude plugin/);
     assert.ok(!existsSync(join(projectRoot, "orient")));
-  } finally { rmSync(base, { recursive: true, force: true }); }
+  } finally { removeTree(base); }
 });
 
 test("plugin installed: roots Claude doesn't read still install; --allow-dual overrides", () => {
@@ -367,7 +367,7 @@ test("plugin installed: roots Claude doesn't read still install; --allow-dual ov
     const claudeRoot = join(base, ".claude", "skills");
     assert.equal(runWithEnv(["--root", claudeRoot, "--allow-dual"], env).status, 0);
     assert.ok(existsSync(join(claudeRoot, "orient")), "--allow-dual copies anyway");
-  } finally { rmSync(base, { recursive: true, force: true }); }
+  } finally { removeTree(base); }
 });
 
 
@@ -392,7 +392,7 @@ test("Codex plugin removes owned copies, preserves foreign skills, and honors di
     writeFileSync(config, '[plugins."grey-matter@grey-matter"]\nenabled = true\n');
     const shared = join(base, ".agents", "skills");
     assert.match(runWithEnv(["--root", shared], env).stdout, /skipped: Codex plugin/);
-  } finally { rmSync(base, { recursive: true, force: true }); }
+  } finally { removeTree(base); }
 });
 
 test("ZCode plugin installed: a --root the harness reads is skipped", () => {
@@ -403,7 +403,7 @@ test("ZCode plugin installed: a --root the harness reads is skipped", () => {
     assert.equal(r.status, 0, r.stdout);
     assert.match(r.stdout, /skipped: ZCode plugin grey-matter@grey-matter is installed/);
     assert.ok(!existsSync(join(root, "orient")), "no skill copied into a root ZCode reads");
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("ZCode plugin is the harness's copy in root selection; explicit false means bare copies", () => {
@@ -419,7 +419,7 @@ test("ZCode plugin is the harness's copy in root selection; explicit false means
     const disabled = runWithEnv([], sb.env);
     assert.equal(disabled.status, 0, disabled.stdout);
     assert.ok(sb.has(".zcode/skills"), "a disabled plugin means ZCode gets bare copies again");
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("audit: counts a ZCode plugin's cached skills when reporting duplicates", () => {
@@ -430,7 +430,7 @@ test("audit: counts a ZCode plugin's cached skills when reporting duplicates", (
     writeFileSync(join(shared, "compass", "SKILL.md"), "---\nname: compass\ndescription: stray duplicate\n---\n");
     const r = runWithEnv(["audit"], sb.env);
     assert.match(r.stdout, /zcode sees 1 skill\(s\) twice: compass \(plugin grey-matter@grey-matter/);
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("refreshZcode: marketplace+plugin update via the CLI, superseded cache dirs pruned; absent CLI skips cleanly", () => {
@@ -460,7 +460,7 @@ process.exit(1);
     assert.equal(refused.status, 0, refused.stdout);
     assert.match(refused.stdout, /ZCode plugin refresh did not finish/);
     assert.match(refused.stdout, /node .*zcode-cli-fail\.cjs plugins marketplace update grey-matter && node .* plugins update grey-matter@grey-matter/);
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("refreshZcode: falls back to app-server --stdio when CLI rejects plugins marketplace", () => {
@@ -515,7 +515,7 @@ if (args[0] === "app-server" && args[1] === "--stdio") {
     const failed = runWithEnv([], { ...sb.env, ZCODE_CLI: cliErr });
     assert.equal(failed.status, 0, failed.stdout);
     assert.match(failed.stdout, /ZCode plugin refresh did not finish \(boom\)/);
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("zcodePlugin: a cache hit with no config entry is coverage only when the CLI reports it enabled", () => {
@@ -543,7 +543,7 @@ console.log("- grey-matter@grey-matter [enabled]");
     assert.equal(enabled.status, 0, enabled.stdout);
     assert.match(enabled.stdout, /zcode\s+<- ZCode plugin grey-matter@grey-matter/);
     assert.ok(!sb.has(".zcode/skills"), "a CLI-verified enabled plugin is the coverage");
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 // --- Root selection with no --root: a fake HOME holding the harness dirs -----------------
@@ -634,7 +634,7 @@ test("default roots: each harness gets one copy; OpenCode is served by ~/.claude
     assert.ok(sb.has(".kiro/skills") && sb.has(".codex/skills") && sb.has(".claude/skills"));
     assert.ok(!sb.has(".agents/skills"), "no shared copy: Codex and OpenCode would see it twice");
     assert.ok(!sb.has(".config/opencode/skills"), "OpenCode already reads ~/.claude/skills");
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("install removes dead links into this pack's checkout, in used and unused roots, and keeps every other link", () => {
@@ -659,7 +659,7 @@ test("install removes dead links into this pack's checkout, in used and unused r
     for (const gone of [deadInUsed, deadInUnused]) assert.equal(lstatSync(gone, { throwIfNoEntry: false }), undefined, gone);
     assert.ok(lstatSync(foreignDead).isSymbolicLink(), "a dead link outside the pack is not provably ours");
     assert.ok(lstatSync(liveIntoPack).isSymbolicLink(), "a live link is not a leftover");
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("default roots: plugins count as the copy, and stale copies are taken back", () => {
@@ -679,9 +679,9 @@ test("default roots: plugins count as the copy, and stale copies are taken back"
       assert.ok(!withPlugins.has(".claude/skills") && !withPlugins.has(".codex/skills"));
       assert.ok(withPlugins.has(".config/opencode/skills"), "OpenCode falls back to its own root");
       assert.ok(withPlugins.has(".kiro/skills"));
-    } finally { rmSync(withPlugins.home, { recursive: true, force: true }); }
+    } finally { removeTree(withPlugins.home); }
     assert.ok(existsSync(join(sb.home, ".agents", "skills", "someone-elses")), "foreign dir untouched");
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("default roots: prefer the own root on an equal-cost shared-root choice", () => {
@@ -690,7 +690,7 @@ test("default roots: prefer the own root on an equal-cost shared-root choice", (
   try {
     assert.equal(runWithEnv(["--no-agy"], sb.env).status, 0);
     assert.ok(sb.has(".codex/skills") && !sb.has(".agents/skills"));
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("default roots: no known harness falls back to the shared ~/.agents/skills", () => {
@@ -698,7 +698,7 @@ test("default roots: no known harness falls back to the shared ~/.agents/skills"
   try {
     assert.equal(runWithEnv(["--no-agy"], sb.env).status, 0);
     assert.ok(sb.has(".agents/skills"));
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("agy: with ~/.gemini present and no agy CLI, the plugin is packaged and copied", () => {
@@ -717,7 +717,7 @@ test("agy: with ~/.gemini present and no agy CLI, the plugin is packaged and cop
     }
     assert.match(readFileSync(join(wrap, "SKILL.md"), "utf8"), /\]\(\.\.\/\.\.\/docs\/agents\/doc-conventions\.md\)/);
     assert.ok(existsSync(join(dest, "docs", "agents", "report-format.md")), "transitive documentation link is included");
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("agy: without the CLI, a foreign same-named plugin directory or link is refused and kept", () => {
@@ -743,7 +743,7 @@ test("agy: without the CLI, a foreign same-named plugin directory or link is ref
     assert.match(r.stdout, /refused .*grey-matter.*--force/);
     assert.ok(lstatSync(dest).isSymbolicLink(), "the link is kept");
     assert.equal(readFileSync(join(elsewhere, "keep.txt"), "utf8"), "keep\n");
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("agy: without the CLI, the deployer replaces only its own earlier copy, or anything with --force", () => {
@@ -767,7 +767,7 @@ test("agy: without the CLI, the deployer replaces only its own earlier copy, or 
     assert.equal(forced.status, 0, forced.stdout);
     assert.equal(existsSync(join(dest, "foreign.txt")), false);
     assert.ok(existsSync(join(dest, "plugin.json")));
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("agy: missing resources fail before replacing the last package; repaired links build in isolation", () => {
@@ -797,7 +797,7 @@ test("agy: missing resources fail before replacing the last package; repaired li
     assert.match(readFileSync(join(out, "guide.md"), "utf8"), /\[Skill\]\(skills\/example\/SKILL\.md\)/);
     assert.equal(JSON.parse(readFileSync(join(out, "plugin.json"), "utf8")).skills, undefined);
     assert.ok(!existsSync(join(out, "previous.txt")));
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("audit: reports unowned dirs and a skill a harness sees twice", () => {
@@ -810,7 +810,7 @@ test("audit: reports unowned dirs and a skill a harness sees twice", () => {
     assert.match(r.stdout, /unowned: stray/);
     assert.match(r.stdout, /opencode sees 1 skill\(s\) twice: stray/);
     assert.equal(runWithEnv(["audit", "--strict"], sb.env).status, 1);
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("lint: metadata.deploy.forbidRefs blocks a skill naming one outside the pack", () => {
@@ -824,7 +824,7 @@ test("lint: metadata.deploy.forbidRefs blocks a skill naming one outside the pac
     const r = runInstaller(["--pack", pack, "--root", root]);
     assert.equal(r.status, 1);
     assert.match(r.stdout, /references skills outside the pack: wrap-session/);
-  } finally { rmSync(pack, { recursive: true, force: true }); }
+  } finally { removeTree(pack); }
 });
 
 test("default roots: separate a plugin root symlink and preserve both harnesses' foreign skills", () => {
@@ -844,7 +844,7 @@ test("default roots: separate a plugin root symlink and preserve both harnesses'
     const repeat = runWithEnv(["--no-agy"], sb.env);
     assert.equal(repeat.status, 0, repeat.stdout);
     assert.doesNotMatch(repeat.stdout, /separating codex skill root/);
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("Codex: default deploy refreshes the installed plugin once; dry-run and explicit roots do not", () => {
@@ -862,7 +862,7 @@ test("Codex: default deploy refreshes the installed plugin once; dry-run and exp
     assert.equal(calls.filter((c) => c[1] === "add").length, 1);
     assert.equal(runWithEnv(["--root", join(sb.home, ".codex", "skills")], sb.env).status, 0);
     assert.equal(readFileSync(log, "utf8").trim().split("\n").length, 2);
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("Codex: a failed refresh or different marketplace source preserves existing copies", () => {
@@ -877,7 +877,7 @@ test("Codex: a failed refresh or different marketplace source preserves existing
     assert.notEqual(wrong.status, 0);
     assert.match(wrong.stdout, /must use this checkout/);
     assert.ok(sb.has(".codex/skills"));
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("audit: includes Codex plugin coverage when reporting bare duplicates", () => {
@@ -886,7 +886,7 @@ test("audit: includes Codex plugin coverage when reporting bare duplicates", () 
     assert.equal(runWithEnv(["--root", join(sb.home, ".codex", "skills"), "--allow-dual"], sb.env).status, 0);
     const r = runWithEnv(["audit"], sb.env);
     assert.match(r.stdout, new RegExp(String.raw`codex sees ${SKILL_COUNT} skill\(s\) twice`));
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 
@@ -915,7 +915,7 @@ test("audit: enumerate multiple cached Codex plugins and detect actual source mi
     const missing = runWithEnv(["audit", "--json", "--strict"], { ...sb.env, TEST_PLUGIN_LIST: JSON.stringify({ installed }) });
     assert.equal(missing.status, 1);
     assert.ok(JSON.parse(missing.stdout).findings.some((s) => s.includes("installed manifest missing")));
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("portfolio: reject cross-pack name collisions and vendored drift before writing", () => {
@@ -937,7 +937,7 @@ test("portfolio: reject cross-pack name collisions and vendored drift before wri
     assert.match(r.stdout, /cross-pack collision: orient/);
     assert.match(r.stdout, new RegExp(`vendored deployer drift.*node scripts/sync-release-tools\\.mjs --target "${other.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}" --deployer --write`));
     assert.ok(!sb.has(".agents/skills"));
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("Codex: verified shared root supplies coverage without a redundant own copy", () => {
@@ -949,7 +949,7 @@ test("Codex: verified shared root supplies coverage without a redundant own copy
     assert.equal(audited.status, 0, audited.stdout);
     assert.ok(!JSON.parse(audited.stdout).findings.some((s) => s.includes("codex sees")));
     assert.ok(sb.has(".agents/skills"));
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 
@@ -973,7 +973,7 @@ test("portfolio: deploy each registered active pack once without scanning other 
     assert.equal((result.stdout.match(new RegExp(`installed ${SKILL_COUNT} skills`, "g")) ?? []).length, 1);
     assert.equal((result.stdout.match(/installed 1 skills/g) ?? []).length, 1);
     assert.equal(runWithEnv(["--portfolio", portfolio, "--no-agy"], sb.env).status, 0);
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 
@@ -997,7 +997,7 @@ test("audit: retained legacy content stays unowned and changed bytes need review
     const changed = runWithEnv(["audit", "--json", "--strict", "--portfolio", portfolio], sb.env);
     assert.equal(changed.status, 1);
     assert.ok(JSON.parse(changed.stdout).findings.some((n) => n.includes("unowned: legacy")));
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 
@@ -1037,7 +1037,7 @@ test("legal artifacts: bundles and bare skills retain notices, and missing or em
     const bare = join(sb.home, "bare");
     assert.equal(runWithEnv(["install", "--pack", pack, "--root", bare, "--no-agy"], sb.env).status, 0);
     assert.equal(readFileSync(join(bare, "example", "LICENSE"), "utf8"), "retained copyright and license\n");
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 
@@ -1059,7 +1059,7 @@ test("Claude: default deploy verifies the active source once; dry-run and explic
     assert.equal(runWithEnv(["--dry-run", "--no-agy"], sb.env).status, 0);
     assert.equal(runWithEnv(["--root", join(sb.home, ".kiro", "skills")], sb.env).status, 0);
     assert.equal(readFileSync(join(sb.home, "claude-calls.jsonl"), "utf8"), before);
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("Claude: foreign, stale-version, legacy and failed source observations preserve bare copies", () => {
@@ -1081,7 +1081,7 @@ test("Claude: foreign, stale-version, legacy and failed source observations pres
     }
     assert.equal(runWithEnv(["--no-agy"], {...sb.env, TEST_CLAUDE_PLUGIN_LIST: JSON.stringify([{...row, enabled: false}])}).status, 0);
     assert.ok(sb.has(".claude/skills"), "disabled plugin needs a bare copy");
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("Claude audit: active folder supersedes a stale cache; disabled plugins and failed reads stay explicit", () => {
@@ -1105,7 +1105,7 @@ test("Claude audit: active folder supersedes a stale cache; disabled plugins and
     assert.equal(legacy.status, 1); assert.ok(JSON.parse(legacy.stdout).findings.some((finding) => finding.includes("local source selection unverified")));
     const failed = runWithEnv(["audit", "--json", "--strict"], {...env, TEST_CLAUDE_FAIL: "1"});
     assert.equal(failed.status, 1); assert.ok(JSON.parse(failed.stdout).findings.some((finding) => finding.includes("Claude installed inventory unavailable")));
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("Claude portfolio: verify each local pack once without invoking update or install", () => {
@@ -1125,7 +1125,7 @@ test("Claude portfolio: verify each local pack once without invoking update or i
     assert.equal((result.stdout.match(/verified Claude plugin/g) ?? []).length, 2);
     assert.deepEqual(readFileSync(join(sb.home, "claude-calls.jsonl"), "utf8").trim().split("\n").map(JSON.parse), [["plugin", "list", "--json"], ["plugin", "list", "--json"]]);
     assert.ok(!sb.has(".claude/skills"));
-  } finally { rmSync(sb.home, {recursive: true, force: true}); }
+  } finally { removeTree(sb.home); }
 });
 
 function bareResourceFixture(home) {
@@ -1166,7 +1166,7 @@ test("bare copy: shared guidance remains readable after the source checkout is r
     assert.match(readFileSync(skill, "utf8"), /#overview\)/);
     assert.match(readFileSync(skill, "utf8"), /`\[Sample\]\(missing-inline\.md\)`/);
     assert.match(readFileSync(skill, "utf8"), /\[Sample\]\(missing-fenced\.md\)/);
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("bare copy: a missing transitive resource preserves the previous install", () => {
@@ -1186,7 +1186,7 @@ test("bare copy: a missing transitive resource preserves the previous install", 
     assert.match(failed.stdout, /resource missing/);
     assert.equal(readFileSync(skill, "utf8"), original);
     assert.equal(readFileSync(guide, "utf8"), originalGuide);
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("bare copy: refresh prunes old resources and uninstall preserves foreign content", () => {
@@ -1208,7 +1208,7 @@ test("bare copy: refresh prunes old resources and uninstall preserves foreign co
     assert.equal(runWithEnv(["uninstall", "--pack", pack, "--root", dest], sb.env).status, 0);
     assert.ok(!existsSync(guide), "uninstall removes the owned shared resources");
     assert.equal(readFileSync(join(dest, "foreign", "SKILL.md"), "utf8"), "Foreign skill\n");
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("bare copy: audit detects a missing installed shared document", () => {
@@ -1222,7 +1222,7 @@ test("bare copy: audit detects a missing installed shared document", () => {
     const r = runWithEnv(["audit", "--strict", "--json", "--pack", pack], sb.env);
     assert.equal(r.status, 1);
     assert.ok(JSON.parse(r.stdout).findings.some(finding => /resource.*missing/.test(finding)), r.stdout);
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("bare copy: a foreign shared-resource directory is never overwritten or adopted", () => {
@@ -1239,7 +1239,7 @@ test("bare copy: a foreign shared-resource directory is never overwritten or ado
     assert.equal(readFileSync(join(foreign, "sentinel.txt"), "utf8"), "Foreign resources\n");
     assert.ok(!existsSync(join(dest, ".installed-by-example.json")));
     assert.ok(!existsSync(join(dest, "example")));
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("bare copy: switching from source links produces an independent installation", () => {
@@ -1254,7 +1254,7 @@ test("bare copy: switching from source links produces an independent installatio
     rmSync(pack, { recursive: true });
     const guide = followResource(join(dest, "example", "SKILL.md"), "Guide");
     assert.match(readFileSync(followResource(guide, "More"), "utf8"), /Reader detail/);
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("bare copy: source resources cannot escape the pack before an upgrade", () => {
@@ -1271,7 +1271,7 @@ test("bare copy: source resources cannot escape the pack before an upgrade", () 
     assert.notEqual(r.status, 0);
     assert.match(r.stdout, /resource escapes pack/);
     assert.equal(readFileSync(join(dest, "example", "SKILL.md"), "utf8"), before);
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 
@@ -1287,7 +1287,7 @@ test("bare copy: directory links do not preempt peer installation", () => {
     const guide = followResource(join(dest, "example", "SKILL.md"), "Guide");
     assert.ok(existsSync(join(followResource(guide, "Peer directory"), "SKILL.md")));
     assert.ok(existsSync(followResource(guide, "Empty")));
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 
@@ -1303,7 +1303,7 @@ test("bare copy: empty shared directories are owned without shared files", () =>
     assert.ok(existsSync(empty));
     assert.equal(runWithEnv(["uninstall", "--pack", pack, "--root", dest], sb.env).status, 0);
     assert.ok(!existsSync(empty));
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("kirocrew: build writes an app.json listing every skill, with linked resources packaged", () => {
@@ -1319,7 +1319,7 @@ test("kirocrew: build writes an app.json listing every skill, with linked resour
     for (const s of app.skills) assert.ok(existsSync(join(out, s, "SKILL.md")), `${s}/SKILL.md`);
     const wrap = join(out, "skills", "wrap-session");
     assert.ok(existsSync(join(wrap, "../../docs/agents/doc-conventions.md")), "linked resource is packaged");
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 // A fake `kirocrew` CLI with real state: `install` copies the app into KIROCREW_HOME/apps,
@@ -1373,7 +1373,7 @@ test("kirocrew: first deploy installs and enables; an unchanged rerun does nothi
     r = runWithEnv(["--no-agy"], kc.env);
     assert.match(r.stdout, /app grey-matter is up to date and enabled/);
     assert.deepEqual(verbs(kc.calls()), ["info"]);
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("kirocrew: changed skills are reinstalled; an unchanged disabled app is only enabled", { skip: posixFake }, () => {
@@ -1391,7 +1391,7 @@ test("kirocrew: changed skills are reinstalled; an unchanged disabled app is onl
     r = runWithEnv(["--no-agy"], kc.env);
     assert.match(r.stdout, /  enabled app grey-matter/);
     assert.deepEqual(verbs(kc.calls()), ["info", "enable"]);
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("kirocrew: an owner refusal prints the remaining steps, without gateway noise, and passes", { skip: posixFake }, () => {
@@ -1405,7 +1405,7 @@ test("kirocrew: an owner refusal prints the remaining steps, without gateway noi
     assert.doesNotMatch(r.stdout, /Third-party apps/);
     assert.match(r.stdout, /kirocrew app install \S*kirocrew-app && kirocrew app enable grey-matter/);
     assert.ok(!verbs(kc.calls()).includes("enable"), "no enable after a refused install");
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("kirocrew: a policy refusal on enable names the trust setting and only the enable step", { skip: posixFake }, () => {
@@ -1418,7 +1418,7 @@ test("kirocrew: a policy refusal on enable names the trust setting and only the 
     assert.match(r.stdout, /Settings -> Security -> Third-party apps, add "grey-matter"/);
     assert.match(r.stdout, /\n    kirocrew app enable grey-matter\n/);
     assert.doesNotMatch(r.stdout, /kirocrew app install \S*kirocrew-app &&/);
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("kirocrew: --no-kirocrew skips the app even when ~/.kiro/crew exists", { skip: posixFake }, () => {
@@ -1429,7 +1429,7 @@ test("kirocrew: --no-kirocrew skips the app even when ~/.kiro/crew exists", { sk
     assert.equal(r.status, 0, r.stdout);
     assert.doesNotMatch(r.stdout, /kirocrew app/);
     assert.deepEqual(kc.calls(), []);
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("dsh: build stages a zero-build Cordis bundle and plugin coverage suppresses bare copies", () => {
@@ -1460,7 +1460,7 @@ test("dsh: build stages a zero-build Cordis bundle and plugin coverage suppresse
     assert.equal(r2.status, 0, r2.stdout);
     assert.match(r2.stdout, /dsh\s+<- DSH plugin @smileynet\/dsh-example/);
     assert.equal(existsSync(join(sb.home, ".dsh", "skills", "example")), false);
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("qwen: build flattens skills, emits QWEN.md bridge, and enabled extension prevents ~/.agents/skills duplication", () => {
@@ -1485,7 +1485,7 @@ test("qwen: build flattens skills, emits QWEN.md bridge, and enabled extension p
     assert.match(r2.stdout, /qwen\s+<- Qwen extension example/);
     assert.equal(existsSync(join(sb.home, ".qwen", "skills", "example")), false);
     assert.equal(existsSync(join(sb.home, ".agents", "skills", "example")), false);
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("kimi-code: default deploy selects ~/.kimi-code/skills without duplicating ~/.agents/skills", () => {
@@ -1500,7 +1500,7 @@ test("kimi-code: default deploy selects ~/.kimi-code/skills without duplicating 
     const audited = runWithEnv(["audit", "--json", "--pack", pack], sb.env);
     assert.equal(audited.status, 0, audited.stdout);
     assert.ok(!JSON.parse(audited.stdout).findings.some((s) => s.includes("kimi-code sees")));
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("qwen: build stages claudeFiles when hooks are declared and stays idempotent", () => {
@@ -1525,7 +1525,7 @@ test("qwen: build stages claudeFiles when hooks are declared and stays idempoten
     const r2 = runWithEnv(["qwen", "build", "--pack", pack, "--out", out], sb.env);
     assert.equal(r2.status, 0, r2.stdout + r2.stderr);
     assert.match(r2.stdout, /build is up to date/);
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("package boundary excludes repo history, rewrites links to GitHub, preserves sameAppContent, and enforces size budget", async () => {
@@ -1630,7 +1630,7 @@ test("package boundary excludes repo history, rewrites links to GitHub, preserve
     const overBudget = runWithEnv(["check", "--static", "--pack", pack], sb.env);
     assert.notEqual(overBudget.status, 0);
     assert.match(overBudget.stdout, /over 0\.00 MB budget/);
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("cross-skill link from installed skill into refused foreign dir projects into .resources-<pack> (263)", () => {
@@ -1696,7 +1696,7 @@ test("cross-skill link from installed skill into refused foreign dir projects in
     const allRefusedRepeat = runWithEnv(["install", "--pack", pack, "--root", allRefusedRoot, "--no-agy"], sb.env);
     assert.equal(allRefusedRepeat.status, 0);
     assert.match(allRefusedRepeat.stdout, /\(up to date\)/);
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });
 
 test("duplicate shared/antigravity discovery preserves foreign edits and resolves cleanly after external archive (130)", () => {
@@ -1807,5 +1807,5 @@ test("duplicate shared/antigravity discovery preserves foreign edits and resolve
     assert.ok(afterAudit.inventory.some((i) => i.harness === "codex" && i.skills.includes("data-modeling")));
     assert.ok(afterAudit.inventory.some((i) => i.harness === "antigravity" && i.skills.includes("data-modeling")));
     assert.equal(readFileSync(join(unrelatedDir, "SKILL.md"), "utf8"), unrelatedText);
-  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+  } finally { removeTree(sb.home); }
 });

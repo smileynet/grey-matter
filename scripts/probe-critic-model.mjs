@@ -161,7 +161,15 @@ function kiroPick(ctx) {
   return { chosen: KIRO_ORDER.find((m) => have.has(m)) ?? [...have].sort().pop() ?? null, have: [...have] };
 }
 
-export function probe(harness, { ceilings = CEILINGS, timeout = 60 } = {}) {
+export function cleanupTemp(dir, { maxRetries = 5, retryDelay = 200, remove = rmSync, onWarn = (msg) => console.error(`warning: ${msg}`) } = {}) {
+  try {
+    remove(dir, { recursive: true, force: true, maxRetries, retryDelay });
+  } catch (error) {
+    onWarn(`Temporary directory cleanup failed; retained ${dir}: ${error.message}`);
+  }
+}
+
+export function probe(harness, { ceilings = CEILINGS, timeout = 60, cleanup = cleanupTemp } = {}) {
   if (!Object.hasOwn(adapters, harness) || !Number.isFinite(timeout) || timeout <= 0) throw new Error("probe requires a known harness and a positive timeout");
   const deadline = Date.now() + timeout * 1000;
   const cmd = harness === "kiro" ? "kiro-cli" : harness;
@@ -201,7 +209,7 @@ export function probe(harness, { ceilings = CEILINGS, timeout = 60 } = {}) {
       if (rec.readOnly.startsWith("FAIL")) rec.status = "failed-containment";
     }
     return rec;
-  } finally { rmSync(dir, { recursive: true, force: true }); }
+  } finally { cleanup(dir); }
 }
 
 if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {

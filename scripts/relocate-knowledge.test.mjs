@@ -7,13 +7,13 @@
 import "./test-git-env.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync, symlinkSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { checkLinks, relocate } from "../skills/meta/adopt-project/scripts/relocate-knowledge.mjs";
-import { fileSymlinkSkipReason } from "./test-fixtures.mjs";
+import { fileSymlinkSkipReason, removeTree } from "./test-fixtures.mjs";
 
 function fixtureRepo(files) {
   const repo = mkdtempSync(join(tmpdir(), "gm-relocate-"));
@@ -52,7 +52,7 @@ test("dry-run changes nothing and reports the plan", () => {
     assert.ok(r.rewritten.includes("README.md"));
     assert.ok(existsSync(join(repo, ".memory/specs/a.md")));
     assert.equal(read(repo, "README.md"), FILES["README.md"]);
-  } finally { rmSync(repo, { recursive: true, force: true }); }
+  } finally { removeTree(repo); }
 });
 
 test("apply: moves files, re-relativizes links across a depth change and between moved files", () => {
@@ -67,7 +67,7 @@ test("apply: moves files, re-relativizes links across a depth change and between
       "Vocab: [glossary](GLOSSARY.md). Spec lives at `docs/agents/specs/a.md`.\n");
     assert.equal(read(repo, "tools/x.py"), '"""Spec: docs/agents/specs/a.md."""\n');
     assert.equal(checkLinks(repo).broken.length, 0);
-  } finally { rmSync(repo, { recursive: true, force: true }); }
+  } finally { removeTree(repo); }
 });
 
 test("apply: recorded evidence is moved but never rewritten", () => {
@@ -76,7 +76,7 @@ test("apply: recorded evidence is moved but never rewritten", () => {
     const r = relocate(repo, { apply: true });
     assert.equal(read(repo, "docs/agents/research/run-evidence.json"), FILES[".memory/research/run-evidence.json"]);
     assert.deepEqual(r.skippedEvidence, ["docs/agents/research/run-evidence.json"]);
-  } finally { rmSync(repo, { recursive: true, force: true }); }
+  } finally { removeTree(repo); }
 });
 
 test("unmapped old-root mentions are reported as leftovers, not rewritten", () => {
@@ -85,14 +85,14 @@ test("unmapped old-root mentions are reported as leftovers, not rewritten", () =
     const r = relocate(repo, { apply: true });
     assert.equal(r.leftovers.length, 1);
     assert.equal(read(repo, "notes.md"), "Put corrections in .memory + AGENTS.md.\n");
-  } finally { rmSync(repo, { recursive: true, force: true }); }
+  } finally { removeTree(repo); }
 });
 
 test("refuses to move onto an existing destination", () => {
   const repo = fixtureRepo({ ".memory/CONTEXT.md": "# a\n", "GLOSSARY.md": "# b\n" });
   try {
     assert.throws(() => relocate(repo, { apply: true }), /already exists/);
-  } finally { rmSync(repo, { recursive: true, force: true }); }
+  } finally { removeTree(repo); }
 });
 
 test("check-links skips code fences and inline code, and still FAILS on a real broken link", () => {
@@ -100,7 +100,7 @@ test("check-links skips code fences and inline code, and still FAILS on a real b
   try {
     const { broken } = checkLinks(repo);
     assert.deepEqual(broken, ["bad.md:1: nope.md"]);
-  } finally { rmSync(repo, { recursive: true, force: true }); }
+  } finally { removeTree(repo); }
 });
 
 test("--evidence-dir protects non-JSON records by path, and check-links --skip excludes a tree", () => {
@@ -117,7 +117,7 @@ test("--evidence-dir protects non-JSON records by path, and check-links --skip e
     assert.deepEqual(r.skippedEvidence, ["docs/agents/evidence/run/review.md"]);
     assert.equal(checkLinks(repo).broken.length, 1);
     assert.equal(checkLinks(repo, { skip: ["docs/agents/evidence/"] }).broken.length, 0);
-  } finally { rmSync(repo, { recursive: true, force: true }); }
+  } finally { removeTree(repo); }
 });
 
 test("links inside fenced code and inline code are not rewritten", () => {
@@ -129,7 +129,7 @@ test("links inside fenced code and inline code are not rewritten", () => {
     relocate(repo, { map: [[".memory/ref.md", "docs/agents/research/ref.md"], [".memory/specs/", "docs/agents/specs/"]], apply: true });
     assert.equal(read(repo, "docs/agents/research/ref.md"),
       "See [a](../specs/a.md).\n```asm\ntbl[idx](x)\n```\nInline `f[i](y)` too.\n");
-  } finally { rmSync(repo, { recursive: true, force: true }); }
+  } finally { removeTree(repo); }
 });
 
 test("the CLI runs when invoked through a symlinked path", { skip: fileSymlinkSkipReason() }, () => {
@@ -141,5 +141,5 @@ test("the CLI runs when invoked through a symlinked path", { skip: fileSymlinkSk
     symlinkSync(real, link);
     const out = execFileSync(process.execPath, [link, "check-links", dir], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).toString();
     assert.match(out, /md files/);
-  } finally { rmSync(dir, { recursive: true, force: true }); }
+  } finally { removeTree(dir); }
 });

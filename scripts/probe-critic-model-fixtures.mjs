@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { probe } from "./probe-critic-model.mjs";
+import { removeTree } from "./test-fixtures.mjs";
 
 const unix = process.platform !== "win32";
 // The fake harness binaries are #!/bin/sh scripts, which Windows cannot execute directly.
@@ -19,7 +20,7 @@ function sandbox(t, opts = {}) {
   const root = mkdtempSync(join(tmpdir(), "gm-critic-"));
   const bin = join(root, "bin"), codexHome = join(root, "codex");
   mkdirSync(bin); mkdirSync(codexHome);
-  t.after(() => rmSync(root, { recursive: true, force: true }));
+  t.after(() => removeTree(root));
   const only = opts.only ?? ["claude", "codex", "opencode", "kiro-cli"];
   if (only.includes("claude")) exe(bin, "claude", `
 [ "$1" = "--version" ] && { echo "2.1.999 (Claude Code)"; exit 0; }
@@ -74,7 +75,7 @@ function windowsCodexShim(t, { version = "0.166.0", solUnsupported = false } = {
   const root = mkdtempSync(join(tmpdir(), "gm-critic shim & space-"));
   const bin = join(root, "bin"), codexHome = join(root, "codex"), log = join(root, "arguments.jsonl");
   mkdirSync(bin); mkdirSync(codexHome);
-  t.after(() => rmSync(root, { recursive: true, force: true }));
+  t.after(() => removeTree(root));
   const fake = `
 import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";

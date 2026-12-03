@@ -8,12 +8,12 @@
 import "./test-git-env.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
-import { canCreateFileSymlink, fileSymlinkSkipReason, symlinkDir } from "./test-fixtures.mjs";
+import { canCreateFileSymlink, fileSymlinkSkipReason, removeTree, symlinkDir } from "./test-fixtures.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SCRIPT = join(HERE, "check-guidance.mjs");
@@ -26,7 +26,7 @@ function fixture(fn) {
   const env = { ...process.env, HOME: home, USERPROFILE: home, CODEX_HOME: "", ZCODE_HOME: "", KIMI_CODE_HOME: "", DSH_HOME: "", QWEN_HOME: "", PATH: dirname(process.execPath) };
   const put = (path, text) => { mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, text); };
   try { fn({ home, repo, env, put, run: (...args) => spawnSync(process.execPath, [SCRIPT, "--repo", repo, ...args], { encoding: "utf8", env }) }); }
-  finally { rmSync(d, { recursive: true, force: true }); }
+  finally { removeTree(d); }
 }
 
 function cutover({ home, repo, env, put }) {

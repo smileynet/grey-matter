@@ -10,13 +10,13 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, lstat
 import { tmpdir } from "node:os";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { fileSymlinkSkipReason } from "./test-fixtures.mjs";
+import { fileSymlinkSkipReason, removeTree } from "./test-fixtures.mjs";
 
 const script = resolve(dirname(fileURLToPath(import.meta.url)), "../skills/meta/repository-artifact-hygiene/scripts/inspect-artifacts.mjs");
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
 function fixture(t, files = {}) {
   const repo = mkdtempSync(join(tmpdir(), "gm artifact "));
-  t.after(() => rmSync(repo, { recursive: true, force: true }));
+  t.after(() => removeTree(repo));
   const g = (...args) => execFileSync("git", ["-c", `core.hooksPath=${join(repo, '.empty-hooks')}`, "-c", "user.name=Fixture", "-c", "user.email=fixture@example.test", "-C", repo, ...args], { stdio: "pipe" });
   const put = (path, body) => { mkdirSync(dirname(join(repo, path)), { recursive: true }); writeFileSync(join(repo, path), body); };
   g("init", "-q");

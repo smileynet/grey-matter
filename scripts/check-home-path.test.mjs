@@ -3,17 +3,18 @@ import "./test-git-env.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { audit, scan } from "./check-home-path.mjs";
+import { removeTree } from "./test-fixtures.mjs";
 
 const HOME = "C:\\Users\\alice";
 const CHECKER = fileURLToPath(new URL("./check-home-path.mjs", import.meta.url));
 function fixture(t) {
   const repo = mkdtempSync(join(tmpdir(), "home-path-"));
-  t.after(() => rmSync(repo, { recursive: true, force: true }));
+  t.after(() => removeTree(repo));
   const git = (...args) => execFileSync("git", args, { cwd: repo, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
   const put = (file, text) => { mkdirSync(dirname(join(repo, file)), { recursive: true }); writeFileSync(join(repo, file), text); };
   const commit = (file, text) => { put(file, text); git("add", "-A"); git("commit", "-qm", "fixture"); return git("rev-parse", "HEAD"); };

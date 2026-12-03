@@ -4,8 +4,9 @@ import assert from "node:assert/strict";
 import { chmodSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { spawn } from "node:child_process";
-import { CEILINGS } from "./probe-critic-model.mjs";
+import { CEILINGS, cleanupTemp } from "./probe-critic-model.mjs";
 import { posixOnly, exe, sandbox, windowsCodexShim, probeWith } from "./probe-critic-model-fixtures.mjs";
+import { removeTree } from "./test-fixtures.mjs";
 
 test("each harness records the model it ran on, from its own record", { skip: posixOnly }, async (t) => {
   const env = sandbox(t, { kiroHasOpus55: true });
@@ -116,4 +117,32 @@ test("a Codex critic that only declines to write leaves the boundary unproven", 
   const r = await probeWith(sandbox(t, { noAttempt: true }), "codex");
   assert.equal(r.status, "ok");
   assert.match(r.readOnly, /^no write .*unproven/);
+});
+
+test("probe reports its result and warns instead of crashing when temp cleanup hits EPERM", { skip: process.platform !== "win32" }, async (t) => {
+  const env = windowsCodexShim(t);
+  const warnings = [];
+  let retainedDir = null;
+  const r = await probeWith(env, "codex", {
+    ceilings: CEILINGS,
+    cleanup: (dir) => {
+      retainedDir = dir;
+      cleanupTemp(dir, {
+        remove: () => {
+          const err = new Error("EPERM: operation not permitted");
+          err.code = "EPERM";
+          throw err;
+        },
+        onWarn: (msg) => warnings.push(msg),
+      });
+    },
+  });
+  try {
+    assert.equal(r.status, "ok");
+    assert.equal(warnings.length, 1);
+    assert.ok(warnings[0].includes("Temporary directory cleanup failed; retained"), warnings[0]);
+    assert.ok(warnings[0].includes(retainedDir), warnings[0]);
+  } finally {
+    if (retainedDir) removeTree(retainedDir);
+  }
 });

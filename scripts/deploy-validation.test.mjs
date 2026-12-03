@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { execFileSync, spawnSync } from "node:child_process";
+import { removeTree } from "./test-fixtures.mjs";
 
 const INSTALLER = join(dirname(fileURLToPath(import.meta.url)), "deploy.mjs");
 function runInstaller(args, env = {}) {
@@ -22,7 +23,7 @@ function hookPack(dir, name) {
 
 function hookCheckout(t, name = "grey-matter") {
   const root = mkdtempSync(join(tmpdir(), "deploy-hooks-")), repo = join(root, "repo"), home = join(root, "home");
-  t.after(() => rmSync(root, { recursive: true, force: true }));
+  t.after(() => removeTree(root));
   mkdirSync(home);
   hookPack(repo, name);
   const git = (...args) => execFileSync("git", ["-C", repo, ...args], { encoding: "utf8", stdio: "pipe" });
@@ -61,7 +62,7 @@ test("hook setup stays silent for a vendored grey-matter pack", (t) => {
 
 test("static checks retain manifest validation without invoking native validators", (t) => {
   const root = mkdtempSync(join(tmpdir(), "deploy-static-")), pack = join(root, "pack");
-  t.after(() => rmSync(root, { recursive: true, force: true }));
+  t.after(() => removeTree(root));
   mkdirSync(join(pack, ".claude-plugin"), { recursive: true });
   mkdirSync(join(pack, "skills/example"), { recursive: true });
   writeFileSync(join(pack, ".claude-plugin/plugin.json"), JSON.stringify({ name: "example", version: "1.0.0", skills: "./skills/" }));
@@ -86,7 +87,7 @@ syncBuiltinESMExports();\n`);
 
 test("static checks flag a marketplace entry whose dependencies differ from plugin.json", (t) => {
   const root = mkdtempSync(join(tmpdir(), "deploy-deps-")), pack = join(root, "pack");
-  t.after(() => rmSync(root, { recursive: true, force: true }));
+  t.after(() => removeTree(root));
   const manifest = { name: "example", version: "1.0.0", skills: "./skills/", dependencies: [{ name: "dep", marketplace: "other" }] };
   const writePack = (entry) => {
     rmSync(join(pack, ".claude-plugin"), { recursive: true, force: true });

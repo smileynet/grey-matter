@@ -105,7 +105,7 @@
       "id": "gate-runner",
       "stage": "pre-merge",
       "catches": "a gate.mjs change that mis-selects checks, lets a hung check pass, or leaks its process tree",
-      "scope": ["scripts/gate.mjs", "scripts/gate.test.mjs", "scripts/gates.json", ".githooks/pre-push"],
+      "scope": ["scripts/gate.mjs", "scripts/gate.test.mjs", "scripts/gates.json", "scripts/test-fixtures.mjs", ".githooks/pre-push"],
       "run": ["node", "--test", "scripts/gate.test.mjs"],
       "timeout_s": 120,
       "measured": { "s": 16.7, "date": "2026-11-01", "host": "win" }
@@ -194,7 +194,7 @@
       "id": "dashboard-contract",
       "stage": "pre-merge",
       "catches": "a delivery-dashboard template, checker or snapshot change that breaks the contract or its CLI (ticket 134)",
-      "scope": ["scripts/delivery-dashboard", "skills/productivity/delivery-dashboard/"],
+      "scope": ["scripts/delivery-dashboard", "skills/productivity/delivery-dashboard/", "scripts/test-fixtures.mjs"],
       "run": ["node", "--test", "--test-timeout=60000", "scripts/delivery-dashboard.test.mjs"],
       "timeout_s": 60,
       "measured": { "s": 1.4, "date": "2026-11-01", "host": "win" }
@@ -221,7 +221,7 @@
       "id": "critic-model-probe",
       "stage": "pre-merge",
       "catches": "the critic probe weakening launch argument safety, shared deadlines, streaming or evidence and sandbox truthfulness",
-      "scope": ["scripts/probe-critic-model.mjs", "scripts/probe-critic-model.test.mjs", "scripts/probe-critic-model-fixtures.mjs"],
+      "scope": ["scripts/probe-critic-model.mjs", "scripts/probe-critic-model.test.mjs", "scripts/probe-critic-model-fixtures.mjs", "scripts/test-fixtures.mjs"],
       "run": ["node", "--test", "--test-timeout=60000", "scripts/probe-critic-model.test.mjs"],
       "timeout_s": 60,
       "measured": { "s": 0.3, "date": "2026-11-01", "host": "win" }
@@ -257,7 +257,7 @@
       "id": "home-path-fixtures",
       "stage": "pre-merge",
       "catches": "a home-path check change that misses a path form or flags a generic one",
-      "scope": ["scripts/check-home-path"],
+      "scope": ["scripts/check-home-path", "scripts/test-fixtures.mjs"],
       "run": ["node", "--test", "--test-timeout=60000", "scripts/check-home-path.test.mjs"],
       "timeout_s": 60,
       "measured": { "s": 0.5, "date": "2026-11-01", "host": "win" }
@@ -302,7 +302,7 @@
       "id": "auto-sync",
       "stage": "pre-merge",
       "catches": "periodic auto-sync losing dirty changes during shelving, breaking drop-in pack isolation, or failing SessionStart notices",
-      "scope": ["scripts/auto-sync", ".claude-plugin/claude-hooks.json", ".claude-plugin/agy-hooks.json", ".claude-plugin/hooks/"],
+      "scope": ["scripts/auto-sync", "scripts/test-fixtures.mjs", ".claude-plugin/claude-hooks.json", ".claude-plugin/agy-hooks.json", ".claude-plugin/hooks/"],
       "run": ["node", "--test", "--test-timeout=60000", "scripts/auto-sync.test.mjs"],
       "timeout_s": 60,
       "measured": { "s": 2.5, "date": "2026-11-25", "host": "linux" }

@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,existsSync,renameSync,rmSync} from 'node:fs';
+import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,existsSync,renameSync} from 'node:fs';
 import {tmpdir,homedir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync,spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {createReceipt,acceptReceipt,checkReceipt,inspectReceipt} from '../skills/productivity/delivery-dashboard/scripts/review-receipt.mjs';
-import {symlinkDir} from './test-fixtures.mjs';
+import {removeTree,symlinkDir} from './test-fixtures.mjs';
 const helper=fileURLToPath(new URL('../skills/productivity/delivery-dashboard/scripts/review-receipt.mjs',import.meta.url));
 const attempts=[];
 function fixture(){
@@ -104,4 +104,4 @@ test('read-only CLI check from unrelated cwd preserves source and record bytes',
 
 // The test made these mkdtemp fixtures and nothing else lives in them, so remove them
 // outright. An OS-trash route showed a modal dialog on Windows and hung the gate.
-test.after(()=>{for(const root of attempts)rmSync(root,{recursive:true,force:true});});
+test.after(()=>{for(const root of attempts)removeTree(root);});

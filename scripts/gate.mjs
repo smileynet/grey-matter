@@ -20,7 +20,7 @@
 // GM_GATE_RANGES carries that tip's exact Git revision arguments as JSON; null means unknown.
 // Exit: 0 every selected check passed (and in verdict mode, >=1 ran with no skips); 1 otherwise; 2 usage.
 import { spawn, spawnSync } from "node:child_process";
-import { existsSync, lstatSync, mkdtempSync, readFileSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, lstatSync, mkdtempSync, readdirSync, readFileSync, rmdirSync, symlinkSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
@@ -172,12 +172,56 @@ function killTree(child) {
   else try { process.kill(-child.pid, "SIGKILL"); } catch { child.kill("SIGKILL"); }
 }
 
+const RETRYABLE_CLEANUP = new Set(["EPERM", "EBUSY", "ENOTEMPTY", "EACCES", "EMFILE"]);
+
+function removeTempOnce(targetPath) {
+  let stat;
+  try {
+    stat = lstatSync(targetPath);
+  } catch (error) {
+    if (error?.code === "ENOENT") return;
+    throw error;
+  }
+  if (stat.isSymbolicLink() || !stat.isDirectory()) {
+    if (process.platform === "win32" && !stat.isSymbolicLink()) {
+      try { chmodSync(targetPath, 0o666); } catch { /* best effort */ }
+    }
+    try {
+      unlinkSync(targetPath);
+    } catch (error) {
+      if (process.platform === "win32" && (error?.code === "EPERM" || error?.code === "EISDIR")) rmdirSync(targetPath);
+      else throw error;
+    }
+    return;
+  }
+  for (const entry of readdirSync(targetPath)) removeTempOnce(join(targetPath, entry));
+  if (process.platform === "win32") {
+    try { chmodSync(targetPath, 0o777); } catch { /* best effort */ }
+  }
+  rmdirSync(targetPath);
+}
+
+function removeTemp(targetPath, { maxRetries = 5, retryDelay = 200 } = {}) {
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    try {
+      removeTempOnce(targetPath);
+      return null;
+    } catch (error) {
+      if (error?.code === "ENOENT") return null;
+      if (!RETRYABLE_CLEANUP.has(error?.code) || attempt === maxRetries) return error;
+      if (retryDelay > 0) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, retryDelay);
+    }
+  }
+  return null;
+}
+
 // The worktree links the checkout's node_modules so checks find their pinned dependencies; the
 // link is removed before the worktree, so removal can never reach through it.
 async function inSnapshot(sha, fn) {
   const dir = mkdtempSync(join(tmpdir(), "gate-tree-"));
   if (!git("worktree", "add", "--detach", "--quiet", dir, sha)) {
-    rmSync(dir, { recursive: true, force: true });
+    const rmErr = removeTemp(dir);
+    if (rmErr) console.error(`warning: Temporary directory cleanup failed; retained ${dir}: ${rmErr.message}`);
     return fn(null);
   }
   const link = join(dir, "node_modules");
@@ -185,12 +229,13 @@ async function inSnapshot(sha, fn) {
   try { return await fn(dir); } finally {
     if (lstatSync(link, { throwIfNoEntry: false })?.isSymbolicLink()) unlinkSync(link);
     git("worktree", "remove", "--force", dir);
-    rmSync(dir, { recursive: true, force: true });
+    const rmErr = removeTemp(dir);
+    if (rmErr) console.error(`warning: Temporary directory cleanup failed; retained ${dir}: ${rmErr.message}`);
   }
 }
 
 function runCheck(check, cwd, ranges) {
-  if (!cwd) return Promise.resolve({ outcome: "infrastructure error", seconds: 0, output: "could not check out the commit being judged" });
+  if (!cwd) return Promise.resolve({ outcome: "infrastructure error", seconds: 0, output: "could not check out the commit being judged", warnings: [] });
   return new Promise((done) => {
     const temp = mkdtempSync(join(tmpdir(), "gate-"));
     const env = { ...process.env, CI: "true", GIT_TERMINAL_PROMPT: "0", TMPDIR: temp, TEMP: temp, TMP: temp,
@@ -207,12 +252,14 @@ function runCheck(check, cwd, ranges) {
     const finish = (outcome) => {
       clearTimeout(timer);
       child.stdout.destroy(); child.stderr.destroy();
-      try { rmSync(temp, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 }); }
-      catch (error) {
-        output += `\nTemporary directory cleanup failed; retained ${temp}: ${error.message}`;
-        if (outcome === "pass") outcome = "infrastructure error";
+      const warnings = [];
+      const rmErr = removeTemp(temp);
+      if (rmErr) {
+        const msg = `Temporary directory cleanup failed; retained ${temp}: ${rmErr.message}`;
+        warnings.push(msg);
+        output += `\nwarning: ${msg}`;
       }
-      done({ outcome, seconds: (performance.now() - started) / 1000, output });
+      done({ outcome, seconds: (performance.now() - started) / 1000, output, warnings });
     };
     child.on("error", (error) => { output += error.message; finish("infrastructure error"); });
     child.on("exit", (code) => finish(timedOut ? "timeout" : code === 0 ? "pass" : "fail"));
@@ -275,6 +322,7 @@ for (const tip of toRun.length ? tips : []) {
       }
       const slow = check.measured?.s && r.seconds > 2 * check.measured.s + 1 ? ` (measured ${check.measured.s}s on ${check.measured.date})` : "";
       console.log(`  [${ok ? "ok  " : "FAIL"}] ${r.seconds.toFixed(1).padStart(6)}s  ${check.id}${ok ? "" : `: ${r.outcome}`}${slow}`);
+      if (ok && r.warnings?.length) for (const w of r.warnings) console.error(`      warning: ${w}`);
       if (!ok) console.log(r.output.replace(/^/gm, "      ").trimEnd() || "      (no output)");
     }
   });

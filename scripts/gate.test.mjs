@@ -3,12 +3,13 @@
 import "./test-git-env.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { spawn, spawnSync } from "node:child_process";
 import { once } from "node:events";
 import { fileURLToPath } from "node:url";
+import { removeTree } from "./test-fixtures.mjs";
 
 const GATE = join(dirname(fileURLToPath(import.meta.url)), "gate.mjs");
 const ZERO = "0".repeat(40);
@@ -38,7 +39,7 @@ function fixture(checks, fn, { fullTriggers = [] } = {}) {
     };
     const push = (local, remoteSha, ref = "refs/heads/main") => `${ref} ${local} ${ref} ${remoteSha}\n`;
     fn({ git, commit, run, push, base });
-  } finally { rmSync(dir, { recursive: true, force: true }); }
+  } finally { removeTree(dir); }
 }
 
 const check = (id, scope, body = pass, extra = {}) => ({ id, stage: "pre-push", catches: `${id} failure`, scope, run: ["node", "-e", body], timeout_s: 10, ...extra });
@@ -222,7 +223,7 @@ for (const strategy of ["tree", "parent"]) test(`timeout descendant probe: ${str
         Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 20);
       }
     }
-    rmSync(dirname(mark), { recursive: true, force: true, maxRetries: 10 });
+    removeTree(dirname(mark), { maxRetries: 10 });
   }
 });
 
@@ -256,8 +257,8 @@ test("only a completed passing gate result permits and records a dependent mutat
   });
 });
 
-test("a locked check temp directory reports infrastructure failure and preserves its output", { skip: process.platform !== "win32" }, async () => {
-  let holder, retained;
+test("a locked check temp directory warns with the retained path without failing a passing check", { skip: process.platform !== "win32" }, async () => {
+  let holder, holder2, retained, retained2;
   try {
     fixture([], ({ git, commit, run, push, base }) => {
       const repo = git("rev-parse", "--show-toplevel");
@@ -283,14 +284,46 @@ test("a locked check temp directory reports infrastructure failure and preserves
       const head = commit("a/x");
       const result = run(["pre-push", "--stdin"], { input: push(head, base) });
       retained = readFileSync(marker, "utf8");
-      assert.equal(result.status, 1, result.out);
-      assert.match(result.out, /locked: infrastructure error/);
-      assert.match(result.out, /Temporary directory cleanup failed; retained/);
-      assert.match(result.out, /check output retained/);
+      assert.equal(result.status, 0, result.out);
+      assert.match(result.out, /\[ok\s*\][^\n]*\blocked\b/);
+      assert.doesNotMatch(result.out, /infrastructure error/);
+      assert.match(result.out, /warning: Temporary directory cleanup failed; retained/);
+
+      // A failing check with a locked temp directory still reports fail and preserves its output.
+      holder.kill();
+      holder2 = spawn(process.execPath, ["-e", `
+        const fs = require('node:fs');
+        const timer = setInterval(() => {
+          if (!fs.existsSync(${JSON.stringify(marker + "2")})) return;
+          process.chdir(fs.readFileSync(${JSON.stringify(marker + "2")}, 'utf8'));
+          fs.writeFileSync(${JSON.stringify(ready + "2")}, 'ready');
+          clearInterval(timer); setInterval(() => {}, 1000);
+        }, 10);
+      `], { stdio: "ignore" });
+      const failBody = `
+        const fs = require('node:fs');
+        fs.writeFileSync(${JSON.stringify(marker + "2")}, process.env.TEMP);
+        const until = Date.now() + 5000;
+        while (!fs.existsSync(${JSON.stringify(ready + "2")}) && Date.now() < until) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 10);
+        if (!fs.existsSync(${JSON.stringify(ready + "2")})) process.exit(23);
+        console.log('check output retained');
+        process.exit(1);
+      `;
+      writeFileSync(join(repo, "scripts/gates.json"), JSON.stringify({ checks: [check("locked", ["a/"], failBody)] }));
+      const head2 = commit("a/y");
+      const failed = run(["pre-push", "--stdin"], { input: push(head2, head) });
+      retained2 = readFileSync(marker + "2", "utf8");
+      assert.equal(failed.status, 1, failed.out);
+      assert.match(failed.out, /locked: fail/);
+      assert.doesNotMatch(failed.out, /infrastructure error/);
+      assert.match(failed.out, /Temporary directory cleanup failed; retained/);
+      assert.match(failed.out, /check output retained/);
     });
   } finally {
     if (holder) { holder.kill(); await once(holder, "exit"); }
-    if (retained) rmSync(retained, { recursive: true, force: true, maxRetries: 3 });
+    if (holder2) { holder2.kill(); await once(holder2, "exit"); }
+    if (retained) removeTree(retained);
+    if (retained2) removeTree(retained2);
   }
 });
 

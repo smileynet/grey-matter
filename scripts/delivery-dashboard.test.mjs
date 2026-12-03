@@ -4,7 +4,7 @@
 // Run: node --test scripts/delivery-dashboard.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -14,6 +14,7 @@ import { check } from "../skills/productivity/delivery-dashboard/scripts/check-d
 import { addEntry, formatEntries } from "../skills/productivity/delivery-dashboard/scripts/add-entry.mjs";
 import { compareReadinessIdentity } from "../skills/productivity/delivery-dashboard/scripts/readiness-identity.mjs";
 import { authoredExecutionOrder, authoritativeProjection, formatTicketsSnapshot, snapshot } from "../skills/productivity/delivery-dashboard/scripts/snapshot-tickets.mjs";
+import { removeTree } from "./test-fixtures.mjs";
 
 const SKILL = resolve(dirname(fileURLToPath(import.meta.url)), "../skills/productivity/delivery-dashboard");
 const TEMPLATE = readFileSync(join(SKILL, "assets/dashboard-template.html"), "utf8");
@@ -53,7 +54,7 @@ function entry(n, extra = {}) {
 }
 function dashboard(t, entries, edit = (h) => h) {
   const dir = mkdtempSync(join(tmpdir(), "gm dash "));
-  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  t.after(() => removeTree(dir));
   const html = edit(TEMPLATE.replace(ENTRIES, `$1${JSON.stringify(entries)}$3`));
   const file = join(dir, "status.html");
   writeFileSync(file, html);
@@ -61,7 +62,7 @@ function dashboard(t, entries, edit = (h) => h) {
 }
 function customDashboard(t, contract) {
   const dir = mkdtempSync(join(tmpdir(), "gm custom dashboard "));
-  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  t.after(() => removeTree(dir));
   const file = join(dir, "custom.html");
   writeFileSync(file, `<html><head><style>:root{color-scheme:dark}</style></head><body><main><input id="history-search" type="search"></main><script type="application/json" id="gm-dashboard-contract">${JSON.stringify(contract)}</script></body></html>`);
   return { dir, file };
@@ -149,7 +150,7 @@ test("the CLI rejects a dangling --repo operand instead of doing a local-only ch
 
 test("API claim preflight rejects off policy even with an empty full-board snapshot", (t) => {
   const root = mkdtempSync(join(tmpdir(), "gm dashboard claim policy "));
-  t.after(() => rmSync(root, { recursive: true, force: true }));
+  t.after(() => removeTree(root));
   mkdirSync(join(root, ".tickets")); mkdirSync(join(root, "docs"));
   writeFileSync(join(root, "docs/plan.md"), "| ID | Work | Status |\n| --- | --- | --- |\n");
   const run = (cmd, args) => args[0] === "sync-plan" ? "Plan is current\n" : "";
@@ -203,7 +204,7 @@ test("a custom renderer exposes the same ordered, complete dashboard contract", 
 
 test("a custom ticket adapter refreshes only tracker data before the full comparison", (t) => {
   const root = mkdtempSync(join(tmpdir(), "gm custom refreshed board "));
-  t.after(() => rmSync(root, { recursive: true, force: true }));
+  t.after(() => removeTree(root));
   mkdirSync(join(root, ".tickets"));
   mkdirSync(join(root, "docs")); writeFileSync(join(root, "docs/plan.md"), "| ID | Work | Status |\n| --- | --- | --- |\n| work-2 | Work two | in_progress |\n| work | Work | open |\n| complete | Done | done |\n");
   const facts = [
@@ -253,7 +254,7 @@ test("custom contract rejects hidden decisions, oversized overview, incomplete h
 
 test("a repository comparison rejects authored ticket facts that differ from the full board", (t) => {
   const root = mkdtempSync(join(tmpdir(), "gm dashboard board "));
-  t.after(() => rmSync(root, { recursive: true, force: true }));
+  t.after(() => removeTree(root));
   mkdirSync(join(root, ".tickets"));
   mkdirSync(join(root, "docs")); writeFileSync(join(root, "docs/plan.md"), "| ID | Work | Status |\n| --- | --- | --- |\n| 1 | Work | open |\n");
   writeFileSync(join(root, ".tickets/1-work.md"), "---\nid: 1\ntitle: Work\nstatus: open\n---\nBody\n");
@@ -274,7 +275,7 @@ test("a repository comparison rejects authored ticket facts that differ from the
 
 test("a refreshed dashboard passes the full-board and maintained-plan comparison", (t) => {
   const root = mkdtempSync(join(tmpdir(), "gm dashboard current board "));
-  t.after(() => rmSync(root, { recursive: true, force: true }));
+  t.after(() => removeTree(root));
   mkdirSync(join(root, ".tickets"));
   mkdirSync(join(root, "docs")); writeFileSync(join(root, "docs/plan.md"), "| ID | Work | Status |\n| --- | --- | --- |\n| 1 | Work | open |\n");
   const source = "---\nid: 1\ntitle: Work\nstatus: open\n---\nBody\n";
@@ -300,7 +301,7 @@ test("a refreshed dashboard passes the full-board and maintained-plan comparison
 
 test("serial claim preflight checks the full board and accepts its first eligible planned ticket", (t) => {
   const root = mkdtempSync(join(tmpdir(), "gm dashboard serial claim "));
-  t.after(() => rmSync(root, { recursive: true, force: true }));
+  t.after(() => removeTree(root));
   mkdirSync(join(root, ".tickets")); mkdirSync(join(root, "docs"));
   writeFileSync(join(root, "docs/plan.md"), "| ID | Work | Status |\n| --- | --- | --- |\n| candidate | Candidate | open |\n| later | Later | open |\n");
   for (const id of ["candidate", "later"]) writeFileSync(join(root, `.tickets/${id}.md`), `---\nid: ${id}\nstatus: open\n---\nBody\n`);
@@ -317,7 +318,7 @@ test("serial claim preflight checks the full board and accepts its first eligibl
 
 test("a repository comparison preserves and rejects active tag context", (t) => {
   const root = mkdtempSync(join(tmpdir(), "gm dashboard context "));
-  t.after(() => rmSync(root, { recursive: true, force: true }));
+  t.after(() => removeTree(root));
   mkdirSync(join(root, ".tickets"));
   mkdirSync(join(root, "docs")); writeFileSync(join(root, "docs/plan.md"), "| ID | Work | Status |\n| --- | --- | --- |\n");
   writeFileSync(join(root, ".tickets/.context"), "build\n");
@@ -331,7 +332,7 @@ test("a repository comparison preserves and rejects active tag context", (t) => 
 
 test("a repository comparison rejects stale body identities and missing board rows", (t) => {
   const root = mkdtempSync(join(tmpdir(), "gm dashboard stale "));
-  t.after(() => rmSync(root, { recursive: true, force: true }));
+  t.after(() => removeTree(root));
   mkdirSync(join(root, ".tickets"));
   mkdirSync(join(root, "docs")); writeFileSync(join(root, "docs/plan.md"), "| ID | Work | Status |\n| --- | --- | --- |\n| 1 | Work | open |\n");
   writeFileSync(join(root, ".tickets/1-work.md"), "---\nid: 1\ntitle: Work\nstatus: open\n---\nBody\n");
@@ -354,7 +355,7 @@ test("a repository comparison rejects stale body identities and missing board ro
 
 test("a failed maintained-plan check makes the full comparison fail", (t) => {
   const root = mkdtempSync(join(tmpdir(), "gm dashboard plan drift "));
-  t.after(() => rmSync(root, { recursive: true, force: true }));
+  t.after(() => removeTree(root));
   mkdirSync(join(root, ".tickets"));
   mkdirSync(join(root, "docs")); writeFileSync(join(root, "docs/plan.md"), "| ID | Work | Status |\n| --- | --- | --- |\n| 1 | Work | open |\n");
   writeFileSync(join(root, ".tickets/1-work.md"), "---\nid: 1\ntitle: Work\nstatus: open\n---\nBody\n");
@@ -374,7 +375,7 @@ test("a failed maintained-plan check makes the full comparison fail", (t) => {
 
 test("a requested full comparison requires a valid ticket snapshot", (t) => {
   const root = mkdtempSync(join(tmpdir(), "gm dashboard no snapshot "));
-  t.after(() => rmSync(root, { recursive: true, force: true }));
+  t.after(() => removeTree(root));
   mkdirSync(join(root, ".tickets"));
   const file = dashboard(t, [], (html) => html.replace(TICKETS, "")).file;
   const result = check(file, { repo: root, run: () => { throw Error("must not query with no snapshot"); } });
@@ -384,7 +385,7 @@ test("a requested full comparison requires a valid ticket snapshot", (t) => {
 
 test("a malformed tracker markdown file cannot disappear from a complete-board read", (t) => {
   const root = mkdtempSync(join(tmpdir(), "gm dashboard malformed ticket "));
-  t.after(() => rmSync(root, { recursive: true, force: true }));
+  t.after(() => removeTree(root));
   mkdirSync(join(root, ".tickets"));
   writeFileSync(join(root, ".tickets/140-broken.md"), "Ticket body without frontmatter\n");
   const file = dashboard(t, [], withTickets({ generated: null, frontier: [], tickets: [] })).file;
@@ -399,7 +400,7 @@ test("a malformed tracker markdown file cannot disappear from a complete-board r
 
 test("a ticket-shaped frontmatter document without an id cannot be treated as non-ticket Markdown", (t) => {
   const root = mkdtempSync(join(tmpdir(), "gm dashboard ticket missing id "));
-  t.after(() => rmSync(root, { recursive: true, force: true }));
+  t.after(() => removeTree(root));
   mkdirSync(join(root, ".tickets"));
   writeFileSync(join(root, ".tickets/140-no-id.md"), "---\ntitle: Missing identifier\nstatus: open\n---\nBody\n");
   const file = dashboard(t, [], withTickets({ generated: null, frontier: [], tickets: [] })).file;
@@ -410,7 +411,7 @@ test("a ticket-shaped frontmatter document without an id cannot be treated as no
 
 test("README.md is the supported non-ticket Markdown file in .tickets", (t) => {
   const root = mkdtempSync(join(tmpdir(), "gm dashboard ticket readme "));
-  t.after(() => rmSync(root, { recursive: true, force: true }));
+  t.after(() => removeTree(root));
   mkdirSync(join(root, ".tickets"));
   mkdirSync(join(root, "docs")); writeFileSync(join(root, "docs/plan.md"), "| ID | Work | Status |\n| --- | --- | --- |\n");
   writeFileSync(join(root, ".tickets/README.md"), "Local tracker notes without a ticket ID.\n");
@@ -426,7 +427,7 @@ test("README.md is the supported non-ticket Markdown file in .tickets", (t) => {
 
 test("authored order deduplicates repeated plan rows without status-based renumbering", (t) => {
   const root = mkdtempSync(join(tmpdir(), "gm plan order "));
-  t.after(() => rmSync(root, { recursive: true, force: true }));
+  t.after(() => removeTree(root));
   mkdirSync(join(root, "docs"));
   writeFileSync(join(root, "docs/plan.md"), "intro\n| ID | Work | Status |\n| ---: | --- | --- |\n| 4 | Fourth | open |\n| 2 | Second | done |\n\nMore prose\n| ID | Work | Status |\n| ---: | --- | --- |\n| 2 | Repeated | open |\n| 8 | Eighth | backlog |\n");
   assert.deepEqual(authoredExecutionOrder(root), ["4", "2", "8"]);
@@ -717,7 +718,7 @@ test("flow keeps a missing prerequisite visible as waiting and rejects cycles", 
 
 function flowDashboard(t, entries, edit = (html) => html) {
   const parent = resolve(SKILL, "../../..", ".scratch/t50-fixtures"); mkdirSync(parent, { recursive: true });
-  const dir = mkdtempSync(join(parent, "fixture-")); t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const dir = mkdtempSync(join(parent, "fixture-")); t.after(() => removeTree(dir));
   const file = join(dir, "status.html"); writeFileSync(file, edit(TEMPLATE.replace(ENTRIES, `$1${JSON.stringify(entries)}$3`)));
   return { dir, file };
 }
@@ -832,7 +833,7 @@ test("template and snapshot emit multi-line JSON blocks with one ticket per line
 
 test("multi-line gm-entries allows concurrent disjoint edits to merge cleanly while single-line conflicts", (t) => {
   const dir = mkdtempSync(join(tmpdir(), "gm dash merge "));
-  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  t.after(() => removeTree(dir));
   const baseEntries = [entry(3), entry(2), entry(1)];
   const branchAEntries = [entry(4, { date: "2026-09-04" }), ...baseEntries];
   const branchBEntries = [entry(3), entry(2, { summary: "Updated summary on branch B." }), entry(1)];
