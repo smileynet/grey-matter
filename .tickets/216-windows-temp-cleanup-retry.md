@@ -1,7 +1,7 @@
 ---
 id: "216"
 title: "Temp-dir cleanup EPERM on Windows flakes gate checks and crashes probe-critic-model"
-status: open
+status: in_progress
 blocked_by: []
 priority: medium
 validation_criteria:
