@@ -1,7 +1,7 @@
 ---
 id: "267"
 title: "Triage checks criterion facts when filing tickets from an audit"
-status: in_progress
+status: done
 blocked_by: []
 priority: medium
 validation_criteria:
@@ -24,6 +24,10 @@ Each cost a goal stop and an owner decision. Two critic rounds reviewed the plan
 
 ## Acceptance criteria
 
-- [ ] The filing step checks every count, name and path a criterion asserts against source or live config, or marks it inferred
-- [ ] The audit critic brief asks for the same check
-- [ ] This extends triage step 3; no new standalone rule
+- [x] The filing step checks every count, name and path a criterion asserts against source or live config, or marks it inferred
+- [x] The audit critic brief asks for the same check
+- [x] This extends triage step 3; no new standalone rule
+
+## Resolution (2026-12-03)
+
+done: extended triage/SKILL.md step 3 to verify counts, names, and paths in audit/review criteria or mark inferred, and linked from reviewer-brief.md, code-review/SKILL.md (Spec brief + filing), adopt-project/SKILL.md, and research-audit/SKILL.md; verdict pre-merge: PASS (2 of 2)

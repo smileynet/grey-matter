@@ -678,7 +678,7 @@ The test-verification chat's scope and current order are recorded in the dedicat
 | 264 | deploy.mjs cannot run the kirocrew CLI on Windows, so Kiro Crew apps are built but never installed | open |
 | 265 | Guidance for writing /goal conditions that can end honestly | open |
 | 266 | Validate and insert one delivery-dashboard entry before the full check | ✅ done |
-| 267 | Triage checks criterion facts when filing tickets from an audit | in_progress |
+| 267 | Triage checks criterion facts when filing tickets from an audit | ✅ done |
 | 268 | snapshot-tickets.mjs writes the ticket snapshot as multi-line JSON | ✅ done |
 | 273 | Spike: install grey-matter's Claude plugin in ZCode, record runtime behavior | ✅ done |
 | 274 | Add ZCode harness to deploy.mjs (copy mode) and install-agents-md | ✅ done |
