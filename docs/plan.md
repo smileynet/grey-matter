@@ -655,7 +655,7 @@ The test-verification chat's scope and current order are recorded in the dedicat
 | 224 | Explore a bounded drive-to-green loop (prepare-pr equivalent) in implement | open |
 | 225 | Explore an over-engineering convergence check for review-fix loops | ✅ done |
 | 226 | Explore a smallest-change rule for security findings | backlog |
-| 227 | Explore a check that the PR body matches the diff on every revision | open |
+| 227 | Explore a check that the PR body matches the diff on every revision | backlog |
 | 228 | Explore feature sizing (simple/medium/complex) at triage | open |
 | 229 | Explore running the pre-merge gate in GitHub CI with fast checks first | ✅ done |
 | 230 | Deployer suite takes 21 min on Windows vs 92s measured and times out its 600s gate | open |

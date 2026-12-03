@@ -1,7 +1,7 @@
 ---
 id: "227"
 title: "Explore a check that the PR body matches the diff on every revision"
-status: open
+status: backlog
 blocked_by: []
 priority: medium
 validation_criteria:
