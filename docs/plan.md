@@ -573,7 +573,7 @@ are in the order to take them. Release themes above still say what ships in 0.3.
 | 107 | Wave 2: improve-codebase-architecture names the next real change a seam simplifies | open |
 | 108 | Wave 2: writing-for-agents ties pruning to observed navigation failures | backlog |
 | 92 | Wave 3, dashboard checks itself (theme D): fix the gaps the critic model spike found | open |
-| 90 | Wave 3: build the dashboard copy and results critics (after 92) | open |
+| 90 | Wave 3: build the dashboard copy and results critics (after 92) | backlog |
 | 109 | Wave 3: delivery-dashboard understands tkt's cancelled status (ships with tkt 227) | ✅ done |
 | 118 | Wave 4: show a complete visual execution queue with one active ticket in serial mode | ✅ done |
 | 87 | Owner decision: setup-repo links shadow handoff and grill-me in Kiro | open |
