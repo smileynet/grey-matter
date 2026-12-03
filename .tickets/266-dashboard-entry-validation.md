@@ -1,7 +1,7 @@
 ---
 id: "266"
 title: "Validate and insert one delivery-dashboard entry before the full check"
-status: open
+status: in_progress
 blocked_by: []
 priority: medium
 validation_criteria:
