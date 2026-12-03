@@ -1,7 +1,7 @@
 ---
 id: "16"
 title: "Test wizard end-to-end against known and unknown scenarios (post v0.1.0 deploy)"
-status: backlog
+status: done
 blocked_by: []
 priority: low
 validation_criteria:
@@ -51,3 +51,7 @@ Gated on v0.1.0 completed + deployed; low priority until then.
 - [ ] wizard run against UNKNOWN/unfamiliar scenarios to measure hallucinated click-paths vs landmark + ask-the-user fallback
 - [ ] Findings recorded: what the landmark rule and per-stage confirm caught, library bugs from real execution, SKILL.md adjustments needed
 - [ ] Gated on grey-matter v0.1.0 completed and deployed to a real harness
+
+## Resolution (2026-12-03)
+
+wontfix: stale post-v0.1.0 wizard spike retired during 2026-12-03 board triage
