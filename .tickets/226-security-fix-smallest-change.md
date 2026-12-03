@@ -1,7 +1,7 @@
 ---
 id: "226"
 title: "Explore a smallest-change rule for security findings"
-status: open
+status: backlog
 blocked_by: []
 priority: low
 validation_criteria:
