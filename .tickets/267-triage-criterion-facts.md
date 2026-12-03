@@ -1,7 +1,7 @@
 ---
 id: "267"
 title: "Triage checks criterion facts when filing tickets from an audit"
-status: open
+status: in_progress
 blocked_by: []
 priority: medium
 validation_criteria:
