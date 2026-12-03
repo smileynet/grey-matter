@@ -120,9 +120,9 @@ stays out of the way, under folds and links.
    media. Open the page using
    [report-format's open/refresh contract](../../../docs/agents/report-format.md#html-rules) and
    give a direct link. When `~/.config/grey-matter/hub.json` is present on the host, run
-   `node <this skill's directory>/scripts/serve-hub.mjs --url . --hash decisions` (or `overview`)
-   and include the hub's HTTPS and LAN links instead of starting a throwaway per-session server;
-   see [hub serving](references/hub-serving.md). Finish when the page reflects the closed ticket, any ask is visible in
+   `node <this skill's directory>/scripts/serve-hub.mjs --url . [--path <rel>] --hash decisions --markdown`
+   (or `overview`) and include both the LAN (mDNS) and Tailscale links from `markdown`/`links` instead
+   of starting a throwaway per-session server; see [hub serving](references/hub-serving.md). Finish when the page reflects the closed ticket, any ask is visible in
    "Needs you", the Plan tab matches the board, and the checker passes. After closure and explicit
    plan sync, run the full comparison before publication:
    node <skill directory>/scripts/check-dashboard.mjs <file> --repo <project-root> --strict.

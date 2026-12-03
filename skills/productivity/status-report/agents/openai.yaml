@@ -1,0 +1,3 @@
+interface:
+  display_name: "Status Report"
+  short_description: "Write low-cognitive-load status updates with outcomes, review links, and next steps"

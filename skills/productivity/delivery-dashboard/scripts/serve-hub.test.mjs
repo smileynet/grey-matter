@@ -130,10 +130,44 @@ test("serve-hub resolves project URLs from hub.json and degrades cleanly when mi
         lanUrl: "http://192.168.0.10:8765/my-app/docs/status.html#decisions",
         mdnsUrl: "http://box.local:8765/my-app/docs/status.html#decisions",
       },
+      hubLinks: {
+        lan: "http://box.local:8765/",
+        tailscale: "https://box.tailnet.ts.net/",
+      },
+      links: {
+        lan: "http://box.local:8765/my-app/docs/status.html#decisions",
+        tailscale: "https://box.tailnet.ts.net/my-app/docs/status.html#decisions",
+      },
+      markdown: "[LAN (mDNS)](http://box.local:8765/my-app/docs/status.html#decisions) · [Tailscale](https://box.tailnet.ts.net/my-app/docs/status.html#decisions)",
     });
 
     const cliOut = JSON.parse(execFileSync(process.execPath, [SERVE_HUB, "--url", repo, "--hash", "overview", "--config", cfgPath], { encoding: "utf8" }));
     assert.equal(cliOut.urls.baseUrl, "https://box.tailnet.ts.net/my-app/docs/status.html#overview");
+    assert.equal(cliOut.links.lan, "http://box.local:8765/my-app/docs/status.html#overview");
+
+    const mdCliOut = execFileSync(process.execPath, [SERVE_HUB, "--url", repo, "--path", "docs/shots/demo.svg", "--markdown", "--config", cfgPath], { encoding: "utf8" }).trim();
+    assert.equal(mdCliOut, "[LAN (mDNS)](http://box.local:8765/my-app/docs/shots/demo.svg) · [Tailscale](https://box.tailnet.ts.net/my-app/docs/shots/demo.svg)");
+
+    // Falls back to lanUrl when mdnsUrl is absent; supports Tailscale-only or mDNS-only configs.
+    const lanFallbackCfg = join(dir, "hub-lan.json");
+    writeFileSync(lanFallbackCfg, JSON.stringify({ baseUrl: "https://box.tailnet.ts.net", lanUrl: "http://192.168.0.10:8765" }));
+    const lanFallback = await resolveProjectUrls("my-app", { configPath: lanFallbackCfg });
+    assert.equal(lanFallback.links.lan, "http://192.168.0.10:8765/my-app/docs/status.html");
+    assert.equal(lanFallback.markdown, "[LAN](http://192.168.0.10:8765/my-app/docs/status.html) · [Tailscale](https://box.tailnet.ts.net/my-app/docs/status.html)");
+
+    const tsOnlyCfg = join(dir, "hub-ts.json");
+    writeFileSync(tsOnlyCfg, JSON.stringify({ baseUrl: "https://box.tailnet.ts.net" }));
+    assert.equal((await resolveProjectUrls("my-app", { configPath: tsOnlyCfg })).markdown, "[Tailscale](https://box.tailnet.ts.net/my-app/docs/status.html)");
+
+    const mdnsOnlyCfg = join(dir, "hub-mdns.json");
+    writeFileSync(mdnsOnlyCfg, JSON.stringify({ mdnsUrl: "http://box.local:8765" }));
+    assert.equal((await resolveProjectUrls("my-app", { configPath: mdnsOnlyCfg })).markdown, "[LAN (mDNS)](http://box.local:8765/my-app/docs/status.html)");
+
+    // Unsafe paths are rejected cleanly.
+    for (const badPath of ["../secret", ".git/config", ".env", ".env.local", ".scratch/note.md"]) {
+      assert.equal(await resolveProjectUrls("my-app", { path: badPath, configPath: cfgPath }), null, `expected null for ${badPath}`);
+      assert.throws(() => execFileSync(process.execPath, [SERVE_HUB, "--url", repo, "--path", badPath, "--markdown", "--config", cfgPath], { encoding: "utf8" }));
+    }
 
     const missing = await resolveProjectUrls("my-app", { configPath: join(dir, "nope.json") });
     assert.equal(missing, null);

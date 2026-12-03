@@ -19,4 +19,5 @@ sync by [`curate-docs`](../meta/curate-docs/SKILL.md).
 - [delivery-dashboard](./delivery-dashboard/SKILL.md): keep one dark HTML status and decision page current: interactive multiple-choice decisions (recommended pre-selected, freeform feedback, copy-to-chat export), what needs your input, recent entries, searchable history, and a Plan tab of every ticket.
 - [grilling](./grilling/SKILL.md): the interview primitive (rounds, frontier; facts are the agent's, decisions are yours).
 - [line-craft](./line-craft/SKILL.md): fiction prose and dialogue as acts and errands, checked against a self-testing shape catalog.
+- [status-report](./status-report/SKILL.md): low-cognitive-load status updates focused on outcomes, LAN (mDNS) and Tailscale review links, and next steps.
 - [writing-for-agents](./writing-for-agents/SKILL.md): the reference for writing documents agents consume.

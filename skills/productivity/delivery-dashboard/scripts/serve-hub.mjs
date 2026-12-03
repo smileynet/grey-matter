@@ -8,7 +8,7 @@
 //
 // Usage:
 //   node serve-hub.mjs [--root DIR]... [--registry FILE] [--host 127.0.0.1] [--port 8765] [--config FILE]
-//   node serve-hub.mjs --url DIR_OR_SLUG [--hash decisions|overview|plan] [--config FILE]
+//   node serve-hub.mjs --url DIR_OR_SLUG [--path REL_PATH] [--hash decisions|overview|plan] [--markdown] [--config FILE]
 //   node serve-hub.mjs --inbox [DIR_OR_SLUG] [--clear] [--config FILE]
 //   node serve-hub.mjs --wait DIR_OR_SLUG [--timeout SECONDS] [--config FILE]
 
@@ -334,7 +334,20 @@ export async function readHubConfig(configPath = defaultHubConfigPath()) {
   }
 }
 
-export async function resolveProjectUrls(projectOrSlug, { hash = "", configPath = defaultHubConfigPath() } = {}) {
+function normalizeRelPath(rawPath) {
+  const cleaned = String(rawPath ?? "docs/status.html").replace(/\\/g, "/").trim().replace(/^\/+|\/+$/g, "");
+  const effective = cleaned || "docs/status.html";
+  const segments = effective.split("/");
+  for (const seg of segments) {
+    const lower = seg.toLowerCase();
+    if (!seg || seg === "." || seg === ".." || FORBIDDEN_PARTS.has(lower) || lower.startsWith(".env.")) {
+      return null;
+    }
+  }
+  return segments.map((s) => encodeURIComponent(s)).join("/");
+}
+
+export async function resolveProjectUrls(projectOrSlug, { path = "docs/status.html", hash = "", configPath = defaultHubConfigPath() } = {}) {
   const config = await readHubConfig(configPath);
   if (!config) return null;
   const trimmed = String(projectOrSlug ?? "").trim();
@@ -342,8 +355,10 @@ export async function resolveProjectUrls(projectOrSlug, { hash = "", configPath 
   const candidatePath = resolve(expandHome(trimmed));
   const slug = existsSync(candidatePath) ? basename(candidatePath) : trimmed;
   if (!SLUG_RE.test(slug)) return null;
+  const relRoute = normalizeRelPath(path);
+  if (!relRoute) return null;
   const frag = hash ? `#${String(hash).replace(/^#/, "")}` : "";
-  const route = `/${encodeURIComponent(slug)}/docs/status.html${frag}`;
+  const route = `/${encodeURIComponent(slug)}/${relRoute}${frag}`;
   const hub = {};
   const urls = {};
   for (const key of ["baseUrl", "lanUrl", "mdnsUrl"]) {
@@ -353,7 +368,17 @@ export async function resolveProjectUrls(projectOrSlug, { hash = "", configPath 
     urls[key] = `${raw}${route}`;
   }
   if (!Object.keys(urls).length) return null;
-  return { configured: true, slug, hub, urls };
+  const lan = urls.mdnsUrl || urls.lanUrl || "";
+  const tailscale = urls.baseUrl || "";
+  const hubLan = hub.mdnsUrl || hub.lanUrl || "";
+  const hubTailscale = hub.baseUrl || "";
+  const links = { ...(lan ? { lan } : {}), ...(tailscale ? { tailscale } : {}) };
+  const hubLinks = { ...(hubLan ? { lan: hubLan } : {}), ...(hubTailscale ? { tailscale: hubTailscale } : {}) };
+  const mdParts = [];
+  if (urls.mdnsUrl) mdParts.push(`[LAN (mDNS)](${urls.mdnsUrl})`);
+  else if (urls.lanUrl) mdParts.push(`[LAN](${urls.lanUrl})`);
+  if (urls.baseUrl) mdParts.push(`[Tailscale](${urls.baseUrl})`);
+  return { configured: true, slug, hub, urls, hubLinks, links, markdown: mdParts.join(" · ") };
 }
 
 const MIME = {
@@ -731,7 +756,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       port: { type: "string" },
       config: { type: "string" },
       url: { type: "string" },
+      path: { type: "string" },
       hash: { type: "string" },
+      markdown: { type: "boolean" },
       inbox: { type: "boolean" },
       clear: { type: "boolean" },
       wait: { type: "string" },
@@ -740,12 +767,12 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   });
   const configPath = values.config ? resolve(expandHome(values.config)) : defaultHubConfigPath();
   if (values.url !== undefined) {
-    const resolved = await resolveProjectUrls(values.url, { hash: values.hash ?? "", configPath });
+    const resolved = await resolveProjectUrls(values.url, { path: values.path, hash: values.hash ?? "", configPath });
     if (!resolved) {
-      console.log(JSON.stringify({ configured: false }, null, 2));
+      if (!values.markdown) console.log(JSON.stringify({ configured: false }, null, 2));
       process.exit(1);
     }
-    console.log(JSON.stringify(resolved, null, 2));
+    console.log(values.markdown ? resolved.markdown : JSON.stringify(resolved, null, 2));
     process.exit(0);
   }
   const config = await readHubConfig(configPath);
