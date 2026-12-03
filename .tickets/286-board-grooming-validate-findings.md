@@ -1,7 +1,7 @@
 ---
 id: "286"
 title: "Disposition the 32 tkt validate findings from 2026-11-08"
-status: open
+status: in_progress
 blocked_by: []
 validation_criteria:
   - "validate findings dispositioned (fixed, ticketed, or explicitly accepted)"
