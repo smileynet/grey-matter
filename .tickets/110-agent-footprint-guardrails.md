@@ -13,7 +13,7 @@ validation_criteria:
   - "orient prints free space and, under 40 GiB, the three largest uncommitted footprints."
   - "docs/agents/test-environment-ladder.md defines tiers 0-5 with cost, what only each tier catches and default cadence; tdd, implement, implement-spec, the game-native-design engine references, init-project and conformance-audit point at it."
   - "node scripts/check-repo.mjs passes."
-tags: ["type:feature", "stream:tooling"]
+tags: ["kind:enhancement", "stream:tooling"]
 ---
 
 # Keep agent footprint bounded while work runs, not only at ticket close

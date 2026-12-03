@@ -9,7 +9,7 @@ validation_criteria:
   - "Define a cheap signal (lines added per round, new files/flags/abstractions per round) and test it on those sessions; does it flag the bad cases without false alarms?"
   - "If adopted: one proportionality rule for code fixes (exception: reachable crash, security hole, data loss), referenced, not restated; the orchestrator is the first decision-maker per escalation.md."
   - "Resolution records adopt/adapt/reject."
-tags: ["type:research", "stream:skills-review", "triage:ready-for-agent", "epic:outcome-orchestration"]
+tags: ["type:research", "stream:skills-review", "triage:ready-for-agent"]
 assignee: "codex"
 ---
 

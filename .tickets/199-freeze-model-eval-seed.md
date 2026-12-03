@@ -4,7 +4,7 @@ title: "Freeze evaluation seed inputs so host tooling and dashboard edits cannot
 status: done
 blocked_by: ["174"]
 priority: high
-tags: ["stream:orchestration", "type:fix"]
+tags: ["stream:orchestration", "kind:bug"]
 validation_criteria:
   - "Current checkout reproduces the pinned evaluation seed despite the changed delivery-dashboard template, and unexpected remaining seed drift still fails before a model call."
   - "Focused regression and current repository gates pass; an independent critic accepts exact final source and evidence."

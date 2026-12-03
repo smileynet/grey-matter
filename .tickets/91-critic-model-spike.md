@@ -7,7 +7,7 @@ priority: medium
 validation_criteria:
   - "A results matrix covers all seven probes for Claude Code, Codex, Kiro CLI and opencode, with the command, version and evidence line for each cell"
   - "A working spawn recipe per harness and a corrected harness table are committed, and failures have follow-up tickets"
-tags: ["stream:tooling", "type:spike"]
+tags: ["stream:tooling", "type:research"]
 ---
 
 # Spike: verify critic model and effort pinning through each harness CLI

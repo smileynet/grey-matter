@@ -12,7 +12,7 @@ validation_criteria:
   - "The final audit is re-run/reconciled on the fully staged candidate after documentation and version edits; links/prose, native syntax checks, package exclusions, install-upgrade and duplicate-loading gates pass with fresh evidence."
   - "A committed staging index lists both candidate revisions, review artifacts, release notes, checksums, compatibility, unresolved exclusions and exact later publish/resume commands; machine-local paths have reproducible generation instructions."
   - "No release tag is pushed, registry/GitHub release published, stable ref promoted or public plugin-directory submission made; closing this ticket reports staged status only."
-tags: ["stream:tooling", "epic:release-readiness"]
+tags: ["stream:tooling"]
 ---
 
 # Stage reviewed changelogs README files and release artifacts

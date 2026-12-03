@@ -4,7 +4,7 @@ title: "Kiro hook: run check-repo.mjs before an agent's git push"
 status: done
 blocked_by: []
 priority: low
-tags: ["stream:tooling", "type:enhancement"]
+tags: ["stream:tooling", "kind:enhancement"]
 ---
 
 # Kiro hook: run check-repo.mjs before an agent's git push

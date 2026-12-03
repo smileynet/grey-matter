@@ -12,7 +12,7 @@ validation_criteria:
   - "Audit fixtures inspect actual cached Codex plugin contents across multiple installed plugins and marketplaces and detect stale/missing skills"
   - "A committed portfolio manifest supports seeded cross-pack name-collision and vendored-deployer drift checks without requiring unregistered sibling checkouts"
   - "Shared-root evidence and legacy-directory dispositions are durable, versioned and distinguish unowned content from duplicate loading"
-tags: ["stream:tooling", "epic:release-readiness"]
+tags: ["stream:tooling"]
 ---
 
 # One deployer across projects (proposal 08): deploy.mjs, plugin.json as the pack manifest, vendored into tkt

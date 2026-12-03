@@ -12,7 +12,7 @@ validation_criteria:
   - "Physical roots plus live catalogs show each managed skill exactly once through install, upgrade, repeated deploy, enabled/disabled plugin and symlink scenarios; unrelated user files remain intact."
   - "Release tests prove dry-run/isolation, refresh failure recovery and identical second-run state; no test reads or mutates real user caches, credentials, registry publications or global plugin installs."
   - "Test results identify Windows/macOS/Linux coverage and link missing-platform remediation into the final audit; the release publisher consumes these results as gates."
-tags: ["stream:tooling", "epic:release-readiness"]
+tags: ["stream:tooling"]
 ---
 
 # Verify plugin fresh installs and upgrades in isolated harness homes

@@ -7,7 +7,7 @@ priority: medium
 validation_criteria:
   - "Open questions come from one structured source"
   - "Answered questions leave every view"
-tags: ["stream:tooling", "type:enhancement"]
+tags: ["stream:tooling", "kind:enhancement"]
 ---
 
 # delivery-dashboard lists only open questions, generated from a structured source

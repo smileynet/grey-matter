@@ -12,7 +12,7 @@ validation_criteria:
   - "State-aware resume covers missing/draft/published GitHub states, interrupted asset upload, tkt crate publication and failed stable promotion without bumping again or replacing published bytes."
   - "Stable advances only to the tested published release SHA, remains unchanged on failed pre-publication verification, and is re-verified after promotion; pinned consumers retain immutable refs."
   - "The command reports per-channel status and URLs, distinguishes optional store submission from Git marketplace availability, and fixtures run without real publication."
-tags: ["stream:tooling", "epic:release-readiness"]
+tags: ["stream:tooling"]
 ---
 
 # Publish and resume coordinated GitHub and plugin releases safely

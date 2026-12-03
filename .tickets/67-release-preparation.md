@@ -12,7 +12,7 @@ validation_criteria:
   - "Bundles exclude .git, tickets, scratch, local credentials, target/node_modules and unrelated development output; checksums and machine-readable release metadata record the candidate SHA, versions, asset names, skill counts and tested compatibility."
   - "Fixtures reject stale assets, missing files, wrong versions and unexpected archive entries; successful preparation can be repeated or resumed without another bump."
   - "grey-matter check-repo, tkt mise run check, native package validation and release fixtures pass on the resulting candidate tree; platform coverage is explicit."
-tags: ["stream:tooling", "epic:release-readiness"]
+tags: ["stream:tooling"]
 ---
 
 # Prepare version-consistent release candidates and plugin bundles

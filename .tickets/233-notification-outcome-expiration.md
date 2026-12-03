@@ -8,7 +8,7 @@ validation_criteria:
   - "Exact bound lifecycle and deadlines distinguish attestations receipts ambiguity and dead letters"
   - "Failure restart legacy and wrong-binding tests reject false delivery and resend"
   - "Agent usage contract and independent exact-source acceptance pass"
-tags: ["stream:orchestration","kind:enhancement","epic:outcome-orchestration"]
+tags: ["stream:orchestration", "kind:enhancement"]
 parent: "179"
 assignee: "codex"
 ---

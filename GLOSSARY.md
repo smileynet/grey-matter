@@ -28,18 +28,19 @@ Flat list, forms a DAG. Context: both. _Avoid_: "blocking links", "blocking edge
 as the field name (fine in prose; the field is `blocked_by`); prose: "blocker".
 
 ### parent / child
-Containment: a **child** ticket belongs to an epic **parent**. Distinct from
-`blocked_by` (ordering). tkt's data model has an optional parent field; user-facing
-epic operations still use the interim [epic conventions](docs/agents/tkt-conventions.md).
+Containment: a **child** ticket belongs to an epic **parent** via `--parent <epic-id>`.
+Distinct from `blocked_by` (ordering). Use `tkt query --parent`, `tkt ready --parent`,
+and `tkt children`; see [tkt conventions](docs/agents/tkt-conventions.md).
 Context: both.
 _Avoid_: "sub-issue" (skills term; map to child).
 
 ### epic
-A parent ticket that contains children and is done when they are. Context: both.
+A parent ticket that contains children via `--parent`, excluded from `tkt ready`,
+and closed explicitly once its children finish. Context: both.
 
 ### assignee
-Who owns a ticket in progress. Set by `tkt claim`. Native in tkt once ticket 194
-lands; a solo serial workflow can ignore it. Context: both.
+Who owns a ticket in progress. Optionally set by `tkt claim` from `--agent` /
+`TKT_AGENT` (skipping other owners in `tkt ready`); solo serial workflows can omit it. Context: both.
 
 ### acceptance criteria
 The checkable conditions that define a ticket as done. Stored in the ticket's
@@ -76,10 +77,11 @@ A ticket's lifecycle state: `open`, `in_progress`, `done`, `backlog`. One value 
 a time, enforced by tkt. Distinct from triage role. Context: tkt.
 
 ### tag / label namespace
-A free-form `tags` entry on a ticket. grey-matter uses a **namespaced** scheme
-(`type:`, `triage:`, `kind:`, `epic:`, `stream:`, `wayfinder:`); see
-`docs/agents/tkt-conventions.md`. Context: both. _Avoid_: "label" as a distinct feature
-(tkt has only tags).
+A `tags` entry on a ticket. grey-matter uses a **namespaced** scheme
+(`type:`, `triage:`, `kind:`, `stream:`, `wayfinder:`), declared as closed
+single-select `[labels.*]` namespaces in `.tickets/config.toml`; see
+`docs/agents/tkt-conventions.md`. Context: both. Undeclared namespaces remain
+free-form tags.
 
 ## Game-native terms
 
@@ -259,10 +261,10 @@ a real gap, not forced equivalence.
 | Fully-specified, agent-can-start | - | ready-for-agent | (no tkt eq.) | **triage:ready-for-agent** (never bare "ready") |
 | Requirements document | - | spec | narrow->slug | **spec** (the document) |
 | Doc pointer / ref | spec field | - | broad->doc | **spec-slug** (CLI flag `--spec`) |
-| Parent/child | parent data field; epic CLI pending | sub-issue / child | close | **parent** / **child** |
-| Category | tags | category role (bug/enhancement) | broad | **kind:** tag |
-| Triage disposition | tags | triage role/state | broad | **triage:** tag |
-| Claim / WIP | claim -> in_progress | claim (by assignee) | close | **claim** (-> in_progress; assignee 194+) |
+| Parent/child | parent field, `--parent`, `children` | sub-issue / child | close | **parent** / **child** |
+| Category | tags (`kind:`) | category role (bug/enhancement) | broad | **kind:** tag |
+| Triage disposition | tags (`triage:`) | triage role/state | broad | **triage:** tag |
+| Claim / WIP | claim -> in_progress (optional assignee) | claim (by assignee) | close | **claim** (-> in_progress; optional assignee) |
 | Acceptance check | validation_criteria | acceptance criteria | close | **acceptance criteria** (field: validation_criteria) |
 
 ## Ambiguities resolved

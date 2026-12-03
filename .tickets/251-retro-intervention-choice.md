@@ -8,7 +8,7 @@ validation_criteria:
   - "Contextual judgment and observable contract failures route to proportional interventions"
   - "Independent offline scenarios cover ambiguous dependency and malformed data and an unwired check"
   - "Portable guidance passes applicable documentation and syntax stages"
-tags: ["stream:skills-review", "kind:enhancement", "epic:outcome-orchestration"]
+tags: ["stream:skills-review", "kind:enhancement"]
 assignee: "codex"
 ---
 # Choose skill guidance or mechanical checks proportionally

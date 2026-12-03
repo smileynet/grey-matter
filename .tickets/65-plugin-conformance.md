@@ -12,7 +12,7 @@ validation_criteria:
   - "OpenAI, Claude, Agent Skills, and applicable Agent Plugins specifications are re-read; the current vendor-published Antigravity plugin specification or shipped schema is located and cited, with unavailable guidance explicitly recorded."
   - "Native checks and isolated loading verify both repositories without credentials or files accidentally supplied by the maintainer checkout; source-versus-runtime conflicts are documented."
   - "The committed report and references pass relative-link checks; any new mechanical rule includes a seeded failing fixture proving detection."
-tags: ["stream:tooling", "epic:release-readiness"]
+tags: ["stream:tooling"]
 ---
 
 # Audit every plugin format against primary documentation

@@ -12,7 +12,7 @@ validation_criteria:
   - "Anything kept uncommitted past its ticket's close carries a lifecycle scope (ticket ids, a release, or shared) and an end condition; a shared item is kept until its last listed ticket closes."
   - "History is bounded: each artifact family keeps its latest attempts (default 3) plus any failed or cited attempt still needed; older ones are pruned at close."
   - "node scripts/check-repo.mjs passes."
-tags: ["type:feature", "stream:tooling"]
+tags: ["kind:enhancement", "stream:tooling"]
 priority: high
 ---
 

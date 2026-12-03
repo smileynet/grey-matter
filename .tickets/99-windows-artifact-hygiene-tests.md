@@ -9,7 +9,7 @@ validation_criteria:
   - "'policy globs cover newline-containing Git paths' runs on Windows without writing a newline filename to disk (e.g. git update-index --cacheinfo), or skips on win32 with the reason stated."
   - "'caller Git context cannot redirect...' compares repository paths in one form on every platform, and the chosen form is the one inspect-artifacts.mjs documents for scope.repository."
   - "node scripts/check-repo.mjs invariant 13 passes on Windows and still passes on macOS/Linux."
-tags: ["type:bug", "stream:tooling"]
+tags: ["kind:bug", "stream:tooling"]
 ---
 
 # Repository artifact hygiene tests fail on Windows (newline filename, path separators)

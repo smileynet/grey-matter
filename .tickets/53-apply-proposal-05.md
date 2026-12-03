@@ -8,7 +8,7 @@ validation_criteria:
   - "adopt-project and conformance-audit carry the accepted R1-R9 revisions"
   - "scripts/relocate-knowledge.mjs exists with fixtures (depth change, moved-to-moved link, evidence untouched, code-span skip), wired into check-repo"
   - "check-repo.mjs green"
-tags: ["type:enhancement", "stream:migration"]
+tags: ["kind:enhancement", "stream:migration"]
 ---
 
 # Apply proposal 05: adopt-project + conformance-audit revisions, relocate-knowledge script

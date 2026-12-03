@@ -8,7 +8,7 @@ validation_criteria:
   - "HTML form option documented"
   - "Recommended answers pre-selected"
   - "Copy produces chat-ready text"
-tags: ["stream:tooling", "type:enhancement"]
+tags: ["stream:tooling", "kind:enhancement"]
 ---
 
 # to-questionnaire offers an HTML decision form with recommendations and copy-for-chat

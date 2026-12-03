@@ -7,7 +7,7 @@ priority: low
 validation_criteria:
   - "A git hook runs check-repo.mjs (or the cheap subset) before push/commit and blocks on a nonzero exit"
   - "The hook is opt-in or documented install (not forced on every clone), and degrades gracefully if Node/tkt are absent"
-tags: ["type:enhancement", "stream:tooling"]
+tags: ["kind:enhancement", "stream:tooling"]
 ---
 
 # Add a pre-push (or pre-commit) hook running check-repo.mjs for fast local feedback

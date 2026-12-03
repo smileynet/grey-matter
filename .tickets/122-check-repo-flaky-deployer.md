@@ -8,7 +8,7 @@ validation_criteria:
   - "The cause is identified from a captured failing log and recorded here."
   - "20 consecutive `node scripts/gate.mjs pre-merge --include deployer` runs on an unchanged tree pass the deployer check, or the remaining flake is isolated to a named test and recorded."
   - "`node scripts/gate.mjs pre-merge` passes."
-tags: ["type:bug","stream:test-verification"]
+tags: ["kind:bug", "stream:test-verification"]
 ---
 # Find why the deployer check (deploy.test.mjs) fails intermittently on Windows
 

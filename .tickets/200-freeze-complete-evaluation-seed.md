@@ -4,7 +4,7 @@ title: "Freeze the complete evaluation seed independently of host tooling"
 status: done
 blocked_by: ["199"]
 priority: high
-tags: ["stream:orchestration", "type:fix"]
+tags: ["stream:orchestration", "kind:bug"]
 validation_criteria:
   - "The selected runner produces the original c474646 seed without invoking live tkt or the mutable general fixture generator; full asset and extra-file checks pass."
   - "Independent exact-source review and current repository verification pass, including the full model-evaluation suite."

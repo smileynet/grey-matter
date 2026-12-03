@@ -8,7 +8,7 @@ validation_criteria:
   - "A fixture with a stale vendored `tools/deploy.mjs` is repaired by one documented command, and the deploy lint message names that command."
   - "`skills/meta/sync/SKILL.md` states what to do when the tkt checkout is behind or diverged: fetch, compare the vendored files with upstream, and stop for the owner's decision before dropping or rebasing a local commit."
   - "`node scripts/gate.mjs pre-merge` passes."
-tags: ["type:enhancement","stream:test-verification"]
+tags: ["kind:enhancement", "stream:test-verification"]
 ---
 # sync resolves vendored-tool drift and a diverged tkt checkout without guesswork
 

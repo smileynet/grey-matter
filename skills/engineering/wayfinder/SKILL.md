@@ -18,16 +18,16 @@ Every map and ticket is a tkt ticket, so it has a **title** and an id. In everyt
 
 ## The Map
 
-The map is a single tkt ticket tagged `type:epic` and `wayfinder:map`, the canonical artifact. Its tickets are its children.
+The map is a single tkt ticket tagged `wayfinder:map`, the canonical artifact. Its tickets are its native children (`--parent <map-id>`).
 
 The map is an **index**, not a store. It lists the decisions made and points at the tickets that hold their detail; a decision lives in exactly one place, its ticket, so the map never restates it, only gists it and links.
 
-**How the map, its children, blocking, and frontier queries map onto tkt is set by the issue-tracker doc.** Read `docs/agents/tkt-conventions.md` (the `wayfinder:` tag axis and the epic convention) before charting. The short form, against tkt today:
+**How the map, its children, blocking, and frontier queries map onto tkt is set by the issue-tracker doc.** Read `docs/agents/tkt-conventions.md` (the `wayfinder:` tag axis and native `--parent`) before charting. The short form, against tkt:
 
-- **Map:** a ticket tagged `type:epic` + `wayfinder:map`, its `blocked_by` listing every open child (interim epic convention; tkt tickets 192-197 will replace this with a native `--parent`).
-- **Child ticket:** `tkt new <slug> --title "..." --tags wayfinder:<type>` with `--blocked-by` for its edges and `--tags epic:<map-slug>` to group it under the map.
-- **Frontier:** `tkt ready` lists open, unblocked tickets in priority-then-id order. That _is_ the frontier.
-- **Claim:** `tkt claim <id>` moves a ticket to `in_progress`, dropping it off the frontier. In a solo serial workflow that is the lock; there is no assignee yet (tkt ticket 194).
+- **Map:** a ticket tagged `wayfinder:map`; parent containers with children are excluded from `tkt ready` automatically.
+- **Child ticket:** `tkt new <slug> --title "..." --parent <map-id> --tags wayfinder:<type>` with `--blocked-by` only for genuine ordering edges between tickets.
+- **Frontier:** `tkt ready --parent <map-id>` lists open, unblocked direct children in priority-then-id order. Inspect all children and progress via `tkt query --parent <map-id>` and `tkt children <map-id>`.
+- **Claim:** `tkt claim <id>` moves a ticket to `in_progress`, dropping it off the frontier. Pass `--agent` (or set `TKT_AGENT`) to record an `assignee` when running parallel sessions.
 
 ### The map body
 
@@ -69,7 +69,7 @@ Each ticket is a **child** of the map; its tkt id is its identity. Its body is t
 <the decision or investigation this ticket resolves>
 ```
 
-Each ticket carries exactly one `wayfinder:<type>` tag, one of `research`, `prototype`, `grilling`, `task` (see [Ticket Types](#ticket-types)). `wayfinder:` and `epic:` are the only tags a map and its tickets carry, never a `triage:` tag like `ready-for-agent`: they are decisions, not implementation work.
+Each ticket carries exactly one `wayfinder:<type>` tag, one of `research`, `prototype`, `grilling`, `task` (see [Ticket Types](#ticket-types)). `wayfinder:` is the only tag a map and its tickets carry, never a `triage:` tag like `ready-for-agent`: they are decisions, not implementation work.
 
 Blocking uses tkt's native `blocked_by`, so `tkt ready` renders the frontier without opening the map and `tkt validate` guarantees no cycles or dangling edges. A ticket is **unblocked** when every ticket blocking it is closed; the **frontier** (`tkt ready`) is the open, unblocked, unclaimed children, the edge of the known.
 
@@ -121,8 +121,8 @@ User invokes with a loose idea.
 
 1. **Name the destination.** Call the Skill tool twice, for "grilling" and "domain-modeling", to pin down what this map is finding its way to: the spec, decision, or change. The destination fixes the scope, so it's settled first.
 2. **Map the frontier.** Grill again, **breadth-first** this time: fan out across the whole space rather than deep on any one thread, surfacing the open decisions and the first steps takeable now. **If this surfaces no fog** (the way to the destination is already clear, the whole journey small enough for one session), you don't need a map. Stop and tell the user the effort is small enough to skip straight to grilling or a spec.
-3. **Create the map** (`tkt new <map-slug> --title "..." --tags type:epic,wayfinder:map`): Destination and Notes filled in via `tkt edit <id> --spec` or the ticket body, Decisions-so-far empty, the fog sketched into **Not yet specified**.
-4. **Create only the tickets you can specify now** (per Fog of war, under-chart) as children, then wire blocking in a **second pass** (`tkt edit`), since tickets need ids before they can reference each other. Tag each `wayfinder:<type>` and `epic:<map-slug>`, and add the map to each child's blockers so the map epic closes last. `tkt validate` confirms the graph. Everything you can't yet specify stays in **Not yet specified**.
+3. **Create the map** (`tkt new <map-slug> --title "..." --tags wayfinder:map`): Destination and Notes filled in via `tkt edit <id> --spec` or the ticket body, Decisions-so-far empty, the fog sketched into **Not yet specified**.
+4. **Create only the tickets you can specify now** (per Fog of war, under-chart) as children with `--parent <map-id> --tags wayfinder:<type>`, then wire genuine ordering edges in a **second pass** (`tkt edit <id> --blocked-by ...`), since tickets need ids before they can reference each other (keep `blocked_by` for ordering, not containment). `tkt validate` confirms the graph. Everything you can't yet specify stays in **Not yet specified**.
 5. **Fire the research subagents.** For each `research` ticket you just created, spin up a subagent that calls the Skill tool with "research" to resolve it in parallel, capturing findings in a committed `docs/agents/research/<name>.md` with a context pointer from the ticket.
 6. Stop: charting is one session's work; it hand-resolves nothing.
 

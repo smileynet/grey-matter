@@ -12,9 +12,9 @@ harness reads one source.
   rulings: **frontier** (never bare "ready") vs. **triage:ready-for-agent**;
   **spec** is the requirements document, the tkt pointer field is the **spec-slug**.
 - [`docs/agents/tkt-conventions.md`](./docs/agents/tkt-conventions.md): how we create, tag, link,
-  and close tickets. Note the **interim** rules (epics-via-tags, single-select tag
-  discipline) that become native once tkt tickets 192-199 land (tracked by
-  grey-matter ticket 04).
+  and close tickets. Epics use native `--parent`, and single-select closed-value
+  tag namespaces are enforced by `[labels.*]` in `.tickets/config.toml` via
+  `tkt validate`.
 - [`docs/agents/skill-frontmatter.md`](./docs/agents/skill-frontmatter.md): the all-up SKILL.md
   frontmatter schema across Claude Code, Codex, and Kiro, the safe core, per-harness
   invocation control, and what belongs in `metadata` (inert data only).

@@ -12,7 +12,7 @@ validation_criteria:
   - "Fresh grey-matter check-repo, tkt mise run check, native validators, release fixtures and candidate fresh-install/upgrade probes pass; unavailable checks remain visible blockers or explicitly approved exclusions."
   - "The audit checks deployment provenance/collisions/vendor drift, documentation links/prose and README accuracy, changelog coverage, dependency/toolchain pins, packaged-file/secret exclusions and publication recovery."
   - "The report supplies a go/no-go decision for staging and lists the exact gates to repeat after staging edits; it does not tag, publish, submit plugins or advance stable."
-tags: ["stream:tooling", "epic:release-readiness"]
+tags: ["stream:tooling"]
 ---
 
 # Audit both projects before release staging

@@ -9,7 +9,7 @@ validation_criteria:
   - "For a model with an officially documented CLI minimum, an older CLI reports that model-specific minimum; unknown floors remain unresolved rather than inferred."
   - "`docs/agents/harnesses.md` records the Windows install pitfall and the working launch path."
   - "`node scripts/gate.mjs pre-merge` passes."
-tags: ["type:bug","stream:test-verification"]
+tags: ["kind:bug", "stream:test-verification"]
 ---
 # Critic probe launches Codex on Windows and says when the CLI is too old
 

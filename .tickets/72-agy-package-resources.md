@@ -8,7 +8,7 @@ priority: high
 validation_criteria:
   - "An isolated generated grey-matter package resolves all three wrap-session documentation targets without the source checkout."
   - "A seeded missing-resource fixture fails and repaired grey-matter and tkt packages pass native strict validation."
-tags: ["stream:tooling", "epic:release-readiness"]
+tags: ["stream:tooling"]
 ---
 
 # Preserve resource links in generated Antigravity plugins

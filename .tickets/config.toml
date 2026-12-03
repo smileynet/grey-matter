@@ -4,3 +4,23 @@ enabled = true
 [close]
 require_validation_criteria = false
 require_validation_evidence = "warn"
+
+[labels.type]
+single_select = true
+values = ["review", "lens", "research", "decision", "chore"]
+
+[labels.triage]
+single_select = true
+values = ["needs-triage", "needs-info", "ready-for-agent", "ready-for-human", "wontfix"]
+
+[labels.kind]
+single_select = true
+values = ["bug", "enhancement"]
+
+[labels.stream]
+single_select = true
+values = ["skills-review", "game-lens", "tooling", "test-verification", "orchestration", "migration", "guidance"]
+
+[labels.wayfinder]
+single_select = true
+values = ["map", "research", "prototype", "grilling", "task"]

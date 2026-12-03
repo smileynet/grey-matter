@@ -7,7 +7,7 @@ priority: low
 validation_criteria:
   - "A CI workflow runs `node scripts/check-repo.mjs` on push and PR and fails the build on a nonzero exit"
   - "The workflow needs no harness authentication or secrets (Node + tkt only), matching check-repo.mjs's read-only, auth-free design"
-tags: ["type:enhancement", "stream:tooling"]
+tags: ["kind:enhancement", "stream:tooling"]
 ---
 
 # Wire check-repo.mjs into CI (run the consistency checks on push/PR)

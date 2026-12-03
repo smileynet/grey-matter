@@ -8,7 +8,7 @@ validation_criteria:
   - "Removes only dirs listed in .crew-skills / .crew-skills-codex / .crew-skills-crush and only the crew-owned steering files"
   - "Dry-run output proves the 34 non-crew skills and non-crew steering are untouched"
   - "Snapshot step precedes removal; restore documented"
-tags: ["type:enhancement", "stream:migration"]
+tags: ["kind:enhancement", "stream:migration"]
 ---
 
 # Manifest-scoped crew-research uninstall script (dry-run, do-not-touch list)

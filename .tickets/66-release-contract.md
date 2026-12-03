@@ -12,7 +12,7 @@ validation_criteria:
   - "Guidance defines local development versus stable/pinned consumers, separates Git marketplace releases from optional public-directory submission, and never promises undocumented Codex cache semantics."
   - "Release/sync/AGENTS/router references route local refresh through one canonical deploy call with duplicate prevention; no instruction runs legacy wrappers as extra deployments."
   - "Document links, invocation sidecars and skill indexes pass check-repo; an independent prose review is resolved and evidence is recorded."
-tags: ["stream:tooling", "epic:release-readiness"]
+tags: ["stream:tooling"]
 ---
 
 # Define coordinated release skills and guidance

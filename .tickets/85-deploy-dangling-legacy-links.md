@@ -6,7 +6,7 @@ blocked_by: []
 validation_criteria:
   - "A fixture with a dangling legacy link into the pack is detected and reported (or removed when provably the pack's own)"
   - "node scripts/check-repo.mjs passes and the engine is synchronized into tkt"
-tags: ["stream:tooling", "type:enhancement"]
+tags: ["stream:tooling", "kind:enhancement"]
 ---
 
 # deploy.mjs leaves dead legacy symlinks when a pack drops a skill (tkt's 'tkt' after the tkt-core split)

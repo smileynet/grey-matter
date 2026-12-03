@@ -7,7 +7,7 @@ validation_criteria:
   - "A fixture where pack skills use a flag the installed CLI lacks is reported before deploy"
   - "sync documents whether to pin the tkt pack to the installed CLI's tag or upgrade the CLI"
   - "`verify-tkt-usage` records the CLI identity it checked (version and build hash) and reruns when that identity, the pack commit or the command changes; a stored result is reused only when all of them match"
-tags: ["type:enhancement","stream:test-verification"]
+tags: ["kind:enhancement", "stream:test-verification"]
 priority: medium
 ---
 

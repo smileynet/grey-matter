@@ -8,7 +8,7 @@ validation_criteria:
   - "Owned process API binds verified identity explicit limits and exact stop handle"
   - "Real local child fixtures cover framing output bounds errors and deterministic stop"
   - "Agent guidance independent final-source review and integrated checks pass"
-tags: ["stream:orchestration","kind:enhancement","epic:outcome-orchestration"]
+tags: ["stream:orchestration", "kind:enhancement"]
 parent: "179"
 assignee: "codex"
 ---

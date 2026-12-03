@@ -7,7 +7,7 @@ priority: high
 validation_criteria:
   - "Reproduced with a staged unrelated file"
   - "Skills warn or tkt commits only the ticket path"
-tags: ["stream:tooling","epic:outcome-orchestration"]
+tags: ["stream:tooling"]
 ---
 
 # Ticket commands must not sweep staged work into ticket commits

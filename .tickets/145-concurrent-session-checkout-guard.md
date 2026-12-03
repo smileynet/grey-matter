@@ -7,7 +7,7 @@ priority: medium
 validation_criteria:
   - "orient or handoff detects a concurrent session"
   - "Guidance names the worktree path"
-tags: ["stream:tooling","epic:outcome-orchestration"]
+tags: ["stream:tooling"]
 assignee: "codex"
 ---
 

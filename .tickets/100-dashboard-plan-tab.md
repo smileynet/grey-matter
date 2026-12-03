@@ -7,7 +7,7 @@ priority: medium
 validation_criteria:
   - "check-dashboard passes on the template and the worked example, and fails on seeded cases: a ticket entry with no visual, a malformed gm-tickets block, a stale snapshot"
   - "The worked example's Plan tab lists open tickets first, with done of total and a dependency view, readable at phone and laptop width"
-tags: ["type:feature"]
+tags: ["kind:enhancement"]
 ---
 
 # delivery-dashboard: an entry per closed ticket and a Plan tab of all tickets
