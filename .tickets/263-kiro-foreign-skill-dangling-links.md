@@ -1,7 +1,7 @@
 ---
 id: "263"
 title: "Kiro copies of delivery-dashboard and orchestrate link into a code-review skill the installer refused to write"
-status: open
+status: in_progress
 blocked_by: []
 priority: medium
 validation_criteria:
