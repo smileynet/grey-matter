@@ -46,12 +46,24 @@ test("unrelated edits and edits beside historical paths pass without rewriting e
 
 test("new paths are caught in ordinary, quoted and formerly exempt filenames", (t) => {
   const f = fixture(t);
-  const files = ["space ü.txt", 'quote" and\nnewline.txt', "docs/agents/research/evidence/windows-native-validation-20261024.json"];
+  const files = ["space ü.txt", "docs/agents/research/evidence/windows-native-validation-20261024.json"];
   for (const file of files) f.commit(file, "safe\n" + HOME + "\n");
   const result = f.check();
   assert.equal(result.status, "fail");
   assert.deepEqual(result.leaks.map(x => x.file).sort(), files.sort());
   assert.ok(result.leaks.every(x => x.line === 2));
+});
+
+test("new paths are caught in filenames containing quotes and newlines", {
+  skip: process.platform === "win32" && "NTFS forbids quote and newline characters in filenames",
+}, (t) => {
+  const f = fixture(t);
+  const file = 'quote" and\nnewline.txt';
+  f.commit(file, "safe\n" + HOME + "\n");
+  const result = f.check();
+  assert.equal(result.status, "fail");
+  assert.deepEqual(result.leaks.map(x => x.file), [file]);
+  assert.equal(result.leaks[0].line, 2);
 });
 
 test("an introduced leak still blocks after a later commit removes it", (t) => {
