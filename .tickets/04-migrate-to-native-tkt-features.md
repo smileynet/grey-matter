@@ -1,7 +1,7 @@
 ---
 id: "04"
 title: "Migrate grey-matter conventions to native tkt features once 192-199 land"
-status: in_progress
+status: done
 blocked_by: []
 priority: high
 validation_criteria:
@@ -65,7 +65,11 @@ If any fail, leave this ticket in `backlog`.
 
 ## Acceptance criteria
 
-- [ ] tkt native features confirmed shipped: parent field, `[labels.*]` namespaces, assignee (tkt tickets 192-199 closed and a tkt release installed)
-- [ ] Interim epic tagging migrated to native `--parent`; `type:epic`/`epic:` tags removed
-- [ ] `[labels.*]` namespaces declared in `.tickets/config.toml` and `tkt validate` enforces single-select cardinalities
-- [ ] `docs/agents/tkt-conventions.md` interim notes removed; `CLAUDE.md` reference to ticket 04 cleaned up
+- [x] tkt native features confirmed shipped: parent field, `[labels.*]` namespaces, assignee (tkt tickets 192-199 closed and a tkt release installed)
+- [x] Interim epic tagging migrated to native `--parent`; `type:epic`/`epic:` tags removed
+- [x] `[labels.*]` namespaces declared in `.tickets/config.toml` and `tkt validate` enforces single-select cardinalities
+- [x] `docs/agents/tkt-conventions.md` interim notes removed; `CLAUDE.md` reference to ticket 04 cleaned up
+
+## Resolution (2026-12-03)
+
+done: confirmed tkt 192-199 done and tkt 0.4.0 (af88223) native --parent, assignee, and [labels.*] support (no scripts/lint-tickets.sh existed); declared 5 single_select [labels.*] namespaces in .tickets/config.toml; removed 41 epic:* tags and normalized 34 non-canonical type:* tags across 75 tickets; retained solo serial workflow (no --agent assignee); removed interim notes from AGENTS.md, GLOSSARY.md, tkt-conventions.md, wayfinder/SKILL.md, and to-tickets/SKILL.md; verdict pre-merge: PASS (2 of 2)
