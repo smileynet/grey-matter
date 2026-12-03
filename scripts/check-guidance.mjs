@@ -7,7 +7,8 @@
 //
 // Errors (exit 1): dead-path, dead-command, dead-skill, dead-link (steering symlink to a missing
 // file), generator (a file another tool regenerates), budget, duplicate (one line in both a
-// global and a repo file). For judgment: contradiction (a known pair in
+// global and a repo file). Info: optional-path (a missing path in a conditional existence clause
+// or explicitly optional/prior-art reference), override. For judgment: contradiction (a known pair in
 // global/conflict-pairs.json; `<!-- overrides: <id> -->` on the line above makes it info),
 // ambiguous-skill (an unexplained slash token), and re-read (a repo file the guidance names
 // changed after the guidance's last commit).
@@ -148,6 +149,19 @@ function resolvePath(ref, file, repo, layer) {
   return { ok: Boolean(hit), path: hit };
 }
 
+function isConditionalOrOptionalPath(line, start, end) {
+  const before = line.slice(0, start), after = line.slice(end);
+  if (/\b(?:when|if|whenever|unless)\s+(?:the\s+)?(?:file\s+|dir(?:ectory)?\s+|path\s+)?$/i.test(before) &&
+    /^\s+(?:exists|is\s+(?:present|installed|available|found)|does\s+not\s+exist)\b/i.test(after)) return true;
+  if (/^\s*(?:\([^)]*\))?\s*(?:,?\s*)?(?:if|when)\s+(?:it\s+)?(?:exists|present|installed|available)\b/i.test(after)) return true;
+  if (/\b(?:optional(?:ly)?|if\s+present|when\s+present|when\s+available)\s*(?:\(\s*e\.g\.?\s*)?$/i.test(before)) return true;
+  let clauseStart = 0;
+  for (const m of before.matchAll(/(?:[.!?]\s+|;)/g)) clauseStart = m.index + m[0].length;
+  const endMatch = after.match(/(?:[.!?](?=\s|$)|;)/);
+  const clauseEnd = endMatch ? end + endMatch.index : line.length;
+  return /\b(?:prior[- ]art|optional(?:ly)?)\b/i.test(line.slice(clauseStart, clauseEnd));
+}
+
 const norm = (line) => line.replace(/^\s*(?:[-*+]|\d+\.)\s+/, "").replace(/\s+/g, " ").trim().toLowerCase();
 
 function check(a) {
@@ -185,12 +199,21 @@ function check(a) {
         const bad = deadCommand(lead[1], repo);
         if (bad) add("error", "dead-command", f.path, n, `\`${bad}\` is not on PATH, a repo script or a recipe`);
       }
-      const refs = [...line.matchAll(/`([^`]+)`/g)].map((m) => m[1]).filter(looksPath)
-        .concat([...line.matchAll(/\[[^\]]*\]\(([^)\s]+)\)/g)].map((m) => m[1]).filter((t) => !/^[a-z][a-z0-9+.-]*:/i.test(t)));
-      for (const ref of refs) {
+      const refs = [...line.matchAll(/`([^`]+)`/g)]
+        .filter((m) => looksPath(m[1]))
+        .map((m) => ({ ref: m[1], start: m.index, end: m.index + m[0].length }))
+        .concat([...line.matchAll(/\[[^\]]*\]\(([^)\s]+)\)/g)]
+          .filter((m) => !/^[a-z][a-z0-9+.-]*:/i.test(m[1]))
+          .map((m) => ({ ref: m[1], start: m.index, end: m.index + m[0].length })));
+      for (const { ref, start, end } of refs) {
         const r = resolvePath(ref, f.path, a.repo, f.layer);
-        if (!r.ok) add("error", "dead-path", f.path, n, `${ref} does not resolve`);
-        else if (r.path) live.get(f).add({ path: r.path, line: n });
+        if (!r.ok) {
+          if (isConditionalOrOptionalPath(line, start, end)) {
+            add("info", "optional-path", f.path, n, `${ref} does not resolve (conditional/optional reference)`);
+          } else {
+            add("error", "dead-path", f.path, n, `${ref} does not resolve`);
+          }
+        } else if (r.path) live.get(f).add({ path: r.path, line: n });
       }
       const named = [...line.matchAll(/the `([a-z0-9][a-z0-9:-]*)` skill/gi)].map((m) => m[1]);
       const slashRefs = [...line.matchAll(/`\/([a-z][a-z0-9-]*(?::[a-z0-9-]+)?)(?:\s[^`]*)?`/g)];

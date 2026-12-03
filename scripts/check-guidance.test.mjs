@@ -191,3 +191,34 @@ test("skills in ~/.kimi-code/skills, linked Qwen extensions, and DSH profile bun
     assert.deepEqual(parse(r).filter((x) => x.rule === "dead-skill"), []);
   });
 });
+
+test("conditional and optional prior-art paths report info instead of dead-path errors", () => {
+  fixture((f) => {
+    f.put(join(f.repo, "AGENTS.md"), [
+      "# Agents",
+      "- Refresh the plugin when `~/.gemini` exists, and configure `~/.kiro/crew` if present.",
+      "- Other skill sets we study (notably at `../crew-research/atomics/`) are **prior art**, never authoritative.",
+      "- Optional reference at [notes](docs/optional.md) if present.",
+      "- Read `docs/required-missing.md`. Refresh when `~/.gemini` exists.",
+    ].join("\n") + "\n");
+    const r = f.run("--json", "--no-global");
+    assert.equal(r.status, 1, "unconditional missing path on mixed line still fails");
+    const found = parse(r);
+    assert.ok(has(found, "info", "optional-path", /AGENTS\.md:2 .*~\/\.gemini/));
+    assert.ok(has(found, "info", "optional-path", /AGENTS\.md:3 .*\.\.\/crew-research\/atomics\//));
+    assert.ok(has(found, "info", "optional-path", /AGENTS\.md:4 .*docs\/optional\.md/));
+    assert.ok(has(found, "info", "optional-path", /AGENTS\.md:5 .*~\/\.gemini/));
+    assert.ok(has(found, "error", "dead-path", /AGENTS\.md:5 .*docs\/required-missing\.md/));
+    assert.equal(found.filter((x) => x.rule === "dead-path").length, 1);
+
+    // Without the unconditional missing path, conditional/optional references exit 0.
+    f.put(join(f.repo, "AGENTS.md"), [
+      "# Agents",
+      "- Refresh the plugin when `~/.gemini` exists.",
+      "- Other skill sets we study (at `../crew-research/atomics/`) are **prior art**.",
+    ].join("\n") + "\n");
+    const clean = f.run("--json", "--no-global");
+    assert.equal(clean.status, 0, clean.stdout + clean.stderr);
+    assert.equal(parse(clean).filter((x) => x.rule === "dead-path").length, 0);
+  });
+});
