@@ -1526,3 +1526,108 @@ test("qwen: build stages claudeFiles when hooks are declared and stays idempoten
     assert.match(r2.stdout, /build is up to date/);
   } finally { rmSync(sb.home, { recursive: true, force: true }); }
 });
+
+test("package boundary excludes repo history, rewrites links to GitHub, preserves sameAppContent, and enforces size budget", async () => {
+  const { sameAppContent } = await import("./deploy.mjs");
+  const sb = homeSandbox();
+  try {
+    const pack = join(sb.home, "source");
+    const skill = join(pack, "skills", "bucket", "example");
+    mkdirSync(skill, { recursive: true });
+    mkdirSync(join(pack, ".claude-plugin"), { recursive: true });
+    mkdirSync(join(pack, ".tickets"), { recursive: true });
+    mkdirSync(join(pack, "docs", "agents", "research", "evidence"), { recursive: true });
+    mkdirSync(join(pack, "docs", "agents", "handoffs"), { recursive: true });
+    writeFileSync(join(pack, "LICENSE"), "MIT\n");
+    writeFileSync(join(pack, "NOTICE"), "Notice\n");
+    writeFileSync(join(skill, "LICENSE"), "MIT\n");
+    writeFileSync(join(pack, ".claude-plugin", "plugin.json"), JSON.stringify({
+      name: "example",
+      version: "1.2.3",
+      repository: "https://github.com/smileynet/example",
+      skills: ["./skills/bucket"],
+      metadata: { deploy: { legalFiles: ["LICENSE", "NOTICE"], skillLicenseFiles: ["LICENSE"] } },
+    }) + "\n");
+    writeFileSync(join(pack, "docs", "guide.md"), "Runtime guide.\n");
+    writeFileSync(join(pack, ".tickets", "1-note.md"), "Ticket history\n");
+    writeFileSync(join(pack, "docs", "plan.md"), "Plan table\n");
+    writeFileSync(join(pack, "docs", "status.html"), "<html></html>\n");
+    writeFileSync(join(pack, "docs", "agents", "research", "note.md"), "[Evidence](evidence/big.bin)\n");
+    writeFileSync(join(pack, "docs", "agents", "research", "evidence", "big.bin"), Buffer.alloc(64, 1));
+    writeFileSync(join(pack, "docs", "agents", "handoffs", "h.md"), "Handoff\n");
+    writeFileSync(join(skill, "SKILL.md"), [
+      "---",
+      "name: example",
+      "description: Boundary fixture",
+      "---",
+      "[Guide](../../../docs/guide.md)",
+      "[Ticket](../../../.tickets/1-note.md#context)",
+      "[Plan](../../../docs/plan.md)",
+      "[Dashboard](../../../docs/status.html#overview)",
+      "[Research](../../../docs/agents/research/note.md)",
+      "[ResearchDir](../../../docs/agents/research)",
+      "[Handoff](../../../docs/agents/handoffs/h.md)",
+      "",
+    ].join("\n"));
+
+    const agyOut = join(sb.home, "agy-out");
+    const kcOut = join(sb.home, "kc-out");
+    const dshOut = join(sb.home, "dsh-out");
+    const qwenOut = join(sb.home, "qwen-out");
+    const bareOut = join(sb.home, "bare-out");
+
+    for (const [cmd, out] of [
+      [["agy", "build", "--pack", pack, "--out", agyOut], agyOut],
+      [["kirocrew", "build", "--pack", pack, "--out", kcOut], kcOut],
+      [["dsh", "build", "--pack", pack, "--out", dshOut], dshOut],
+      [["qwen", "build", "--pack", pack, "--out", qwenOut], qwenOut],
+      [["install", "--pack", pack, "--root", bareOut, "--no-agy"], join(bareOut, ".resources-example")],
+    ]) {
+      const r = runWithEnv(cmd, sb.env);
+      assert.equal(r.status, 0, r.stdout + r.stderr);
+      assert.ok(existsSync(join(out, "docs", "guide.md")), `runtime guide kept in ${out}`);
+      for (const excluded of [
+        ".tickets",
+        join("docs", "plan.md"),
+        join("docs", "status.html"),
+        join("docs", "agents", "research"),
+        join("docs", "agents", "handoffs"),
+      ]) {
+        assert.equal(existsSync(join(out, excluded)), false, `${excluded} excluded from ${out}`);
+      }
+      const skillMd = out === join(bareOut, ".resources-example")
+        ? readFileSync(join(bareOut, "example", "SKILL.md"), "utf8")
+        : readFileSync(join(out, "skills", "example", "SKILL.md"), "utf8");
+      assert.match(skillMd, /https:\/\/github\.com\/smileynet\/example\/blob\/v1\.2\.3\/\.tickets\/1-note\.md#context/);
+      assert.match(skillMd, /https:\/\/github\.com\/smileynet\/example\/blob\/v1\.2\.3\/docs\/plan\.md/);
+      assert.match(skillMd, /https:\/\/github\.com\/smileynet\/example\/blob\/v1\.2\.3\/docs\/status\.html#overview/);
+      assert.match(skillMd, /https:\/\/github\.com\/smileynet\/example\/blob\/v1\.2\.3\/docs\/agents\/research\/note\.md/);
+      assert.match(skillMd, /https:\/\/github\.com\/smileynet\/example\/tree\/v1\.2\.3\/docs\/agents\/research/);
+      assert.match(skillMd, /https:\/\/github\.com\/smileynet\/example\/blob\/v1\.2\.3\/docs\/agents\/handoffs\/h\.md/);
+    }
+
+    // Mutating .tickets/ or research/evidence/ leaves kirocrew build content identical.
+    const kcPrev = join(sb.home, "kc-prev");
+    cpSync(kcOut, kcPrev, { recursive: true });
+    writeFileSync(join(pack, ".tickets", "1-note.md"), "Edited ticket\n");
+    writeFileSync(join(pack, "docs", "agents", "research", "evidence", "extra.bin"), Buffer.alloc(1024, 2));
+    assert.equal(runWithEnv(["kirocrew", "build", "--pack", pack, "--out", kcOut], sb.env).status, 0);
+    assert.equal(sameAppContent(kcOut, kcPrev), true, "ticket and evidence edits leave app content identical");
+
+    // check --static reports package size and fails over maxPackageBytes.
+    const okCheck = runWithEnv(["check", "--static", "--pack", pack], sb.env);
+    assert.equal(okCheck.status, 0, okCheck.stdout + okCheck.stderr);
+    assert.match(okCheck.stdout, /package resources: \d+ files, \d+\.\d{2} MB \(budget 5\.00 MB\)/);
+
+    writeFileSync(join(pack, ".claude-plugin", "plugin.json"), JSON.stringify({
+      name: "example",
+      version: "1.2.3",
+      repository: "https://github.com/smileynet/example",
+      skills: ["./skills/bucket"],
+      metadata: { deploy: { legalFiles: ["LICENSE", "NOTICE"], skillLicenseFiles: ["LICENSE"], maxPackageBytes: 100 } },
+    }) + "\n");
+    const overBudget = runWithEnv(["check", "--static", "--pack", pack], sb.env);
+    assert.notEqual(overBudget.status, 0);
+    assert.match(overBudget.stdout, /over 0\.00 MB budget/);
+  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+});

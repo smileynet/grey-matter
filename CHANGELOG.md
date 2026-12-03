@@ -7,6 +7,7 @@ aims to follow Semantic Versioning (pre-1.0: breaking changes bump the minor).
 ## [Unreleased]
 
 ### Changed
+- Plugin packages (`agy`, Kiro Crew, DSH, Qwen, copy-mode `.resources-*`, and release tarballs) now ship only runtime skill files, legal notices, declared `runtimeFiles`, and direct runtime docs, cutting built bundle size from ~114 MB to ~2.5 MB. Links to `.tickets/`, `docs/plan.md`, `docs/*.html`, `docs/agents/research/`, and `docs/agents/handoffs/` rewrite to pinned GitHub URLs, and `deploy.mjs check` enforces a 5 MB default budget.
 - The `delivery-dashboard` Plan tab's ticket flow now reads left to right as steps, with one line from each prerequisite to the work it unlocks, instead of wrapped rows joined by a shared rail. Cards are compact and show what each ticket unlocks; waiting work is slate rather than red. Above the graph, "Start here" ranks what can start by how much it unlocks, and "Longest remaining chain" names the critical path, which is also highlighted in the graph. Work streams become horizontal lanes. Existing dashboards pick this up when their renderer is refreshed from the template.
 
 ### Removed

@@ -28,6 +28,13 @@ checks skill lint and ownership, without running Claude native validation.
 Default/portfolio installs build and strictly validate every Antigravity package before
 installed targets change. Linked root `AGENTS.md` is packaged as inert reference material
 under `.resources-<pack>/`, with rewritten links; it does not become an active rule.
+Packaging stops at the runtime skill boundary (`skills/`, `legalFiles`, `runtimeFiles`,
+and direct runtime docs): repository history (`.tickets/`, `docs/plan.md`, `docs/*.html`,
+`docs/agents/research/`, and `docs/agents/handoffs/`) is excluded from `agy`, Kiro Crew,
+DSH, Qwen, copy-mode `.resources-<pack>/`, and release tarballs, with Markdown links to
+those paths rewritten to pinned GitHub URLs (`v<version>` or `main`). `deploy.mjs check`
+prints the packaged file count and size and fails over `metadata.deploy.maxPackageBytes`
+(5 MB default).
 Retries compare installed bytes and skip current copy roots, Codex caches and Antigravity
 plugins. Changed/missing outputs are repaired; source and ownership checks still apply.
 Kiro Crew retains its own content/enabled-state check. Run the same command to resume.
