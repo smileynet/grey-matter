@@ -595,7 +595,7 @@ their release dispositions; this table does not clear any blocker.
 | 12 | Deep-dive original cited sources (Ousterhout, Tornhill, Feathers, etc.) to sharpen lenses and references | ✅ done |
 | 15 | Add and test wizard sinks for game projects (export_presets.cfg, keystore path) | backlog |
 | 16 | Test wizard end-to-end against known and unknown scenarios (post v0.1.0 deploy) | ✅ done |
-| 18 | Test an agent-focused routing skill (adapt the router or create a separate agent-router) | backlog |
+| 18 | Test an agent-focused routing skill (adapt the router or create a separate agent-router) | ✅ done |
 | 19 | Live-test teach against existing projects and related works | backlog |
 | 20 | Consider trimming pr's inline visual catalog to references/ (depth-bar nit) | open |
 | 21 | Review the beta (in-progress) and frozen (misc) upstream skills for adaptation | backlog |

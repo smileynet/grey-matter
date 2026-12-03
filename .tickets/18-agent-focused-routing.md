@@ -1,7 +1,7 @@
 ---
 id: "18"
 title: "Test an agent-focused routing skill (adapt the router or create a separate agent-router)"
-status: backlog
+status: done
 blocked_by: ["17"]
 priority: low
 validation_criteria:
@@ -44,3 +44,7 @@ ticket 17 (the naming/grouping/maintenance strategy sets the shape this builds o
 - [ ] A test of whether the model self-routes well from the router map against real prompts, not assumed
 - [ ] A decision: single router serves both, OR a separate leaner agent-router optimized for model invocation (lower context cost, trigger-shaped)
 - [ ] If split, the agent-router and human router stay in sync (one skill inventory as source of truth)
+
+## Resolution (2026-12-03)
+
+wontfix: stale v0.1 agent-router split spike retired; compass serves both human and agent routing
