@@ -1,10 +1,15 @@
 ---
 id: "211"
-title: "Ship only what skills need in the Kiro Crew app and agy plugin (65 MB today)"
+title: "Ship only what skills need in plugin packages (114 MB today)"
 status: open
 blocked_by: []
 tags: ["stream:tooling"]
-priority: medium
+priority: high
+validation_criteria: 
+  - "dist/kirocrew-app, dist/agy-plugin, dist/dsh-plugin, and qwen-extension are each under 5 MB and contain no .tickets/ or docs/agents/research/"
+  - "A ticket edit or new evidence file leaves sameAppContent true"
+  - "Every link in packaged Markdown resolves to a packaged file or a pinned GitHub URL"
+  - "node scripts/gate.mjs pre-release passes and tkt tools/deploy.mjs is resynced"
 ---
 # Ship only what skills need in the Kiro Crew app and agy plugin
 
