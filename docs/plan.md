@@ -592,7 +592,7 @@ their release dispositions; this table does not clear any blocker.
 | 09 | Spike: shell-invoked fresh agent (kiro-cli/codex/claude) vs subagent for fresh-context tasks | backlog |
 | 10 | Make skills tkt-preferred but tracker-adaptable (GitHub Issues, others) by context | backlog |
 | 11 | Revisit triage: make GitHub adapter first-class once dependency work lands | backlog |
-| 12 | Deep-dive original cited sources (Ousterhout, Tornhill, Feathers, etc.) to sharpen lenses and references | backlog |
+| 12 | Deep-dive original cited sources (Ousterhout, Tornhill, Feathers, etc.) to sharpen lenses and references | ✅ done |
 | 15 | Add and test wizard sinks for game projects (export_presets.cfg, keystore path) | backlog |
 | 16 | Test wizard end-to-end against known and unknown scenarios (post v0.1.0 deploy) | backlog |
 | 18 | Test an agent-focused routing skill (adapt the router or create a separate agent-router) | backlog |

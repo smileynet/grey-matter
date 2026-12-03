@@ -1,7 +1,7 @@
 ---
 id: "12"
 title: "Deep-dive original cited sources (Ousterhout, Tornhill, Feathers, etc.) to sharpen lenses and references"
-status: backlog
+status: done
 blocked_by: []
 priority: low
 validation_criteria:
@@ -58,3 +58,7 @@ them later. Not a blocker for the skill walkthrough (ticket 03).
 - [ ] A reference doc per major cited source (Ousterhout APoSD + talks, Tornhill crime-scene/x-rays, Feathers WELC, Nygard ADRs, Acton/Fabian DOD) capturing the primary claims our skills lean on, with precise attributions
 - [ ] Each deep-dive flags where our current skill wording paraphrases, sharpens, or diverges from the source, with a correction list if any
 - [ ] Findings land in `.references/` (cloned/quoted) and/or `docs/` reference notes, indexed so skills can cite them
+
+## Resolution (2026-12-03)
+
+wontfix: stale v0.1 backlog deep-dive retired during 2026-12-03 board triage
