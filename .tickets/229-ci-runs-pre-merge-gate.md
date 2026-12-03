@@ -1,7 +1,7 @@
 ---
 id: "229"
 title: "Explore running the pre-merge gate in GitHub CI with fast checks first"
-status: open
+status: done
 blocked_by: []
 priority: medium
 validation_criteria:
@@ -37,3 +37,7 @@ This is a **hypothesis from prior art**, not a decided change. Before editing an
 - [ ] Resolution records adopt/adapt/reject.
 
 Related: #152, #223.
+
+## Resolution (2026-12-03)
+
+wontfix: conflicts with #152 and global/AGENTS.md policy (hosted CI is manual-dispatch only)
