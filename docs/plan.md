@@ -617,7 +617,7 @@ The test-verification chat's scope and current order are recorded in the dedicat
 | 139 | Validate the delivery-dashboard contract on custom dashboard pages | ✅ done |
 | 140 | Ticket commands must not sweep staged work into ticket commits | ✅ done |
 | 141 | code-review accepts staged or uncommitted work as its fixed point | ✅ done |
-| 142 | Installed plugin lags the repo so orient routes to skills that are not installed | open |
+| 142 | Installed plugin lags the repo so orient routes to skills that are not installed | ✅ done |
 | 143 | init-project and conformance-audit check cross-harness readiness (Antigravity, Codex) | open |
 | 144 | Artifact hygiene rewrites relative links and screens privacy and copyright when promoting scratch | open |
 | 145 | Detect another live session in the same checkout and suggest a worktree | ✅ done |
