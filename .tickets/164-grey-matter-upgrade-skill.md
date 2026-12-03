@@ -4,6 +4,12 @@ title: "Upgrade path: bring a project up to a new grey-matter release's standard
 status: open
 blocked_by: []
 tags: ["stream:tooling"]
+validation_criteria: 
+  - "The overlap decision is confirmed by the owner (recommended: a conformance-audit upgrade mode) and recorded with reasons."
+  - "A project adopted before proposal 18 can be brought to the post-18 shape by running it, shown on one real consumer repo (philippines-trip or tagalog-helper), with the diff as evidence."
+  - "Running it twice in a row makes no further change."
+  - "Mechanical steps apply only behind the approval gate; judgement calls are reported."
+  - "node scripts/gate.mjs pre-push passes."
 ---
 
 # grey-matter-upgrade skill: bring a project up to a new grey-matter release's standards
