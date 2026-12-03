@@ -686,3 +686,5 @@ The test-verification chat's scope and current order are recorded in the dedicat
 | 277 | Measure Grey Matter Kimi plugin update behavior | backlog |
 | 278 | Validate Grey Matter Kimi installation beyond macOS | backlog |
 | 279 | Show the Grey Matter icon in Antigravity | ✅ done |
+| 292 | publish the marketplace with a sha256-pinned archive plugin source and run the evidence hygiene sweep | backlog |
+| 302 | Explore diff-hunk carry-forward checks for multi-round critic reviews | backlog |
