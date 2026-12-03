@@ -1,7 +1,7 @@
 ---
 id: "24"
 title: "Wrap tkt-provided skills (not commands); record the wrap-skills-not-commands rule"
-status: backlog
+status: done
 blocked_by: ["10"]
 priority: low
 validation_criteria:
@@ -66,6 +66,10 @@ vs inlining is expressed if a non-tkt tracker ever enters.
 
 ## Acceptance criteria
 
-- [ ] Where tkt ships a skill a grey-matter skill duplicates, the grey-matter skill wraps it rather than copying; reconcile-tickets is the worked example
-- [ ] The wrap-skills-not-commands principle is recorded (done in maintenance-skills.md)
-- [ ] Inlined tkt commands are kept (not stripped), with verify-tkt-usage as the drift control
+- [x] Where tkt ships a skill a grey-matter skill duplicates, the grey-matter skill wraps it rather than copying; reconcile-tickets is the worked example
+- [x] The wrap-skills-not-commands principle is recorded (done in maintenance-skills.md)
+- [x] Inlined tkt commands are kept (not stripped), with verify-tkt-usage as the drift control
+
+## Resolution (2026-12-03)
+
+done: wrap-skills-not-commands recorded in docs/agents/maintenance-skills.md, reconcile-tickets wraps tkt-core, verify-tkt-usage guards command drift
