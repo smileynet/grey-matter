@@ -1,7 +1,7 @@
 ---
 id: "228"
 title: "Explore feature sizing (simple/medium/complex) at triage"
-status: open
+status: backlog
 blocked_by: []
 priority: low
 validation_criteria:

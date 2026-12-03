@@ -656,7 +656,7 @@ The test-verification chat's scope and current order are recorded in the dedicat
 | 225 | Explore an over-engineering convergence check for review-fix loops | ✅ done |
 | 226 | Explore a smallest-change rule for security findings | backlog |
 | 227 | Explore a check that the PR body matches the diff on every revision | backlog |
-| 228 | Explore feature sizing (simple/medium/complex) at triage | open |
+| 228 | Explore feature sizing (simple/medium/complex) at triage | backlog |
 | 229 | Explore running the pre-merge gate in GitHub CI with fast checks first | ✅ done |
 | 230 | Deployer suite takes 21 min on Windows vs 92s measured and times out its 600s gate | open |
 | 245 | Account for unknown bytes before declaring footprint cleanup complete | open |
