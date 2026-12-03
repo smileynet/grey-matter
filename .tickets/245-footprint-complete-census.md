@@ -1,7 +1,7 @@
 ---
 id: "245"
 title: "Account for unknown bytes before declaring footprint cleanup complete"
-status: in_progress
+status: done
 blocked_by: []
 priority: high
 validation_criteria:
@@ -35,13 +35,17 @@ Use the existing artifact-hygiene skill for purpose, ownership, useful evidence,
 
 ## Acceptance criteria
 
-- [ ] A fixture with an unfamiliar large cache child exposes it in the residual breakdown.
-- [ ] Every scoped entry belongs to one disjoint category or an explicit unknown/unreadable coverage bucket.
-- [ ] Hardlink fixtures avoid double-counting allocation and symlinks do not expand the inspected scope.
-- [ ] Partial scans report lower bounds and cannot present their totals as complete.
-- [ ] Existing supported output remains compatible or has a documented versioned change.
-- [ ] Applicable stages and focused regressions execute with classified results; no new blocking hook is introduced.
+- [x] A fixture with an unfamiliar large cache child exposes it in the residual breakdown.
+- [x] Every scoped entry belongs to one disjoint category or an explicit unknown/unreadable coverage bucket.
+- [x] Hardlink fixtures avoid double-counting allocation and symlinks do not expand the inspected scope.
+- [x] Partial scans report lower bounds and cannot present their totals as complete.
+- [x] Existing supported output remains compatible or has a documented versioned change.
+- [x] Applicable stages and focused regressions execute with classified results; no new blocking hook is introduced.
 
 ## Evidence boundary
 
 The source incident and adopter repair are historical evidence. No upstream tests or implementation were run for this filing.
+
+## Resolution (2026-12-03)
+
+done: added disjoint census accounting (cited/classified/unknown/unreadable, byKind) and 64-child direct breakdown with residual rollover to inspect-footprint.mjs, documented in inspection.md while keeping inventory completeness strictly separate from deletion authority; 26/26 non-WSL tests pass (2 WSL-host skipped) in inspect-footprint.test.mjs; independent reviewer PASS (0 blocking); pre-push 7/7 and verdict pre-merge: PASS (1 of 1)
