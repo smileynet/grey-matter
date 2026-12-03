@@ -1631,3 +1631,161 @@ test("package boundary excludes repo history, rewrites links to GitHub, preserve
     assert.match(overBudget.stdout, /over 0\.00 MB budget/);
   } finally { rmSync(sb.home, { recursive: true, force: true }); }
 });
+
+test("cross-skill link from installed skill into refused foreign dir projects into .resources-<pack> (263)", () => {
+  const sb = homeSandbox({ harnesses: ["kiro"] });
+  try {
+    const pack = join(sb.home, "pack");
+    const foreign = join(pack, "skills", "engineering", "code-review");
+    const consumer = join(pack, "skills", "productivity", "delivery-dashboard");
+    mkdirSync(join(foreign, "references"), { recursive: true });
+    mkdirSync(consumer, { recursive: true });
+    mkdirSync(join(pack, ".claude-plugin"), { recursive: true });
+    writeFileSync(join(pack, ".claude-plugin", "plugin.json"), JSON.stringify({
+      name: "example",
+      version: "1.0.0",
+      skills: ["./skills/engineering", "./skills/productivity"],
+    }) + "\n");
+    writeFileSync(join(foreign, "SKILL.md"), "---\nname: code-review\ndescription: Review.\n---\n");
+    writeFileSync(join(foreign, "references", "visual-critics.md"), "Visual critic contract.\n");
+    writeFileSync(join(consumer, "SKILL.md"), "---\nname: delivery-dashboard\ndescription: Status.\n---\nSee [visual](../../engineering/code-review/references/visual-critics.md).\n");
+
+    // Seed an unowned foreign code-review in ~/.kiro/skills lacking references/visual-critics.md.
+    const kiroSkills = join(sb.home, ".kiro", "skills");
+    mkdirSync(join(kiroSkills, "code-review"), { recursive: true });
+    const foreignSentinel = "---\nname: code-review\n---\nForeign custom copy.\n";
+    writeFileSync(join(kiroSkills, "code-review", "SKILL.md"), foreignSentinel);
+
+    const installed = runWithEnv(["install", "--pack", pack, "--root", kiroSkills, "--no-agy"], sb.env);
+    assert.equal(installed.status, 0, installed.stdout + installed.stderr);
+    assert.match(installed.stdout, /refused code-review/);
+    assert.equal(readFileSync(join(kiroSkills, "code-review", "SKILL.md"), "utf8"), foreignSentinel, "foreign copy preserved");
+    const manifest = JSON.parse(readFileSync(join(kiroSkills, ".installed-by-example.json"), "utf8"));
+    assert.deepEqual(manifest.installed, ["delivery-dashboard"]);
+    assert.equal(manifest.resources, ".resources-example");
+
+    const installedMd = readFileSync(join(kiroSkills, "delivery-dashboard", "SKILL.md"), "utf8");
+    assert.doesNotMatch(installedMd, /\.\.\/\.\.\/engineering\/code-review\//);
+    assert.match(installedMd, /\.\.\/\.resources-example\//);
+    const linkTarget = installedMd.match(/\]\(([^)]+)\)/)[1];
+    const resolvedTarget = join(kiroSkills, "delivery-dashboard", linkTarget);
+    assert.ok(existsSync(resolvedTarget), `linked resource must exist at ${resolvedTarget}`);
+    assert.equal(readFileSync(resolvedTarget, "utf8"), "Visual critic contract.\n");
+
+    // Second install stays idempotent; audit has zero 'installed resource missing' findings.
+    const repeat = runWithEnv(["install", "--pack", pack, "--root", kiroSkills, "--no-agy"], sb.env);
+    assert.equal(repeat.status, 0, repeat.stdout + repeat.stderr);
+    assert.match(repeat.stdout, /\(up to date\)/);
+    const audited = runWithEnv(["audit", "--pack", pack, "--json"], sb.env);
+    const auditData = JSON.parse(audited.stdout);
+    assert.equal(auditData.findings.some((f) => f.includes("installed resource missing")), false, JSON.stringify(auditData.findings));
+  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+});
+
+test("duplicate shared/antigravity discovery preserves foreign edits and resolves cleanly after external archive (130)", () => {
+  const sb = homeSandbox({ harnesses: ["codex", "opencode"], codex: true });
+  try {
+    const pack = join(sb.home, "pack");
+    const dmDir = join(pack, "skills", "engineering", "data-modeling");
+    const otherDir = join(pack, "skills", "engineering", "tdd");
+    mkdirSync(dmDir, { recursive: true });
+    mkdirSync(otherDir, { recursive: true });
+    mkdirSync(join(pack, ".claude-plugin"), { recursive: true });
+    mkdirSync(join(pack, ".codex-plugin"), { recursive: true });
+    const manifest = { name: "example", version: "1.0.0", skills: ["./skills/engineering"] };
+    writeFileSync(join(pack, ".claude-plugin", "plugin.json"), JSON.stringify(manifest) + "\n");
+    writeFileSync(join(pack, ".codex-plugin", "plugin.json"), JSON.stringify(manifest) + "\n");
+    writeFileSync(join(dmDir, "SKILL.md"), "---\nname: data-modeling\ndescription: Pack DM.\n---\nPack copy.\n");
+    writeFileSync(join(otherDir, "SKILL.md"), "---\nname: tdd\ndescription: Pack TDD.\n---\nPack TDD.\n");
+
+    // Seed enabled Codex plugin, Antigravity plugin, and bare ~/.gemini/antigravity-cli/skills copy.
+    const codexCached = join(sb.home, ".codex", "plugins", "cache", "example", "example", "1.0.0");
+    mkdirSync(join(codexCached, ".codex-plugin"), { recursive: true });
+    cpSync(join(pack, "skills"), join(codexCached, "skills"), { recursive: true });
+    writeFileSync(join(codexCached, ".codex-plugin", "plugin.json"), JSON.stringify(manifest) + "\n");
+    writeFileSync(join(sb.home, ".codex", "config.toml"), '[plugins."example@example"]\nenabled = true\n');
+
+    const agyPlugin = join(sb.home, ".gemini", "config", "plugins", "example");
+    mkdirSync(join(agyPlugin, "skills"), { recursive: true });
+    cpSync(join(dmDir), join(agyPlugin, "skills", "data-modeling"), { recursive: true });
+    cpSync(join(otherDir), join(agyPlugin, "skills", "tdd"), { recursive: true });
+    writeFileSync(join(agyPlugin, "plugin.json"), JSON.stringify({ name: "example", version: "1.0.0" }) + "\n");
+    const agyCliCopy = join(sb.home, ".gemini", "antigravity-cli", "skills", "data-modeling");
+    mkdirSync(agyCliCopy, { recursive: true });
+    writeFileSync(join(agyCliCopy, "SKILL.md"), "---\nname: data-modeling\ndescription: Old CLI copy.\n---\nOld bare copy.\n");
+
+    // Seed user-managed shared ~/.agents/skills/data-modeling with unique edits + reference, plus unrelated skill.
+    const sharedRoot = join(sb.home, ".agents", "skills");
+    const sharedDm = join(sharedRoot, "data-modeling");
+    const sharedNotes = "Unique user note line.\n";
+    const sharedSkillText = "---\nname: data-modeling\ndescription: Custom shared.\n---\nSee [notes](references/local-notes.md).\n";
+    mkdirSync(join(sharedDm, "references"), { recursive: true });
+    writeFileSync(join(sharedDm, "SKILL.md"), sharedSkillText);
+    writeFileSync(join(sharedDm, "references", "local-notes.md"), sharedNotes);
+    const unrelatedDir = join(sharedRoot, "custom-unrelated");
+    mkdirSync(unrelatedDir, { recursive: true });
+    const unrelatedText = "---\nname: custom-unrelated\ndescription: Unrelated.\n---\nKeep me.\n";
+    writeFileSync(join(unrelatedDir, "SKILL.md"), unrelatedText);
+
+    // Seed portfolio with an inventory-only neighbor sharing skill name `tdd`.
+    const neighbor = join(sb.home, "neighbor");
+    mkdirSync(join(neighbor, "skills", "tdd"), { recursive: true });
+    writeFileSync(join(neighbor, "skills", "tdd", "SKILL.md"), "---\nname: tdd\ndescription: Neighbor.\n---\n");
+    const portfolioFile = join(sb.home, "skill-packs.json");
+    writeFileSync(portfolioFile, JSON.stringify({
+      packs: [
+        { name: "example", path: pack },
+        { name: "neighbor", path: neighbor, skillRoots: ["./skills"], inventoryOnly: true },
+      ],
+    }) + "\n");
+
+    const env = {
+      ...sb.env,
+      TEST_PACK: pack,
+      TEST_PLUGIN_LIST: JSON.stringify({ installed: [{ pluginId: "example@example", name: "example", marketplaceName: "example", version: "1.0.0", enabled: true, installedPath: codexCached, source: { source: "local", path: pack } }] }),
+    };
+
+    for (const args of [
+      ["install", "--pack", pack, "--dry-run", "--no-agy"],
+      ["install", "--pack", pack, "--no-agy"],
+      ["install", "--pack", pack, "--no-agy"],
+    ]) {
+      const r = runWithEnv(args, env);
+      assert.equal(r.status, 0, r.stdout + r.stderr);
+      assert.equal(readFileSync(join(sharedDm, "SKILL.md"), "utf8"), sharedSkillText);
+      assert.equal(readFileSync(join(sharedDm, "references", "local-notes.md"), "utf8"), sharedNotes);
+      assert.equal(readFileSync(join(unrelatedDir, "SKILL.md"), "utf8"), unrelatedText);
+    }
+    const ocManifest = JSON.parse(readFileSync(join(sb.home, ".config", "opencode", "skills", ".installed-by-example.json"), "utf8"));
+    assert.deepEqual(ocManifest.installed, ["data-modeling", "tdd"]);
+    assert.equal(existsSync(join(sharedRoot, ".installed-by-example.json")), false, "shared foreign root must not be claimed");
+
+    const beforeAudit = JSON.parse(runWithEnv(["audit", "--pack", pack, "--portfolio", portfolioFile, "--json"], env).stdout);
+    assert.equal(beforeAudit.status, "fail");
+    assert.ok(beforeAudit.findings.some((f) => /codex sees 1 skill\(s\) twice: data-modeling/.test(f)), JSON.stringify(beforeAudit.findings));
+    assert.ok(beforeAudit.findings.some((f) => /opencode sees 1 skill\(s\) twice: data-modeling/.test(f)), JSON.stringify(beforeAudit.findings));
+    assert.ok(beforeAudit.findings.some((f) => /antigravity sees 1 skill\(s\) twice: data-modeling/.test(f)), JSON.stringify(beforeAudit.findings));
+    assert.ok(beforeAudit.notices.some((n) => /cross-pack overlap \(inventory-only\): tdd/.test(n)), JSON.stringify(beforeAudit.notices));
+
+    // Archive duplicate shared & Antigravity bare copies outside all discovery roots with checksum manifest + diff.
+    const archiveDir = join(sb.home, "archives", "2026-12-03");
+    mkdirSync(archiveDir, { recursive: true });
+    cpSync(sharedDm, join(archiveDir, "shared-data-modeling"), { recursive: true });
+    cpSync(agyCliCopy, join(archiveDir, "agy-cli-data-modeling"), { recursive: true });
+    const sha256 = (p) => createHash("sha256").update(readFileSync(p)).digest("hex");
+    writeFileSync(join(archiveDir, "manifest.json"), JSON.stringify({
+      files: {
+        "shared-data-modeling/SKILL.md": sha256(join(archiveDir, "shared-data-modeling", "SKILL.md")),
+        "shared-data-modeling/references/local-notes.md": sha256(join(archiveDir, "shared-data-modeling", "references", "local-notes.md")),
+      },
+      diffSummary: "Retained unique edits before removal from discovery roots.",
+    }) + "\n");
+    rmSync(sharedDm, { recursive: true, force: true });
+    rmSync(agyCliCopy, { recursive: true, force: true });
+
+    assert.equal(runWithEnv(["install", "--pack", pack, "--no-agy"], env).status, 0);
+    const afterAudit = JSON.parse(runWithEnv(["audit", "--pack", pack, "--portfolio", portfolioFile, "--json"], env).stdout);
+    assert.equal(afterAudit.findings.some((f) => /sees \d+ skill\(s\) twice/.test(f)), false, JSON.stringify(afterAudit.findings));
+    assert.equal(readFileSync(join(unrelatedDir, "SKILL.md"), "utf8"), unrelatedText);
+  } finally { rmSync(sb.home, { recursive: true, force: true }); }
+});
