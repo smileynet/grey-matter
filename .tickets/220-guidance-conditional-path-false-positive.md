@@ -1,7 +1,7 @@
 ---
 id: "220"
 title: "check-guidance flags conditional and optional paths as dead-path errors"
-status: in_progress
+status: done
 blocked_by: []
 priority: low
 validation_criteria:
@@ -23,5 +23,9 @@ Fix the checker, not the guidance. Treat a path inside a conditional clause (`wh
 
 ## Acceptance criteria
 
-- [ ] A path named in a conditional clause (e.g. "when ~/.gemini exists") or an optional prior-art reference is reported as info, not error
-- [ ] `node scripts/check-guidance.mjs` on this machine reports no dead-path error for AGENTS.md lines 64 and 109
+- [x] A path named in a conditional clause (e.g. "when ~/.gemini exists") or an optional prior-art reference is reported as info, not error
+- [x] `node scripts/check-guidance.mjs` on this machine reports no dead-path error for AGENTS.md lines 64 and 109
+
+## Resolution (2026-12-03)
+
+done: updated check-guidance.mjs to classify conditional existence and optional/prior-art paths as info (optional-path) instead of dead-path error; verified 10/10 pass in check-guidance.test.mjs and live check-guidance.mjs exit 0 (0 errors, AGENTS.md:64 info); verdict pre-merge: PASS (2 of 2)
