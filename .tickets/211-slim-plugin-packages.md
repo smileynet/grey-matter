@@ -1,7 +1,7 @@
 ---
 id: "211"
 title: "Ship only what skills need in plugin packages (114 MB today)"
-status: in_progress
+status: done
 blocked_by: []
 tags: ["stream:tooling"]
 priority: high
@@ -55,3 +55,7 @@ agents). The agy plugin uses the same resource walk and has the same problem.
 
 `scripts/deploy.mjs`, `scripts/deploy.test.mjs`, `docs/agents/distribution-maintenance.md`,
 `CHANGELOG.md`; tkt `tools/deploy.mjs` via `sync-release-tools.mjs`.
+
+## Resolution (2026-12-03)
+
+done: excluded repo-history paths (.tickets/, docs/plan.md, docs/*.html, docs/agents/research/, docs/agents/handoffs/) from package resource closures, rewrote links to pinned GitHub URLs, and added a 5 MB default budget to deploy.mjs check. Built bundles dropped from 114M each to 3.9M-4.0M (345 resource files, 2.50 MB); pre-release gate passed 33/33; ../tkt vendored deployer/release-artifacts resynced in commit 43e9369.
