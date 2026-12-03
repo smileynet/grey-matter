@@ -660,7 +660,7 @@ The test-verification chat's scope and current order are recorded in the dedicat
 | 229 | Explore running the pre-merge gate in GitHub CI with fast checks first | ✅ done |
 | 230 | Deployer suite takes 21 min on Windows vs 92s measured and times out its 600s gate | open |
 | 245 | Account for unknown bytes before declaring footprint cleanup complete | ✅ done |
-| 246 | Distinguish Trash removal from observed space recovery | in_progress |
+| 246 | Distinguish Trash removal from observed space recovery | ✅ done |
 | 247 | Review cleanup plans against changing ownership and protected descendants | open |
 | 250 | Scope the home-path gate to introduced leaks instead of historical evidence | ✅ done |
 | 251 | Choose skill judgment or existing checks before adding retro mechanisms | ✅ done |

@@ -1,7 +1,7 @@
 ---
 id: "246"
 title: "Distinguish Trash removal from observed space recovery"
-status: in_progress
+status: done
 blocked_by: []
 priority: high
 validation_criteria:
@@ -35,13 +35,17 @@ Use the existing artifact-hygiene skill for purpose, ownership, useful evidence,
 
 ## Acceptance criteria
 
-- [ ] Guidance identifies the cleanup goal and supported disposition before executing approved targets.
-- [ ] A Trash-only scenario reports moved data without claiming freed disk space.
-- [ ] A missing batch with no observed purge is reported as unattributed, not credited to the agent.
-- [ ] A permanent-disposal scenario uses exact existing authorization and preserves unrelated Trash contents.
-- [ ] Report examples separate candidate allocation from observed volume change and disclose concurrency limits.
-- [ ] Applicable documentation checks and independent scenario review pass.
+- [x] Guidance identifies the cleanup goal and supported disposition before executing approved targets.
+- [x] A Trash-only scenario reports moved data without claiming freed disk space.
+- [x] A missing batch with no observed purge is reported as unattributed, not credited to the agent.
+- [x] A permanent-disposal scenario uses exact existing authorization and preserves unrelated Trash contents.
+- [x] Report examples separate candidate allocation from observed volume change and disclose concurrency limits.
+- [x] Applicable documentation checks and independent scenario review pass.
 
 ## Out of scope
 
 A new generic purge executor, blanket Trash emptying, duplicate implementation of Tagalog Helper's completed repair, or new approval steps when authorization already exists. Local ticket 212 owns archive proof/recovery-consumer preflight, not this disposition-reporting contract.
+
+## Resolution (2026-12-03)
+
+done: added cleanup goal vs supported disposition guidance to repository-artifact-hygiene SKILL.md and three worked scenarios (Trash-only, unattributed missing batch, targeted permanent disposal preserving unrelated Trash + candidateLogicalBytes/candidateAllocatedBytes vs volume delta + CoW/open-file/concurrency limits) to references/retention-lifecycle.md; independent reviewer PASS (0 blocking); pre-push 7/7 and verdict pre-merge: PASS (1 of 1)
