@@ -613,7 +613,7 @@ The test-verification chat's scope and current order are recorded in the dedicat
 
 | ID | Work | Status |
 | --- | --- | --- |
-| 130 | Regress shared user-managed skill duplicates without overwriting local changes | in_progress |
+| 130 | Regress shared user-managed skill duplicates without overwriting local changes | ✅ done |
 | 139 | Validate the delivery-dashboard contract on custom dashboard pages | ✅ done |
 | 140 | Ticket commands must not sweep staged work into ticket commits | ✅ done |
 | 141 | code-review accepts staged or uncommitted work as its fixed point | ✅ done |

@@ -1,7 +1,7 @@
 ---
 id: "130"
 title: "Regress shared user-managed skill duplicates without overwriting local changes"
-status: in_progress
+status: done
 blocked_by: []
 validation_criteria:
   - "Seeded shared copies remain byte-identical and unowned across deployment and audit"
@@ -28,12 +28,21 @@ Then model the operator's separately authorized archival outside every discovery
 
 ## Acceptance criteria
 
-- [ ] Seeded foreign SKILL.md/reference edits and unrelated skills survive dry-run and repeated deployment byte-for-byte; ownership manifests do not claim them.
-- [ ] Audit reports the Codex and OpenCode duplicate paths and preserves the distinction between installed duplicates and inventory-only overlaps.
-- [ ] An explicit fixture archive retains all files, checksums and diff outside discovery roots; the following deploy/audit shows one source per applicable harness.
-- [ ] Archive and foreign-copy fixtures prove preservation and do not exercise a real user home or invoke models.
-- [ ] Applicable fixtures and `node scripts/gate.mjs pre-merge` pass; sync canonical deployer changes to tkt only if the implementation changes.
+- [x] Seeded foreign SKILL.md/reference edits and unrelated skills survive dry-run and repeated deployment byte-for-byte; ownership manifests do not claim them.
+- [x] Audit reports the Codex and OpenCode duplicate paths and preserves the distinction between installed duplicates and inventory-only overlaps.
+- [x] An explicit fixture archive retains all files, checksums and diff outside discovery roots; the following deploy/audit shows one source per applicable harness.
+- [x] Archive and foreign-copy fixtures prove preservation and do not exercise a real user home or invoke models.
+- [x] Applicable fixtures and `node scripts/gate.mjs pre-merge` pass; sync canonical deployer changes to tkt only if the implementation changes.
 
 ## Evidence context
 
 Philippines Trip #132 owns the host operation and receipts. The shared directory was moved intact to a user-owned archive; its three files totaled10874 bytes and the complete grey-matter diff was retained. Recheck current host catalogs when doing another host operation; this ticket's fixtures must be self-contained. Related #85 covers provably owned dangling links; #82 covers Antigravity ownership; neither authorizes removing this foreign shared copy.
+
+## Resolution (2026-12-03)
+
+done: added Antigravity duplicate auditing, preserved user-managed shared skills, verified archive-restore regression, and audited live Linux host
+
+### Verification
+1. ✓ Seeded shared copies remain byte-identical and unowned across deployment and audit — "Commits e3a2913 & 5e42965 (grey-matter), bbb2d98 (tkt): doAudit discovers Antigravity plugins and antigravity-cli/skills; deploy.test.mjs regression preserves shared-root custom files across dry-run/repeat deploys, reports Codex/OpenCode/Antigravity duplicates separately from inventory-only overlap, and validates archive manifest SHA-256 restore (75/75 pass). Host node scripts/deploy.mjs audit confirms zero live Antigravity or ~/.agents/skills duplicates on Linux; gate verdict pre-merge: PASS (2 of 2 selected check(s) ran and passed)."
+2. ✓ Duplicate discovery is reported and explicit external archival restores one source per harness — "(no evidence)"
+3. ✓ Applicable deployer fixtures and repository gate pass — "(no evidence)"
