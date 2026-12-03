@@ -1,7 +1,7 @@
 ---
 id: "266"
 title: "Validate and insert one delivery-dashboard entry before the full check"
-status: in_progress
+status: done
 blocked_by: []
 priority: medium
 validation_criteria:
@@ -25,6 +25,10 @@ One failing state was committed because a pipe hid the checker's exit code.
 
 ## Acceptance criteria
 
-- [ ] A single entry is validated against the same rules as check-dashboard --strict, reporting each rule broken
-- [ ] The entry is inserted (newest first) only on pass; the dashboard is untouched otherwise
-- [ ] Fixtures cover the three observed rejections
+- [x] A single entry is validated against the same rules as check-dashboard --strict, reporting each rule broken
+- [x] The entry is inserted (newest first) only on pass; the dashboard is untouched otherwise
+- [x] Fixtures cover the three observed rejections
+
+## Resolution (2026-12-03)
+
+done: added add-entry.mjs sharing validateEntry with check-dashboard.mjs to strictly validate one entry before prepending as multi-line JSON; covered all 3 android-helper rejections plus combined errors; 67/67 pass in delivery-dashboard.test.mjs; verdict pre-merge: PASS (2 of 2)
