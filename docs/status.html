@@ -220,6 +220,80 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
 <script type="application/json" id="gm-entries">
 [
   {
+    "id": "2026-12-03-triage-criterion-facts",
+    "date": "2026-12-03",
+    "kind": "shipped",
+    "fidelity": "live",
+    "workstreams": [
+      "Skills"
+    ],
+    "tickets": [
+      "267"
+    ],
+    "title": "Audit-filed tickets check claimed counts, names, and paths upfront",
+    "summary": "Reviewers and triage flows now verify concrete numbers, identifiers, and paths against real files before creating agent-ready work, or mark unchecked facts as inferred.",
+    "changes": [
+      "Extended triage claim verification to check counts, names, and paths inside criteria",
+      "Marked unverified facts as inferred so unconfirmed assumptions block delegation",
+      "Aligned review, audit, and adoption briefs with the same check"
+    ],
+    "visual": {
+      "type": "steps",
+      "items": [
+        {
+          "label": "Tracker rules",
+          "state": "done"
+        },
+        {
+          "label": "Quick wins",
+          "state": "done"
+        },
+        {
+          "label": "Windows fixes",
+          "state": "next"
+        }
+      ]
+    },
+    "details": "Extended triage SKILL.md step 3 and linked from orchestrate reviewer-brief, code-review Spec brief and ticket filing, adopt-project Step 4, and research-audit. verdict pre-merge: PASS (2 of 2)."
+  },
+  {
+    "id": "2026-12-03-guidance-optional-paths",
+    "date": "2026-12-03",
+    "kind": "shipped",
+    "fidelity": "live",
+    "workstreams": [
+      "Workflow"
+    ],
+    "tickets": [
+      "220"
+    ],
+    "title": "Guidance checks no longer fail on optional or conditional paths",
+    "summary": "References guarded by existence checks or marked as optional prior art now surface as informational notes instead of blocking dead-path errors.",
+    "changes": [
+      "Classified conditional existence clauses and optional prior-art citations as info",
+      "Preserved error reporting when an unconditional missing path shares the same line",
+      "Verified clean guidance check pass on this repository"
+    ],
+    "visual": {
+      "type": "steps",
+      "items": [
+        {
+          "label": "Tracker rules",
+          "state": "done"
+        },
+        {
+          "label": "Quick wins",
+          "state": "done"
+        },
+        {
+          "label": "Windows fixes",
+          "state": "next"
+        }
+      ]
+    },
+    "details": "Updated check-guidance.mjs with isConditionalOrOptionalPath and optional-path info classification. Added fixture tests in check-guidance.test.mjs (10/10 pass) and verified node scripts/check-guidance.mjs exits 0 with AGENTS.md:64 reported as info. verdict pre-merge: PASS (2 of 2)."
+  },
+  {
     "id": "2026-12-03-board-validate-grooming",
     "date": "2026-12-03",
     "kind": "shipped",
@@ -5582,8 +5656,8 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
 <!-- Ticket snapshot for the Plan tab. Generated: run scripts/snapshot-tickets.mjs; do not edit by hand. -->
 <script type="application/json" id="gm-tickets">
 {
-  "generated": "2026-12-03T12:56:39.875Z",
-  "frontier": ["213","245","246","262","264","87","89","107","130","143","144","164","212","216","222","224","230","247","254","256","263","265","267","285","220"],
+  "generated": "2026-12-03T13:09:06.020Z",
+  "frontier": ["213","245","246","262","264","87","89","107","130","143","144","164","212","216","222","224","230","247","254","256","263","265","285"],
   "executionOrder": ["68","67","69","77","78","70","71","104","106","114","112","115","117","113","116","120","98","121","132","133","184","182","183","181","195","105","119","137","152","176","177","178","122","175","131","192","196","197","198","145","149","148","140","141","139","118","166","201","202","203","204","208","210","179","231","232","233","234","235","242","243","236","237","238","205","206","207","156","158","157","159","160","161","188","189","190","193","194","173","174","199","200","167","168","169","170","171","172","187","124","125","126","127","128","129","111","95","154","155","185","162","186","107","108","92","90","109","87","89","94","04","06","09","10","11","12","15","16","18","19","20","21","23","24","33","43","44","96","110","130","142","143","144","146","147","150","164","180","191","209","211","212","213","215","216","217","219","220","221","222","223","224","225","226","227","228","229","230","245","246","247","250","251","253","254","255","256","257","258","259","260","261","262","263","264","265","266","267","268","273","274","276","277","278","279"],
   "tickets": [
     {"id":"01","title":"Adapt tkt as the ticket system and define required features","status":"done","priority":"high","blocked_by":[],"tags":[],"body_id":"64ad753c82e7b4cb8cab50b22939d8d299084ede"},
@@ -5728,7 +5802,7 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
     {"id":"218","title":"sync verifies the pulled range, not an empty diff, and survives a Windows vendor check","status":"done","priority":"medium","blocked_by":[],"tags":["kind:enhancement","stream:tooling"],"body_id":"fb3a9d2e1041fac68c529ab1ee79e336efcac7e8"},
     {"id":"219","title":"Install a tkt build that supports cancel/cancelled on this Windows machine","status":"done","priority":"high","blocked_by":[],"tags":["stream:tooling","triage:ready-for-human"],"body_id":"181b24f25ac417176bd844ad6ac87fbf18197407"},
     {"id":"22","title":"Package grey-matter as a Claude Code plugin (plugin.json + marketplace + release)","status":"done","priority":"low","blocked_by":[],"tags":["kind:enhancement","stream:tooling"],"body_id":"e5597cdf34a6ac18e81137daafa297b48b484c60"},
-    {"id":"220","title":"check-guidance flags conditional and optional paths as dead-path errors","status":"open","priority":"low","blocked_by":[],"tags":["kind:bug","stream:guidance"],"body_id":"ca1a35e060172da74b22b6d70f26da42df5069b2"},
+    {"id":"220","title":"check-guidance flags conditional and optional paths as dead-path errors","status":"done","priority":"low","blocked_by":[],"tags":["kind:bug","stream:guidance"],"body_id":"94998a49dd38b3f0546e89e2f605f9be186969b5"},
     {"id":"221","title":"Explore severity tiers and an evidence bar for blocking code-review findings","status":"done","priority":"high","blocked_by":[],"tags":["type:research","stream:skills-review","triage:ready-for-agent"],"body_id":"279f09729886c2e19b7bb6482fceae1179652c41"},
     {"id":"222","title":"Explore design / first-principles / UX review lenses for consequential diffs","status":"open","priority":"medium","blocked_by":[],"tags":["type:research","stream:skills-review","triage:ready-for-agent"],"body_id":"3653827abb0f434e8dd98b757682ae07296baafe"},
     {"id":"223","title":"Explore a single readiness verdict (gate.mjs verdict) that means every expected check ran and passed","status":"done","priority":"high","blocked_by":[],"tags":["type:research","stream:tooling","triage:ready-for-agent"],"body_id":"9e6ed4b06ebfd9c1454903ff4779515b2771faf0"},
@@ -5778,7 +5852,7 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
     {"id":"264","title":"deploy.mjs cannot run the kirocrew CLI on Windows, so Kiro Crew apps are built but never installed","status":"open","priority":"high","blocked_by":[],"tags":["kind:bug","stream:tooling"],"body_id":"145ea2b710a6960a59ef8a784c81963ea32db0b6"},
     {"id":"265","title":"Guidance for writing /goal conditions that can end honestly","status":"open","priority":"medium","blocked_by":[],"tags":["stream:orchestration","kind:enhancement"],"body_id":"dc5dfd768f1690fbb5f3a9b0c53f345e24f130fa"},
     {"id":"266","title":"Validate and insert one delivery-dashboard entry before the full check","status":"done","priority":"medium","blocked_by":[],"tags":["stream:tooling","kind:enhancement"],"body_id":"7270d4fff16ce4e74fd8a642975361eee7d9cfd1"},
-    {"id":"267","title":"Triage checks criterion facts when filing tickets from an audit","status":"open","priority":"medium","blocked_by":[],"tags":["stream:skills-review","kind:enhancement"],"body_id":"2d44ed03c47d976f676bc9de979a7cfabb62b1ad"},
+    {"id":"267","title":"Triage checks criterion facts when filing tickets from an audit","status":"done","priority":"medium","blocked_by":[],"tags":["stream:skills-review","kind:enhancement"],"body_id":"480a35fa7ac8cda2ffc2318110a5a5483e869da5"},
     {"id":"268","title":"snapshot-tickets.mjs writes the ticket snapshot as multi-line JSON","status":"done","priority":"low","blocked_by":[],"tags":["stream:tooling","kind:enhancement"],"body_id":"2a5e245e70b4d7bcb7f307ac3affdc25787d7d5b"},
     {"id":"269","title":"Build a self-contained Kimi plugin package","status":"done","blocked_by":[],"tags":["triage:ready-for-agent","kind:enhancement","stream:tooling"],"body_id":"1c2d6fb69032d32171e9d091cb3c37d464a85cb3"},
     {"id":"27","title":"Honor user-invoked skill policy in every target harness","status":"done","priority":"high","blocked_by":[],"tags":["type:chore","kind:bug","stream:tooling"],"body_id":"6dd84e9f3bbd8231097a90e6ca26f52457d7b9ae"},
