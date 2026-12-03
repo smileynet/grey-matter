@@ -685,4 +685,4 @@ The test-verification chat's scope and current order are recorded in the dedicat
 | 276 | Let release development tests use the managed npm wrapper | ✅ done |
 | 277 | Measure Grey Matter Kimi plugin update behavior | open |
 | 278 | Validate Grey Matter Kimi installation beyond macOS | open |
-| 279 | Show the Grey Matter icon in Antigravity | open |
+| 279 | Show the Grey Matter icon in Antigravity | ✅ done |

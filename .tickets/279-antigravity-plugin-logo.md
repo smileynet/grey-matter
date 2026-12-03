@@ -1,7 +1,7 @@
 ---
 id: "279"
 title: "Show the Grey Matter icon in Antigravity"
-status: open
+status: done
 blocked_by: []
 priority: low
 validation_criteria:
@@ -23,7 +23,11 @@ Project the existing Grey Matter icon into the Antigravity package and declare i
 
 ## Acceptance criteria
 
-- [ ] `dist/agy-plugin/plugin.json` points to an existing packaged icon.
-- [ ] The packaged icon bytes match the tracked source.
-- [ ] Deployment validation no longer emits the missing-logo warning.
-- [ ] Deployer regression tests and applicable gates pass.
+- [x] `dist/agy-plugin/plugin.json` points to an existing packaged icon.
+- [x] The packaged icon bytes match the tracked source.
+- [x] Deployment validation no longer emits the missing-logo warning.
+- [x] Deployer regression tests and applicable gates pass.
+
+## Resolution (2026-12-03)
+
+done: deploy.mjs agyDeploy projects .claude-plugin/icon.png to assets/logo.png and sets logo in dist/agy-plugin/plugin.json
