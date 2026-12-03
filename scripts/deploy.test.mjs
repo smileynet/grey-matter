@@ -22,6 +22,7 @@ import { join, dirname, delimiter } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { symlinkDir, removeTree } from "./test-fixtures.mjs";
+import { resolveKirocrewBin, runKirocrew } from "./deploy.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PACK_VERSION = JSON.parse(readFileSync(join(HERE, "..", ".claude-plugin", "plugin.json"), "utf8")).version;
@@ -619,6 +620,7 @@ process.exit(0);
   delete env.CODEX_HOME;
   delete env.CLAUDE_CODE_PLUGIN_CACHE_DIR;
   delete env.KIROCREW_HOME; // a Kiro Crew session exports its own; the sandbox HOME decides
+  delete env.KIROCREW_BIN;
   delete env.DSH_HOME;
   delete env.QWEN_HOME;
   delete env.KIMI_CODE_HOME;
@@ -1326,13 +1328,12 @@ test("kirocrew: build writes an app.json listing every skill, with linked resour
 // `enable` flips a flag, `info` prints it. TEST_KC_OWNER refuses install as the gateway does
 // for a sandboxed caller; TEST_KC_POLICY refuses enable as untrusted third-party code. Both
 // print the gateway's real noise lines first.
-function fakeKirocrew(sb) {
-  const bin = join(sb.home, "kc-bin"), log = join(sb.home, "kc-calls.log");
+function fakeKirocrew(sb, { dirName = "kc-bin", brokenExe = false, useEnvBin = false } = {}) {
+  const bin = join(sb.home, dirName), log = join(sb.home, "kc-calls.log");
   const crew = join(sb.home, ".kiro", "crew"), state = join(sb.home, "kc-state.json");
   mkdirSync(bin, { recursive: true });
   mkdirSync(crew, { recursive: true });
-  writeFileSync(join(bin, "kirocrew"), `#!${process.execPath}
-const fs = require("fs"), path = require("path");
+  const scriptBody = `const fs = require("fs"), path = require("path");
 const [, , , cmd, arg] = process.argv;
 fs.appendFileSync(${JSON.stringify(log)}, process.argv.slice(2).join(" ") + "\\n");
 const st = fs.existsSync(${JSON.stringify(state)}) ? JSON.parse(fs.readFileSync(${JSON.stringify(state)}, "utf8")) : null;
@@ -1352,16 +1353,31 @@ if (cmd === "enable") {
   save({ enabled: true }); process.exit(0);
 }
 process.exit(2);
-`);
-  chmodSync(join(bin, "kirocrew"), 0o755);
-  const calls = () => existsSync(log) ? readFileSync(log, "utf8").trim().split("\n").filter((c) => c !== "app list") : [];
+`;
+  let binPath;
+  if (process.platform === "win32") {
+    writeFileSync(join(bin, "kirocrew.cjs"), scriptBody);
+    binPath = join(bin, "kirocrew.cmd");
+    writeFileSync(binPath, `@echo off\r\n"%GM_NODE_EXE%" "%~dp0kirocrew.cjs" %*\r\nexit /b %ERRORLEVEL%\r\n`);
+    if (brokenExe) writeFileSync(join(bin, "kirocrew.exe"), "broken launcher stub\n");
+  } else {
+    binPath = join(bin, "kirocrew");
+    writeFileSync(binPath, `#!${process.execPath}\n${scriptBody}`);
+    chmodSync(binPath, 0o755);
+  }
+  const calls = () => existsSync(log) ? readFileSync(log, "utf8").trim().split(/\r?\n/).filter((c) => c !== "app list") : [];
   const reset = () => rmSync(log, { force: true });
-  return { env: { ...sb.env, PATH: bin + delimiter + sb.env.PATH, KIROCREW_HOME: crew }, calls, reset, dest: join(crew, "apps", "grey-matter") };
+  const env = {
+    ...sb.env,
+    GM_NODE_EXE: process.execPath,
+    KIROCREW_HOME: crew,
+    ...(useEnvBin ? { KIROCREW_BIN: binPath } : { PATH: bin + delimiter + sb.env.PATH }),
+  };
+  return { env, calls, reset, dest: join(crew, "apps", "grey-matter"), binPath };
 }
 const verbs = (calls) => calls.map((c) => c.split(" ")[1]);
-const posixFake = process.platform === "win32" ? "the fake kirocrew CLI is a shebang script" : false;
 
-test("kirocrew: first deploy installs and enables; an unchanged rerun does nothing", { skip: posixFake }, () => {
+test("kirocrew: first deploy installs and enables; an unchanged rerun does nothing", () => {
   const sb = homeSandbox({ harnesses: ["kiro"] });
   try {
     const kc = fakeKirocrew(sb);
@@ -1376,7 +1392,7 @@ test("kirocrew: first deploy installs and enables; an unchanged rerun does nothi
   } finally { removeTree(sb.home); }
 });
 
-test("kirocrew: changed skills are reinstalled; an unchanged disabled app is only enabled", { skip: posixFake }, () => {
+test("kirocrew: changed skills are reinstalled; an unchanged disabled app is only enabled", () => {
   const sb = homeSandbox({ harnesses: ["kiro"] });
   try {
     const kc = fakeKirocrew(sb);
@@ -1394,7 +1410,7 @@ test("kirocrew: changed skills are reinstalled; an unchanged disabled app is onl
   } finally { removeTree(sb.home); }
 });
 
-test("kirocrew: an owner refusal prints the remaining steps, without gateway noise, and passes", { skip: posixFake }, () => {
+test("kirocrew: an owner refusal prints the remaining steps, without gateway noise, and passes", () => {
   const sb = homeSandbox({ harnesses: ["kiro"] });
   try {
     const kc = fakeKirocrew(sb);
@@ -1408,7 +1424,7 @@ test("kirocrew: an owner refusal prints the remaining steps, without gateway noi
   } finally { removeTree(sb.home); }
 });
 
-test("kirocrew: a policy refusal on enable names the trust setting and only the enable step", { skip: posixFake }, () => {
+test("kirocrew: a policy refusal on enable names the trust setting and only the enable step", () => {
   const sb = homeSandbox({ harnesses: ["kiro"] });
   try {
     const kc = fakeKirocrew(sb);
@@ -1421,7 +1437,7 @@ test("kirocrew: a policy refusal on enable names the trust setting and only the 
   } finally { removeTree(sb.home); }
 });
 
-test("kirocrew: --no-kirocrew skips the app even when ~/.kiro/crew exists", { skip: posixFake }, () => {
+test("kirocrew: --no-kirocrew skips the app even when ~/.kiro/crew exists", () => {
   const sb = homeSandbox({ harnesses: ["kiro"] });
   try {
     const kc = fakeKirocrew(sb);
@@ -1429,6 +1445,44 @@ test("kirocrew: --no-kirocrew skips the app even when ~/.kiro/crew exists", { sk
     assert.equal(r.status, 0, r.stdout);
     assert.doesNotMatch(r.stdout, /kirocrew app/);
     assert.deepEqual(kc.calls(), []);
+  } finally { removeTree(sb.home); }
+});
+
+test("kirocrew: win32 .cmd shim resolves ahead of broken .exe and handles spaces and & in PATH", {
+  skip: process.platform !== "win32",
+}, () => {
+  const sb = homeSandbox({ harnesses: ["kiro"] });
+  try {
+    const kc = fakeKirocrew(sb, { dirName: "kc bin & space", brokenExe: true });
+    assert.equal(resolveKirocrewBin(kc.env, "win32"), kc.binPath);
+    const r = runWithEnv(["--no-agy"], kc.env);
+    assert.equal(r.status, 0, r.stdout);
+    assert.match(r.stdout, /installed and enabled app grey-matter/);
+    assert.deepEqual(verbs(kc.calls()), ["info", "install", "enable"]);
+  } finally { removeTree(sb.home); }
+});
+
+test("kirocrew: KIROCREW_BIN runs the CLI even when its directory is not on PATH", () => {
+  const sb = homeSandbox({ harnesses: ["kiro"] });
+  try {
+    const kc = fakeKirocrew(sb, { useEnvBin: true });
+    const r = runWithEnv(["--no-agy"], kc.env);
+    assert.equal(r.status, 0, r.stdout);
+    assert.match(r.stdout, /installed and enabled app grey-matter/);
+    assert.deepEqual(verbs(kc.calls()), ["info", "install", "enable"]);
+  } finally { removeTree(sb.home); }
+});
+
+test("kirocrew: runKirocrew rejects unsafe cmd.exe metacharacters on win32", () => {
+  const sb = homeSandbox({ harnesses: ["kiro"] });
+  try {
+    const shim = join(sb.home, "kirocrew.cmd");
+    writeFileSync(shim, "@echo off\r\nexit /b 0\r\n");
+    for (const bad of ['foo"bar', "foo%PATH%bar", "foo\nbar", "foo\0bar"]) {
+      const r = runKirocrew(shim, ["info", bad], { plat: "win32", env: process.env });
+      assert.notEqual(r.status, 0);
+      assert.match(r.stderr, /unsafe character/);
+    }
   } finally { removeTree(sb.home); }
 });
 
