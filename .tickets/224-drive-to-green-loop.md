@@ -1,7 +1,7 @@
 ---
 id: "224"
 title: "Explore a bounded drive-to-green loop (prepare-pr equivalent) in implement"
-status: open
+status: in_progress
 blocked_by: ["223"]
 priority: medium
 validation_criteria:
