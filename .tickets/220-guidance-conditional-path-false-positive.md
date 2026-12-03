@@ -1,7 +1,7 @@
 ---
 id: "220"
 title: "check-guidance flags conditional and optional paths as dead-path errors"
-status: open
+status: in_progress
 blocked_by: []
 priority: low
 validation_criteria:
