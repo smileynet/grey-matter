@@ -1,7 +1,7 @@
 ---
 id: "255"
 title: "Order cheap prerequisites before expensive resource allocation"
-status: open
+status: backlog
 blocked_by: []
 spec: "docs/agents/local-gates.md"
 validation_criteria:

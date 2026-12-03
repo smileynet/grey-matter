@@ -666,7 +666,7 @@ The test-verification chat's scope and current order are recorded in the dedicat
 | 251 | Choose skill judgment or existing checks before adding retro mechanisms | ✅ done |
 | 253 | Review findings: published history and cleanup gate isolation | ✅ done |
 | 254 | Keep shared tooling environments out of disposable run directories | open |
-| 255 | Order cheap prerequisites before expensive resource allocation | open |
+| 255 | Order cheap prerequisites before expensive resource allocation | backlog |
 | 256 | Projects can add their own tab to the status dashboard without editing the renderer | open |
 | 257 | Adopt four-round critic reassessment | ✅ done |
 | 258 | Make unfinished tickets easier to scan in the Plan | ✅ done |
