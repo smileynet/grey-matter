@@ -1,7 +1,7 @@
 ---
 id: "211"
 title: "Ship only what skills need in plugin packages (114 MB today)"
-status: open
+status: in_progress
 blocked_by: []
 tags: ["stream:tooling"]
 priority: high

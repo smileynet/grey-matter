@@ -641,7 +641,7 @@ The test-verification chat's scope and current order are recorded in the dedicat
 
 | ID | Work | Status |
 |---:|---|---|
-| 211 | Ship only what skills need in the Kiro Crew app and agy plugin (65 MB today) | open |
+| 211 | Ship only what skills need in the Kiro Crew app and agy plugin (65 MB today) | in_progress |
 | 212 | Preflight archive proof formats and recovery consumers before transfer | open |
 | 213 | Gate fixtures fail on Windows without Developer Mode: symlinkSync EPERM | open |
 | 215 | spike-model-eval controller breaks when node.exe lives under a path with spaces | cancelled (obsolete) |
