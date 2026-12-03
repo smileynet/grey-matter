@@ -98,7 +98,7 @@ Issue both sub-agent calls together, in the foreground, and aggregate the report
 
 If the spec is missing, skip the Spec sub-agent and note this in the final report.
 
-For a high-stakes diff, an optional **cross-family second opinion** runs the Standards brief through a different model family's CLI: [references/cross-family.md](references/cross-family.md).
+For a high-stakes diff, an optional **cross-family second opinion** runs the Standards brief through a different model family's CLI: [references/cross-family.md](references/cross-family.md). When a diff alters hard caps/invariants or CLI operator contracts, apply the opt-in **First-Principles** or **Operator UX** addenda in [references/role-lenses.md](references/role-lenses.md) without weakening the blocking bar.
 
 ### 5. File findings as tickets
 

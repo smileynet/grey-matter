@@ -44,6 +44,10 @@ and report each tier you did not run as "not run".
 
 When the ticket's acceptance criteria are met, review the work at the depth its risk calls for (see [Review depth](#review-depth) below). Code-review, when it runs, files its findings as tickets; a spec check reports its unmet items. Fix only the findings that block *this* ticket's acceptance criteria before committing; the rest stay as follow-up tickets, don't balloon this ticket into fixing everything review surfaces.
 
+### Local review loop
+
+Kiro Crew runs an automated GitHub PR drive-to-green loop (`prepare-pr`, prior art); grey-matter adapts only the bounded local loop (**implement -> `gate.mjs verdict` -> review -> triage**, capped at **4 rounds** per [convergence.md](../retro/references/convergence.md#critic-review-budget)) with no background daemon or auto-merge. Before applying a review fix, ask three questions: (1) is the finding legitimate on current code and required by *this* ticket's acceptance criteria; (2) is the fix proportional; (3) did an earlier round add the flagged mechanism (if so, compare repairing it vs removing it)? File valid out-of-scope findings as separate tickets, re-run the pre-merge verdict after any code change, and stop to [escalate](../orchestrate/references/escalation.md) if rounds exhaust or a gate cannot pass locally—never override failing checks or violate repo `Provider fallback` rules.
+
 Commit to the current branch. Before `tkt close`, promote, keep or delete the ticket's scratch and build artifacts per [repository-artifact-hygiene](../../meta/repository-artifact-hygiene/SKILL.md#at-ticket-close), and say which in the resolution. When a worker or harness handoff leaves artifacts retained, carry their owner, purpose and end condition using the [retention lifecycle](../../meta/repository-artifact-hygiene/references/retention-lifecycle.md). Then `tkt close` the ticket with its resolution and acceptance criteria checked. (Multi-ticket builds on an integration branch are `implement-spec`'s job, not this one.)
 
 If the project keeps a status dashboard, call the Skill tool with "delivery-dashboard" after
