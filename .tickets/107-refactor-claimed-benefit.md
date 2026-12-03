@@ -5,6 +5,10 @@ status: open
 blocked_by: []
 priority: medium
 tags: ["kind:enhancement"]
+validation_criteria: 
+  - "Each opportunity the skill reports names the next real change it simplifies"
+  - "The skill says to keep the current structure when no such change exists"
+  - "node scripts/gate.mjs pre-merge passes"
 ---
 
 # improve-codebase-architecture names the next real change a seam simplifies
