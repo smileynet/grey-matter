@@ -11,11 +11,11 @@
 // surface a user hits.
 
 import { createHash } from "node:crypto";
-import { test, before, afterEach, beforeEach } from "node:test";
+import { test, before, after, afterEach, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import {
   mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync, symlinkSync,
-  readdirSync, chmodSync, cpSync, lstatSync,
+  readdirSync, chmodSync, cpSync, linkSync, lstatSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname, delimiter } from "node:path";
@@ -547,6 +547,22 @@ console.log("- grey-matter@grey-matter [enabled]");
   } finally { removeTree(sb.home); }
 });
 
+let winNodeDir = null;
+let winNodeCopy = null;
+function sharedWinNodeExe() {
+  if (!winNodeCopy) {
+    winNodeDir = mkdtempSync(join(tmpdir(), "gm-node-bin-"));
+    winNodeCopy = join(winNodeDir, "node.exe");
+    cpSync(process.execPath, winNodeCopy);
+  }
+  return winNodeCopy;
+}
+function linkOrCopyExe(src, dest) {
+  try { linkSync(src, dest); }
+  catch { cpSync(src, dest); }
+}
+after(() => { if (winNodeDir) removeTree(winNodeDir); });
+
 // --- Root selection with no --root: a fake HOME holding the harness dirs -----------------
 // HOME (and USERPROFILE) point at a temp tree, so the real harness roots are never read or
 // written. Plugin state comes from the fake ~/.claude/plugins and ~/.codex/config.toml.
@@ -611,10 +627,15 @@ if (args[1] === "list") {
 process.exit(0);
 }
 `);
-  // Windows execFile needs a native executable; preload the fixture only in its copy.
-  if (process.platform === "win32") cpSync(process.execPath, cli);
-  chmodSync(cli, 0o755);
-  cpSync(cli, join(bin, process.platform === "win32" ? "claude.exe" : "claude"));
+  // Windows execFile needs a native executable; hard-link one shared node.exe copy per test
+  // run to avoid copying ~180 MB of new .exe files into %TEMP% on every sandbox.
+  if (process.platform === "win32") {
+    linkOrCopyExe(sharedWinNodeExe(), cli);
+    linkOrCopyExe(sharedWinNodeExe(), join(bin, "claude.exe"));
+  } else {
+    chmodSync(cli, 0o755);
+    cpSync(cli, join(bin, "claude"));
+  }
   const env = { ...process.env, HOME: home, USERPROFILE: home, PATH: bin + delimiter + dirname(process.execPath), TEST_PACK: dirname(HERE) };
   if (process.platform === "win32") env.NODE_OPTIONS = `--require ${JSON.stringify(script.replaceAll("\\", "/"))}`;
   delete env.CODEX_HOME;
