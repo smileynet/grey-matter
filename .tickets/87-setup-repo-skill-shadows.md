@@ -23,6 +23,7 @@ grey-matter's. `read-handoff` and `cheatsheet` duplicate grey-matter's `orient` 
 
 Owner decision: keep the setup-repo links (and accept the Kiro divergence), or
 retire them and redeploy so grey-matter's `handoff`/`grill-me` land in Kiro too.
+See [distribution maintenance](../docs/agents/distribution-maintenance.md) and related tickets 130 and 263.
 
 ## Acceptance criteria
 

@@ -32,7 +32,7 @@ Decision D3: decommission recall entirely. Scope (from [proposal 04 § Recall de
 - [x] ~/.recall archived or deleted with user confirmation.
 - [x] No recall reference left in agent configs we own; AGENTS.md refs listed.
 
-## Resolution notes (2026-10-22)
+## Resolution (2026-10-22)
 
 Removed: `~/.cargo/bin/recall` (hand-copied binary, not cargo-registered), `~/.recall` (2.5 GB,
 deleted with user confirmation; no archive), `~/.kiro/steering/recall-{check,session-start}.md`,
