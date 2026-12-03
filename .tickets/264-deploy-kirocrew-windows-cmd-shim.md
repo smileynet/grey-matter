@@ -3,7 +3,7 @@ id: "264"
 title: "deploy.mjs cannot run the kirocrew CLI on Windows, so Kiro Crew apps are built but never installed"
 status: open
 blocked_by: []
-priority: medium
+priority: high
 validation_criteria:
   - "With Kiro Crew's bin directory on PATH, node scripts/deploy.mjs installs/enables the app (or reports the trust refusal) instead of printing 'kirocrew not on PATH'"
   - "Change lands in the vendored deployer and is synced to tkt with sync-release-tools --deployer --write"
