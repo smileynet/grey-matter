@@ -10,6 +10,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync, spawnSync } from "node:child_process";
 import { plan } from "./uninstall-crew-research.mjs";
+import { symlinkDir } from "./test-fixtures.mjs";
 
 const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), "uninstall-crew-research.mjs");
 
@@ -117,7 +118,7 @@ for (const linked of [".kiro/skills", ".kiro", ".agents/skills", ".kiro/steering
       writeFileSync(join(outside, "AGENTS.md"), "# crew-research steering\n");
       const target = join(h, linked);
       rmSync(target, { recursive: true });
-      symlinkSync(outside, target, process.platform === "win32" ? "junction" : "dir");
+      symlinkDir(outside, target);
       const result = plan(h);
       assert.ok(!result.remove.some((path) => path.startsWith(target + (process.platform === "win32" ? "\\" : "/"))));
       const r = run(h, "--apply", "--backup", join(h, "s.tgz"));

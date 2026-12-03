@@ -1,11 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,existsSync,symlinkSync,renameSync,rmSync} from 'node:fs';
+import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,existsSync,renameSync,rmSync} from 'node:fs';
 import {tmpdir,homedir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync,spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {createReceipt,acceptReceipt,checkReceipt,inspectReceipt} from '../skills/productivity/delivery-dashboard/scripts/review-receipt.mjs';
+import {symlinkDir} from './test-fixtures.mjs';
 const helper=fileURLToPath(new URL('../skills/productivity/delivery-dashboard/scripts/review-receipt.mjs',import.meta.url));
 const attempts=[];
 function fixture(){
@@ -97,7 +98,7 @@ test('declared lifecycle updates preserve acceptance without hiding source code'
 test('ticket requirements and graph edges remain part of reviewed source',()=>{const f=fixture(),record=f.create();f.accept(record);change(f.root,'.tickets/01-example.md',text=>text.replace('Render the actual output','Render something different'));assert.throws(()=>checkReceipt(f.root,'manifest.json','receipt.json'),/source or captures changed/);const g=fixture(),other=g.create();g.accept(other);change(g.root,'data/tickets.json',text=>text.replace('"blocked_by":[]','"blocked_by":["02"]'));assert.throws(()=>checkReceipt(g.root,'manifest.json','receipt.json'),/source or captures changed/);});
 test('undeclared metadata changes fail and expanding the manifest invalidates approval',()=>{const f=fixture();f.manifest.metadata=[];f.save();const record=f.create();f.accept(record);change(f.root,'.tickets/01-example.md',text=>text.replace('in_progress','done'));assert.throws(()=>checkReceipt(f.root,'manifest.json','receipt.json'),/source or captures changed/);f.manifest.metadata=[{path:'.tickets/01-example.md',kind:'ticket-lifecycle',reason:'new exclusion'}];f.save();assert.throws(()=>checkReceipt(f.root,'manifest.json','receipt.json'),/scope\/projections changed/);});
 test('arbitrary exclusions and executable-file projections are rejected',()=>{const f=fixture();f.manifest.metadata=[{path:'ui/app.css',kind:'ignore-file',reason:'hide change'}];f.save();assert.throws(()=>f.create(),/Unknown metadata/);f.manifest.metadata=[{path:'ui/app.mjs',kind:'ticket-snapshot',reason:'pretend code is data'}];f.save();assert.throws(()=>f.create(),/supports JSON or an HTML/);});
-test('escaping paths and source/parent symlinks are rejected',()=>{const f=fixture();f.manifest.sources=['../foreign'];f.save();assert.throws(()=>f.create(),/escapes root/);f.manifest.sources=['ui'];f.save();symlinkSync(join(f.root,'evidence'),join(f.root,'ui/captures'),'dir');assert.throws(()=>f.create(),/symlinks/);const g=fixture();symlinkSync(join(g.root,'evidence'),join(g.root,'linked'),'dir');g.manifest.captures[0].path='linked/laptop.png';g.save();assert.throws(()=>g.create(),/symlinks/);});
+test('escaping paths and source/parent symlinks are rejected',()=>{const f=fixture();f.manifest.sources=['../foreign'];f.save();assert.throws(()=>f.create(),/escapes root/);f.manifest.sources=['ui'];f.save();symlinkDir(join(f.root,'evidence'),join(f.root,'ui/captures'));assert.throws(()=>f.create(),/symlinks/);const g=fixture();symlinkDir(join(g.root,'evidence'),join(g.root,'linked'));g.manifest.captures[0].path='linked/laptop.png';g.save();assert.throws(()=>g.create(),/symlinks/);});
 test('receipt cannot include itself or silently overwrite an existing acceptance',()=>{const f=fixture();assert.throws(()=>f.create('ui/receipt.json'),/outside the declared source/);assert.equal(existsSync(join(f.root,'ui/receipt.json')),false);const record=f.create();f.accept(record);assert.throws(()=>f.create(),/already exists/);});
 test('read-only CLI check from unrelated cwd preserves source and record bytes',()=>{const f=fixture(),record=f.create();f.accept(record);const before=readFileSync(join(f.root,'receipt.json'));const command=['check',f.root,'manifest.json','receipt.json'];const output=execFileSync(process.execPath,[helper,...command],{cwd:tmpdir(),encoding:'utf8'});assert.equal(JSON.parse(output).id,record.id);assert.deepEqual(readFileSync(join(f.root,'receipt.json')),before);change(f.root,'ui/app.css',text=>text+'div{color:black}');const failed=spawnSync(process.execPath,[helper,...command],{cwd:tmpdir(),encoding:'utf8'});assert.equal(failed.status,1);assert.match(failed.stderr,/source or captures changed/);});
 

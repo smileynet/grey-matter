@@ -13,6 +13,7 @@ import { dirname, join } from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { checkLinks, relocate } from "../skills/meta/adopt-project/scripts/relocate-knowledge.mjs";
+import { fileSymlinkSkipReason } from "./test-fixtures.mjs";
 
 function fixtureRepo(files) {
   const repo = mkdtempSync(join(tmpdir(), "gm-relocate-"));
@@ -131,7 +132,7 @@ test("links inside fenced code and inline code are not rewritten", () => {
   } finally { rmSync(repo, { recursive: true, force: true }); }
 });
 
-test("the CLI runs when invoked through a symlinked path", () => {
+test("the CLI runs when invoked through a symlinked path", { skip: fileSymlinkSkipReason() }, () => {
   const dir = mkdtempSync(join(tmpdir(), "gm-link-"));
   try {
     execFileSync("git", ["-C", dir, "init", "-q"]);

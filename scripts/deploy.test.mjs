@@ -21,6 +21,7 @@ import { tmpdir } from "node:os";
 import { join, dirname, delimiter } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
+import { symlinkDir } from "./test-fixtures.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PACK_VERSION = JSON.parse(readFileSync(join(HERE, "..", ".claude-plugin", "plugin.json"), "utf8")).version;
@@ -640,7 +641,7 @@ test("install removes dead links into this pack's checkout, in used and unused r
   const sb = homeSandbox({ harnesses: ["kiro", "codex", "claude"] });
   try {
     const repo = join(HERE, "..");
-    const link = (root, name, target) => { mkdirSync(join(sb.home, root), { recursive: true }); symlinkSync(target, join(sb.home, root, name)); return join(sb.home, root, name); };
+    const link = (root, name, target) => { mkdirSync(join(sb.home, root), { recursive: true }); symlinkDir(target, join(sb.home, root, name)); return join(sb.home, root, name); };
     const deadInUsed = link(".kiro/skills", "tkt", join(repo, "skills", "tkt-split-away"));
     const deadInUnused = link(".agents/skills", "old-name", join(repo, "skills", "renamed-away"));
     const foreignDead = link(".kiro/skills", "elsewhere", join(sb.home, "no-such-dir"));
@@ -736,7 +737,7 @@ test("agy: without the CLI, a foreign same-named plugin directory or link is ref
     const elsewhere = join(sb.home, "linked-plugin");
     mkdirSync(elsewhere);
     writeFileSync(join(elsewhere, "keep.txt"), "keep\n");
-    symlinkSync(elsewhere, dest);
+    symlinkDir(elsewhere, dest);
     r = runWithEnv(["agy", "install", "--out", join(sb.home, "agy-out")], sb.env);
     assert.equal(r.status, 0, r.stdout);
     assert.match(r.stdout, /refused .*grey-matter.*--force/);
@@ -832,7 +833,7 @@ test("default roots: separate a plugin root symlink and preserve both harnesses'
     const kiro = join(sb.home, ".kiro", "skills");
     mkdirSync(join(kiro, "foreign"), { recursive: true });
     writeFileSync(join(kiro, "foreign", "SKILL.md"), "foreign sentinel");
-    symlinkSync(kiro, join(sb.home, ".codex", "skills"), process.platform === "win32" ? "junction" : "dir");
+    symlinkDir(kiro, join(sb.home, ".codex", "skills"));
     const r = runWithEnv(["--no-agy"], sb.env);
     assert.equal(r.status, 0, r.stdout);
     assert.match(r.stdout, /separating codex skill root/);
@@ -1453,7 +1454,7 @@ test("dsh: build stages a zero-build Cordis bundle and plugin coverage suppresse
     // Once a profile installs the bundle, deploy prunes owned bare copies to prevent rank-400 shadowing.
     const prof = join(sb.home, ".dsh", "profiles", "headless");
     mkdirSync(join(prof, "node_modules", "@smileynet"), { recursive: true });
-    symlinkSync(out, join(prof, "node_modules", "@smileynet", "dsh-example"), "dir");
+    symlinkDir(out, join(prof, "node_modules", "@smileynet", "dsh-example"));
     writeFileSync(join(prof, "package.json"), JSON.stringify({ dsh: { profile: { bundles: ["@smileynet/dsh-example"] } } }));
     const r2 = runWithEnv(["--pack", pack, "--no-agy", "--no-dsh"], sb.env);
     assert.equal(r2.status, 0, r2.stdout);

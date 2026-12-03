@@ -129,10 +129,18 @@
       "measured": { "s": 0.5, "date": "2026-11-01", "host": "win" }
     },
     {
+      "id": "test-fixtures",
+      "stage": "pre-merge",
+      "catches": "shared Windows/POSIX symlink capability probing, directory junction helpers, or retry cleanup regressing",
+      "scope": ["scripts/test-fixtures"],
+      "run": ["node", "--test", "--test-timeout=60000", "scripts/test-fixtures.test.mjs"],
+      "timeout_s": 60
+    },
+    {
       "id": "knowledge-relocation",
       "stage": "pre-merge",
       "catches": "adopt-project relocating or relinking knowledge files wrongly",
-      "scope": ["scripts/relocate-knowledge", "skills/meta/adopt-project/scripts/relocate-knowledge"],
+      "scope": ["scripts/relocate-knowledge", "skills/meta/adopt-project/scripts/relocate-knowledge", "scripts/test-fixtures.mjs"],
       "run": ["node", "--test", "--test-timeout=60000", "scripts/relocate-knowledge.test.mjs"],
       "timeout_s": 60,
       "measured": { "s": 2.2, "date": "2026-11-01", "host": "win" }
@@ -141,7 +149,7 @@
       "id": "agent-guidance",
       "stage": "pre-merge",
       "catches": "the global-rules installer clobbering text outside its managed block, or the guidance check missing a dead pointer",
-      "scope": ["scripts/install-agents-md", "scripts/check-guidance", "global/"],
+      "scope": ["scripts/install-agents-md", "scripts/check-guidance", "global/", "scripts/test-fixtures.mjs"],
       "run": ["node", "--test", "--test-timeout=60000", "scripts/install-agents-md.test.mjs", "scripts/check-guidance.test.mjs"],
       "timeout_s": 60,
       "measured": { "s": 1.2, "date": "2026-11-01", "host": "win" }
@@ -150,7 +158,7 @@
       "id": "crew-uninstall",
       "stage": "pre-merge",
       "catches": "the crew-research uninstaller removing files outside its own install",
-      "scope": ["scripts/uninstall-crew-research"],
+      "scope": ["scripts/uninstall-crew-research", "scripts/test-fixtures.mjs"],
       "run": ["node", "--test", "--test-timeout=60000", "scripts/uninstall-crew-research.test.mjs"],
       "timeout_s": 60,
       "measured": { "s": 0.6, "date": "2026-11-01", "host": "win" }
@@ -168,7 +176,7 @@
       "id": "artifact-hygiene",
       "stage": "pre-merge",
       "catches": "the Git-scoped artifact inspector changing repository bytes, misreading staged content or weakening explicit policy and incomplete-coverage protection",
-      "scope": ["scripts/repository-artifact-hygiene", "skills/meta/repository-artifact-hygiene/scripts/inspect-artifacts.mjs"],
+      "scope": ["scripts/repository-artifact-hygiene", "skills/meta/repository-artifact-hygiene/scripts/inspect-artifacts.mjs", "scripts/test-fixtures.mjs"],
       "run": ["node", "--test", "scripts/repository-artifact-hygiene.test.mjs"],
       "timeout_s": 30,
       "measured": { "s": 9.0, "date": "2026-11-01", "host": "win" }
@@ -204,7 +212,7 @@
       "id": "review-receipt",
       "stage": "pre-merge",
       "catches": "a review receipt that stays accepted after its source or captures changed",
-      "scope": ["scripts/review-receipt", "skills/productivity/delivery-dashboard/scripts/review-receipt"],
+      "scope": ["scripts/review-receipt", "skills/productivity/delivery-dashboard/scripts/review-receipt", "scripts/test-fixtures.mjs"],
       "run": ["node", "--test", "--test-timeout=60000", "scripts/review-receipt.test.mjs"],
       "timeout_s": 60,
       "measured": { "s": 0.7, "date": "2026-11-01", "host": "win" }
@@ -285,7 +293,7 @@
       "id": "deployer",
       "stage": "pre-release",
       "catches": "deploy.mjs writing outside the skill roots it owns, duplicating roots, or refreshing a plugin wrongly",
-      "scope": ["scripts/deploy", "package.json", "package-lock.json"],
+      "scope": ["scripts/deploy", "scripts/test-fixtures.mjs", "package.json", "package-lock.json"],
       "run": ["node", "--test", "--test-timeout=300000", "scripts/deploy.test.mjs", "scripts/deploy-validation.test.mjs"],
       "timeout_s": 600,
       "measured": { "s": 91.9, "date": "2026-11-01", "host": "win" }

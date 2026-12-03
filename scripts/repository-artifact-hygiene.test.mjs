@@ -10,6 +10,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, lstat
 import { tmpdir } from "node:os";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { fileSymlinkSkipReason } from "./test-fixtures.mjs";
 
 const script = resolve(dirname(fileURLToPath(import.meta.url)), "../skills/meta/repository-artifact-hygiene/scripts/inspect-artifacts.mjs");
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
@@ -188,7 +189,7 @@ test("an arbitrary child directory cannot be mistaken for an independent reposit
   const r = run({ repo: join(f.repo, "child") }); assert.equal(r.code, 2); assert.match(r.data.errors[0].message, /repository root/);
 });
 
-test("symlinks are inspected as Git blobs without following an ignored target", { skip: process.platform === "win32" && "requires symlink creation privilege" }, t => {
+test("symlinks are inspected as Git blobs without following an ignored target", { skip: fileSymlinkSkipReason() }, t => {
   const f = fixture(t); f.put(".scratch/private.txt", "do not traverse"); symlinkSync(".scratch/private.txt", join(f.repo, "link")); f.g("add", "link");
   const r = run(f); assert.equal(r.code, 0); assert.equal(r.data.files[0].mode, "120000");
   assert.equal(r.data.files[0].gitBlobBytes, Buffer.byteLength(".scratch/private.txt"));
