@@ -1,7 +1,7 @@
 ---
 id: "301"
 title: "Explore an AI-slop and erosion review lens for code-review"
-status: in_progress
+status: done
 blocked_by: []
 priority: high
 validation_criteria:
@@ -29,9 +29,13 @@ This is a **hypothesis from prior art**, not a decided change. Before editing an
 
 ## Acceptance criteria
 
-- [ ] Overlap checked against `rubric-app.md`, `data-modeling/review-lens.md`, `Spec`, and `#221`/`#222`, with evidence recorded.
-- [ ] Three historical consequential diffs replayed with and without the curated AI-slop lens; unique confirmed findings, false-positive rate, and cost compared.
-- [ ] If adopted: lens carries positive/negative indicators and firing gates without crying wolf; skill-syntax and doc-links gates pass.
-- [ ] Resolution records adopt/adapt/reject and why.
+- [x] Overlap checked against `rubric-app.md`, `data-modeling/review-lens.md`, `Spec`, and `#221`/`#222`, with evidence recorded.
+- [x] Three historical consequential diffs replayed with and without the curated AI-slop lens; unique confirmed findings, false-positive rate, and cost compared.
+- [x] If adopted: lens carries positive/negative indicators and firing gates without crying wolf; skill-syntax and doc-links gates pass.
+- [x] Resolution records adopt/adapt/reject and why.
 
 Related: #221, #222.
+
+## Resolution (2026-12-03)
+
+adapt: overlap check showed #300 (543684e) already added 7 SCBench smells to rubric-app.md and data-modeling/review-lens.md covers type state machines. 3-diff replay (df92e73, c42cfd3, 5fa9648) with firing gates + 4 residual patterns surfaced 4 unique confirmed findings (allowedUsers fail-open, masked audit status, dropped --deploy-cmd, stubbed getScheduleStatus fixed later in 10c0e6d) at 0% FP (0/13). Sharpened rubric-app.md in place instead of adding a duplicate lens file. Research: docs/agents/research/code-review-tiers-and-slop-lens-20261203.md. verdict pre-merge: PASS (1 of 1 selected check(s) ran and passed).
