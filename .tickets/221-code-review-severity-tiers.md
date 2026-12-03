@@ -1,7 +1,7 @@
 ---
 id: "221"
 title: "Explore severity tiers and an evidence bar for blocking code-review findings"
-status: open
+status: in_progress
 blocked_by: []
 priority: high
 validation_criteria:
