@@ -3,7 +3,7 @@ id: "262"
 title: "home-path-fixtures writes a filename Windows forbids (quote and newline) and fails the gate"
 status: open
 blocked_by: []
-priority: medium
+priority: high
 validation_criteria:
   - "node --test scripts/check-home-path.test.mjs passes on Windows, with the quote/newline case skipped with a named reason or replaced by an NTFS-legal equivalent"
   - "The case still runs on POSIX hosts"
