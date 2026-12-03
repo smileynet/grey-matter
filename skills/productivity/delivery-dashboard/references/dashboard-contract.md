@@ -62,7 +62,10 @@ preserve answered decisions with outcomes in collapsed history. Empty state show
 ## Entry fields
 
 One entry per closed ticket, plus any other finished work worth surfacing, newest first in the
-`gm-entries` block.
+`gm-entries` block (formatted as 2-space indented JSON so concurrent edits merge cleanly).
+Insert entries with `node <skill directory>/scripts/add-entry.mjs <dashboard.html> <entry.json | -> [--dry-run]`,
+which validates against the same `--strict` rules as `check-dashboard.mjs` and modifies the
+dashboard only when validation passes.
 
 | Field | Required | Rule |
 | --- | --- | --- |
@@ -368,7 +371,14 @@ embedded media grew to 9 to 16 MB and became slow to open and impossible to diff
 
 ```
 node <skill directory>/scripts/check-dashboard.mjs <dashboard.html> [--repo <project-root>] [--strict] [--claim ID [--agent OWNER]]
+node <skill directory>/scripts/add-entry.mjs <dashboard.html> <entry.json | -> [--dry-run]
 ```
+
+`add-entry.mjs` validates one entry object against the strict entry rules (errors and strict
+warnings) and prepends it to `gm-entries` as 2-space indented JSON only when everything passes,
+leaving the dashboard untouched on any failure (exit `1`, or `2` on invalid input).
+`snapshot-tickets.mjs` writes `gm-tickets` as multi-line JSON with one ticket object per line
+so line-oriented diffs and greps match individual tickets.
 
 Errors: invalid JSON or fields, duplicate ids, over-long headlines, missing alt text, open asks
 without a recommendation or options, a ticket entry without a visual, a malformed ticket snapshot

@@ -105,6 +105,20 @@ export function authoredExecutionOrder(repo) {
   return ids;
 }
 
+export function formatTicketsSnapshot(data) {
+  const esc = (value) => JSON.stringify(value).replace(/</g, "\\u003c");
+  const linesOut = [
+    `  "generated": ${esc(data.generated)},`,
+    `  "frontier": ${esc(data.frontier)},`,
+  ];
+  if (data.executionOrder !== undefined) linesOut.push(`  "executionOrder": ${esc(data.executionOrder)},`);
+  const ticketsBlock = data.tickets.length
+    ? `[\n    ${data.tickets.map((ticket) => esc(ticket)).join(",\n    ")}\n  ]`
+    : "[]";
+  linesOut.push(`  "tickets": ${ticketsBlock}`);
+  return `{\n${linesOut.join("\n")}\n}`;
+}
+
 export function snapshot(file, { repo, run = execFileSync, now = new Date() } = {}) {
   const html = readFileSync(file, "utf8");
   if (!BLOCK.test(html)) throw new Error(`no gm-tickets block in ${file}; copy it from the template`);
@@ -116,7 +130,7 @@ export function snapshot(file, { repo, run = execFileSync, now = new Date() } = 
   if (config?.executionPolicy?.mode !== "parallel") tickets.forEach((ticket) => { delete ticket.assignee; });
   const data = { generated: now.toISOString(), frontier, executionOrder, tickets };
   // Ticket titles are outside text: escape "<" so a title cannot close the script element.
-  writeFileSync(file, html.replace(BLOCK, (_, open, close) => `${open}\n${JSON.stringify(data).replace(/</g, "\\u003c")}\n${close}`));
+  writeFileSync(file, html.replace(BLOCK, (_, open, close) => `${open}\n${formatTicketsSnapshot(data)}\n${close}`));
   return { tickets: tickets.length, frontier: frontier.length, executionOrder: executionOrder.length };
 }
 

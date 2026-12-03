@@ -11,8 +11,9 @@ import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { spawnSync } from "node:child_process";
 import { check } from "../skills/productivity/delivery-dashboard/scripts/check-dashboard.mjs";
+import { addEntry, formatEntries } from "../skills/productivity/delivery-dashboard/scripts/add-entry.mjs";
 import { compareReadinessIdentity } from "../skills/productivity/delivery-dashboard/scripts/readiness-identity.mjs";
-import { authoredExecutionOrder, authoritativeProjection, snapshot } from "../skills/productivity/delivery-dashboard/scripts/snapshot-tickets.mjs";
+import { authoredExecutionOrder, authoritativeProjection, formatTicketsSnapshot, snapshot } from "../skills/productivity/delivery-dashboard/scripts/snapshot-tickets.mjs";
 
 const SKILL = resolve(dirname(fileURLToPath(import.meta.url)), "../skills/productivity/delivery-dashboard");
 const TEMPLATE = readFileSync(join(SKILL, "assets/dashboard-template.html"), "utf8");
@@ -794,4 +795,184 @@ test("checker and snapshot CLIs run as commands", (t) => {
   const usage = spawnSync(process.execPath, [join(scripts, "snapshot-tickets.mjs")], { cwd: tmpdir(), encoding: "utf8" });
   assert.equal(usage.status, 2, usage.stdout + usage.stderr);
   assert.match(usage.stderr, /usage: snapshot-tickets/);
+});
+
+test("template and snapshot emit multi-line JSON blocks with one ticket per line", (t) => {
+  const configBlock = TEMPLATE.match(/<script type="application\/json" id="gm-config">([\s\S]*?)<\/script>/)[1].trim();
+  const ticketBlock = TEMPLATE.match(TICKETS)[2].trim();
+  assert.ok(configBlock.split("\n").length > 1, "template gm-config should be multi-line");
+  assert.ok(ticketBlock.split("\n").length > 1, "template gm-tickets should be multi-line");
+
+  const { file } = dashboard(t, [entry(1)]);
+  mkdirSync(join(dirname(file), ".tickets"), { recursive: true });
+  const tickets = [
+    { id: "1", title: "Unique alpha needle", status: "open", blocked_by: [], tags: [] },
+    { id: "2", title: "Beta </script> needle", status: "in_progress", blocked_by: ["1"], tags: [] },
+  ];
+  for (const ticket of tickets) {
+    writeFileSync(join(dirname(file), `.tickets/${ticket.id}-fixture.md`), `---\nid: ${ticket.id}\ntitle: ${ticket.title}\nstatus: ${ticket.status}\n---\nBody\n`);
+  }
+  const runCmd = (cmd, args) => cmd === "git"
+    ? [BODY_ID, BODY_ID].join("\n") + "\n"
+    : args[0] === "query"
+      ? tickets.map((x) => JSON.stringify(x)).join("\n") + "\n"
+      : JSON.stringify({ id: "1" }) + "\n";
+
+  snapshot(file, { repo: dirname(file), run: runCmd, now: new Date("2026-09-02T00:00:00Z") });
+  const rawBlock = readFileSync(file, "utf8").match(TICKETS)[2].trim();
+  const lines = rawBlock.split("\n");
+  assert.ok(lines.length >= 6, "snapshot gm-tickets should span multiple lines");
+  const alphaLines = lines.filter((line) => line.includes("Unique alpha needle"));
+  assert.equal(alphaLines.length, 1, "grep for a ticket title must match exactly one line");
+  assert.equal(alphaLines[0].includes("Beta"), false, "ticket line must not include sibling tickets");
+  assert.doesNotMatch(rawBlock, /<\/script>/);
+  assert.equal(check(file).ok, true);
+  assert.match(formatTicketsSnapshot({ generated: null, frontier: [], tickets: [] }), /\n/);
+});
+
+test("multi-line gm-entries allows concurrent disjoint edits to merge cleanly while single-line conflicts", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "gm dash merge "));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const baseEntries = [entry(3), entry(2), entry(1)];
+  const branchAEntries = [entry(4, { date: "2026-09-04" }), ...baseEntries];
+  const branchBEntries = [entry(3), entry(2, { summary: "Updated summary on branch B." }), entry(1)];
+
+  const render = (serialize, list) => TEMPLATE.replace(ENTRIES, (_, open, _body, close) => `${open}\n${serialize(list)}\n${close}`);
+  const runMerge = (label, serialize) => {
+    const baseFile = join(dir, `${label}-base.html`);
+    const aFile = join(dir, `${label}-a.html`);
+    const bFile = join(dir, `${label}-b.html`);
+    writeFileSync(baseFile, render(serialize, baseEntries));
+    writeFileSync(aFile, render(serialize, branchAEntries));
+    writeFileSync(bFile, render(serialize, branchBEntries));
+    return spawnSync("git", ["merge-file", "-p", aFile, baseFile, bFile], { encoding: "utf8" });
+  };
+
+  const single = runMerge("single", (list) => JSON.stringify(list));
+  assert.notEqual(single.status, 0, "compact one-line gm-entries conflicts on concurrent edits");
+
+  const multi = runMerge("multi", formatEntries);
+  assert.equal(multi.status, 0, `expected clean 3-way merge, got status ${multi.status}: ${multi.stderr}`);
+  const mergedEntries = JSON.parse(multi.stdout.match(ENTRIES)[2]);
+  assert.equal(mergedEntries.length, 4);
+  assert.equal(mergedEntries[0].id, "e4");
+  assert.equal(mergedEntries[2].summary, "Updated summary on branch B.");
+
+  // Concurrent top-of-array prepends isolate conflict markers to the two new entries, keeping existing entries intact.
+  const bPrependFile = join(dir, "multi-b-prepend.html");
+  writeFileSync(bPrependFile, render(formatEntries, [entry(5, { date: "2026-09-05" }), ...baseEntries]));
+  const bothPrepend = spawnSync("git", ["merge-file", "-p", join(dir, "multi-a.html"), join(dir, "multi-base.html"), bPrependFile], { encoding: "utf8" });
+  assert.ok(bothPrepend.stdout.includes("<<<<<<<"), "concurrent prepends only mark the new top entry");
+  assert.equal(bothPrepend.stdout.split("<<<<<<<").length, 2, "at most one localized conflict hunk");
+  assert.ok(bothPrepend.stdout.indexOf(">>>>>>>") < bothPrepend.stdout.indexOf('"id": "e3"'), "existing entries remain untouched below the conflict");
+});
+
+test("add-entry validates against strict rules, leaves dashboard untouched on rejection, and prepends on pass", (t) => {
+  const scripts = join(SKILL, "scripts");
+  const addScript = join(scripts, "add-entry.mjs");
+  const checkScript = join(scripts, "check-dashboard.mjs");
+  const baseEntry = (id = "e2") => ({
+    id,
+    date: "2026-09-05",
+    kind: "shipped",
+    fidelity: "live",
+    title: "You can preview changes before saving them",
+    summary: "Every new status update passes checks before updating the page.",
+    changes: ["Added single-entry check before inserting into the page"],
+    tickets: ["266"],
+    visual: { type: "steps", items: [{ label: "Validate", state: "done" }, { label: "Publish", state: "now" }] },
+  });
+
+  // Cover all three observed android-helper rejections plus combined errors.
+  const longChange = "a".repeat(101);
+  const rejections = [
+    ["change over 100 chars", { ...baseEntry("bad-change"), changes: [longChange] }, /over 100 characters/],
+    ["visual step state blocked", { ...baseEntry("bad-step"), visual: { type: "steps", items: [{ label: "Ship", state: "blocked" }] } }, /done\|now\|next/],
+    ["commit hash in change line", { ...baseEntry("bad-hash"), changes: ["Fixed formatting in a1b2c3d"] }, /commit hash/],
+    ["duplicate id", { ...baseEntry("e1") }, /duplicate id/],
+    ["missing relative visual", { ...baseEntry("bad-img"), visual: { type: "image", src: "shots/missing.png", alt: "Missing" } }, /does not resolve/],
+    ["example flag", { ...baseEntry("bad-example"), example: true }, /template example entry/],
+  ];
+
+  for (const [label, candidate, pattern] of rejections) {
+    const { file } = dashboard(t, [entry(1)]);
+    const before = readFileSync(file, "utf8");
+    const entryFile = join(dirname(file), "entry.json");
+    writeFileSync(entryFile, JSON.stringify(candidate));
+    const res = spawnSync(process.execPath, [addScript, file, entryFile], { encoding: "utf8" });
+    assert.equal(res.status, 1, `${label}: expected exit 1, got ${res.status} (${res.stderr})`);
+    const report = JSON.parse(res.stdout);
+    assert.equal(report.ok, false, label);
+    assert.equal(report.inserted, false, label);
+    assert.match([...report.errors, ...report.warnings].join("\n"), pattern, label);
+    assert.equal(readFileSync(file, "utf8"), before, `${label}: dashboard must remain untouched`);
+  }
+
+  // Multiple broken rules in one entry must all be reported together.
+  {
+    const { file } = dashboard(t, [entry(1)]);
+    const multiBad = {
+      ...baseEntry("multi-bad"),
+      changes: [longChange, "Landed a1b2c3d"],
+      visual: { type: "steps", items: [{ label: "Wait", state: "blocked" }] },
+    };
+    const report = addEntry(file, multiBad);
+    assert.equal(report.ok, false);
+    assert.equal(report.inserted, false);
+    assert.match(report.errors.join("\n"), /over 100 characters/);
+    assert.match(report.errors.join("\n"), /done\|now\|next/);
+    assert.match(report.warnings.join("\n"), /commit hash/);
+  }
+
+  // Dry run validates cleanly without modifying the dashboard.
+  {
+    const { file } = dashboard(t, [entry(1)]);
+    const before = readFileSync(file, "utf8");
+    const valid = baseEntry("e2-dry");
+    const entryFile = join(dirname(file), "valid.json");
+    writeFileSync(entryFile, JSON.stringify(valid));
+    const dry = spawnSync(process.execPath, [addScript, file, entryFile, "--dry-run"], { encoding: "utf8" });
+    assert.equal(dry.status, 0, dry.stdout + dry.stderr);
+    const report = JSON.parse(dry.stdout);
+    assert.equal(report.ok, true);
+    assert.equal(report.inserted, false);
+    assert.equal(readFileSync(file, "utf8"), before);
+  }
+
+  // Real insertion via stdin prepends newest-first as multi-line JSON and passes strict check.
+  {
+    const existing = [entry(1)];
+    const { file } = dashboard(t, existing);
+    const snap = { generated: "2026-09-05T12:00:00Z", frontier: [], tickets: [{ id: "266", title: "Entry validation", status: "done", blocked_by: [] }] };
+    writeFileSync(file, readFileSync(file, "utf8").replace(TICKETS, (_, open, _body, close) => `${open}\n${formatTicketsSnapshot(snap)}\n${close}`));
+    const valid = { ...baseEntry("e2"), details: "Escapes </script> tags cleanly." };
+    const beforeWithoutEntries = readFileSync(file, "utf8").replace(ENTRIES, "$1$3");
+
+    const inserted = spawnSync(process.execPath, [addScript, file, "-"], { input: JSON.stringify(valid), encoding: "utf8" });
+    assert.equal(inserted.status, 0, inserted.stdout + inserted.stderr);
+    const report = JSON.parse(inserted.stdout);
+    assert.equal(report.ok, true);
+    assert.equal(report.inserted, true);
+    assert.equal(report.stats.entries, 2);
+
+    const after = readFileSync(file, "utf8");
+    assert.equal(after.replace(ENTRIES, "$1$3"), beforeWithoutEntries, "only gm-entries may change");
+    const block = after.match(ENTRIES)[2].trim();
+    assert.ok(block.split("\n").length > 5, "inserted gm-entries must be multi-line JSON");
+    assert.doesNotMatch(block, /<\/script>/);
+    const parsed = JSON.parse(block);
+    assert.deepEqual(parsed.map((item) => item.id), ["e2", "e1"], "new entry must be prepended newest-first");
+
+    const checked = spawnSync(process.execPath, [checkScript, file, "--strict"], { encoding: "utf8" });
+    assert.equal(checked.status, 0, checked.stdout + checked.stderr);
+  }
+
+  // Malformed JSON and missing file exit 2 without touching the dashboard.
+  {
+    const { file } = dashboard(t, [entry(1)]);
+    const before = readFileSync(file, "utf8");
+    const badJson = spawnSync(process.execPath, [addScript, file, "-"], { input: "{not json", encoding: "utf8" });
+    assert.equal(badJson.status, 2);
+    assert.equal(readFileSync(file, "utf8"), before);
+  }
 });

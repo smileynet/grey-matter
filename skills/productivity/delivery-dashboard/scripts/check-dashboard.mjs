@@ -18,7 +18,7 @@ const VISUALS = ["image", "compare", "progress", "steps", "metrics"];
 const STATUSES = ["backlog", "open", "in_progress", "done", "cancelled"];
 const PRIORITIES = ["urgent", "high", "medium", "low"];
 const LIMITS = { title: 90, summary: 280, changes: 3, change: 100, question: 140, option: 60 };
-const MAX_FILE = 400 * 1024;
+export const MAX_FILE = 400 * 1024;
 const MAX_DATA_URI = 50 * 1024;
 const SAUSAGE = [
   [/(^|\s)#\d{1,4}\b|\bticket\s+#?\d+/i, "ticket id"],
@@ -26,6 +26,76 @@ const SAUSAGE = [
   [/\b[\w.-]+\/[\w./-]+\.(?:m?js|ts|py|rs|md|json|ya?ml|html|css)\b/i, "file path"],
   [/\b(refactor\w*|lint\w*|typecheck\w*|merge conflict|dependency bump)\b/i, "internal mechanics"],
 ];
+
+export function validateEntry(e, { base = process.cwd(), ids = new Set(), index = 0 } = {}) {
+  const errors = [], warnings = [];
+  let openAsks = 0;
+  const err = (m) => errors.push(m), warn = (m) => warnings.push(m);
+  const hrefOk = (h, where) => {
+    if (typeof h !== "string" || !h) return err(`${where}: empty link`);
+    if (/^(javascript|data|vbscript):/i.test(h)) return err(`${where}: unsafe link scheme`);
+    if (/^https?:/i.test(h) || h.startsWith("#")) return;
+    if (!existsSync(resolve(base, h.split("#")[0]))) err(`${where}: relative link does not resolve: ${h}`);
+  };
+  const srcOk = (s, where) => {
+    if (/^https?:/i.test(s || "")) return err(`${where}: remote image breaks offline opening: ${s}`);
+    if (/^data:/i.test(s || "")) return warn(`${where}: embedded image; link a file instead`);
+    hrefOk(s, where);
+  };
+  const at = `entry ${e && typeof e === "object" && !Array.isArray(e) && e.id ? e.id : "#" + index}`;
+  if (!e || typeof e !== "object" || Array.isArray(e)) {
+    err(`${at}: not an object`);
+    return { errors, warnings, openAsks, example: false };
+  }
+  if (!e.id || typeof e.id !== "string") err(`${at}: id required`);
+  else if (ids.has(e.id)) err(`${at}: duplicate id`); else ids.add(e.id);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(e.date || "")) err(`${at}: date must be YYYY-MM-DD`);
+  if (!KINDS.includes(e.kind)) err(`${at}: kind must be one of ${KINDS.join(", ")}`);
+  if (e.fidelity !== undefined && !RUNGS.includes(e.fidelity)) err(`${at}: fidelity must be ${RUNGS.join(", ")}`);
+  if (!e.title) err(`${at}: title required`); else if (e.title.length > LIMITS.title) err(`${at}: title is ${e.title.length} characters (limit ${LIMITS.title})`);
+  if (!e.summary) err(`${at}: summary required`); else if (e.summary.length > LIMITS.summary) err(`${at}: summary is ${e.summary.length} characters (limit ${LIMITS.summary})`);
+  if (e.changes) {
+    if (!Array.isArray(e.changes) || e.changes.length > LIMITS.changes) err(`${at}: at most ${LIMITS.changes} visible changes; move the rest into details`);
+    else e.changes.forEach((c) => {
+      if (typeof c !== "string") err(`${at}: change must be a string`);
+      else if (c.length > LIMITS.change) err(`${at}: a change is over ${LIMITS.change} characters`);
+    });
+  }
+  for (const [field, text] of [["title", e.title], ["summary", e.summary], ...((Array.isArray(e.changes) ? e.changes : []).map((c) => ["changes", c]))]) {
+    for (const [re, what] of SAUSAGE) if (typeof text === "string" && re.test(text)) warn(`${at}: ${field} mentions ${what}; keep it in details`);
+  }
+  const v = e.visual;
+  if (v) {
+    if (!VISUALS.includes(v.type)) err(`${at}: visual.type must be one of ${VISUALS.join(", ")}`);
+    if (v.type === "image") { if (!v.alt) err(`${at}: image needs alt text`); srcOk(v.src, `${at} visual`); }
+    if (v.type === "compare") for (const s of [v.before, v.after]) { if (!s || !s.alt) err(`${at}: compare images need alt text`); else srcOk(s.src, `${at} visual`); }
+    if (v.type === "progress" && !(Number.isFinite(v.done) && Number.isFinite(v.total) && v.total >= 0 && v.done >= 0 && v.done <= v.total)) err(`${at}: progress needs numeric done <= total`);
+    if (v.type === "steps" && !(
+      (v.mode === undefined || v.mode === "sequence") && Array.isArray(v.items) &&
+      v.items.every((step) => step?.label && (v.mode === "sequence" ? step.state === undefined : ["done", "now", "next"].includes(step.state)))
+    )) err(`${at}: steps need labels and states done|now|next, or labels alone in sequence mode`);
+    if (v.type === "metrics" && !(Array.isArray(v.items) && v.items.every((m) => m?.label && m.value !== undefined))) err(`${at}: metrics need label and value`);
+  }
+  if (e.tickets !== undefined) {
+    if (!Array.isArray(e.tickets) || !e.tickets.length || !e.tickets.every((t) => typeof t === "string" && t)) err(`${at}: tickets must be a nonempty list of ticket ids`);
+    else if (!v) err(`${at}: a ticket entry needs a visual (a live capture, a labelled mock or wireframe, or steps showing plan movement)`);
+  }
+  if (e.try) hrefOk(e.try.href, `${at} try link`);
+  (Array.isArray(e.links) ? e.links : []).forEach((l) => { if (!l?.label) err(`${at}: link needs a label`); hrefOk(l?.href, `${at} link`); });
+  (Array.isArray(e.asks) ? e.asks : []).forEach((a) => {
+    if (!a || !a.id || !a.question) return err(`${at}: ask needs id and question`);
+    if (a.question.length > LIMITS.question) err(`${at}: ask question over ${LIMITS.question} characters`);
+    if (a.status === "open") {
+      openAsks++;
+      if (!a.recommendation) err(`${at}: open ask "${a.id}" needs a recommendation`);
+      if (!Array.isArray(a.options) || a.options.length < 2) err(`${at}: open ask "${a.id}" needs at least two options`);
+      else if (a.recommendation && !a.options.includes(a.recommendation)) err(`${at}: recommendation of "${a.id}" must be one of its options`);
+      else a.options.forEach((o) => typeof o === "string" && o.length > LIMITS.option && err(`${at}: option over ${LIMITS.option} characters`));
+    } else if (a.status === "answered") { if (!a.answer) err(`${at}: answered ask "${a.id}" needs an answer`); }
+    else err(`${at}: ask status must be open or answered`);
+  });
+  return { errors, warnings, openAsks, example: Boolean(e.example) };
+}
 
 export function check(path, { strict = false, repo, claim, agent, run = execFileSync } = {}) {
   const errors = [], warnings = [];
@@ -110,66 +180,12 @@ export function check(path, { strict = false, repo, claim, agent, run = execFile
       if (!html.includes(`id="${id}"`)) err(`missing decisions control ${id}`);
     }
   }
-  const hrefOk = (h, where) => {
-    if (typeof h !== "string" || !h) return err(`${where}: empty link`);
-    if (/^(javascript|data|vbscript):/i.test(h)) return err(`${where}: unsafe link scheme`);
-    if (/^https?:/i.test(h) || h.startsWith("#")) return;
-    if (!existsSync(resolve(base, h.split("#")[0]))) err(`${where}: relative link does not resolve: ${h}`);
-  };
-  const srcOk = (s, where) => {
-    if (/^https?:/i.test(s || "")) return err(`${where}: remote image breaks offline opening: ${s}`);
-    if (/^data:/i.test(s || "")) return warn(`${where}: embedded image; link a file instead`);
-    hrefOk(s, where);
-  };
-
   entries.forEach((e, i) => {
-    const at = `entry ${e && e.id ? e.id : "#" + i}`;
-    if (!e || typeof e !== "object") return err(`${at}: not an object`);
-    if (!e.id || typeof e.id !== "string") err(`${at}: id required`);
-    else if (ids.has(e.id)) err(`${at}: duplicate id`); else ids.add(e.id);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(e.date || "")) err(`${at}: date must be YYYY-MM-DD`);
-    if (!KINDS.includes(e.kind)) err(`${at}: kind must be one of ${KINDS.join(", ")}`);
-    if (e.fidelity !== undefined && !RUNGS.includes(e.fidelity)) err(`${at}: fidelity must be ${RUNGS.join(", ")}`);
-    if (!e.title) err(`${at}: title required`); else if (e.title.length > LIMITS.title) err(`${at}: title is ${e.title.length} characters (limit ${LIMITS.title})`);
-    if (!e.summary) err(`${at}: summary required`); else if (e.summary.length > LIMITS.summary) err(`${at}: summary is ${e.summary.length} characters (limit ${LIMITS.summary})`);
-    if (e.example) examples++;
-    if (e.changes) {
-      if (!Array.isArray(e.changes) || e.changes.length > LIMITS.changes) err(`${at}: at most ${LIMITS.changes} visible changes; move the rest into details`);
-      else e.changes.forEach((c) => c.length > LIMITS.change && err(`${at}: a change is over ${LIMITS.change} characters`));
-    }
-    for (const [field, text] of [["title", e.title], ["summary", e.summary], ...((e.changes || []).map((c) => ["changes", c]))]) {
-      for (const [re, what] of SAUSAGE) if (typeof text === "string" && re.test(text)) warn(`${at}: ${field} mentions ${what}; keep it in details`);
-    }
-    const v = e.visual;
-    if (v) {
-      if (!VISUALS.includes(v.type)) err(`${at}: visual.type must be one of ${VISUALS.join(", ")}`);
-      if (v.type === "image") { if (!v.alt) err(`${at}: image needs alt text`); srcOk(v.src, `${at} visual`); }
-      if (v.type === "compare") for (const s of [v.before, v.after]) { if (!s || !s.alt) err(`${at}: compare images need alt text`); else srcOk(s.src, `${at} visual`); }
-      if (v.type === "progress" && !(Number.isFinite(v.done) && Number.isFinite(v.total) && v.total >= 0 && v.done >= 0 && v.done <= v.total)) err(`${at}: progress needs numeric done <= total`);
-      if (v.type === "steps" && !(
-        (v.mode === undefined || v.mode === "sequence") && Array.isArray(v.items) &&
-        v.items.every((step) => step?.label && (v.mode === "sequence" ? step.state === undefined : ["done", "now", "next"].includes(step.state)))
-      )) err(`${at}: steps need labels and states done|now|next, or labels alone in sequence mode`);
-      if (v.type === "metrics" && !(Array.isArray(v.items) && v.items.every((m) => m.label && m.value !== undefined))) err(`${at}: metrics need label and value`);
-    }
-    if (e.tickets !== undefined) {
-      if (!Array.isArray(e.tickets) || !e.tickets.length || !e.tickets.every((t) => typeof t === "string" && t)) err(`${at}: tickets must be a nonempty list of ticket ids`);
-      else if (!v) err(`${at}: a ticket entry needs a visual (a live capture, a labelled mock or wireframe, or steps showing plan movement)`);
-    }
-    if (e.try) hrefOk(e.try.href, `${at} try link`);
-    (e.links || []).forEach((l) => { if (!l.label) err(`${at}: link needs a label`); hrefOk(l.href, `${at} link`); });
-    (e.asks || []).forEach((a) => {
-      if (!a.id || !a.question) return err(`${at}: ask needs id and question`);
-      if (a.question.length > LIMITS.question) err(`${at}: ask question over ${LIMITS.question} characters`);
-      if (a.status === "open") {
-        openAsks++;
-        if (!a.recommendation) err(`${at}: open ask "${a.id}" needs a recommendation`);
-        if (!Array.isArray(a.options) || a.options.length < 2) err(`${at}: open ask "${a.id}" needs at least two options`);
-        else if (a.recommendation && !a.options.includes(a.recommendation)) err(`${at}: recommendation of "${a.id}" must be one of its options`);
-        else a.options.forEach((o) => o.length > LIMITS.option && err(`${at}: option over ${LIMITS.option} characters`));
-      } else if (a.status === "answered") { if (!a.answer) err(`${at}: answered ask "${a.id}" needs an answer`); }
-      else err(`${at}: ask status must be open or answered`);
-    });
+    const res = validateEntry(e, { base, ids, index: i });
+    errors.push(...res.errors);
+    warnings.push(...res.warnings);
+    openAsks += res.openAsks;
+    if (res.example) examples++;
   });
 
   const snapshotRowsSafe = Boolean(snap && Array.isArray(snap.tickets) && Array.isArray(snap.frontier)

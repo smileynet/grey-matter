@@ -21,9 +21,13 @@ stays out of the way, under folds and links.
    the finished [worked example](assets/dashboard-example.html) and its
    [walkthrough](references/worked-example.md) to see the voice and shapes expected.
 
-2. **Add one entry per closed ticket, newest first.** Lead with the feature in the person's
-   terms: what they can now do, see or decide, in plain words. Name the ticket in `tickets`; the
-   page shows it under Details only. Then, in this order of importance:
+2. **Add one entry per closed ticket, newest first.** Validate and insert each new entry with
+   `node <this skill's directory>/scripts/add-entry.mjs <file> <entry.json | -> [--dry-run]`,
+   which checks the entry against strict dashboard rules (`LIMITS`, `visual`, no sausage words
+   in headline/summary/changes, valid links/asks, duplicate `id`s) and prepends it as multi-line
+   JSON only on pass (leaving the dashboard untouched on any error or warning). Lead with the
+   feature in the person's terms: what they can now do, see or decide, in plain words. Name the
+   ticket in `tickets`; the page shows it under Details only. Then, in this order of importance:
    - **Asks.** Anything you need from them becomes an `asks` item with a recommendation, an
      impact and options, so they can answer in a word. Mark answered asks `answered`; never
      delete them. Do not ask the user to review the dashboard, test screen sizes, confirm
@@ -64,7 +68,8 @@ stays out of the way, under folds and links.
    [changelog](../../meta/changelog/SKILL.md) for user value.
 
 5. **Refresh the Plan tab.** Run `node <this skill's directory>/scripts/snapshot-tickets.mjs
-   <file>`. It rewrites only `gm-tickets` from the full tkt board, including Git body identities,
+   <file>`. It rewrites only `gm-tickets` as multi-line JSON (one ticket object per line) from the
+   full tkt board, including Git body identities,
    so the Plan tab lists every ticket, open work first, with progress and what comes next. It
    refuses while a tkt tag context is set, because a scoped snapshot would hide tickets. The
    shipped Plan separates current unfinished work from explicitly labelled, searchable ticket
