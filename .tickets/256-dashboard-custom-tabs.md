@@ -5,6 +5,12 @@ status: open
 blocked_by: []
 priority: medium
 tags: ["stream:tooling"]
+validation_criteria: 
+  - "A gm-config.tabs entry (id, label) adds a tab button and an empty panel with a documented mount element"
+  - "Deep links and arrow keys reach the custom tab"
+  - "The checker passes a fixture page that declares one custom tab with its own script"
+  - "The contract documents the hook and the rule that custom content renders as text"
+  - "The browser gate test covers the custom tab at phone and laptop width"
 ---
 ## Intent
 
