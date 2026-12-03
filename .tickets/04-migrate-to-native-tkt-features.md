@@ -1,7 +1,7 @@
 ---
 id: "04"
 title: "Migrate grey-matter conventions to native tkt features once 192-199 land"
-status: open
+status: in_progress
 blocked_by: []
 priority: high
 validation_criteria:
