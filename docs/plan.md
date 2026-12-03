@@ -683,6 +683,6 @@ The test-verification chat's scope and current order are recorded in the dedicat
 | 273 | Spike: install grey-matter's Claude plugin in ZCode, record runtime behavior | ✅ done |
 | 274 | Add ZCode harness to deploy.mjs (copy mode) and install-agents-md | ✅ done |
 | 276 | Let release development tests use the managed npm wrapper | ✅ done |
-| 277 | Measure Grey Matter Kimi plugin update behavior | open |
+| 277 | Measure Grey Matter Kimi plugin update behavior | backlog |
 | 278 | Validate Grey Matter Kimi installation beyond macOS | open |
 | 279 | Show the Grey Matter icon in Antigravity | ✅ done |

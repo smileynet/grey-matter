@@ -1,7 +1,7 @@
 ---
 id: "277"
 title: "Measure Grey Matter Kimi plugin update behavior"
-status: open
+status: backlog
 blocked_by: []
 validation_criteria:
   - "test -s docs/agents/research/kimi-plugin-live-update.md"
