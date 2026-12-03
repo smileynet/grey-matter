@@ -1,7 +1,7 @@
 ---
 id: "268"
 title: "snapshot-tickets.mjs writes the ticket snapshot as multi-line JSON"
-status: open
+status: done
 blocked_by: []
 priority: low
 validation_criteria:
@@ -23,3 +23,7 @@ In android-helper the snapshot is one line of about 11 KB (line 1323 of docs/sta
 - [ ] snapshot-tickets.mjs writes one ticket object per line
 - [ ] check-dashboard.mjs and the page still parse it
 - [ ] A grep for a ticket title returns only that ticket's line
+
+## Resolution (2026-12-03)
+
+duplicate: subset of #287, which pretty-prints both gm-entries and gm-tickets JSON blocks
