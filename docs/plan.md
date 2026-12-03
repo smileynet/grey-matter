@@ -643,7 +643,7 @@ The test-verification chat's scope and current order are recorded in the dedicat
 |---:|---|---|
 | 211 | Ship only what skills need in the Kiro Crew app and agy plugin (65 MB today) | ✅ done |
 | 212 | Preflight archive proof formats and recovery consumers before transfer | open |
-| 213 | Gate fixtures fail on Windows without Developer Mode: symlinkSync EPERM | open |
+| 213 | Gate fixtures fail on Windows without Developer Mode: symlinkSync EPERM | in_progress |
 | 215 | spike-model-eval controller breaks when node.exe lives under a path with spaces | cancelled (obsolete) |
 | 216 | Temp-dir cleanup EPERM on Windows flakes gate checks and crashes probe-critic-model | open |
 | 217 | artifact-hygiene check takes 240s vs 9s measured and times out the 120s gate | ✅ done |

@@ -1,7 +1,7 @@
 ---
 id: "213"
 title: "Gate fixtures fail on Windows without Developer Mode: symlinkSync EPERM"
-status: open
+status: in_progress
 blocked_by: []
 priority: high
 validation_criteria:
