@@ -2,7 +2,7 @@
 id: "150"
 title: "Add an optional product map (jobs, workflows, feature status) to the delivery dashboard"
 status: open
-blocked_by: []
+blocked_by: ["256"]
 priority: medium
 validation_criteria:
   - "The delivery-dashboard contract defines an optional product map: user jobs, their workflows (steps), and features with status (built, in flight, needs work, planned, deferred), where each was verified, and linked tickets."
