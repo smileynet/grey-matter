@@ -1,7 +1,7 @@
 ---
 id: "246"
 title: "Distinguish Trash removal from observed space recovery"
-status: open
+status: in_progress
 blocked_by: []
 priority: high
 validation_criteria:
