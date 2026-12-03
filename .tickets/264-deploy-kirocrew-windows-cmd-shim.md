@@ -1,7 +1,7 @@
 ---
 id: "264"
 title: "deploy.mjs cannot run the kirocrew CLI on Windows, so Kiro Crew apps are built but never installed"
-status: open
+status: in_progress
 blocked_by: []
 priority: high
 validation_criteria:
