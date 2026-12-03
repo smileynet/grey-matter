@@ -64,16 +64,18 @@ Tier reflects the project's priority: primary (kiro-cli), secondary (codex), anc
 - Packaging reference: [OpenAI plugin documentation](https://developers.openai.com/plugins/build/plugins).
 
 
-- Binary `codex`; `codex --version` reported `codex-cli 0.166.0` on this Windows host on
-  2026-11-04. `Get-Command` resolved PATH to `~/.bun/bin/codex.exe`; this path observation
-  does not establish whether the file is package-managed or a copied executable.
+- Binary `codex`; `codex --version` reported `codex-cli 0.166.0` on this Windows host
+  (updated 2026-12-03). `Get-Command` resolves `PATH` to `~/.bun/bin/codex.exe`, which
+  is now Bun's 15 KB `.bunx` shim delegating to `@openai/codex` `0.166.0` (earlier
+  2026-11-04 probes saw a 371 MB standalone copy shadowing the shim).
   `--help` and `exec --help` confirm `-m/--model`, `exec` and its JSON mode.
   Auto-scans its root. Uses the `agents/openai.yaml` sidecar for invocation policy.
 - **User root**: `~/.codex/skills/`. **Install**: default set, or `--root ~/.codex/skills`.
-- **Windows launch.** The current PATH command resolved to `~/.bun/bin/codex.exe`;
-  `codex --version` returned 0.166.0. The manifest's first candidate is the vendored package
-  binary, so the path differs while the version agrees. This observation does not establish
-  whether the PATH file is package-managed or copied. Node's `spawnSync` does not launch a
+- **Windows launch.** `PATH` resolves to Bun's 15 KB `~/.bun/bin/codex.exe` `.bunx` shim
+  (manual `~/.bun/bin/codex.cmd` / `codex` wrappers were removed on 2026-12-03), and
+  `codex --version` returns `0.166.0`. The manifest's first candidate is the vendored
+  package binary; both invoke the same `0.166.0` build with `codex-code-mode-host.exe`.
+  For npm/mise installs that still emit `.cmd` shims, Node's `spawnSync` does not launch a
   PATH `.cmd` shim directly. The critic probe resolves the `codex` application with Windows
   PowerShell, then passes argv as JSON data for array invocation; it does not construct
   PowerShell source from argument text. It accepts only model IDs matching

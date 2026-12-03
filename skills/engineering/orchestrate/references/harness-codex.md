@@ -57,8 +57,10 @@ the correlated record; a spool alone cannot wake the parent.
   otherwise report settled workers. Inspect/remove owned merged worktrees.
 
 If shell calls fail with a missing code-mode-host error, verify the executable
-installation: the spike used the vendored binary with its adjacent helper after
-the Bun shim failed. This is an installation failure, not worker progress.
+installation: the spike hit a stray standalone `codex.exe` copy shadowing the
+Bun shim, whereas a healthy package-managed shim on `PATH` launches the
+vendored binary with its adjacent helper. This is an installation failure, not
+worker progress.
 
 ## Current surface notes (2026-11-25, Codex 0.172.0)
 

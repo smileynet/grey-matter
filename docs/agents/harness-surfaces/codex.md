@@ -18,6 +18,7 @@ Help hash command: `codex.exe --help | tr -d '\r' | sha256sum | cut -c1-12`.
 **Binary used.** The bun shim `codex` on PATH was reported broken for this task, so every probe here used the vendored binary:
 `~/.bun/install/global/node_modules/@openai/codex-win32-x64/vendor/x86_64-pc-windows-msvc/bin/codex.exe`.
 In this session the shim did answer (`codex --version` gave 0.166.0 in Git Bash and pwsh, same help hash), which may be because `~/.bun/bin/codex.exe` is a full 371,735,856-byte copy of the binary dated six minutes after the vendored one. See Couldn't verify. (L: `ls -la`, `Get-Command codex -All`)
+*(Update 2026-12-03: the stray 371 MB copy and manual `codex` / `codex.cmd` wrappers were replaced with Bun's 15 KB `codex.exe` + `codex.bunx` shim after consolidating `~/.bun` under a single junction; `codex doctor` now resolves the vendored `0.166.0` bundle with `codex-code-mode-host.exe`.)*
 
 ## Surfaces
 
@@ -683,7 +684,7 @@ TUI slash commands from the [CLI slash-command page](https://learn.chatgpt.com/d
 
 ## Couldn't verify
 
-- **Shim.** The task reported the bun shim `codex` as broken. In this session all three PATH entries (`~/.bun/bin/codex` bash script that runs `node .../@openai/codex/bin/codex.js`, `codex.cmd`, `codex.exe`) resolved, and `codex --version` and `codex --help` matched the vendored binary (0.166.0, hash `c45272069305`). `~/.bun/bin/codex.exe` is the same size as the vendored binary and dated 2026-10-31 07:08 against 07:02, so it may have been copied in as a repair. Only `--version` and `--help` were tried through the shim.
+- **Shim.** The task reported the bun shim `codex` as broken. In this session all three PATH entries (`~/.bun/bin/codex` bash script that runs `node .../@openai/codex/bin/codex.js`, `codex.cmd`, `codex.exe`) resolved, and `codex --version` and `codex --help` matched the vendored binary (0.166.0, hash `c45272069305`). `~/.bun/bin/codex.exe` is the same size as the vendored binary and dated 2026-10-31 07:08 against 07:02, so it may have been copied in as a repair. Only `--version` and `--help` were tried through the shim. *(Update 2026-12-03: replaced with Bun's 15 KB `codex.exe` + `codex.bunx` shim; the manual `codex` and `codex.cmd` wrappers were removed.)*
 - **harnesses.md vs local.** harnesses.md says the binary is "a `.ps1` shim via fnm", probed 0.163.0. Locally it is a bun global install at 0.166.0; `~/.codex/version.json` last recorded `latest_version` 0.163.0 (checked 2026-10-20). Both recorded; trust the install.
 - **Approval values.** Local `-a` prints only `on-request` and `never`, and `codex exec` rejects `-a`. Older guides use `untrusted` and `on-failure`; the config reference calls them unsupported and deprecated. Not tested whether `-c approval_policy=...` with a granular table works headless.
 - **Hidden aliases.** `--yolo` and `--not-so-yolo` parse on `exec`, `resume` and the root (L) and are in the docs (D) but not in `--help`. `--full-auto` is rejected (L). Docs say `--approve-for-me` conflicts with `--sandbox` and `--yolo`; not tested.
