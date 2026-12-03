@@ -1,7 +1,7 @@
 ---
 id: "263"
 title: "Kiro copies of delivery-dashboard and orchestrate link into a code-review skill the installer refused to write"
-status: in_progress
+status: done
 blocked_by: []
 priority: medium
 validation_criteria:
@@ -14,6 +14,15 @@ Found in the 2026-11-06 sync. ~/.kiro/skills has six foreign directories (code-r
 
 ## Acceptance criteria
 
-- [ ] `deploy.mjs` audit has no `installed resource missing` finding for `~/.kiro/skills` when a foreign `code-review` directory exists
-- [ ] Foreign directories are still preserved, never overwritten
-- [ ] A deployer fixture covers a cross-skill link into a refused skill
+- [x] `deploy.mjs` audit has no `installed resource missing` finding for `~/.kiro/skills` when a foreign `code-review` directory exists
+- [x] Foreign directories are still preserved, never overwritten
+- [x] A deployer fixture covers a cross-skill link into a refused skill
+
+## Resolution (2026-12-03)
+
+done: projected cross-skill links into .resources-<pack> on foreign-dir refusal and synced deployer to tkt
+
+### Verification
+1. ✓ deploy.mjs audit has no 'installed resource missing' finding for ~/.kiro/skills when a foreign code-review directory exists — "Commits e3a2913 & 5e42965 (grey-matter), bbb2d98 (tkt tools/deploy.mjs + deployer-vendor.json): installRoot projects transitive refused-skill links across installedFiles+sharedFiles into .resources-<pack> while preserving foreign dirs and empty-install idempotency. deploy.test.mjs + deploy-validation.test.mjs 75/75 pass; tkt check-tools.mjs 59/59 pass; gate verdict pre-merge: PASS (2 of 2 selected check(s) ran and passed)."
+2. ✓ Foreign directories are still preserved, never overwritten — "(no evidence)"
+3. ✓ A deployer fixture covers a cross-skill link into a refused skill — "(no evidence)"
