@@ -1,7 +1,7 @@
 ---
 id: "213"
 title: "Gate fixtures fail on Windows without Developer Mode: symlinkSync EPERM"
-status: in_progress
+status: done
 blocked_by: []
 priority: high
 validation_criteria:
@@ -26,9 +26,9 @@ Fix in the fixtures, not the products: create directory links as `junction` on w
 
 ## Acceptance criteria
 
-- [ ] relocate-knowledge, agent-guidance, review-receipt and crew-uninstall checks pass on a Windows host with Developer Mode off (or each symlink case skips with a named reason)
-- [ ] Directory links use junctions on win32; file-symlink cases probe capability once via a shared helper instead of failing
-- [ ] `node scripts/gate.mjs pre-merge --base <pre-change sha>` shows those four checks ok on Windows
+- [x] relocate-knowledge, agent-guidance, review-receipt and crew-uninstall checks pass on a Windows host with Developer Mode off (or each symlink case skips with a named reason)
+- [x] Directory links use junctions on win32; file-symlink cases probe capability once via a shared helper instead of failing
+- [x] `node scripts/gate.mjs pre-merge --base <pre-change sha>` shows those four checks ok on Windows
 
 ## Also affected (2026-11-03)
 
@@ -40,3 +40,12 @@ By: anonymous
 
 <!-- tkt-note:v1 60760-1794190038504371800 -->
 2026-11-08 (Kimi session): the parallel tkt-repo repair (tkt#283) split this family into two distinct causes. (1) Fixture CLEANUP EPERM: git's read-only loose objects (mode 444) and dangling junctions break rmSync(recursive) on Windows — fixed in tkt by a shared lstat-based removeTree helper (tools/test-fixtures.mjs), portable to this repo's scripts/*.test.mjs. (2) Symlink CREATION EPERM without Developer Mode (this ticket's named cause) — separate; the junction fallback used by migrate-legacy-skills fixtures is the working pattern. Evidence: tkt gate now 50 pass / 0 fail on this machine.
+
+## Resolution (2026-12-03)
+
+done: added shared scripts/test-fixtures.mjs (symlinkDir using junctions on win32, memoized probeFileSymlink/fileSymlinkSkipReason with EPERM/EACCES fallback, and unit coverage in test-fixtures.test.mjs), updated relocate-knowledge, check-guidance, review-receipt, uninstall-crew-research, repository-artifact-hygiene, and deploy.test.mjs fixtures; no scratch artifacts created
+
+### Verification
+1. ✓ relocate-knowledge, agent-guidance, review-receipt and crew-uninstall checks pass on a Windows host with Developer Mode off (or each symlink case skips with a named reason) — "commit 3b98f89; node scripts/gate.mjs pre-push (home-path, gates-coverage ok); node scripts/gate.mjs verdict pre-merge --base 2d8100745e2e838b06695f758fd1748172b539b9 -> gate-runner, test-fixtures, knowledge-relocation, agent-guidance, crew-uninstall, artifact-hygiene, review-receipt ok; verdict pre-merge: PASS (7 of 7 selected check(s) ran and passed); targeted deploy.test.mjs symlink cases 4/4 pass; test-fixtures.test.mjs proves EPERM/EACCES fallback unit path"
+2. ✓ Directory links use junctions on win32; file-symlink cases probe capability once via a shared helper instead of failing — "(no evidence)"
+3. ✓ node scripts/gate.mjs pre-merge --base <pre-change sha> shows those four checks ok on Windows — "(no evidence)"
