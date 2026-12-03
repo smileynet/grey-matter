@@ -1,7 +1,7 @@
 ---
 id: "245"
 title: "Account for unknown bytes before declaring footprint cleanup complete"
-status: open
+status: in_progress
 blocked_by: []
 priority: high
 validation_criteria:
