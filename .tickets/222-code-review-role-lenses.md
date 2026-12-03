@@ -1,7 +1,7 @@
 ---
 id: "222"
 title: "Explore design / first-principles / UX review lenses for consequential diffs"
-status: open
+status: in_progress
 blocked_by: []
 priority: medium
 validation_criteria:
