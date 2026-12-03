@@ -675,7 +675,7 @@ The test-verification chat's scope and current order are recorded in the dedicat
 | 261 | verify-tkt-usage attributes subcommand flags after a global flag to the global scope | ✅ done |
 | 262 | home-path-fixtures writes a filename Windows forbids (quote and newline) and fails the gate | ✅ done |
 | 263 | Kiro copies of delivery-dashboard and orchestrate link into a code-review skill the installer refused to write | ✅ done |
-| 264 | deploy.mjs cannot run the kirocrew CLI on Windows, so Kiro Crew apps are built but never installed | in_progress |
+| 264 | deploy.mjs cannot run the kirocrew CLI on Windows, so Kiro Crew apps are built but never installed | ✅ done |
 | 265 | Guidance for writing /goal conditions that can end honestly | open |
 | 266 | Validate and insert one delivery-dashboard entry before the full check | ✅ done |
 | 267 | Triage checks criterion facts when filing tickets from an audit | ✅ done |
