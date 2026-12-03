@@ -1,7 +1,7 @@
 ---
 id: "262"
 title: "home-path-fixtures writes a filename Windows forbids (quote and newline) and fails the gate"
-status: open
+status: in_progress
 blocked_by: []
 priority: high
 validation_criteria:
