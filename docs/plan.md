@@ -645,7 +645,7 @@ The test-verification chat's scope and current order are recorded in the dedicat
 | 212 | Preflight archive proof formats and recovery consumers before transfer | open |
 | 213 | Gate fixtures fail on Windows without Developer Mode: symlinkSync EPERM | ✅ done |
 | 215 | spike-model-eval controller breaks when node.exe lives under a path with spaces | cancelled (obsolete) |
-| 216 | Temp-dir cleanup EPERM on Windows flakes gate checks and crashes probe-critic-model | in_progress |
+| 216 | Temp-dir cleanup EPERM on Windows flakes gate checks and crashes probe-critic-model | ✅ done |
 | 217 | artifact-hygiene check takes 240s vs 9s measured and times out the 120s gate | ✅ done |
 | 219 | Install a tkt build that supports cancel/cancelled on this Windows machine | ✅ done |
 | 220 | check-guidance flags conditional and optional paths as dead-path errors | ✅ done |
