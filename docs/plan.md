@@ -603,7 +603,7 @@ their release dispositions; this table does not clear any blocker.
 | 24 | Wrap tkt-provided skills (not commands); record the wrap-skills-not-commands rule | ✅ done |
 | 33 | tkt: allow checking ACs on a superseded/closed ticket (or validate --fix to repair unchecked-acs-on-done) | ✅ done |
 | 43 | Revisit adopt-project glossary seeding: (b) stage-then-write vs (c) hybrid, from real-use findings | backlog |
-| 44 | orient could nudge if the pre-commit hook isn't installed (optional) | open |
+| 44 | orient could nudge if the pre-commit hook isn't installed (optional) | ✅ done |
 | 96 | Docker containment option for Codex critics (only if critics must read files) | backlog |
 | 110 | Keep agent footprint bounded while work runs, not only at ticket close (proposal 16) | ✅ done |
 

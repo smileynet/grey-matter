@@ -1,7 +1,7 @@
 ---
 id: "44"
 title: "orient could nudge if the pre-commit hook isn't installed (optional)"
-status: open
+status: done
 blocked_by: []
 priority: low
 validation_criteria:
@@ -34,3 +34,7 @@ Read first: `skills/meta/orient/SKILL.md`, `scripts/install-hooks.mjs`, AGENTS.m
 
 - [ ] orient checks hook status (`install-hooks.mjs list`) and nudges once if the hook is absent.
 - [ ] The nudge is advisory, not forced; the hook stays opt-in.
+
+## Resolution (2026-12-03)
+
+wontfix: obsolete — scripts/install-hooks.mjs and scripts/check-repo.mjs are removed; Proposal 18 forbids blocking pre-commit hooks and deploy.mjs already prints the core.hooksPath nudge
