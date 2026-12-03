@@ -44,6 +44,7 @@ async function fixture(fn) {
     put(join(repo, ".codex-plugin/plugin.json"), '{"name":"fixture","version":"0.1.0","skills":"./skills/"}');
     put(join(repo, ".kimi-plugin/kimi.plugin.json"), '{"name":"fixture","version":"0.1.0","skills":"./skills/"}');
     put(join(repo, ".kimi-plugin/locales/zh-CN.json"), '{"displayName":"Fixture"}\n');
+    put(join(repo, ".kimi-plugin/icon.png"), "fixture icon\n");
     put(join(repo, "skills/example/SKILL.md"), "---\nname: example\ndescription: A native fixture\n---\nExample workflow.\n"); put(join(repo, "LICENSE"), "Fixture license\n");
     put(join(repo, "scripts/deploy.mjs"), readFileSync(new URL("./deploy.mjs", import.meta.url)));
     put(join(repo, "scripts/build-kimi-plugin.mjs"), readFileSync(new URL("./build-kimi-plugin.mjs", import.meta.url)));

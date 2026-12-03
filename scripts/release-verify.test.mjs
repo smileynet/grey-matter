@@ -35,6 +35,7 @@ function template(check, product) {
   put(join(repo, ".claude-plugin/plugin.json"), JSON.stringify(manifest)); put(join(repo, ".codex-plugin/plugin.json"), JSON.stringify({name: product, version: "0.1.0", skills: "./skills/"}));
   put(join(repo, ".kimi-plugin/kimi.plugin.json"), JSON.stringify({name: product, version: "0.1.0", skills: "./skills/"}));
   put(join(repo, ".kimi-plugin/locales/zh-CN.json"), '{"displayName":"Fixture"}\n');
+  put(join(repo, ".kimi-plugin/icon.png"), "fixture icon\n");
   put(join(repo, ".claude-plugin/marketplace.json"), JSON.stringify({name: product, plugins: [{name: product, source: "./"}]}));
   put(join(repo, "skills/example/SKILL.md"), "---\nname: example\ndescription: Candidate fixture\n---\nFixture.\n"); put(join(repo, "LICENSE"), "Fixture notice\n");
   cpSync(join(scripts, "deploy.mjs"), join(repo, "scripts/deploy.mjs")); cpSync(join(scripts, "build-kimi-plugin.mjs"), join(repo, "scripts/build-kimi-plugin.mjs")); put(join(repo, "scripts/gate.mjs"), check);
