@@ -1,7 +1,7 @@
 ---
 id: "21"
 title: "Review the beta (in-progress) and frozen (misc) upstream skills for adaptation"
-status: backlog
+status: done
 blocked_by: []
 priority: low
 validation_criteria:
@@ -39,3 +39,7 @@ upstream and not blocking the active set.
 - [ ] Each beta skill (chief-of-staff, claude-handoff, loop-me, setup-ts-deep-modules, writing-beats, writing-fragments, writing-shape) has a committed review note or an explicit defer/drop decision with reasoning
 - [ ] Each frozen/misc skill (git-guardrails-claude-code, migrate-to-shoehorn, scaffold-exercises, setup-pre-commit) has a keep/adapt/drop/defer decision; vendor-locked ones only adapted if they fit the stack
 - [ ] The review index, bucket README, and compass are updated for any skill brought into the set
+
+## Resolution (2026-12-03)
+
+wontfix: stale v0.1 review of external upstream beta/frozen skills retired during 2026-12-03 board triage

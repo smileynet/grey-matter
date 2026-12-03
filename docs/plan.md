@@ -598,7 +598,7 @@ their release dispositions; this table does not clear any blocker.
 | 18 | Test an agent-focused routing skill (adapt the router or create a separate agent-router) | ✅ done |
 | 19 | Live-test teach against existing projects and related works | ✅ done |
 | 20 | Consider trimming pr's inline visual catalog to references/ (depth-bar nit) | open |
-| 21 | Review the beta (in-progress) and frozen (misc) upstream skills for adaptation | backlog |
+| 21 | Review the beta (in-progress) and frozen (misc) upstream skills for adaptation | ✅ done |
 | 23 | Spike: validate the release-process skills (changelog, readme, release) | backlog |
 | 24 | Wrap tkt-provided skills (not commands); record the wrap-skills-not-commands rule | ✅ done |
 | 33 | tkt: allow checking ACs on a superseded/closed ticket (or validate --fix to repair unchecked-acs-on-done) | ✅ done |
