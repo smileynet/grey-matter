@@ -1,7 +1,7 @@
 ---
 id: "287"
 title: "Pretty-print dashboard JSON blocks to avoid whole-file merge conflicts"
-status: open
+status: in_progress
 blocked_by: []
 validation_criteria:
   - "template and snapshot emit multi-line JSON blocks"
