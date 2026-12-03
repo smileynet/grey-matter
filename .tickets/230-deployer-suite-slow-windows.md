@@ -1,7 +1,7 @@
 ---
 id: "230"
 title: "Deployer suite takes 21 min on Windows vs 92s measured and times out its 600s gate"
-status: in_progress
+status: done
 blocked_by: []
 priority: medium
 validation_criteria:
@@ -22,8 +22,8 @@ Related: ticket 122 (deployer intermittency), 137 (slow gate groups), 216 (temp 
 
 ## Acceptance criteria
 
-- [ ] Per-test timings for deploy.test.mjs and deploy-validation.test.mjs on Windows are recorded with the dominant cost named (subprocess, git, copy or AV)
-- [ ] `node scripts/gate.mjs pre-merge --include deployer` finishes inside timeout_s on an idle Windows host, or timeout_s/measured are updated with recorded evidence
+- [x] Per-test timings for deploy.test.mjs and deploy-validation.test.mjs on Windows are recorded with the dominant cost named (subprocess, git, copy or AV)
+- [x] `node scripts/gate.mjs pre-merge --include deployer` finishes inside timeout_s on an idle Windows host, or timeout_s/measured are updated with recorded evidence
 
 ## Note — 2026-12-03
 
@@ -31,3 +31,11 @@ By: anonymous
 
 <!-- tkt-note:v1 1435123-1796300513191482026 -->
 #122 merged here during 2026-12-03 triage
+
+## Resolution (2026-12-03)
+
+done: recorded idle Windows per-test timings and bottleneck (repeated win32 node.exe copies in %TEMP% plus subprocess spawns), hard-linked a single shared node.exe copy in homeSandbox (108.6s -> 93.6s standalone, 104.0s in gate), and updated gates.json measured to 123.8s on win; no scratch artifacts created
+
+### Verification
+1. ✓ Per-test timings for deploy.test.mjs and deploy-validation.test.mjs on Windows are recorded with the dominant cost named (subprocess, git, copy or AV) — "commits caf6bdd + 05f22d6; idle Windows per-test baseline 108.6s (78 tests: 76 pass, 2 skipped; slowest: default roots plugins 8.2s, kirocrew changed skills 5.3s, Claude default 4.8s, Claude foreign 4.1s, kirocrew first deploy 4.1s; 10x node spawn 1717.5ms, 10x git spawn 277ms, skills copy to TEMP 212.9ms, Defender DisableRealtimeMonitoring=false); bottleneck: repeated win32 node.exe copies (~180 MB per homeSandbox -> ~9 GB new .exe writes in TEMP scanned by AV); after hard-linking single shared node.exe copy: suite 93.6s (slowest 7.3s), gate --record 123.8s, final gate deployer 104.0s (<600s timeout); node scripts/gate.mjs pre-push ok; node scripts/gate.mjs verdict pre-merge --base e336f4ce630c0dab40455836d6df8f1b32e8c4d9 --include deployer -> gate-runner ok, deployer ok (104.0s), verdict pre-merge: PASS (2 of 2 selected check(s) ran and passed)"
+2. ✓ node scripts/gate.mjs pre-merge --include deployer finishes inside timeout_s on an idle Windows host, or timeout_s/measured are updated with recorded evidence — "(no evidence)"
