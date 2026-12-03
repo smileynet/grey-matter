@@ -629,7 +629,7 @@ The test-verification chat's scope and current order are recorded in the dedicat
 | 164 | Upgrade path: bring a project up to a new grey-matter release's standards (conformance-audit mode recommended) | open |
 | 166 | Refresh harnesses.md to the installed harness versions (first harness-changelog review) | ✅ done |
 | 179 | Implement inter-harness session messaging and wakeups | ✅ done |
-| 180 | Review philippines-trip's worktree rules and audit script for adoption | open |
+| 180 | Review philippines-trip's worktree rules and audit script for adoption | backlog |
 | 181 | Add a scratch-prune recipe to repository-artifact-hygiene | ✅ done |
 | 182 | Detect footprint growth outside repository scratch | ✅ done |
 | 183 | Preserve artifact ownership across agent handoffs | ✅ done |

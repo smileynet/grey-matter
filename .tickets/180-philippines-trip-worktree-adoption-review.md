@@ -1,7 +1,7 @@
 ---
 id: "180"
 title: "Review philippines-trip's worktree rules and audit script for adoption"
-status: open
+status: backlog
 blocked_by: []
 priority: medium
 validation_criteria:
