@@ -1,7 +1,7 @@
 ---
 id: "108"
 title: "writing-for-agents ties pruning to observed navigation failures"
-status: open
+status: backlog
 blocked_by: []
 priority: low
 tags: ["kind:enhancement"]
