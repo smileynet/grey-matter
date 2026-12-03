@@ -1,7 +1,7 @@
 ---
 id: "230"
 title: "Deployer suite takes 21 min on Windows vs 92s measured and times out its 600s gate"
-status: open
+status: in_progress
 blocked_by: []
 priority: medium
 validation_criteria:
