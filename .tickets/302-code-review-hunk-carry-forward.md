@@ -1,7 +1,7 @@
 ---
 id: "302"
 title: "Explore diff-hunk carry-forward checks for multi-round critic reviews"
-status: open
+status: backlog
 blocked_by: []
 priority: low
 validation_criteria:
