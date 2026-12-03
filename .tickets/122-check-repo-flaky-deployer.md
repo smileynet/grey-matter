@@ -1,7 +1,7 @@
 ---
 id: "122"
 title: "Find why the deployer check (deploy.test.mjs) fails intermittently on Windows"
-status: open
+status: done
 blocked_by: []
 priority: low
 validation_criteria:
@@ -109,3 +109,7 @@ The earlier 15-minute "hang" was the suite's normal runtime on this host, not th
 - "install removes dead links into this pack's checkout…" and "agy: without the CLI, a foreign same-named plugin directory or link is refused and kept": `symlinkSync` `EPERM` without Developer Mode (ticket 213).
 
 The gate form `node scripts/gate.mjs pre-merge --base HEAD --include deployer` on base timed out at 604 s (timeout 600). The first criterion stays open.
+
+## Resolution (2026-12-03)
+
+duplicate: merged into #230 (investigate Windows deploy.test.mjs slowness and intermittent failures together)

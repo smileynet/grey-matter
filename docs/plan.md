@@ -175,7 +175,7 @@ platform pass, cleanup permission or release authorization follows from the core
 
 | ID | Work | Status |
 | --- | --- | --- |
-| 122 | Diagnose the next captured deployer failure; 20-run criterion already met | open |
+| 122 | Diagnose the next captured deployer failure; 20-run criterion already met | ✅ done |
 | 175 | macOS inspector/lsof hang diagnosis; user-deferred until Mac space is available | backlog |
 | 131 | macOS/APFS footprint validation; user-deferred until Mac space is available | backlog |
 | 192 | OneDrive placeholder allocation; user-deferred and needs an approved online-only fixture | backlog |
