@@ -383,7 +383,7 @@ so line-oriented diffs and greps match individual tickets.
 Errors: invalid JSON or fields, duplicate ids, over-long headlines, missing alt text, open asks
 without a recommendation or options, a ticket entry without a visual, a malformed ticket snapshot
 or a frontier naming a ticket that is not open, relative links that do not resolve, remote
-resources, more than 50 KB of embedded media, a file over 400 KB, or broken overview, history or
+resources, more than 50 KB of embedded media, or broken overview, history or
 plan selection. With `--repo`, it also fails on incomplete or stale ticket facts/identities and
 maintained-plan status/coverage drift. Warnings (failures under `--strict`): template examples left in; ticket numbers,
 hashes, file paths or refactoring talk in headlines; a snapshot older than the newest entry; and

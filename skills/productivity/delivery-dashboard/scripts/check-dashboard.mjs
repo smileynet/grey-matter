@@ -18,7 +18,6 @@ const VISUALS = ["image", "compare", "progress", "steps", "metrics"];
 const STATUSES = ["backlog", "open", "in_progress", "done", "cancelled"];
 const PRIORITIES = ["urgent", "high", "medium", "low"];
 const LIMITS = { title: 90, summary: 280, changes: 3, change: 100, question: 140, option: 60 };
-export const MAX_FILE = 400 * 1024;
 const MAX_DATA_URI = 50 * 1024;
 const SAUSAGE = [
   [/(^|\s)#\d{1,4}\b|\bticket\s+#?\d+/i, "ticket id"],
@@ -103,7 +102,6 @@ export function check(path, { strict = false, repo, claim, agent, run = execFile
   const err = (m) => errors.push(m), warn = (m) => warnings.push(m);
   const html = readFileSync(path, "utf8");
   const base = dirname(resolve(path));
-  if (Buffer.byteLength(html) > MAX_FILE) err(`file is ${Math.round(Buffer.byteLength(html) / 1024)} KB; keep the dashboard under ${MAX_FILE / 1024} KB and link media as separate files`);
 
   const block = (id, optional) => {
     const m = html.match(new RegExp(`<script type="application/json" id="${id}">([\\s\\S]*?)</script>`));

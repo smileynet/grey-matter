@@ -6,7 +6,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { MAX_FILE, validateEntry } from "./check-dashboard.mjs";
+import { validateEntry } from "./check-dashboard.mjs";
 
 const ENTRIES_BLOCK = /(<script type="application\/json" id="gm-entries">)[\s\S]*?(<\/script>)/;
 
@@ -41,9 +41,6 @@ export function addEntry(dashboardPath, entry, { dryRun = false } = {}) {
 
   const nextEntries = [entry, ...existing];
   const nextHtml = html.replace(ENTRIES_BLOCK, (_, open, close) => `${open}\n${formatEntries(nextEntries)}\n${close}`);
-  if (Buffer.byteLength(nextHtml) > MAX_FILE) {
-    errors.push(`file is ${Math.round(Buffer.byteLength(nextHtml) / 1024)} KB; keep the dashboard under ${MAX_FILE / 1024} KB and link media as separate files`);
-  }
 
   const ok = errors.length === 0 && warnings.length === 0;
   const inserted = ok && !dryRun;
