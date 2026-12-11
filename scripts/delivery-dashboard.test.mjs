@@ -594,14 +594,14 @@ for (const [name, [entries, pattern, snap]] of Object.entries(BAD)) {
   });
 }
 
-test("rejects remote scripts, remote images and embedded media bloat", (t) => {
+test("rejects remote scripts and remote images but allows embedded media of any size", (t) => {
   let r = run(dashboard(t, [entry(1)], (h) => h.replace("</head>", '<script src="https://cdn.example.com/x.js"></script></head>')).file);
   assert.match(r.errors.join(), /remote resource/);
   r = run(dashboard(t, [entry(1, { visual: { type: "image", src: "https://example.com/a.png", alt: "x" } })]).file);
   assert.match(r.errors.join(), /remote image/);
   const blob = "data:image/png;base64," + "A".repeat(60 * 1024);
   r = run(dashboard(t, [entry(1)], (h) => h.replace("</style>", `</style><!-- ${blob} -->`)).file);
-  assert.match(r.errors.join(), /embedded base64/);
+  assert.doesNotMatch(r.errors.join(), /embedded|KB/);
 });
 
 test("accepts a relative image that exists and resolves it from the dashboard's folder", (t) => {

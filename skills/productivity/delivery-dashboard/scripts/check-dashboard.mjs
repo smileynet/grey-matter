@@ -18,7 +18,6 @@ const VISUALS = ["image", "compare", "progress", "steps", "metrics"];
 const STATUSES = ["backlog", "open", "in_progress", "done", "cancelled"];
 const PRIORITIES = ["urgent", "high", "medium", "low"];
 const LIMITS = { title: 90, summary: 280, changes: 3, change: 100, question: 140, option: 60 };
-const MAX_DATA_URI = 50 * 1024;
 const SAUSAGE = [
   [/(^|\s)#\d{1,4}\b|\bticket\s+#?\d+/i, "ticket id"],
   [/\b[0-9a-f]{7,40}\b/, "commit hash"],
@@ -331,8 +330,6 @@ export function check(path, { strict = false, repo, claim, agent, run = execFile
   const remote = [...html.matchAll(/<(?:script|link|img|iframe)\b[^>]*\b(?:src|href)=["'](https?:[^"']+)/gi)].map((m) => m[1]);
   if (remote.length) err(`remote resource breaks offline opening: ${remote[0]}`);
   if (/@import\s+url\(\s*["']?https?:/i.test(html)) err("remote @import breaks offline opening");
-  const dataBytes = [...html.matchAll(/data:[a-z/+.-]+;base64,[A-Za-z0-9+/=]+/g)].reduce((n, m) => n + m[0].length, 0);
-  if (dataBytes > MAX_DATA_URI) err(`${Math.round(dataBytes / 1024)} KB of embedded base64 media; link files instead (limit ${MAX_DATA_URI / 1024} KB)`);
   if (!/color-scheme:\s*dark/.test(html)) err("dark color-scheme missing");
   if (!custom && (!/role="tablist"/.test(html) || !/id="q"/.test(html))) err("history tab with search is missing");
 
