@@ -68,6 +68,7 @@ Iterate until the user approves the breakdown.
 
 Create the approved tickets with `tkt` (see the issue-tracker doc for the exact commands):
 
+- Use returned IDs only. Serialize creation across branches unless all writers share an initialized reservation ledger. Check `tkt capabilities` before using `tkt allocation` to inspect an interrupted request. A dry-run ID is provisional.
 - One `tkt new <slug>` per ticket (or `tkt batch` for several at once), in dependency order so blockers exist before the tickets that reference them.
 - Set each ticket's blockers with `--blocked-by`; `tkt ready` then computes the **frontier** (open tickets with all blockers done) natively, no "Blocked by" prose and no local-vs-native branching.
 - Acceptance criteria go in `--vc` (validation criteria); the body is "What to build".

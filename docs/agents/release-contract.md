@@ -11,6 +11,10 @@ before the three-ref transaction. The
 [recovery research](research/publisher-recovery-contract.md) records primary sources
 and tested boundaries.
 
+## Allocation compatibility
+
+Keep the tkt 0.5.0 candidate independent of the 0.6.0 allocation work. For grey-matter, this guidance remains compatible with older installations through capability detection. Verify both a legacy client and the candidate before recommending reserve mode. Record concurrent creation, interruption recovery, batch, import and offline evidence in the tkt release ticket. Keep deployed versions at their published values until the corresponding release passes verification.
+
 ## Release identity and version authority
 
 Each repository releases independently. One product version identifies one immutable

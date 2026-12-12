@@ -90,6 +90,10 @@ tiebreaker. Only report drift when a command/flag is absent from *both* the mani
    user wants the drift tracked, file each actionable finding as a tkt ticket with the
    file, the stale usage, and the corrected form as context. **Dedupe first** (`tkt
    query`): extend an existing drift ticket rather than file a near-duplicate.
+## Ticket allocation
+
+Check the installed CLI capabilities before recommending reservation or draft commands. Flag predicted ticket numbers, concurrent creators relying on a fetch alone, and retries after a local commit. Verify the project uses one authority and all writers support reserve mode before advising parallel creation.
+
 ## Notes
 
 - This is a mechanical check. The report identifies the CLI, executable and pack revision it

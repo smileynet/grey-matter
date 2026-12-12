@@ -220,6 +220,38 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
 <script type="application/json" id="gm-entries">
 [
   {
+    "id": "2026-12-12-allocation-305",
+    "date": "2026-12-12",
+    "kind": "shipped",
+    "fidelity": "live",
+    "tickets": [
+      "305"
+    ],
+    "title": "Branch-safe ticket guidance",
+    "summary": "Use the installed CLI capabilities to choose a safe creation workflow.",
+    "changes": [
+      "Explains serialization for legacy clients and shared reservations for upgraded teams."
+    ],
+    "visual": {
+      "type": "steps",
+      "items": [
+        {
+          "label": "Observe upstream",
+          "state": "done"
+        },
+        {
+          "label": "Reserve numbers",
+          "state": "done"
+        },
+        {
+          "label": "Recover requests",
+          "state": "done"
+        }
+      ]
+    },
+    "asks": []
+  },
+  {
     "id": "2026-12-12-release-304",
     "date": "2026-12-12",
     "kind": "shipped",
@@ -6052,9 +6084,9 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
 <!-- Ticket snapshot for the Plan tab. Generated: run scripts/snapshot-tickets.mjs; do not edit by hand. -->
 <script type="application/json" id="gm-tickets">
 {
-  "generated": "2026-12-12T16:34:58.587Z",
+  "generated": "2026-12-12T18:10:59.608Z",
   "frontier": ["87","89","107","143","144","164","212","247","254","256","265"],
-  "executionOrder": ["68","67","69","77","78","70","71","104","106","114","112","115","117","113","116","120","98","121","132","133","184","182","183","181","195","105","119","137","152","176","177","178","122","175","131","192","196","197","198","145","149","148","140","141","139","118","166","201","202","203","204","208","210","179","231","232","233","234","235","242","243","236","237","238","205","206","207","156","158","157","159","160","161","188","189","190","193","194","173","174","199","200","167","168","169","170","171","172","187","124","125","126","127","128","129","111","95","154","155","185","162","186","107","108","92","90","109","87","89","94","04","06","09","10","11","12","15","16","18","19","20","21","23","24","33","43","44","96","110","130","142","143","144","146","147","150","164","180","191","209","211","212","213","215","216","217","219","220","221","222","223","224","225","226","227","228","229","230","245","246","247","250","251","253","254","255","256","257","258","259","260","261","262","263","264","265","266","267","268","273","274","276","277","278","279","292","302"],
+  "executionOrder": ["68","67","69","77","78","70","71","104","106","114","112","115","117","113","116","120","98","121","132","133","184","182","183","181","195","105","119","137","152","176","177","178","122","175","131","192","196","197","198","145","149","148","140","141","139","118","166","201","202","203","204","208","210","179","231","232","233","234","235","242","243","236","237","238","205","206","207","156","158","157","159","160","161","188","189","190","193","194","173","174","199","200","167","168","169","170","171","172","187","124","125","126","127","128","129","111","95","154","155","185","162","186","107","108","92","90","109","87","89","94","04","06","09","10","11","12","15","16","18","19","20","21","23","24","33","43","44","96","110","130","142","143","144","146","147","150","164","180","191","209","211","212","213","215","216","217","219","220","221","222","223","224","225","226","227","228","229","230","245","246","247","250","251","253","254","255","256","257","258","259","260","261","262","263","264","265","266","267","268","273","274","276","277","278","279","292","302","305"],
   "tickets": [
     {"id":"01","title":"Adapt tkt as the ticket system and define required features","status":"done","priority":"high","blocked_by":[],"tags":[],"body_id":"64ad753c82e7b4cb8cab50b22939d8d299084ede"},
     {"id":"02","title":"Create a parallel set of game-centric lenses for the skills","status":"done","priority":"medium","blocked_by":[],"tags":[],"body_id":"177fb2bb2a598d60eb56f66f6bfb214398e1a369"},
@@ -6290,6 +6322,7 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
     {"id":"302","title":"Explore diff-hunk carry-forward checks for multi-round critic reviews","status":"backlog","priority":"low","blocked_by":[],"tags":["type:research","stream:skills-review","triage:ready-for-agent"],"body_id":"e5605b9b36263497ddd88d665896353645faa354"},
     {"id":"303","title":"Run release commands through symlinked paths and clarify Kimi updates","status":"done","blocked_by":[],"tags":["stream:tooling"],"body_id":"e43d4789cd90d30de34d7cd265fc4c996bc07232"},
     {"id":"304","title":"Require the Kimi package validator in release verification","status":"done","blocked_by":[],"tags":["stream:tooling"],"body_id":"c38ab4b507d0572e6513e5971869f1dfe6eceada"},
+    {"id":"305","title":"Align grey-matter with branch-aware tkt allocation","status":"done","blocked_by":[],"tags":["stream:tooling","kind:enhancement"],"body_id":"629adeecdd2875aaf0140c9deb086aa755ac538d"},
     {"id":"31","title":"Automate repository consistency checks for skill distribution","status":"done","priority":"medium","blocked_by":["26","27","29","30"],"tags":["type:chore","stream:tooling"],"body_id":"12028407596a9b70e8a7ed157d071ab28ab1e878"},
     {"id":"32","title":"Retire/trim the global frontier-work steering rule now that orient owns session-start","status":"done","priority":"low","blocked_by":[],"tags":["type:decision","stream:tooling"],"body_id":"9517e18c4b8f1d0fc418b7b746bbe923fef1e5ed"},
     {"id":"33","title":"tkt: allow checking ACs on a superseded/closed ticket (or validate --fix to repair unchecked-acs-on-done)","status":"done","priority":"low","blocked_by":[],"tags":["type:chore","stream:tooling"],"body_id":"b5ee993ae7b3bb045c86b6aae28ea1ab13b25d1b"},

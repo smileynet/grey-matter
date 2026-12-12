@@ -6,6 +6,9 @@ aims to follow Semantic Versioning (pre-1.0: breaking changes bump the minor).
 
 ## [Unreleased]
 
+### Changed
+- Ticket creation guidance now distinguishes sequential creation from shared reservations and explains recovery and offline drafts when the installed tkt supports them.
+
 ### Fixed
 - Native release checks now require the Kimi package validator via `--kimi` for Kimi archives. Live installation and upgrades remain separate checks.
 - Release commands invoked through a symlinked directory now run and report errors instead of silently exiting successfully.

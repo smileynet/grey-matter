@@ -22,6 +22,14 @@ Physical layout:
 - Research findings: `docs/agents/research/`.
 - Proposals / conventions: `docs/agents/proposals/`, this file, `GLOSSARY.md`.
 
+## Ticket numbers across branches
+
+Use the ID returned by the CLI. Never calculate the next number from a checkout. Check `tkt capabilities` for `allocation` and `draft` before using them. Older clients, including the 0.5.0 candidate, need one designated ticket creator across all branches. Publish each creation before the next request.
+
+With the allocation feature planned for tkt 0.6.0, observation checks the tracked upstream and the project's integration branch. Two concurrent writers can still choose the same number. Only use parallel creation after the maintainer has reconciled outstanding branches, protected and initialized the shared ledger, enabled `[allocation] mode = "reserve"` and upgraded every writer. Never merge the ledger branch. Do not change the publication upstream to choose a number.
+
+In reserve mode use `tkt new` or `tkt batch` normally. Keep the request key from JSON. On interruption inspect `tkt allocation` and Git status. Publish an existing commit before clearing its marker. Retry the identical request only if no ticket was created. Use `tkt draft <slug> --body "text"` offline. Dry-run IDs are illustrative. Never fall back to hand-numbering or disabling reservation. Review proposed merges for duplicate IDs.
+
 ## Lifecycle
 
 `tkt ready` (pick the frontier top) -> `tkt claim <id>` (-> in_progress) -> work ->
