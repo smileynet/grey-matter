@@ -69,8 +69,9 @@ Registration does not install the plugin. The package contains all 50 skills and
 explicit commands, with no hooks, MCP servers or setup script. Install the `tkt` CLI and
 `tkt-core` skill separately for ticket workflows.
 
-Rebuild and register the same output directory to refresh a local installation. Start a
-new chat if an active session still shows old skills.
+For a new version, rebuild and register the same output directory, choose **Update**
+in **Personal** when offered, then check the skill in a fresh chat. Registration alone
+does not confirm delivery. Live update timing remains unverified.
 
 ### Codex plugin
 

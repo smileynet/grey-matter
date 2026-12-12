@@ -1,3 +1,4 @@
+import { symlinkDir } from "./test-fixtures.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -163,4 +164,19 @@ test("foreign ownership and mismatched maintainer dependencies block sync", () =
 test("runtime manifest contains every shared release module and dependency lock", () => {
   const files = JSON.parse(readFileSync(join(repo, ".claude-plugin/plugin.json"))).metadata.deploy.runtimeFiles;
   for (const file of [...releaseFiles.map((name) => `scripts/${name}`), "scripts/deploy.mjs", "package.json", "package-lock.json"]) assert.ok(files.includes(file), file);
+});
+
+test("release CLI reports errors through a directory alias instead of succeeding silently", () => {
+  const temp = mkdtempSync(join(tmpdir(), "release alias "));
+  try {
+    const link = join(temp, "linked scripts");
+    symlinkDir(scripts, link);
+    const run = (dir) => spawnSync(process.execPath, [join(dir, "release.mjs"), "prepare"], { encoding: "utf8" });
+    const direct = run(scripts), linked = run(link);
+    assert.equal(direct.status, 1);
+    assert.equal(linked.status, direct.status);
+    assert.deepEqual(JSON.parse(linked.stderr), JSON.parse(direct.stderr));
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
 });

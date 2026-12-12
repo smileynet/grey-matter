@@ -79,7 +79,8 @@ Run registration inside a Kimi session: the workflow uses the client-provided da
 scans rights, requires error-free validation and reads back the registered ID, version and
 source path. Stop for owner confirmation if the rights scan reports a hit. Registration does
 not install the plugin; the owner installs it from **Personal** by clicking **＋**. Rebuild and
-register the same output directory for updates. The package intentionally has no hooks, MCP
+register the same directory for a new version. Choose **Update** when offered and verify
+the loaded skills in a fresh chat. The package intentionally has no hooks, MCP
 servers or setup script.
 
 Registration and read-back passed on 2026-11-08. Native validation reported zero errors and

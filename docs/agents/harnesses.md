@@ -157,8 +157,8 @@ Tier reflects the project's priority: primary (kiro-cli), secondary (codex), anc
 - **Install:** open **Personal** on the plugins page and click **＋** beside **Grey Matter**.
   Install the `tkt` CLI and `tkt-core` skill separately for ticket workflows. The package has
   no hooks, MCP servers or setup script.
-- **Update:** rebuild and register the same output directory again. Start a new chat if an
-  active session still shows old skills; live update behavior has not been probed.
+- **Update:** register the rebuilt package for the new version, choose **Update** when offered,
+  then verify the skill in a fresh chat. Live delivery timing remains unverified.
 - **Verified 2026-11-08:** static validation returned zero errors and two non-blocking catalog
   warnings for omitted per-skill display overrides. Registration returned a clear rights scan,
   `grey-matter` version `0.1.0`, 50 skill names and 19 command names; read-back verification passed.

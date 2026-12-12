@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Check or update tkt's owned copies of the shared release implementation.
 // Usage: node scripts/sync-release-tools.mjs --target REPO [--write] [--deployer]
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, realpathSync, renameSync, writeFileSync } from "node:fs";
 import { createHash, randomUUID } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
@@ -78,7 +78,7 @@ export function syncReleaseTools({ target, source = resolve(here, ".."), write =
   }
   return { status: write || !findings.length ? "pass" : "fail", mode: write ? "sync" : "check", metrics: { files: inputs.size }, findings: write ? [] : findings };
 }
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url))) {
   try {
     const args = process.argv.slice(2), options = {};
     while (args.length) { const key = args.shift(); if (key === "--write") options.write = true; else if (key === "--deployer") options.deployer = true; else if (key === "--target" && args.length) options.target = args.shift(); else throw new ReleaseError(`unknown/incomplete option: ${key}`); }
