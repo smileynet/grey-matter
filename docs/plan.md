@@ -6,8 +6,21 @@ evidence limits, dependency flow and expandable ticket log in two tabs.
 The coordinated [release plan](agents/proposals/09-release-readiness.md) and
 [release contract](agents/release-contract.md) define scope and acceptance.
 User-approved staging versions: grey-matter 0.2.0 and tkt 0.5.0. Publication is
-not authorized. Candidate preparation, install/upgrade verification, final audit and
-artifact staging are complete. Native Linux and Windows validation are verified.
+not authorized. The October staging and native checks below cover only the
+recorded commits.
+
+### Proposed tkt 0.5.0 refresh
+
+Keep the approved version and prepare a new candidate from current main after
+reviewing Unreleased. It includes work originally assigned to 0.6.0, including
+native epics, labels, cancellation and agent ownership, plus query filters,
+priority thresholds and new plugin targets. Confirm that scope before staging.
+Source builds now require Rust 1.85.0 or later.
+
+Recheck the exact grey-matter and tkt pair, including CLI usage, shared tools,
+native installs and upgrades, and the five-target build. Record fresh evidence
+and checksums in a new carrier. Keep the October carrier intact for its original
+pair. Reconcile the following release scope against what actually ships.
 
 ## Active release thread
 
