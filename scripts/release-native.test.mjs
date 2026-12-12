@@ -1,12 +1,12 @@
 import "./test-git-env.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { tmpdir } from "node:os";
 import { buildArtifacts } from "./release-artifacts.mjs";
-import { verifyNative, isolatedEnvironment, requireNativeSuccess, requireExactNames } from "./release-native.mjs";
+import { validateKimiPackage, verifyNative, isolatedEnvironment, requireNativeSuccess, requireExactNames } from "./release-native.mjs";
 const good = () => ({ status: "pass", seed: { detected: true }, readmeControl: { detected: true }, runs: Array.from({ length: 3 }, () => ({ exit: 0, result: { success: true, directory: { findings: [] } } })) });
 test("exact-name gate rejects missing, extra and duplicated skills despite equal totals", () => {
   requireExactNames(["b", "a"], ["a", "b"]);
@@ -72,3 +72,18 @@ test("output aliases cannot write inside sealed artifacts", () => fixture(async 
   const alias = join(dir, "alias"); symlinkSync(artifacts, alias, process.platform === "win32" ? "junction" : "dir");
   await assert.rejects(run({ execute: true, out: join(alias, "evidence") }), /outside sealed/); assert.equal(existsSync(join(artifacts, "evidence")), false);
 }));
+
+test("Kimi requires a separate validator and records only package validation", async () => {
+  const root = mkdtempSync(join(tmpdir(), "kimi validator "));
+  try {
+    const script = join(root, "validate_plugin.py");
+    await assert.rejects(validateKimiPackage(undefined, root, assert.fail), /requires --kimi/);
+    writeFileSync(script, "# fixture");
+    await assert.rejects(validateKimiPackage(script, root, async () => { throw Error("invalid package"); }), /invalid package/);
+    const calls = [];
+    const row = await validateKimiPackage(script, root, async (command, args) => calls.push([command, args]));
+    assert.deepEqual(calls, [[process.platform === "win32" ? "python" : "python3", [realpathSync(script), root]]]);
+    assert.match(row.validatorSha256, /^[a-f0-9]{64}$/);
+    assert.equal(row.scope, "package-only");
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});

@@ -7,6 +7,7 @@ aims to follow Semantic Versioning (pre-1.0: breaking changes bump the minor).
 ## [Unreleased]
 
 ### Fixed
+- Native release checks now require the Kimi package validator via `--kimi` for Kimi archives. Live installation and upgrades remain separate checks.
 - Release commands invoked through a symlinked directory now run and report errors instead of silently exiting successfully.
 
 ### Changed

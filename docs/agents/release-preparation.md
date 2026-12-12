@@ -193,3 +193,11 @@ comment/lock/notes handling, eight interrupted phases, real CLI termination, app
 worktrees, symlink/junction alias protection, paths with spaces, Git environment scoping,
 foreign edits and corrupted artifacts. Fixture evidence does not validate a candidate;
 each candidate needs its own product, native and staging evidence.
+
+## Kimi package validation
+
+For candidates with a Kimi archive, pass `--kimi /path/to/plugin-builder/scripts/validate_plugin.py`
+to `verify` or `verify-native`. Use the trusted validator from the Kimi plugin builder.
+The native check records its SHA-256 and checks the extracted package in a disposable
+home. A missing validator or failed command blocks verification. Record live installation,
+skill loading and upgrade evidence separately before staging.
