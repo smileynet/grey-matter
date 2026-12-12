@@ -21,6 +21,12 @@ native installs and upgrades, and the five-target build. Record fresh evidence
 and checksums in a new carrier. Keep the October carrier intact for its original
 pair. Reconcile the following release scope against what actually ships.
 
+### December 12 allocation update
+
+The [tkt 0.5.0 build](https://github.com/smileynet/tkt/actions/runs/48999981573) covers candidate `f48e54b`. Native verification and staging remain outstanding. The owner requested publication once gates pass. Live Kimi checks resume no earlier than December 20. Keep the reviewed candidate separate from later allocation changes.
+
+Grey-matter ticket 305 adds version-aware guidance for the next minor. The [tkt allocation work](https://github.com/smileynet/tkt/blob/main/docs/agents/ticket-number-allocation.md) targets 0.6.0 after 0.5.0. Keep one creator until all writers upgrade and the protected reservation branch is initialized. The next grey-matter preparation target is 0.3.0 because the source manifest already reads 0.2.0.
+
 ## Active release thread
 
 | ID | Work | Status |
@@ -96,8 +102,7 @@ merge first ([publication commands](https://github.com/smileynet/grey-matter/blo
 
 Approved 2026-10-29 from the
 [scope review](https://claude.ai/artifact/NbGTVyVy3Qgsw5YpXJqXE5) and the workflow-guidance
-review (ticket 101). The versions are proposed; the staged 0.2.0 / 0.5.0 pair publishes
-first, and only on the owner's word. Ticket ids are per repo.
+review (ticket 101). The December refresh above supersedes the October staging evidence for tkt. Recheck both versions before publication. Ticket ids are per repo.
 
 | Theme | grey-matter tickets | tkt tickets | Scope |
 | --- | --- | --- | --- |
