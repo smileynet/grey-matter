@@ -1,20 +1,20 @@
 ---
 id: "308"
-title: "Scope Antigravity to personal machines and qualify desktop and CLI delivery"
+title: "Qualify Antigravity desktop and CLI delivery on a permitted personal machine"
 status: open
 blocked_by: ["306", "307"]
 validation_criteria:
-  - "A simulated prohibited host makes zero Antigravity calls. A personal host can run authorized checks without overriding individual denials or provider policy."
-  - "Reconcile installed skills including status-report and the renamed skill. Record App, IDE and CLI separately and distinguish requested and observed models."
-  - "Document a question, bounded fix and changed assumption on App and CLI, including handback evidence or explicit unknowns. Verify no duplicate worker, ticket or worktree follows from selecting a model."
+  - "Verify eligibility before calls. Check catalog and installed content including status-report and coordinate-delivery. Record versions, chosen pair, efforts, visible receipts and unknowns separately for local App and CLI."
+  - "Exercise a question, bounded fix and unexpected interface separately on App and CLI. Record native approvals and observed handbacks. Verify profile isolation or serialized state restoration. Reject contaminated pairs and never infer handoff from a subagent or standalone Carbon run."
+  - "Run the common paired cases or document a precise gap. Verify no unauthorized ticket, team or worktree creation, and distinguish planner review from independent acceptance."
 tags: ["stream:orchestration", "triage:ready-for-agent", "kind:enhancement"]
 ---
 ## What to build
 
-Correct blanket execution holds in active guidance. Exclude work computers before probing, installing or executing Antigravity. Preserve historical denials and unsupported adapter status. On a permitted personal machine compare the App and CLI using the Carbon and Hydrogen pairing. See [research](../docs/agents/research/antigravity-orchestrator-20261215.md). See [proposal 26](../docs/agents/proposals/26-shared-skill-intent.md).
+Qualify Antigravity App and CLI delivery on a permitted personal machine using the common protocol. Keep the IDE separate. See [the original study](../docs/agents/research/antigravity-orchestrator-20261215.md). See [proposal 26](../docs/agents/proposals/26-shared-skill-intent.md).
 
 ## Acceptance criteria
 
-- [ ] A simulated prohibited host makes zero Antigravity calls. A personal host can run authorized checks without overriding individual denials or provider policy.
-- [ ] Reconcile installed skills including status-report and the renamed skill. Record App, IDE and CLI separately and distinguish requested and observed models.
-- [ ] Document a question, bounded fix and changed assumption on App and CLI, including handback evidence or explicit unknowns. Verify no duplicate worker, ticket or worktree follows from selecting a model.
+- [ ] Verify eligibility before calls. Check catalog and installed content including status-report and coordinate-delivery. Record versions, chosen pair, efforts, visible receipts and unknowns separately for local App and CLI.
+- [ ] Exercise a question, bounded fix and unexpected interface separately on App and CLI. Record native approvals and observed handbacks. Verify profile isolation or serialized state restoration. Reject contaminated pairs and never infer handoff from a subagent or standalone Carbon run.
+- [ ] Run the common paired cases or document a precise gap. Verify no unauthorized ticket, team or worktree creation, and distinguish planner review from independent acceptance.

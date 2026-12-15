@@ -2,19 +2,19 @@
 id: "310"
 title: "Qualify Claude Code discovery and completion for Fable 5.2 and Opus 5.5"
 status: open
-blocked_by: ["307"]
+blocked_by: ["306", "307"]
 validation_criteria:
-  - "Record installed version, selected effort, model evidence and actual choices on positive, negative and explicit-only fixtures."
-  - "For each available model check that a progress message with a pending job cannot satisfy completion and an ordinary task cannot authorize new workers."
-  - "Compare baseline and adapted instructions on the same tasks, including check results, worker counts and any unavailable runs."
+  - "Pin build, installed bytes, hooks, effective instructions, effort, permissions and catalog per arm. Detect cross-arm contamination, changed checkouts and missing model evidence."
+  - "Exercise the shared protocol including premature stops, progress while work remains and unnecessary reviewers. An ordinary task cannot authorize delegation."
+  - "Report each model independently with evidence, usage, workers and invalid or unavailable cases. Do not pool models or substitute another provider."
 tags: ["stream:orchestration", "triage:ready-for-agent", "kind:enhancement"]
 ---
 ## What to build
 
-Exercise the shared cases using Claude descriptions and invocation controls. Evaluate premature stopping, extra reviewers and progress updates while work remains. Keep common Claude instructions portable across model changes. See [proposal 26](../docs/agents/proposals/26-shared-skill-intent.md).
+Run the same held-out Claude Code cases independently for Fable 5.2 and Opus 5.5. Record the actual installation path and use fresh sessions with separate fixture state. See [proposal 26](../docs/agents/proposals/26-shared-skill-intent.md).
 
 ## Acceptance criteria
 
-- [ ] Record installed version, selected effort, model evidence and actual choices on positive, negative and explicit-only fixtures.
-- [ ] For each available model check that a progress message with a pending job cannot satisfy completion and an ordinary task cannot authorize new workers.
-- [ ] Compare baseline and adapted instructions on the same tasks, including check results, worker counts and any unavailable runs.
+- [ ] Pin build, installed bytes, hooks, effective instructions, effort, permissions and catalog per arm. Detect cross-arm contamination, changed checkouts and missing model evidence.
+- [ ] Exercise the shared protocol including premature stops, progress while work remains and unnecessary reviewers. An ordinary task cannot authorize delegation.
+- [ ] Report each model independently with evidence, usage, workers and invalid or unavailable cases. Do not pool models or substitute another provider.
