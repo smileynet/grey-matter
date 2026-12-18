@@ -11,7 +11,7 @@
 | Claude Code stream-json | Fixed intent preparation and pure owned-client input conversion only. Parent must supply the exact held stream client and verify its live session/process binding. Native delivery remains unqualified. |
 | kiro-cli ACP | Fixed intent preparation and pure owned-client input conversion only. Parent must supply the exact held ACP client and verify its negotiated session/process binding. Native delivery remains unqualified. |
 | Kiro Crew | Unsupported/unqualified. |
-| Antigravity | Unsupported and held. |
+| Antigravity | Unsupported. Machine eligibility does not qualify delivery. |
 
 The desktop route uses `followup_task` against an existing exact agent ID. The CLI route targets an existing Codex thread by full UUID through the public `codex queue` command. The owned Claude and Kiro routes target an already-created client held by the same trusted caller. None of these routes creates or discovers a recipient. The caller independently selects the exact registered target; never derive it from an untrusted packet or use a “last active” target. A tool plan, local intent, CLI exit status, or local `accepted` state is not native acceptance, receipt, execution or completion. The queue plan omits `--resume`: this work does not claim it wakes an unloaded thread.
 

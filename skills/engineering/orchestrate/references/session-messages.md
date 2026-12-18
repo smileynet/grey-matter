@@ -4,7 +4,7 @@ Use this helper only for a local, file-backed coordination fixture or an explici
 
 ## Current adapter qualification
 
-This implementation exposes only the deterministic local spool/manual-poll path. It has no native adapter command. The current shared owner, [ticket 179](../../../../.tickets/179-inter-harness-session-communications.md), requires evidence-backed qualification for each native surface and explicitly keeps the Agy hold. It records prior Codex CLI and Antigravity spike evidence but also says versions and warnings must be revalidated before implementation; this artifact performed no native probes. Therefore none of these interfaces is qualified by this helper:
+This implementation exposes only the deterministic local spool/manual-poll path. It has no native adapter command. The current shared owner, [ticket 179](../../../../.tickets/179-inter-harness-session-communications.md), requires evidence-backed qualification for each native surface and records a historical work-machine restriction. It records prior Codex CLI and Antigravity spike evidence but also says versions and warnings must be revalidated before implementation; this artifact performed no native probes. Therefore none of these interfaces is qualified by this helper:
 
 | Harness/interface | Result here | Evidence boundary |
 |---|---|---|
@@ -12,7 +12,7 @@ This implementation exposes only the deterministic local spool/manual-poll path.
 | Claude Code | Unsupported by this helper; unqualified | #179 acceptance requires current primary-source and observed capability evidence; none was collected here. |
 | kiro-cli | Unsupported by this helper; unqualified | Same #179 evidence requirement; no current probe here. |
 | Kiro Crew | Unsupported by this helper; unqualified | Same #179 evidence requirement; no current probe here. |
-| Antigravity App / CLI / IDE sidecars | Unsupported by this helper; unqualified; Agy hold remains | #179 records historical App 2.28.2 evidence and requires revalidation; no Agy commands or current probes were run here. |
+| Antigravity App / CLI / IDE sidecars | Unsupported by this helper; unqualified; work computers prohibited | #179 records historical App 2.28.2 evidence and requires revalidation; no Agy commands or current probes were run here. |
 
 These results describe this helper's capabilities, not whether another separately qualified product surface exists. Do not infer permission to probe from the table.
 

@@ -22,7 +22,7 @@ import { join, dirname, delimiter } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { symlinkDir, removeTree } from "./test-fixtures.mjs";
-import { resolveKirocrewBin, runKirocrew } from "./deploy.mjs";
+import { machineBinding, resolveKirocrewBin, runKirocrew } from "./deploy.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PACK_VERSION = JSON.parse(readFileSync(join(HERE, "..", ".claude-plugin", "plugin.json"), "utf8")).version;
@@ -568,6 +568,9 @@ after(() => { if (winNodeDir) removeTree(winNodeDir); });
 // written. Plugin state comes from the fake ~/.claude/plugins and ~/.codex/config.toml.
 function homeSandbox({ harnesses = [], claude = false, codex = false, zcode = false } = {}) {
   const home = mkdtempSync(join(tmpdir(), "gm-home-"));
+  mkdirSync(join(home, ".config/grey-matter"), {recursive:true});
+  writeFileSync(join(home, ".config/grey-matter/antigravity.json"),
+    JSON.stringify({classification:"personal", binding:machineBinding()}));
   const dirs = { kiro: ".kiro", codex: ".codex", claude: ".claude", opencode: join(".config", "opencode"), zcode: ".zcode" };
   for (const h of harnesses) mkdirSync(join(home, dirs[h]), { recursive: true });
   if (claude) {

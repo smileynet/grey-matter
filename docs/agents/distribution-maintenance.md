@@ -2,6 +2,28 @@
 
 Read when changing skills, manifests, deployment or release guidance. Commands and code paths below are relative to the repository root.
 
+## Antigravity machine policy
+
+Antigravity is prohibited on work computers. Only a personal machine explicitly
+classified by its owner is eligible. The same rule covers CLI, App, IDE, version
+checks, model probes, deployment and native release checks. No skill, ticket,
+hostname, forced install or provider setting grants permission.
+
+The owner can classify this OS installation by placing a local
+`~/.config/grey-matter/antigravity.json` outside version control with exactly
+`{"classification":"personal","binding":"<local digest>"}`. Obtain the digest
+locally with `node --input-type=module -e "import {machineBinding} from './scripts/deploy.mjs'; console.log(machineBinding())"`.
+The tkt checkout provides the same export in `tools/deploy.mjs`. Do not share
+the digest or sync this file. Reclassify after an OS reinstall. A classification
+of `work` or the presence of `antigravity.work` beside the file always blocks
+activation. Removing the personal file restores the default restriction.
+
+Unknown, malformed, unreadable, unbound and mismatched profiles skip the target
+with a reason. Explicit installs and required native checks fail. Offline bundle
+creation stays available. Keep the policy-aware deployer and release verifier
+when rolling back a plugin. A past tool denial still applies to its operation.
+This cooperative control does not prevent direct use of external programs.
+
 ## Deployment and plugin updates
 
 Finish the final check run and read its passing summary before deploying. After
@@ -12,7 +34,7 @@ Skills deploy with `node scripts/deploy.mjs` (proposal 08). It reads the pack fr
 and how to tell whether its plugin is installed). From that table it picks roots so each
 harness on this machine sees each skill exactly once, counting an installed plugin as the copy.
 It copies there, takes back copies it left elsewhere, and packages the Antigravity (`agy`)
-plugin when `~/.gemini` exists, the Kiro Crew app when `~/.kiro/crew` exists, and refreshes an
+plugin on eligible machines when `~/.gemini` exists, the Kiro Crew app when `~/.kiro/crew` exists, and refreshes an
 installed ZCode plugin in place (see below). It is manifest-tracked and idempotent, refuses foreign dirs,
 and takes `--dry-run`/`list`/`uninstall`/`--root`/`--project`. It also has `check` (the
 manifests match disk and tags; native manifest/content warnings fail via `--strict`) and `audit` (unowned dirs, and skills a harness sees twice).

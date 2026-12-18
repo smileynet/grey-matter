@@ -7,8 +7,16 @@ import { createHash } from "node:crypto";
 import { tmpdir, platform } from "node:os";
 import { join } from "node:path";
 import { spawn } from "node:child_process";
+import { antigravityBlock } from "./deploy.mjs";
 
 const host = process.argv[2];
+if (host === "agy") {
+  const reason = antigravityBlock();
+  if (reason) {
+    console.error(JSON.stringify({ status: "blocked", reason }));
+    process.exit(2);
+  }
+}
 if (!["codex", "claude", "agy"].includes(host) || platform() !== "darwin") {
   console.error(JSON.stringify({ status: "error", metrics: {}, errors: ["usage: probe-invocation-policy.mjs codex|claude|agy; macOS network sandbox required"] }));
   process.exit(2);

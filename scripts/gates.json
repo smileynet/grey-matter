@@ -302,7 +302,7 @@
       "stage": "pre-release",
       "catches": "deploy.mjs writing outside the skill roots it owns, duplicating roots, or refreshing a plugin wrongly",
       "scope": ["scripts/deploy", "scripts/test-fixtures.mjs", "package.json", "package-lock.json"],
-      "run": ["node", "--test", "--test-timeout=300000", "scripts/deploy.test.mjs", "scripts/deploy-validation.test.mjs"],
+      "run": ["node", "--test", "--test-timeout=300000", "scripts/deploy.test.mjs", "scripts/deploy-validation.test.mjs", "scripts/deploy-policy.test.mjs"],
       "timeout_s": 600,
       "measured": { "s": 123.8, "date": "2026-12-03", "host": "win" }
     },

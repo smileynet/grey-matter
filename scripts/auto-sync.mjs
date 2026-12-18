@@ -742,6 +742,7 @@ function runPortfolioDeploy({ portfolioPath, tktPack, gmPack, env, dryRun, force
     agentsStatus,
     ...(agentsWarning ? { agentsWarning } : {}),
     auditFindings: auditJson?.findings || [],
+    skippedTargets: (auditJson?.notices || []).filter(note => note.startsWith("Antigravity skipped:")),
   };
 }
 

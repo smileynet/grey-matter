@@ -1,0 +1,9 @@
+# Antigravity machine boundary, 2026-12-18
+
+**Confirmed before editing.** The deployer matched b28e2de byte for byte. A synthetic home containing .gemini and .kiro with no owner policy and a two-file pack ran default deployment with --force. Node subprocess stubs observed `agy --version` followed by `agy plugin validate`. A simulated rejection stopped installation before the other target was written. No real Antigravity instance participated.
+
+**Control.** The [deployer](../../../scripts/deploy.mjs) now owns the local decision. [Native release checks](../../../scripts/release-native.mjs) use the invoking home before starting an Antigravity binary in a temporary home. The decision is independent of the binary name. A required check remains failed when blocked. The portfolio path used by auto-sync checks the same policy before validation. The separate offline build still works.
+
+**Regression fixtures.** Run `node --test scripts/deploy-policy.test.mjs`. The suite intercepts native calls in disposable homes and checks both presence and absence of .gemini, direct installs, forced installs, the compatibility wrapper, portfolio deployment, version detection, host probes, copied identities, work overrides and unrelated installation. The denial after a permitted preflight is deliberate. Adding the work marker then suppresses all new calls.
+
+**Local observation.** The maintainer identified this machine as personal. With a matching local binding, the version inventory observed CLI 1.6.0, App 2.41.3 and IDE 2.10.0. The detector returned 1 for drift from the recorded versions. It did not update the baseline, run an agent task or qualify a messaging adapter. Other machines require their own classification. See [owner setup and rollback](../distribution-maintenance.md#antigravity-machine-policy).

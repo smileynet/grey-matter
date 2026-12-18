@@ -173,7 +173,7 @@ Tier reflects the project's priority: primary (kiro-cli), secondary (codex), anc
 ### agy (ancillary, Google Antigravity CLI)
 
 - The last recorded version is 1.4.12 (`versions.json`, 2026-11-01); it was not re-probed
-  in this refresh because Agy execution is on hold. Prior behavior below is version-labeled
+  in that refresh. The work-machine prohibition remains. Prior behavior below is version-labeled
   evidence, not a claim that the installed CLI was checked today. `--print` is non-interactive;
   `--disable-slash-commands` covers "skill expansion" in the recorded reference.
 - **Prior global-install probe (agy 1.1.14):** skill discovery was PLUGIN-driven, not a bare-dir scan.
@@ -196,7 +196,7 @@ Tier reflects the project's priority: primary (kiro-cli), secondary (codex), anc
   verify 44 grey-matter and four tkt skills with `plugin:skill` names. Candidate tests
   also cover runtime commands and dynamic resources. See the [source audit](research/agy-plugin-conformance.md).
 - **Test**: no current test command was qualified in this refresh. The previous example used
-  a permission bypass; it is withdrawn. Revisit after the Agy execution hold is lifted, using
+  a permission bypass; it is withdrawn. Revisit only on a permitted personal machine using
   the permission controls supported by the then-installed version.
 - **Invocation policy (prior agy 1.4.5 probe)**: `/skills` lists human-only skills with
   `model_invocable: false`. Their metadata is excluded from model context, while explicit

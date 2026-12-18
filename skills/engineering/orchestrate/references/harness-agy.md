@@ -1,5 +1,9 @@
 # Antigravity (agy)
 
+Check [machine eligibility](../../../../docs/agents/distribution-maintenance.md#antigravity-machine-policy)
+before any Antigravity operation. Never use it on work computers. A permitted
+personal machine still needs the usual task authorization and tool permissions.
+
 For app watching or answering, read [GUI watch qualifications](gui-watch.md).
 App subagent views and CLI approval/usage controls are separate surfaces.
 

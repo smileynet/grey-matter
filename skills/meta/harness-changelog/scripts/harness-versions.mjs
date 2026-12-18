@@ -6,11 +6,16 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { basename, dirname, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const DEFAULT_MANIFEST = resolve(HERE, "../../../../docs/agents/harness-surfaces/versions.json");
+const parent = resolve(HERE, "../..");
+const resources = basename(parent) === "meta" ? resolve(parent, "../..")
+  : existsSync(resolve(parent, ".resources-grey-matter")) ? resolve(parent, ".resources-grey-matter") : dirname(parent);
+const DEFAULT_MANIFEST = resolve(resources, "docs/agents/harness-surfaces/versions.json");
+const policyModule = resolve(resources, "scripts/deploy.mjs");
+const policy = existsSync(policyModule) ? await import(pathToFileURL(policyModule)) : null;
 const EMPTY_HASH = createHash("sha256").update("").digest("hex").slice(0, 12);
 const TIMEOUT_MS = 60_000;
 
@@ -107,6 +112,10 @@ export const normalizeVersion = (v) => (/^\d+\.\d+\.\d+\.0$/.test(v) ? v.slice(0
 const appliesHere = (os, platform) => !os || os.includes(platform);
 
 export function probe(entry, { env = process.env, home = homedir(), platform = process.platform } = {}) {
+  if (["agy","antigravity-app","antigravity-ide"].includes(entry.id)) {
+    const reason = policy?.antigravityBlock ? policy.antigravityBlock(home) : "machine policy unavailable";
+    if (reason) return { skipped: "Antigravity skipped: " + reason };
+  }
   if (!appliesHere(entry.os, platform)) return { skipped: `not for ${platform}` };
   if (entry.versionSources) {
     const errors = [];

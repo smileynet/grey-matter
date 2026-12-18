@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { antigravityBlock } from "./deploy.mjs";
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { delimiter, dirname, join } from "node:path";
@@ -8,13 +9,17 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseClaudeOutput, parseCodexOutput } from "./spike-model-eval.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
+const args = process.argv.slice(2);
+const option = (name) => { const index = args.indexOf(name); return index < 0 ? null : args[index + 1] ?? null; };
+const provider = option("--provider");
+if (provider === "agy") {
+  const reason = antigravityBlock();
+  if (reason) throw new Error("Antigravity blocked: " + reason);
+}
 const config = JSON.parse(readFileSync(join(root, ".scratch/t167/fixture-manifest.json"), "utf8"));
 const keys = JSON.parse(readFileSync(join(root, ".scratch/t167/oracle-key.json"), "utf8"));
 const cases = Object.fromEntries(config.cases.map(item => [item.id, item]));
-const args = process.argv.slice(2);
-const option = (name) => { const index = args.indexOf(name); return index < 0 ? null : args[index + 1] ?? null; };
 const caseId = option("--case");
-const provider = option("--provider");
 const tier = option("--tier");
 assert(cases[caseId], `Unknown case ${caseId}`);
 assert(["claude", "codex", "kiro", "agy"].includes(provider), `Unknown provider ${provider}`);

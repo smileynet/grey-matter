@@ -499,7 +499,7 @@ export function capabilityMatrix() {
     claude: 'fixed owned stream intent preparation only; caller must bind the exact live client; native delivery remains unqualified',
     'kiro-cli': 'fixed owned ACP intent preparation only; caller must bind the exact live client; native delivery remains unqualified',
     'kiro-crew': 'unsupported/unqualified',
-    antigravity: 'unsupported and held',
+    antigravity: 'unsupported',
   };
 }
 
