@@ -51,6 +51,10 @@ The checker is deliberately on-demand and read-only; it is not registered as a b
 
 | Entrypoint | Owning guidance | Safe use and limits |
 |---|---|---|
+| `scripts/auto-sync.mjs` | [sync](../../../meta/sync/SKILL.md) | `node scripts/auto-sync.mjs status --json` reports state. `node scripts/auto-sync.mjs run --dry-run` previews configured packs. Only an authorized run without the preview flag may update checkouts and deployments. Check per-target status and retain failure evidence. |
+| `scripts/build-kimi-plugin.mjs` | [distribution maintenance](../../../../docs/agents/distribution-maintenance.md) | `node scripts/build-kimi-plugin.mjs [--pack DIR] [--out DIR]` replaces only the selected generated package. Inspect the output path and staged references. A successful build does not install it. |
+| `scripts/check-crew-app.mjs` | [distribution maintenance](../../../../docs/agents/distribution-maintenance.md) | `node scripts/check-crew-app.mjs` creates a temporary Kiro Crew package and reports manifest drift. Check the staged count and exit status. No install. |
+| `skills/productivity/delivery-dashboard/scripts/add-entry.mjs` | [delivery-dashboard](../../../productivity/delivery-dashboard/SKILL.md) | `node skills/productivity/delivery-dashboard/scripts/add-entry.mjs PAGE ENTRY.json [--dry-run]` validates a single entry and writes the authorized page only on success outside preview. Check the JSON result and review the page diff. |
 | `.githooks/pre-push` | [local gates proposal](../../../../docs/agents/proposals/18-three-stage-verification.md), [distribution maintenance](../../../../docs/agents/distribution-maintenance.md) | Git invokes this only after the clone opts in with `git config core.hooksPath .githooks`. It forwards the pushed remote to `node scripts/gate.mjs pre-push --stdin --remote <remote>`. Do not install it unless the user/project owner opts in; its stage may execute declared checks. Read each classified gate outcome; zero with skips is not a pass or complete outcome. |
 | `scripts/deploy.mjs` | [sync](../../../meta/sync/SKILL.md), [distribution maintenance](../../../../docs/agents/distribution-maintenance.md) | `node scripts/deploy.mjs [install] [--dry-run] [--root DIR] [--project] [--portfolio FILE] [--no-agy] [--no-kirocrew]`, `list`, `uninstall`, `check`, `audit`, or `agy\|kirocrew [build\|install] [--out DIR]`. Install/reconcile mutates owned skill roots and can install the Crew app when enabled by the host setup. `--no-agy` skips Antigravity deployment. Machine policy still applies independently. Install/uninstall require the user's task authorization; read actual output and strict audit. A successful deploy is not a release; wrappers forward here. |
 | `scripts/build-agy-plugin.mjs` | [sync](../../../meta/sync/SKILL.md), [distribution maintenance](../../../../docs/agents/distribution-maintenance.md) | `node scripts/build-agy-plugin.mjs [build] [--out DIR]` forwards to `deploy.mjs agy build`; `install [--out DIR]` forwards to `agy install` and always validates first. Build writes an archive; install mutates AGY's local plugin. Use the canonical deploy contract and explicit task authorization; read native validation output. |
@@ -159,6 +163,20 @@ Ticket 207 authorizes deterministic local fixture generation; the fixture genera
 Rows below are generated inventory entries with one explicit reason each. Operator rows point to the task guidance above; tests, modules and fixtures are classified to prevent accidental CLI advice. Paths are repository-relative.
 
 <!-- tool-script-inventory:begin -->
+| `.claude-plugin/hooks/agy-session-start.mjs` | module | Host-managed session hook consuming native input. | |
+| `.claude-plugin/hooks/dsh-session-start.mjs` | module | Host-managed session hook consuming native input. | |
+| `.claude-plugin/hooks/session-start.mjs` | module | Host-managed session hook consuming native input. | |
+| `scripts/auto-sync.mjs` | operator | Maintained command with scoped inputs and effects. | [operator guidance](tool-scripts.md#operator-usage-guidance) |
+| `scripts/auto-sync.test.mjs` | test | Regression tests invoked by the Node test runner. | |
+| `scripts/build-kimi-plugin.mjs` | operator | Maintained command with scoped inputs and effects. | [operator guidance](tool-scripts.md#operator-usage-guidance) |
+| `scripts/check-crew-app.mjs` | operator | Maintained command with scoped inputs and effects. | [operator guidance](tool-scripts.md#operator-usage-guidance) |
+| `scripts/deploy-policy.test.mjs` | test | Regression tests invoked by the Node test runner. | |
+| `scripts/kimi-plugin.test.mjs` | test | Regression tests invoked by the Node test runner. | |
+| `scripts/pilot-score.mjs` | module | Scores offline matched pilot observations. | |
+| `scripts/skill-intent.test.mjs` | test | Regression tests invoked by the Node test runner. | |
+| `scripts/test-fixtures.mjs` | module | Filesystem helpers for disposable tests. | |
+| `scripts/test-fixtures.test.mjs` | test | Regression tests invoked by the Node test runner. | |
+| `skills/productivity/delivery-dashboard/scripts/add-entry.mjs` | operator | Maintained command with scoped inputs and effects. | [operator guidance](tool-scripts.md#operator-usage-guidance) |
 | `.githooks/pre-push` | operator | Runs a maintained repository task; this entrypoint's exact contract and boundary are described in the operator table above. | [operator guidance](tool-scripts.md#operator-usage-guidance) |
 | `docs/agents/research/evidence/model-tier-implementation-t167/fixtures/t1/src/a.js` | fixture/template | Frozen sample implementation source copied into the t167 model-evaluation fixture; not a repository operator. | |
 | `docs/agents/research/evidence/model-tier-implementation-t167/fixtures/t1/test/a.test.js` | fixture/template | Frozen sample test copied into the t167 model-evaluation fixture; test code is input data, not this repository's test suite. | |
