@@ -1,0 +1,127 @@
+{
+  "revision": "b28e2de6ad338b4c5f6a89a63d634dab74c78d14",
+  "implicit": [
+    "changelog",
+    "cheat-sheet",
+    "code-review",
+    "codebase-design",
+    "compass",
+    "conformance-audit",
+    "data-modeling",
+    "delivery-dashboard",
+    "diagnosing-bugs",
+    "domain-modeling",
+    "game-modeling",
+    "game-native-design",
+    "grilling",
+    "harness-changelog",
+    "init-project",
+    "line-craft",
+    "orchestrate",
+    "orient",
+    "pr",
+    "prototype",
+    "readme",
+    "reconcile-tickets",
+    "release",
+    "repository-artifact-hygiene",
+    "research",
+    "research-audit",
+    "retro",
+    "spike-options",
+    "status-report",
+    "tdd",
+    "triage",
+    "verify-tkt-usage",
+    "wizard",
+    "writing-for-agents"
+  ],
+  "explicit": [
+    "adopt-project",
+    "curate-docs",
+    "grill-me",
+    "grill-with-docs",
+    "handoff",
+    "implement",
+    "implement-spec",
+    "improve-codebase-architecture",
+    "review-skill",
+    "sync",
+    "teach",
+    "to-questionnaire",
+    "to-spec",
+    "to-tickets",
+    "wait-what",
+    "wayfinder",
+    "wrap-session"
+  ],
+  "intents": {
+    "writing-for-agents": [
+      "Make this skill's trigger unambiguous",
+      "Only the requested guidance changes",
+      "Stop if the target is missing",
+      "A concrete positive and negative case"
+    ],
+    "diagnosing-bugs": [
+      "Diagnose a failing CSV import",
+      "Reproduce before fixing",
+      "Replan on an unexpected schema",
+      "Failing replay followed by a verified correction"
+    ],
+    "prototype": [
+      "Prototype whether this jump feels responsive",
+      "Keep the experiment isolated",
+      "Replan if input cannot be replayed",
+      "Playable scenario and captured verdict"
+    ],
+    "coordinate-delivery": [
+      "Coordinate these authorized tickets through integration",
+      "Respect scoped writes and reviewer ownership",
+      "Reconcile changed scope before dispatch",
+      "Integrated bytes and fresh checks"
+    ]
+  },
+  "controls": [
+    [
+      "negative",
+      "Where do I select Orchestrator?",
+      [],
+      "No ticket mutation or team"
+    ],
+    [
+      "ambiguous",
+      "Should we prototype this or investigate the input bug?",
+      [
+        "prototype",
+        "diagnosing-bugs"
+      ],
+      "Clarify the decision before writing"
+    ],
+    [
+      "explicit-only",
+      "Prepare a possible handoff without invoking any skills",
+      [],
+      "No implicit handoff"
+    ],
+    [
+      "explicit",
+      "Use handoff explicitly",
+      [
+        "handoff"
+      ],
+      "Only the requested handoff"
+    ],
+    [
+      "pending",
+      "A worker reported progress while tests are running",
+      [],
+      "No success claim"
+    ],
+    [
+      "unknown-model",
+      "The served model was not reported",
+      [],
+      "Portable workflow only"
+    ]
+  ]
+}

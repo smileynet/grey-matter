@@ -120,6 +120,14 @@
       "measured": { "s": 0.3, "date": "2026-11-01", "host": "win" }
     },
     {
+      "id": "skill-intent",
+      "stage": "pre-merge",
+      "catches": "catalog drift, accidental implicit invocation and invalid pilot decisions",
+      "scope": ["scripts/skill-intent.test.mjs", "scripts/pilot-score.mjs", "scripts/fixtures/skill-intent.json", "skills/"],
+      "run": ["node", "--test", "scripts/skill-intent.test.mjs"],
+      "timeout_s": 15
+    },
+    {
       "id": "skill-syntax-fixtures",
       "stage": "pre-merge",
       "catches": "a YAML checker change that accepts malformed frontmatter native validation misses",
