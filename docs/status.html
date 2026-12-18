@@ -220,6 +220,66 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
 <script type="application/json" id="gm-entries">
 [
   {
+    "date": "2026-12-18",
+    "kind": "shipped",
+    "fidelity": "live",
+    "id": "2026-12-18-machine-policy",
+    "tickets": [
+      "312"
+    ],
+    "title": "Antigravity runs only on approved personal machines",
+    "summary": "Work computers and missing or copied profiles skip Antigravity. Other installations continue. A required release check remains blocked when the machine cannot run it.",
+    "visual": {
+      "type": "steps",
+      "mode": "sequence",
+      "items": [
+        {
+          "label": "Check local classification"
+        },
+        {
+          "label": "Verify this machine"
+        },
+        {
+          "label": "Respect tool permissions"
+        }
+      ]
+    },
+    "details": "A simulated command confirmed the earlier preflight issue. Prohibited profiles launched no native commands. The local personal-machine version inventory ran separately.",
+    "try": {
+      "label": "Review the checks",
+      "href": "agents/research/antigravity-host-policy-312.md"
+    }
+  },
+  {
+    "date": "2026-12-18",
+    "kind": "shipped",
+    "fidelity": "live",
+    "id": "2026-12-18-intent",
+    "tickets": [
+      "307"
+    ],
+    "title": "A baseline for comparing assistant behavior",
+    "summary": "The comparison now checks both the current skill name and the proposed replacement. Missing evidence or inconsistent results leave the existing behavior in place.",
+    "visual": {
+      "type": "metrics",
+      "items": [
+        {
+          "label": "Automatic skills",
+          "value": 34
+        },
+        {
+          "label": "Explicit skills",
+          "value": 17
+        },
+        {
+          "label": "Sessions per comparison",
+          "value": 12
+        }
+      ]
+    },
+    "details": "Offline fixtures cover names and descriptions, pending jobs, explicit-only requests and synthetic scoring. No live model behavior was measured."
+  },
+  {
     "id": "2026-12-12-allocation-305",
     "date": "2026-12-12",
     "kind": "shipped",
@@ -6084,9 +6144,9 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
 <!-- Ticket snapshot for the Plan tab. Generated: run scripts/snapshot-tickets.mjs; do not edit by hand. -->
 <script type="application/json" id="gm-tickets">
 {
-  "generated": "2026-12-12T18:18:35.958Z",
-  "frontier": ["87","89","107","143","144","164","212","247","254","256","265"],
-  "executionOrder": ["68","67","69","77","78","70","71","104","106","114","112","115","117","113","116","120","98","121","132","133","184","182","183","181","195","105","119","137","152","176","177","178","122","175","131","192","196","197","198","145","149","148","140","141","139","118","166","201","202","203","204","208","210","179","231","232","233","234","235","242","243","236","237","238","205","206","207","156","158","157","159","160","161","188","189","190","193","194","173","174","199","200","167","168","169","170","171","172","187","124","125","126","127","128","129","111","95","154","155","185","162","186","107","108","92","90","109","87","89","94","04","06","09","10","11","12","15","16","18","19","20","21","23","24","33","43","44","96","110","130","142","143","144","146","147","150","164","180","191","209","211","212","213","215","216","217","219","220","221","222","223","224","225","226","227","228","229","230","245","246","247","250","251","253","254","255","256","257","258","259","260","261","262","263","264","265","266","267","268","273","274","276","277","278","279","292","302","305"],
+  "generated": "2026-12-18T13:11:29.955Z",
+  "frontier": ["87","89","107","143","144","164","212","247","254","256","265","306"],
+  "executionOrder": ["307","312","306","308","309","310","311","68","67","69","77","78","70","71","104","106","114","112","115","117","113","116","120","98","121","132","133","184","182","183","181","195","105","119","137","152","176","177","178","122","175","131","192","196","197","198","145","149","148","140","141","139","118","166","201","202","203","204","208","210","179","231","232","233","234","235","242","243","236","237","238","205","206","207","156","158","157","159","160","161","188","189","190","193","194","173","174","199","200","167","168","169","170","171","172","187","124","125","126","127","128","129","111","95","154","155","185","162","186","107","108","92","90","109","87","89","94","04","06","09","10","11","12","15","16","18","19","20","21","23","24","33","43","44","96","110","130","142","143","144","146","147","150","164","180","191","209","211","212","213","215","216","217","219","220","221","222","223","224","225","226","227","228","229","230","245","246","247","250","251","253","254","255","256","257","258","259","260","261","262","263","264","265","266","267","268","273","274","276","277","278","279","292","302","305"],
   "tickets": [
     {"id":"01","title":"Adapt tkt as the ticket system and define required features","status":"done","priority":"high","blocked_by":[],"tags":[],"body_id":"64ad753c82e7b4cb8cab50b22939d8d299084ede"},
     {"id":"02","title":"Create a parallel set of game-centric lenses for the skills","status":"done","priority":"medium","blocked_by":[],"tags":[],"body_id":"177fb2bb2a598d60eb56f66f6bfb214398e1a369"},
@@ -6167,7 +6227,7 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
     {"id":"160","title":"Spike: Claude Code --bg sessions and notify_when_idle as the dispatch layer","status":"done","blocked_by":["124","125"],"tags":["stream:orchestration","type:research"],"body_id":"06d8b087999f65de0f9713b964d99ae7b7eac68e"},
     {"id":"161","title":"Spike: kiro-cli V3 workflows expressing the orchestrate loop natively","status":"done","blocked_by":["124","126","185"],"tags":["stream:orchestration","type:research"],"body_id":"d1409a39329e9ce70447d84a85de31e0ddd01cf4"},
     {"id":"162","title":"Spike: compare headless driver surfaces across harnesses","status":"done","priority":"high","blocked_by":["111","124","125","126","127","128","129"],"tags":["stream:orchestration","type:research"],"body_id":"aba1cb97866c61b2653bd59d7d23dd912667142b"},
-    {"id":"163","title":"Skill: harness-changelog, review new harness versions against a hashed baseline","status":"done","blocked_by":[],"tags":["stream:tooling"],"body_id":"91bccecf03b062c5cd0d595f12dc8e8f592b0d54"},
+    {"id":"163","title":"Skill: harness-changelog, review new harness versions against a hashed baseline","status":"done","blocked_by":[],"tags":["stream:tooling"],"body_id":"3263a116f468848f49face450768ca39cacf1621"},
     {"id":"164","title":"Upgrade path: bring a project up to a new grey-matter release's standards (conformance-audit mode recommended)","status":"open","blocked_by":[],"tags":["stream:tooling"],"body_id":"0e0b910d0841823e0080b1cf9cd7752efaaf944e"},
     {"id":"165","title":"Proposal 18 step 1: gate.mjs runner, gates.json and the pre-push stage","status":"done","blocked_by":[],"tags":["stream:tooling"],"body_id":"0ffa64d530fb16979ec192a94da2a0a89bfe4a59"},
     {"id":"166","title":"Refresh harnesses.md to the installed harness versions (first harness-changelog review)","status":"done","priority":"medium","blocked_by":[],"tags":["stream:tooling"],"body_id":"05fee8ac688c17a233126e5eaab92f5f45f671da"},
@@ -6323,7 +6383,14 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
     {"id":"303","title":"Run release commands through symlinked paths and clarify Kimi updates","status":"done","blocked_by":[],"tags":["stream:tooling"],"body_id":"e43d4789cd90d30de34d7cd265fc4c996bc07232"},
     {"id":"304","title":"Require the Kimi package validator in release verification","status":"done","blocked_by":[],"tags":["stream:tooling"],"body_id":"c38ab4b507d0572e6513e5971869f1dfe6eceada"},
     {"id":"305","title":"Align grey-matter with branch-aware tkt allocation","status":"done","blocked_by":[],"tags":["stream:tooling","kind:enhancement"],"body_id":"2abe4e9d06c8c24094959ddcdfb4471b088b7914"},
+    {"id":"306","title":"Rename orchestrate to coordinate-delivery while preserving grey-matter installs","status":"open","blocked_by":["307","312"],"tags":["stream:orchestration","triage:ready-for-agent","kind:enhancement"],"body_id":"2f443bfee43ac44a62e91f46864885aa60ad1f2b"},
+    {"id":"307","title":"Define shared skill intent and test discovery across harnesses","status":"done","blocked_by":[],"tags":["stream:skills-review","triage:ready-for-agent","kind:enhancement"],"body_id":"ee6cffe1bdaf3e493c346baf7996c27381900e93"},
+    {"id":"308","title":"Qualify Antigravity desktop and CLI delivery on a permitted personal machine","status":"open","blocked_by":["306","307"],"tags":["stream:orchestration","triage:ready-for-agent","kind:enhancement"],"body_id":"2ce20c6e2e7acf05c621289c32e4c252b7182724"},
+    {"id":"309","title":"Verify skill discovery and completion on Codex desktop and CLI with Astra","status":"open","blocked_by":["306","307"],"tags":["stream:orchestration","triage:ready-for-agent","kind:enhancement"],"body_id":"1c8da4765df369bd99a04d639e350b8e9971094c"},
     {"id":"31","title":"Automate repository consistency checks for skill distribution","status":"done","priority":"medium","blocked_by":["26","27","29","30"],"tags":["type:chore","stream:tooling"],"body_id":"12028407596a9b70e8a7ed157d071ab28ab1e878"},
+    {"id":"310","title":"Qualify Claude Code discovery and completion for Fable 5.2 and Opus 5.5","status":"open","blocked_by":["306","307"],"tags":["stream:orchestration","triage:ready-for-agent","kind:enhancement"],"body_id":"a6d6f9e278f878a76feb679c0f9c96b04856951d"},
+    {"id":"311","title":"Compare the three harness pilots and expand proven adaptations","status":"open","blocked_by":["308","309","310"],"tags":["stream:test-verification","triage:ready-for-agent","kind:enhancement"],"body_id":"70e9ec51c43f7a56ba355abcac2bffa8c20e2282"},
+    {"id":"312","title":"Enforce local Antigravity eligibility before deployment and probes","status":"done","blocked_by":[],"tags":["stream:tooling","triage:ready-for-agent","kind:enhancement"],"body_id":"c397b64c7881fd382686f964a5cb3ff282b31606"},
     {"id":"32","title":"Retire/trim the global frontier-work steering rule now that orient owns session-start","status":"done","priority":"low","blocked_by":[],"tags":["type:decision","stream:tooling"],"body_id":"9517e18c4b8f1d0fc418b7b746bbe923fef1e5ed"},
     {"id":"33","title":"tkt: allow checking ACs on a superseded/closed ticket (or validate --fix to repair unchecked-acs-on-done)","status":"done","priority":"low","blocked_by":[],"tags":["type:chore","stream:tooling"],"body_id":"b5ee993ae7b3bb045c86b6aae28ea1ab13b25d1b"},
     {"id":"34","title":"Wire check-repo.mjs into CI (run the consistency checks on push/PR)","status":"done","priority":"low","blocked_by":[],"tags":["kind:enhancement","stream:tooling"],"body_id":"af8658d5068f04e131642a3f02d19624fb05218d"},

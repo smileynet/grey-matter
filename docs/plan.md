@@ -1,5 +1,21 @@
 # Current work plan
 
+## Shared skill intent
+
+[Proposal 26](agents/proposals/26-shared-skill-intent.md) defines the rollout and evidence rules.
+
+| ID | Work | Status |
+|---:|---|---|
+| 307 | Freeze portable skill discovery and scoring fixtures | ✅ done |
+| 312 | Enforce machine eligibility for Antigravity | ✅ done |
+| 306 | Rename the delivery skill and verify upgrades | open |
+| 308 | Qualify Antigravity App and CLI separately | open |
+| 309 | Qualify Codex desktop and CLI | open |
+| 310 | Qualify Fable and Opus separately | open |
+| 311 | Compare evidence and adopt proven changes | open |
+
+## Release and orchestration context
+
 The [orchestration dashboard](orchestration.html) presents this effort's findings,
 evidence limits, dependency flow and expandable ticket log in two tabs.
 
