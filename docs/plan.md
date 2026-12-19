@@ -8,7 +8,7 @@
 |---:|---|---|
 | 307 | Freeze portable skill discovery and scoring fixtures | ✅ done |
 | 312 | Enforce machine eligibility for Antigravity | ✅ done |
-| 306 | Rename the delivery skill and verify upgrades | in_progress |
+| 306 | Rename the delivery skill and verify upgrades | ✅ done |
 | 308 | Qualify Antigravity App and CLI separately | open |
 | 309 | Qualify Codex desktop and CLI | open |
 | 310 | Qualify Fable and Opus separately | open |
