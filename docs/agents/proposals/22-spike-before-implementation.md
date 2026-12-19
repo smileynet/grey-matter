@@ -13,8 +13,8 @@ review below follows the entry points that decide whether to build.
   verify a load-bearing assumption. It leaves the choice of experiment implicit.
   [Implement-spec](../../../skills/engineering/implement-spec/SKILL.md) plans
   verification and allows exploration before creating an integration branch.
-- [Orchestrate](../../../skills/engineering/orchestrate/SKILL.md) and its
-  [worker brief](../../../skills/engineering/orchestrate/references/worker-brief.md)
+- [Orchestrate](../../../skills/engineering/coordinate-delivery/SKILL.md) and its
+  [worker brief](../../../skills/engineering/coordinate-delivery/references/worker-brief.md)
   check premises at admission and dispatch. An unresolved premise can still
   travel inside a production implementation assignment.
 - [Prototype](../../../skills/engineering/prototype/SKILL.md) handles throwaway

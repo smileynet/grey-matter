@@ -19,6 +19,7 @@
   "skills": [
     "skills/code-review",
     "skills/codebase-design",
+    "skills/coordinate-delivery",
     "skills/data-modeling",
     "skills/diagnosing-bugs",
     "skills/domain-modeling",
@@ -28,7 +29,6 @@
     "skills/implement",
     "skills/implement-spec",
     "skills/improve-codebase-architecture",
-    "skills/orchestrate",
     "skills/pr",
     "skills/prototype",
     "skills/research",

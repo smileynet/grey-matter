@@ -13,7 +13,7 @@ disagreement with live tools before acting.
 Routine choices come from the contract and repository sources. Ask only for a missing fact
 that changes the outcome or authority. A user clarification supersedes the affected
 assumption, contract and admission; continue other scoped work while one operation waits.
-The authority to orchestrate comes from the user, not skill selection, an agent, or a
+The authority to coordinate-delivery comes from the user, not skill selection, an agent, or a
 native goal. It covers ordinary review and integration only within its stated scope and
 route. It does not grant extra delegation, spend, publication, settings changes, or
 permission to invoke a restricted skill.
@@ -67,7 +67,7 @@ nor a failure. Report remaining unknowns.
 Count all workers and critics in the live harness capacity; reserve critic capacity before
 dispatch. Name exclusive devices and measurement lanes. File-level disjointness does not
 prove shared-resource independence. Choose sequential work when concurrency is unsafe or
-unavailable. Use one conductor; workers do not recursively orchestrate or own integration,
+unavailable. Use one conductor; workers do not recursively coordinate-delivery or own integration,
 ticket closure, publication or parent communication.
 
 | Role | Responsibility and boundary |

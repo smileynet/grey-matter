@@ -109,9 +109,9 @@ test("kimi: package preserves deliberate workflows and Kimi authorization bounda
     const manifest = JSON.parse(readFileSync(join(out, "kimi.plugin.json"), "utf8"));
     assert.match(manifest.skillInstructions, /tkt --version/);
     assert.match(manifest.skillInstructions, /tkt-core/);
-    const orchestrate = readFileSync(join(out, "skills/orchestrate/SKILL.md"), "utf8");
-    assert.match(orchestrate, /harness-kimi\.md/);
-    const kimi = readFileSync(join(out, "skills/orchestrate/references/harness-kimi.md"), "utf8");
+    const delivery = readFileSync(join(out, "skills/coordinate-delivery/SKILL.md"), "utf8");
+    assert.match(delivery, /harness-kimi\.md/);
+    const kimi = readFileSync(join(out, "skills/coordinate-delivery/references/harness-kimi.md"), "utf8");
     assert.match(kimi, /sequential/i);
     assert.match(kimi, /explicitly/i);
     assert.match(readFileSync(join(out, "skills/research/SKILL.md"), "utf8"), /On Kimi, research in-session/);

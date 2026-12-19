@@ -50,19 +50,19 @@ Each message is a version 1 JSON record in `messages/<id>.json`, with stable `id
 The CLI accepts exactly `COMMAND --root PRIVATE_DIR` and optional `--json INPUT.json`. JSON input files are read as data; the tool never executes their contents. Invoke from the repository root:
 
 ```powershell
-node skills/engineering/orchestrate/scripts/session-messages.mjs init --root D:\private\task-mailbox
-node skills/engineering/orchestrate/scripts/session-messages.mjs register --root D:\private\task-mailbox --json .scratch\session.json
-node skills/engineering/orchestrate/scripts/session-messages.mjs retire --root D:\private\task-mailbox --json .scratch\target.json
-node skills/engineering/orchestrate/scripts/session-messages.mjs send --root D:\private\task-mailbox --json .scratch\message.json
-node skills/engineering/orchestrate/scripts/session-messages.mjs accept --root D:\private\task-mailbox --json .scratch\targeted-message.json
-node skills/engineering/orchestrate/scripts/session-messages.mjs poll --root D:\private\task-mailbox --json .scratch\target.json
-node skills/engineering/orchestrate/scripts/session-messages.mjs receive --root D:\private\task-mailbox --json .scratch\targeted-message.json
-node skills/engineering/orchestrate/scripts/session-messages.mjs handle --root D:\private\task-mailbox --json .scratch\targeted-message.json
-node skills/engineering/orchestrate/scripts/session-messages.mjs reply --root D:\private\task-mailbox --json .scratch\reply.json
-node skills/engineering/orchestrate/scripts/session-messages.mjs done --root D:\private\task-mailbox --json .scratch\done.json
-node skills/engineering/orchestrate/scripts/session-messages.mjs ack --root D:\private\task-mailbox --json .scratch\targeted-message.json
-node skills/engineering/orchestrate/scripts/session-messages.mjs replay --root D:\private\task-mailbox --json .scratch\targeted-message.json
-node skills/engineering/orchestrate/scripts/session-messages.mjs status --root D:\private\task-mailbox
+node skills/engineering/coordinate-delivery/scripts/session-messages.mjs init --root D:\private\task-mailbox
+node skills/engineering/coordinate-delivery/scripts/session-messages.mjs register --root D:\private\task-mailbox --json .scratch\session.json
+node skills/engineering/coordinate-delivery/scripts/session-messages.mjs retire --root D:\private\task-mailbox --json .scratch\target.json
+node skills/engineering/coordinate-delivery/scripts/session-messages.mjs send --root D:\private\task-mailbox --json .scratch\message.json
+node skills/engineering/coordinate-delivery/scripts/session-messages.mjs accept --root D:\private\task-mailbox --json .scratch\targeted-message.json
+node skills/engineering/coordinate-delivery/scripts/session-messages.mjs poll --root D:\private\task-mailbox --json .scratch\target.json
+node skills/engineering/coordinate-delivery/scripts/session-messages.mjs receive --root D:\private\task-mailbox --json .scratch\targeted-message.json
+node skills/engineering/coordinate-delivery/scripts/session-messages.mjs handle --root D:\private\task-mailbox --json .scratch\targeted-message.json
+node skills/engineering/coordinate-delivery/scripts/session-messages.mjs reply --root D:\private\task-mailbox --json .scratch\reply.json
+node skills/engineering/coordinate-delivery/scripts/session-messages.mjs done --root D:\private\task-mailbox --json .scratch\done.json
+node skills/engineering/coordinate-delivery/scripts/session-messages.mjs ack --root D:\private\task-mailbox --json .scratch\targeted-message.json
+node skills/engineering/coordinate-delivery/scripts/session-messages.mjs replay --root D:\private\task-mailbox --json .scratch\targeted-message.json
+node skills/engineering/coordinate-delivery/scripts/session-messages.mjs status --root D:\private\task-mailbox
 ```
 
 Inputs:
@@ -110,7 +110,7 @@ After an interrupted write, preserve the runtime and inspect the lock, target re
 Verification fixture:
 
 ```powershell
-node --test skills/engineering/orchestrate/scripts/session-messages.test.mjs
+node --test skills/engineering/coordinate-delivery/scripts/session-messages.test.mjs
 ```
 
 The fixture uses isolated temporary directories and removes only those test-owned roots.

@@ -1,9 +1,9 @@
 ---
-name: orchestrate
-description: "Coordinate an authorized outcome through scoped tickets, isolated workers, independent review and parent-owned integration. Use when asked to orchestrate a workstream or continue an agreed orchestrated session."
+name: coordinate-delivery
+description: "Coordinate an authorized outcome through scoped tickets, isolated workers, independent review and parent-owned integration. Use when asked to coordinate delivery across tickets or resume an agreed workstream. Skip model selection, team status and isolated fixes."
 ---
 
-# Orchestrate
+# Coordinate Delivery
 
 Coordinate a user-authorized outcome until its proof condition is met or no authorized
 progress remains. An agent may select this skill only within authorization already given

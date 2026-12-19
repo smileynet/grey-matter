@@ -9,7 +9,7 @@ disable-model-invocation: true
 Refresh configured sources and their installed skills. Read the
 [release contract](../../../docs/agents/release-contract.md) for development, stable
 and pinned delivery; sync never publishes or promotes a release. Delegate specialized
-checks to their owning scripts/skills, indexed in [the tool-script catalog](../../engineering/orchestrate/references/tool-scripts.md).
+checks to their owning scripts/skills, indexed in [the tool-script catalog](../../engineering/coordinate-delivery/references/tool-scripts.md).
 
 ## Boundaries
 

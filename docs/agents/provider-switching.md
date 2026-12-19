@@ -68,10 +68,10 @@ node scripts/check-provider-fallback.mjs AGENTS.md --json   # {present, errors, 
 - A present section with any error (a missing, unknown or duplicated field; a value outside the lists; `yes` with no providers; `no` with providers still listed; two sections) exits 1. It is treated as **no opt-in** until fixed.
 - This repo's own section is checked by `node --test scripts/check-provider-fallback.test.mjs`.
 
-The script lives in grey-matter's `scripts/`. Until the orchestrate skill (ticket 111) ships it with the skill, a project outside this repo runs it by path from a grey-matter checkout.
+The script lives in grey-matter's `scripts/`. A project outside this repo runs it by path from a grey-matter checkout.
 
 ## Who applies it
 
-- The orchestrate skill (ticket 111) reads the section at orient, and states the result in its plan message.
+- The coordinate-delivery skill reads the section at orient, and states the result in its plan message.
 - Any skill that dispatches workers across harnesses applies the same rule.
 - An agent that hits a limit mid-task outside a skill follows the default behaviour above.

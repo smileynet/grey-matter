@@ -5,7 +5,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../../..");
-const reference = resolve(root, "skills/engineering/orchestrate/references/tool-scripts.md");
+const reference = resolve(root, "skills/engineering/coordinate-delivery/references/tool-scripts.md");
 const candidate = /\.(?:mjs|cjs|js|mts|cts|ts|py|ps1|psm1|sh|bash|zsh|fish|rb|pl|lua|r|awk|groovy|bat|cmd)$/i;
 const begin = "<!-- tool-script-inventory:begin -->";
 const end = "<!-- tool-script-inventory:end -->";
@@ -78,7 +78,7 @@ export function audit(markdown, actual) {
 }
 
 function main() {
-  if (process.argv.length > 2) { console.error("Usage: node skills/engineering/orchestrate/scripts/check-tool-guidance.mjs"); process.exitCode = 2; return; }
+  if (process.argv.length > 2) { console.error("Usage: node skills/engineering/coordinate-delivery/scripts/check-tool-guidance.mjs"); process.exitCode = 2; return; }
   const markdown = readFileSync(reference, "utf8"), inventory = parseInventory(markdown), actual = trackedScripts();
   const errors = audit(markdown, actual);
   if (errors.length) { console.error(errors.map((error) => `FAIL ${error}`).join("\n")); process.exitCode = 1; return; }

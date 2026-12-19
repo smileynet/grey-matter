@@ -54,7 +54,7 @@ The full target must be the only active registered Codex CLI target with that th
 ## Preparation and fixed arguments
 
 ```powershell
-node skills/engineering/orchestrate/scripts/codex-queue.mjs prepare --root D:\private\task-mailbox --request .scratch\codex-queue-request.json --runtime-config .scratch\trusted-codex-runtime.json
+node skills/engineering/coordinate-delivery/scripts/codex-queue.mjs prepare --root D:\private\task-mailbox --request .scratch\codex-queue-request.json --runtime-config .scratch\trusted-codex-runtime.json
 ```
 
 The command accepts exactly these arguments. It validates the exact registered target through the shared spool, hashes the accepted message (including optional context) through the core API, creates the existing bounded intent, and emits a version-3 action plan with a canonical `actionHash`. No second message or lifecycle ledger is created.

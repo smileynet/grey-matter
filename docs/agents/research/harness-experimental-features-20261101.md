@@ -15,7 +15,7 @@ record versions, primary sources and exact local attempts.
 | Antigravity app Overview/Subagents | Following subagents documented; app state labels unspecified | Reviewed approval-jump controls belong to CLI | Reviewed usage controls belong to CLI | Cursor manager failed; no app observation |
 | Kiro Crew grid/chat | Thinking / waiting / idle documented | Interactive approval and chat continuation documented | Estimates described in older 0.9.0 docs, not locally qualified for 0.11.1 | Window appeared, but accessibility/screenshot capture failed; no session action verified |
 
-The [orchestrate GUI reference](../../../skills/engineering/orchestrate/references/gui-watch.md)
+The [orchestrate GUI reference](../../../skills/engineering/coordinate-delivery/references/gui-watch.md)
 recommends native candidates per harness with these qualifications. Keep the
 orchestrator ledger and native results authoritative until exact session mapping
 and an actual reply/approval path are demonstrated. No new private fixture was

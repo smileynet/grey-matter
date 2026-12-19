@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { parse } from "yaml";
+import { join } from "node:path";
 import { score, schedule } from "./pilot-score.mjs";
 
 test("paired screening requires a repeated miss, attribution and clean controls", () => {
@@ -43,7 +44,24 @@ for (const bucket of ["engineering", "meta", "productivity"]) {
   }
 }
 
+if (process.env.GM_FLAT_CATALOG) {
+  test("packaged catalog has the same routes as the checkout", () => {
+    const root = process.env.GM_FLAT_CATALOG;
+    const dirs = readdirSync(root, {withFileTypes:true})
+      .filter(d => d.isDirectory() && !d.name.startsWith(".")).map(d => d.name).sort();
+    assert.deepEqual(dirs, [...actual.keys()].sort());
+    for (const name of dirs) {
+      const body = readFileSync(join(root, name, "SKILL.md"), "utf8");
+      assert.deepEqual(parse(body.split(/^---\s*$/m)[1]), actual.get(name));
+      const sidecar = parse(readFileSync(join(root, name, "agents/openai.yaml"), "utf8"));
+      assert.equal(sidecar.policy?.allow_implicit_invocation === false, !!actual.get(name)["disable-model-invocation"]);
+    }
+  });
+}
+
 test("pinned catalog permits exactly the planned delivery rename", () => {
+  assert(actual.has("coordinate-delivery"));
+  assert(!actual.has("orchestrate"));
   assert.equal(fixture.implicit.length,34);
   assert.equal(fixture.explicit.length,17);
   const names = explicit => [...actual.keys()].filter(n => !!actual.get(n)["disable-model-invocation"] === explicit).sort();

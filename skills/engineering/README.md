@@ -19,7 +19,7 @@ sync by [`curate-docs`](../meta/curate-docs/SKILL.md).
 
 ## Model-invoked
 
-- [orchestrate](./orchestrate/SKILL.md): coordinate an already-authorized outcome through scoped tickets, independent review, serial integration and recovery.
+- [coordinate-delivery](./coordinate-delivery/SKILL.md): coordinate an already-authorized outcome through scoped tickets, independent review, serial integration and recovery.
 
 - [grilling](../productivity/grilling/SKILL.md): the interview primitive (lives in productivity; listed here for reach).
 - [tdd](./tdd/SKILL.md): the red-green agent feedback loop.

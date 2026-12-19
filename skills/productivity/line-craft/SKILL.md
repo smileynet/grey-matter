@@ -10,7 +10,7 @@ as the backstop. The moves come from prior art (the LucasArts adventures; see
 voice guide outranks them.
 
 The shape checker's role and invocation boundary are indexed in
-[the tool-script catalog](../../engineering/orchestrate/references/tool-scripts.md).
+[the tool-script catalog](../../engineering/coordinate-delivery/references/tool-scripts.md).
 
 ## The moves
 

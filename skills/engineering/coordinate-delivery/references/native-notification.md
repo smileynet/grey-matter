@@ -53,12 +53,12 @@ This argument shape matches the Codex desktop collaboration tool used by the cur
 CLI input is JSON data, never executable code. Each lifecycle command takes the same five-argument shape after the script name:
 
 ```powershell
-node skills/engineering/orchestrate/scripts/native-notification.mjs prepare --root D:\private\task-mailbox --json .scratch\notification.json
-node skills/engineering/orchestrate/scripts/native-notification.mjs attempt-start --root D:\private\task-mailbox --json .scratch\notification-binding.json
-node skills/engineering/orchestrate/scripts/native-notification.mjs outcome --root D:\private\task-mailbox --json .scratch\notification-outcome.json
-node skills/engineering/orchestrate/scripts/native-notification.mjs inspect --root D:\private\task-mailbox --json .scratch\notification-inspect.json
-node skills/engineering/orchestrate/scripts/native-notification.mjs expire --root D:\private\task-mailbox --json .scratch\notification-binding.json
-node skills/engineering/orchestrate/scripts/native-notification.mjs receipt --root D:\private\task-mailbox --json .scratch\notification-binding.json
+node skills/engineering/coordinate-delivery/scripts/native-notification.mjs prepare --root D:\private\task-mailbox --json .scratch\notification.json
+node skills/engineering/coordinate-delivery/scripts/native-notification.mjs attempt-start --root D:\private\task-mailbox --json .scratch\notification-binding.json
+node skills/engineering/coordinate-delivery/scripts/native-notification.mjs outcome --root D:\private\task-mailbox --json .scratch\notification-outcome.json
+node skills/engineering/coordinate-delivery/scripts/native-notification.mjs inspect --root D:\private\task-mailbox --json .scratch\notification-inspect.json
+node skills/engineering/coordinate-delivery/scripts/native-notification.mjs expire --root D:\private\task-mailbox --json .scratch\notification-binding.json
+node skills/engineering/coordinate-delivery/scripts/native-notification.mjs receipt --root D:\private\task-mailbox --json .scratch\notification-binding.json
 ```
 
 The desktop prepare JSON contains the API fields above. Mutation commands take the exact `binding` object returned by prepare (updated with each returned revision); `outcome` additionally takes `outcome` with one of `accepted`, `not-sent`, or `ambiguous`. Inspect takes only `{ "id": "stable-message-id" }`. Every command accepts exactly five arguments after the script name; extra arguments fail. On success stdout is a JSON result; errors exit nonzero and print a diagnostic to stderr. The Codex CLI request/config format and its separate command are documented in [the Codex queue guide](codex-queue.md). There is no retry mode.
@@ -100,8 +100,8 @@ The runtime root, registry, message directory, message file and intent directory
 ## Verification
 
 ```powershell
-node --test skills/engineering/orchestrate/scripts/native-notification.test.mjs
-node --test skills/engineering/orchestrate/scripts/codex-queue.test.mjs
+node --test skills/engineering/coordinate-delivery/scripts/native-notification.test.mjs
+node --test skills/engineering/coordinate-delivery/scripts/codex-queue.test.mjs
 ```
 
 The notification fixture covers exact target binding, deadline validation, durable action-hash-bound attempt-start/outcome events, explicit not-sent and ambiguous expiration, revision and identity rejection, version-1 unknown state, version-2 compatibility, process-independent inspection, and late receipt history from the validated core spool. The queue fixture covers fixed argv and queue-plan validation. Neither invokes a native tool or qualifies delivery; #179's bounded existing-worker canary remains parent-owned.

@@ -14,7 +14,7 @@ function run(root, ...args) {
 }
 
 function fixture() {
-  const root = mkdtempSync(join(tmpdir(), 'orchestrate-204-'));
+  const root = mkdtempSync(join(tmpdir(), 'coordinate-delivery-204-'));
   roots.push(root);
   mkdirSync(join(root, 'src'));
   mkdirSync(join(root, 'evidence'));

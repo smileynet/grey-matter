@@ -25,7 +25,7 @@ effect on meaning are minor. The fourth round is a decision point. Acceptance
 still requires resolving material findings and passing applicable gates.
 
 If adopted, put the default and decision rule in the [convergence reference](../../../skills/engineering/retro/references/convergence.md)
-and point critic guidance there. In [orchestrate](../../../skills/engineering/orchestrate/SKILL.md),
+and point critic guidance there. In [orchestrate](../../../skills/engineering/coordinate-delivery/SKILL.md),
 replace the overlapping three-block redispatch and two-round human-ruling
 thresholds with that reassessment. Preserve escalation for unresolved consequential
 decisions and honor explicit review budgets.

@@ -6,7 +6,7 @@ description: Diagnosis loop for hard bugs and performance regressions. Use when 
 # Diagnosing Bugs
 
 The HITL shell loop is a template; its tracked role is indexed in
-[the tool-script catalog](../orchestrate/references/tool-scripts.md).
+[the tool-script catalog](../coordinate-delivery/references/tool-scripts.md).
 
 A discipline for hard bugs. Skip phases only when explicitly justified.
 

@@ -5,7 +5,7 @@ available. The orchestrator must create the expected-identity file independently
 trace and retain it with the recorded dispatch contract:
 
 ```powershell
-node skills/engineering/orchestrate/scripts/audit-outcome-trace.mjs .scratch\parent-expected-identity.json .scratch\outcome-trace.json
+node skills/engineering/coordinate-delivery/scripts/audit-outcome-trace.mjs .scratch\parent-expected-identity.json .scratch\outcome-trace.json
 ```
 
 Record the checkout and candidate from Git, and the trace digest from its exact bytes, before
@@ -98,9 +98,9 @@ adapters or expand current security holds.
 Run the deterministic scenario fixtures and the underlying mechanical regression suites with:
 
 ```powershell
-node --test skills/engineering/orchestrate/scripts/scenario-recovery.test.mjs
-node --test skills/engineering/orchestrate/scripts/preflight-dispatch.test.mjs
-node --test skills/engineering/orchestrate/scripts/session-messages.test.mjs
+node --test skills/engineering/coordinate-delivery/scripts/scenario-recovery.test.mjs
+node --test skills/engineering/coordinate-delivery/scripts/preflight-dispatch.test.mjs
+node --test skills/engineering/coordinate-delivery/scripts/session-messages.test.mjs
 node --test skills/productivity/delivery-dashboard/scripts/preflight-publication.test.mjs
 ```
 

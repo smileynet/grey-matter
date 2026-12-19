@@ -216,7 +216,7 @@ through the actual wrapper. It writes 2 MiB to stderr before its startup record,
 exercising the drain and byte-limit paths without launching Claude:
 
 ```powershell
-node --test skills/engineering/orchestrate/scripts/claude-stream.test.mjs
+node --test skills/engineering/coordinate-delivery/scripts/claude-stream.test.mjs
 ```
 
 The protocol fixture uses the current Node executable through the owned-process

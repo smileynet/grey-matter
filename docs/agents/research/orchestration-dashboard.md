@@ -514,7 +514,7 @@ manifest's line endings to Git's LF bytes. Source and capture digests are unchan
 ## Accepted Kiro limitation and deferred repair (2026-11-03)
 
 At the user's request, #189 is closed with the known native shutdown limitation
-and a required [workflow workaround](../../../skills/engineering/orchestrate/references/harness-kiro.md#v3-acp-shutdown-workaround).
+and a required [workflow workaround](../../../skills/engineering/coordinate-delivery/references/harness-kiro.md#v3-acp-shutdown-workaround).
 This separates task acceptance from teardown, prevents duplicate retries based
 only on the known signature, requires bounded owned-process observation, and
 preserves session state. Graceful unattended shutdown remains unqualified.

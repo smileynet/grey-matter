@@ -6,7 +6,7 @@ description: "Classify repository artifacts (source art, evidence, screenshots, 
 # Repository Artifact Hygiene
 
 The tracked inspectors' operator contracts are indexed in
-[the tool-script catalog](../../engineering/orchestrate/references/tool-scripts.md).
+[the tool-script catalog](../../engineering/coordinate-delivery/references/tool-scripts.md).
 
 Inspect staged candidates during work; use a selected tree or bounded history only
 when requested. User and agent invocation are both supported. Inspection is

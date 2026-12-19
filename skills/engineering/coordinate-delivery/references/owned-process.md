@@ -89,7 +89,7 @@ bounded, task-owned evidence required by the adapter.
 Fixture:
 
 ```powershell
-node --test skills/engineering/orchestrate/scripts/owned-process.test.mjs
+node --test skills/engineering/coordinate-delivery/scripts/owned-process.test.mjs
 ```
 
 The fixture uses the current Node executable through a real child process, verifies its

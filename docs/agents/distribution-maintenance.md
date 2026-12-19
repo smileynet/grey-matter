@@ -26,6 +26,17 @@ This cooperative control does not prevent direct use of external programs.
 
 ## Deployment and plugin updates
 
+### Delivery skill migration
+
+Replace explicit `grey-matter:orchestrate` calls with `grey-matter:coordinate-delivery`.
+Keep the plugin identity. Before upgrading, run the installer with `--dry-run`
+on the intended targets. Stop on a refusal, a foreign copy of either name or
+a lock. Do not force replacement. Use the last policy-protected checkout for
+rollback, with the same target exclusions. Start a fresh session and confirm
+one delivery entry. For a flat skill root set `GM_FLAT_CATALOG` to its path
+and run `node --test scripts/skill-intent.test.mjs` in a new process.
+Use a dedicated root for the comparison so unrelated skills stay separate.
+
 Finish the final check run and read its passing summary before deploying. After
 a source fix, the replacement run must finish; an earlier pass covers earlier bytes.
 

@@ -16,7 +16,7 @@ const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 function git(root, ...args) { return execFileSync('git', ['-C', root, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim(); }
 
 function fixture(events = []) {
-  const root = mkdtempSync(join(tmpdir(), 'orchestrate-scenario-207-'));
+  const root = mkdtempSync(join(tmpdir(), 'coordinate-delivery-scenario-207-'));
   roots.push(root);
   mkdirSync(join(root, 'evidence'));
   writeFileSync(join(root, 'evidence/dispatch.json'), '{"status":"pass"}\n');
@@ -217,7 +217,7 @@ test('unconfirmed monitor state stays unknown; usage limit requires checkpoint a
 
 test('lost completion replay uses the persisted 208 spool record unchanged across a new CLI process', () => {
   const f = fixture();
-  const runtime = mkdtempSync(join(tmpdir(), 'orchestrate-session-207-'));
+  const runtime = mkdtempSync(join(tmpdir(), 'coordinate-delivery-session-207-'));
   roots.push(runtime);
   const parent = { project: 'fixture', host: 'local', harness: 'codex', harnessVersion: 'not-reported', interface: 'desktop', nativeId: 'parent', generation: 1, role: 'orchestrator', worktree: 'D:/fixture', branch: 'main' };
   const worker = { ...parent, nativeId: 'worker', role: 'worker', branch: 'worker/task' };

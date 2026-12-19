@@ -4,7 +4,7 @@ Run the read-only packet check from the candidate's registered Git worktree befo
 acceptance:
 
 ```text
-node skills/engineering/orchestrate/scripts/preflight-dispatch.mjs --expected-base <recorded-base-sha> <packet.json>
+node skills/engineering/coordinate-delivery/scripts/preflight-dispatch.mjs --expected-base <recorded-base-sha> <packet.json>
 ```
 
 The orchestrator supplies `--expected-base` from its recorded dispatch contract. It is a
@@ -48,4 +48,4 @@ semantically complete or disjoint, prove evidence is relevant, or prove reviewer
 independence from a name. Keep review receipts as the separate check for their declared
 source/capture bindings. This helper does not claim or update tickets, modify files, create
 a ledger, or replace independent review. Regression fixtures:
-`node --test skills/engineering/orchestrate/scripts/preflight-dispatch.test.mjs`.
+`node --test skills/engineering/coordinate-delivery/scripts/preflight-dispatch.test.mjs`.

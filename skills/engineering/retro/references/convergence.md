@@ -43,6 +43,6 @@ mechanisms without a concrete trigger and observable outcome. Reachable crashes,
 holes, and data loss still need a complete repair even when it takes multiple rounds.
 
 In an orchestrated loop, the orchestrator makes the first progress and proportionality
-decision under [escalation](../../orchestrate/references/escalation.md), then routes any
+decision under [escalation](../../coordinate-delivery/references/escalation.md), then routes any
 unresolved consequential decision through that same contract. This does not add a global
 retry cap or override user authorization.

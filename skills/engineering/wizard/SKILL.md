@@ -6,7 +6,7 @@ description: "Generate an interactive bash wizard for steps only a human can per
 # Wizard
 
 The tracked shell template's role is indexed in
-[the tool-script catalog](../orchestrate/references/tool-scripts.md).
+[the tool-script catalog](../coordinate-delivery/references/tool-scripts.md).
 
 A **wizard** is a bash script that walks a human, step by step, through a manual procedure that's tedious to do by hand and tedious to re-explain to an AI every time. It opens each URL, says exactly what to click and copy, captures the values, writes them where they belong, confirms at every stage, and shows how many stages are left. It might configure third-party services, set CI secrets, run a one-off migration, or move the project from one state to another.
 
