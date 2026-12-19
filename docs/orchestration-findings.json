@@ -354,7 +354,7 @@
         },
         {
           "label": "Notification contract",
-          "href": "../skills/engineering/orchestrate/references/native-notification.md"
+          "href": "../skills/engineering/coordinate-delivery/references/native-notification.md"
         }
       ]
     },
@@ -541,7 +541,7 @@
         },
         {
           "label": "Message and retirement contract",
-          "href": "../skills/engineering/orchestrate/references/session-messages.md"
+          "href": "../skills/engineering/coordinate-delivery/references/session-messages.md"
         }
       ]
     },
@@ -573,11 +573,11 @@
         },
         {
           "label": "Tool usage guidance",
-          "href": "../skills/engineering/orchestrate/references/tool-scripts.md"
+          "href": "../skills/engineering/coordinate-delivery/references/tool-scripts.md"
         },
         {
           "label": "Session message contract",
-          "href": "../skills/engineering/orchestrate/references/session-messages.md"
+          "href": "../skills/engineering/coordinate-delivery/references/session-messages.md"
         }
       ]
     },
@@ -608,7 +608,7 @@
       "sources": [
         {
           "label": "Delivered outcome guidance",
-          "href": "../skills/engineering/orchestrate/SKILL.md"
+          "href": "../skills/engineering/coordinate-delivery/SKILL.md"
         },
         {
           "label": "Acceptance and verification",
@@ -642,7 +642,7 @@
       "sources": [
         {
           "label": "Current workflow workaround",
-          "href": "../skills/engineering/orchestrate/references/harness-kiro.md#v3-acp-shutdown-workaround"
+          "href": "../skills/engineering/coordinate-delivery/references/harness-kiro.md#v3-acp-shutdown-workaround"
         },
         {
           "label": "Independent closure review",
