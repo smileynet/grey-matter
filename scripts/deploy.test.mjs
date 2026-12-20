@@ -1131,6 +1131,27 @@ test("Claude audit: active folder supersedes a stale cache; disabled plugins and
     assert.equal(legacy.status, 1); assert.ok(JSON.parse(legacy.stdout).findings.some((finding) => finding.includes("local source selection unverified")));
     const failed = runWithEnv(["audit", "--json", "--strict"], {...env, TEST_CLAUDE_FAIL: "1"});
     assert.equal(failed.status, 1); assert.ok(JSON.parse(failed.stdout).findings.some((finding) => finding.includes("Claude installed inventory unavailable")));
+    const withBuiltin = runWithEnv(["audit", "--json", "--strict"], {
+      ...env,
+      TEST_CLAUDE_PLUGIN_LIST: JSON.stringify([
+        row,
+        { id: "cc-plugin-agents-md@builtin", enabled: true, version: "unknown" },
+        { id: "cc-plugin-easel@builtin", enabled: true, version: "unknown" },
+      ]),
+    });
+    assert.equal(withBuiltin.status, 0, withBuiltin.stdout);
+    assert.deepEqual(JSON.parse(withBuiltin.stdout).findings, []);
+    const missingNonBuiltin = runWithEnv(["audit", "--json", "--strict"], {
+      ...env,
+      TEST_CLAUDE_PLUGIN_LIST: JSON.stringify([
+        row,
+        { id: "cc-plugin-agents-md@builtin", enabled: true, version: "unknown" },
+        { id: "orphan@other", enabled: true, version: "1.0.0" },
+      ]),
+    });
+    assert.equal(missingNonBuiltin.status, 1, missingNonBuiltin.stdout);
+    assert.ok(JSON.parse(missingNonBuiltin.stdout).findings.some((finding) => finding.includes("claude plugin orphan@other: active source path missing")));
+    assert.ok(!JSON.parse(missingNonBuiltin.stdout).findings.some((finding) => finding.includes("@builtin")));
   } finally { removeTree(sb.home); }
 });
 
