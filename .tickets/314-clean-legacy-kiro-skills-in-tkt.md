@@ -1,7 +1,7 @@
 ---
 id: "314"
 title: "Clean legacy unowned .kiro/skills in local tkt checkout shadowing grey-matter in Kiro"
-status: open
+status: in_progress
 blocked_by: []
 validation_criteria:
   - "Decision recorded and applied for gitignored D:\\code\\tkt\\.kiro\\skills (remove legacy crew-research copies or record explicit retention)."
