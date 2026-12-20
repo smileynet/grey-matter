@@ -1,13 +1,14 @@
 ---
 id: "315"
 title: "Preserve read-only Codex skill access from Windows desktop dispatch"
-status: open
+status: in_progress
 blocked_by: []
 validation_criteria:
   - "Exercise standalone launch paths without changing permissions or other environments."
   - "Verify a real skill read and refused write and cover failure cases."
   - "Verify update detection requests fresh evidence and check tkt for affected dispatch."
 tags: ["stream:tooling", "kind:bug"]
+assignee: "codex"
 ---
 ## What to build
 
