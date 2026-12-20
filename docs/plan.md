@@ -722,3 +722,4 @@ The test-verification chat's scope and current order are recorded in the dedicat
 | 292 | publish the marketplace with a sha256-pinned archive plugin source and run the evidence hygiene sweep | backlog |
 | 302 | Explore diff-hunk carry-forward checks for multi-round critic reviews | backlog |
 | 305 | Align grey-matter with branch-aware tkt allocation | ✅ done |
+| 315 | Preserve read-only Codex skill access from Windows desktop dispatch | in_progress |
