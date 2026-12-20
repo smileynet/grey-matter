@@ -1,7 +1,7 @@
 ---
 id: "313"
 title: "Ignore Claude @builtin plugins without filesystem paths in deploy.mjs audit"
-status: in_progress
+status: done
 blocked_by: []
 validation_criteria:
   - "deploy.mjs audit skips or classifies Claude @builtin plugins (id ending in @builtin with no readFromFolder/installPath) without emitting active source path missing findings."
@@ -25,6 +25,15 @@ Update `doAudit` in `scripts/deploy.mjs` to skip or classify enabled `@builtin` 
 
 ## Acceptance criteria
 
-- [ ] `deploy.mjs audit` skips or classifies Claude `@builtin` plugins (id ending in `@builtin` with no `readFromFolder`/`installPath`) without emitting "active source path missing" findings.
-- [ ] `deploy.test.mjs` covers enabled `@builtin` Claude rows alongside a genuine non-builtin row missing its source path (which still produces a finding).
-- [ ] Vendored `tkt/tools/deploy.mjs` is synced and `node scripts/gate.mjs pre-merge` passes.
+- [x] `deploy.mjs audit` skips or classifies Claude `@builtin` plugins (id ending in `@builtin` with no `readFromFolder`/`installPath`) without emitting "active source path missing" findings.
+- [x] `deploy.test.mjs` covers enabled `@builtin` Claude rows alongside a genuine non-builtin row missing its source path (which still produces a finding).
+- [x] Vendored `tkt/tools/deploy.mjs` is synced and `node scripts/gate.mjs pre-merge` passes.
+
+## Resolution (2026-12-20)
+
+done: updated deploy.mjs (1.13.4, 94e8af3) to silently skip enabled Claude @builtin plugins without filesystem paths while keeping findings for non-builtin orphans, added regression coverage in deploy.test.mjs, synced vendored tkt/tools/deploy.mjs (9dbf107), refreshed non-agy harnesses and staged dist/agy-plugin bundles in both repos, and verified live audits report 0 @builtin findings.
+
+### Verification
+1. ✓ deploy.mjs audit skips or classifies Claude @builtin plugins (id ending in @builtin with no readFromFolder/installPath) without emitting active source path missing findings. — "94e8af3: doAudit in scripts/deploy.mjs (1.13.4) skips enabled Claude @builtin rows without readFromFolder/installPath; live audit in grey-matter and tkt reports 0 @builtin findings (4 external findings remain)."
+2. ✓ deploy.test.mjs covers enabled @builtin Claude rows alongside a genuine non-builtin row missing its source path (which still produces a finding). — "scripts/deploy.test.mjs Claude audit test covers enabled @builtin rows (pass, 0 findings) alongside orphan@other missing path (fail, reports active source path missing); deploy.test.mjs 71 pass, 2 skipped, 0 fail."
+3. ✓ Vendored tkt/tools/deploy.mjs is synced and node scripts/gate.mjs pre-merge passes. — "tkt/tools/deploy.mjs synced to 1.13.4 via sync-release-tools.mjs --deployer --write (9dbf107). grey-matter gate.mjs pre-push 3/3 ok (plugin-manifest, home-path, gates-coverage); deployer suite 84 pass, 2 skipped (note: deployer is pre-release in gates.json so verdict pre-merge selects 0/25 checks). tkt check-tools.mjs hit 5s load timeout on unrelated claude-hooks.test.mjs under concurrency; standalone claude-hooks.test.mjs passed 12/12."
