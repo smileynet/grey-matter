@@ -223,6 +223,39 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
     "date": "2026-12-20",
     "kind": "shipped",
     "fidelity": "live",
+    "id": "2026-12-20-codex-adapter",
+    "tickets": [
+      "315"
+    ],
+    "title": "Codex skill reads are checked after upgrades",
+    "summary": "Standalone Windows reviews can read their skills while the sandbox still denies writes. The version checker repeats the test when the CLI or desktop changes.",
+    "visual": {
+      "type": "steps",
+      "mode": "sequence",
+      "items": [
+        {
+          "label": "Detect an update"
+        },
+        {
+          "label": "Check reads and denied writes"
+        },
+        {
+          "label": "Review whether the fix is still needed"
+        }
+      ]
+    },
+    "details": "The installed Codex adapter passed without inference. Both versions triggered revalidation. Native agents and plugin management keep their existing settings.",
+    "links": [
+      {
+        "label": "Revalidation guide",
+        "href": "../skills/meta/harness-changelog/SKILL.md#codex-on-windows"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-20",
+    "kind": "shipped",
+    "fidelity": "live",
     "id": "2026-12-20-codex-read",
     "tickets": [
       "309"
@@ -6292,9 +6325,9 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
 <!-- Ticket snapshot for the Plan tab. Generated: run scripts/snapshot-tickets.mjs; do not edit by hand. -->
 <script type="application/json" id="gm-tickets">
 {
-  "generated": "2026-12-20T15:32:43.146Z",
+  "generated": "2026-12-20T15:57:09.435Z",
   "frontier": ["87","89","107","143","144","164","212","247","254","256","265","308"],
-  "executionOrder": ["307","312","306","308","309","310","311","68","67","69","77","78","70","71","104","106","114","112","115","117","113","116","120","98","121","132","133","184","182","183","181","195","105","119","137","152","176","177","178","122","175","131","192","196","197","198","145","149","148","140","141","139","118","166","201","202","203","204","208","210","179","231","232","233","234","235","242","243","236","237","238","205","206","207","156","158","157","159","160","161","188","189","190","193","194","173","174","199","200","167","168","169","170","171","172","187","124","125","126","127","128","129","111","95","154","155","185","162","186","107","108","92","90","109","87","89","94","04","06","09","10","11","12","15","16","18","19","20","21","23","24","33","43","44","96","110","130","142","143","144","146","147","150","164","180","191","209","211","212","213","215","216","217","219","220","221","222","223","224","225","226","227","228","229","230","245","246","247","250","251","253","254","255","256","257","258","259","260","261","262","263","264","265","266","267","268","273","274","276","277","278","279","292","302","305"],
+  "executionOrder": ["307","312","306","308","309","310","311","68","67","69","77","78","70","71","104","106","114","112","115","117","113","116","120","98","121","132","133","184","182","183","181","195","105","119","137","152","176","177","178","122","175","131","192","196","197","198","145","149","148","140","141","139","118","166","201","202","203","204","208","210","179","231","232","233","234","235","242","243","236","237","238","205","206","207","156","158","157","159","160","161","188","189","190","193","194","173","174","199","200","167","168","169","170","171","172","187","124","125","126","127","128","129","111","95","154","155","185","162","186","107","108","92","90","109","87","89","94","04","06","09","10","11","12","15","16","18","19","20","21","23","24","33","43","44","96","110","130","142","143","144","146","147","150","164","180","191","209","211","212","213","215","216","217","219","220","221","222","223","224","225","226","227","228","229","230","245","246","247","250","251","253","254","255","256","257","258","259","260","261","262","263","264","265","266","267","268","273","274","276","277","278","279","292","302","305","315"],
   "tickets": [
     {"id":"01","title":"Adapt tkt as the ticket system and define required features","status":"done","priority":"high","blocked_by":[],"tags":[],"body_id":"64ad753c82e7b4cb8cab50b22939d8d299084ede"},
     {"id":"02","title":"Create a parallel set of game-centric lenses for the skills","status":"done","priority":"medium","blocked_by":[],"tags":[],"body_id":"177fb2bb2a598d60eb56f66f6bfb214398e1a369"},
@@ -6541,6 +6574,7 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
     {"id":"312","title":"Enforce local Antigravity eligibility before deployment and probes","status":"done","blocked_by":[],"tags":["stream:tooling","triage:ready-for-agent","kind:enhancement"],"body_id":"c397b64c7881fd382686f964a5cb3ff282b31606"},
     {"id":"313","title":"Ignore Claude @builtin plugins without filesystem paths in deploy.mjs audit","status":"done","blocked_by":[],"tags":["stream:tooling","kind:bug","triage:ready-for-agent"],"body_id":"0dd072a59f2d65d0efe027ad3dbd2ace1bcc1c02"},
     {"id":"314","title":"Clean legacy unowned .kiro/skills in local tkt checkout shadowing grey-matter in Kiro","status":"done","blocked_by":[],"tags":["stream:migration","type:chore","triage:ready-for-human"],"body_id":"0d475bd535a08a24718666ce15542a4cb51c4560"},
+    {"id":"315","title":"Preserve read-only Codex skill access from Windows desktop dispatch","status":"done","blocked_by":[],"tags":["stream:tooling","kind:bug"],"body_id":"3f3ceaf0a2c2d047c3f35ca8e7b85776e9f7a5fc"},
     {"id":"32","title":"Retire/trim the global frontier-work steering rule now that orient owns session-start","status":"done","priority":"low","blocked_by":[],"tags":["type:decision","stream:tooling"],"body_id":"9517e18c4b8f1d0fc418b7b746bbe923fef1e5ed"},
     {"id":"33","title":"tkt: allow checking ACs on a superseded/closed ticket (or validate --fix to repair unchecked-acs-on-done)","status":"done","priority":"low","blocked_by":[],"tags":["type:chore","stream:tooling"],"body_id":"b5ee993ae7b3bb045c86b6aae28ea1ab13b25d1b"},
     {"id":"34","title":"Wire check-repo.mjs into CI (run the consistency checks on push/PR)","status":"done","priority":"low","blocked_by":[],"tags":["kind:enhancement","stream:tooling"],"body_id":"af8658d5068f04e131642a3f02d19624fb05218d"},
