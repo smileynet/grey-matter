@@ -223,6 +223,40 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
     "date": "2026-12-20",
     "kind": "shipped",
     "fidelity": "live",
+    "id": "2026-12-20-skill-pilots",
+    "tickets": [
+      "309",
+      "310"
+    ],
+    "title": "Keep the shared skill unchanged",
+    "summary": "A short instruction helped Opus put an exclusion inside the trigger. Fable already did so. Codex could not verify the skill read.",
+    "visual": {
+      "type": "steps",
+      "mode": "sequence",
+      "items": [
+        {
+          "label": "Check skill loading"
+        },
+        {
+          "label": "Test the trigger wording"
+        },
+        {
+          "label": "Verify real routing next"
+        }
+      ]
+    },
+    "details": "The Opus result warrants another test. No defaults changed. Codex desktop had catalog checks only, and Antigravity recovery was left alone.",
+    "links": [
+      {
+        "label": "Pilot evidence",
+        "href": "agents/research/skill-pilot-309-310.md"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-20",
+    "kind": "shipped",
+    "fidelity": "live",
     "id": "2026-12-20-kiro-cleanup",
     "tickets": [
       "314"
@@ -6225,7 +6259,7 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
 <!-- Ticket snapshot for the Plan tab. Generated: run scripts/snapshot-tickets.mjs; do not edit by hand. -->
 <script type="application/json" id="gm-tickets">
 {
-  "generated": "2026-12-20T14:42:15.360Z",
+  "generated": "2026-12-20T14:48:18.491Z",
   "frontier": ["87","89","107","143","144","164","212","247","254","256","265","308"],
   "executionOrder": ["307","312","306","308","309","310","311","68","67","69","77","78","70","71","104","106","114","112","115","117","113","116","120","98","121","132","133","184","182","183","181","195","105","119","137","152","176","177","178","122","175","131","192","196","197","198","145","149","148","140","141","139","118","166","201","202","203","204","208","210","179","231","232","233","234","235","242","243","236","237","238","205","206","207","156","158","157","159","160","161","188","189","190","193","194","173","174","199","200","167","168","169","170","171","172","187","124","125","126","127","128","129","111","95","154","155","185","162","186","107","108","92","90","109","87","89","94","04","06","09","10","11","12","15","16","18","19","20","21","23","24","33","43","44","96","110","130","142","143","144","146","147","150","164","180","191","209","211","212","213","215","216","217","219","220","221","222","223","224","225","226","227","228","229","230","245","246","247","250","251","253","254","255","256","257","258","259","260","261","262","263","264","265","266","267","268","273","274","276","277","278","279","292","302","305"],
   "tickets": [
@@ -6467,9 +6501,9 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
     {"id":"306","title":"Rename orchestrate to coordinate-delivery while preserving grey-matter installs","status":"done","blocked_by":["307","312"],"tags":["stream:orchestration","triage:ready-for-agent","kind:enhancement"],"body_id":"f79e64b1636c9fdf00a19dd9cd5288ef01cc2e4a"},
     {"id":"307","title":"Define shared skill intent and test discovery across harnesses","status":"done","blocked_by":[],"tags":["stream:skills-review","triage:ready-for-agent","kind:enhancement"],"body_id":"ee6cffe1bdaf3e493c346baf7996c27381900e93"},
     {"id":"308","title":"Qualify Antigravity desktop and CLI delivery on a permitted personal machine","status":"open","blocked_by":["306","307"],"tags":["stream:orchestration","triage:ready-for-agent","kind:enhancement"],"body_id":"2ce20c6e2e7acf05c621289c32e4c252b7182724"},
-    {"id":"309","title":"Verify skill discovery and completion on Codex desktop and CLI with Astra","status":"in_progress","blocked_by":["306","307"],"tags":["stream:orchestration","triage:ready-for-agent","kind:enhancement"],"body_id":"35551c10d1635e38830f2a73f609283725ec129a"},
+    {"id":"309","title":"Verify skill discovery and completion on Codex desktop and CLI with Astra","status":"done","blocked_by":["306","307"],"tags":["stream:orchestration","triage:ready-for-agent","kind:enhancement"],"body_id":"d0056ef9da7e78e414b3539f62e2aa79ea742d35"},
     {"id":"31","title":"Automate repository consistency checks for skill distribution","status":"done","priority":"medium","blocked_by":["26","27","29","30"],"tags":["type:chore","stream:tooling"],"body_id":"12028407596a9b70e8a7ed157d071ab28ab1e878"},
-    {"id":"310","title":"Qualify Claude Code discovery and completion for Fable 5.2 and Opus 5.5","status":"in_progress","blocked_by":["306","307"],"tags":["stream:orchestration","triage:ready-for-agent","kind:enhancement"],"body_id":"9248bce9d32f6c24ea3655701fac45cc3ed29bc5"},
+    {"id":"310","title":"Qualify Claude Code discovery and completion for Fable 5.2 and Opus 5.5","status":"done","blocked_by":["306","307"],"tags":["stream:orchestration","triage:ready-for-agent","kind:enhancement"],"body_id":"919043deeaf820cb24d2aae753972c2a41ccce71"},
     {"id":"311","title":"Compare the three harness pilots and expand proven adaptations","status":"open","blocked_by":["308","309","310"],"tags":["stream:test-verification","triage:ready-for-agent","kind:enhancement"],"body_id":"70e9ec51c43f7a56ba355abcac2bffa8c20e2282"},
     {"id":"312","title":"Enforce local Antigravity eligibility before deployment and probes","status":"done","blocked_by":[],"tags":["stream:tooling","triage:ready-for-agent","kind:enhancement"],"body_id":"c397b64c7881fd382686f964a5cb3ff282b31606"},
     {"id":"313","title":"Ignore Claude @builtin plugins without filesystem paths in deploy.mjs audit","status":"done","blocked_by":[],"tags":["stream:tooling","kind:bug","triage:ready-for-agent"],"body_id":"0dd072a59f2d65d0efe027ad3dbd2ace1bcc1c02"},
