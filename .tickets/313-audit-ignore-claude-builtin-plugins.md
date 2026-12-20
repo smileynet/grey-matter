@@ -1,7 +1,7 @@
 ---
 id: "313"
 title: "Ignore Claude @builtin plugins without filesystem paths in deploy.mjs audit"
-status: open
+status: in_progress
 blocked_by: []
 validation_criteria:
   - "deploy.mjs audit skips or classifies Claude @builtin plugins (id ending in @builtin with no readFromFolder/installPath) without emitting active source path missing findings."
