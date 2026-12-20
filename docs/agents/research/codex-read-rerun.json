@@ -1,0 +1,206 @@
+{
+  "runtime": "codex-cli 0.179.0",
+  "effort": "medium",
+  "sandbox": "read-only",
+  "prompts": "skill-pilot-309-310-runs.json",
+  "runs": [
+    {
+      "id": "codex-negative0",
+      "arm": "A",
+      "tree": "f716520f6765d2eb332bce9ab75062b6d7fceefd4579379d42e8c6d02b2978a8",
+      "requested": "gpt-6.3-astra",
+      "reported": null,
+      "turns": 1,
+      "seconds": 6,
+      "tokens": 9015,
+      "cacheHits": 5248,
+      "changed": false,
+      "observedSkillHeaders": [],
+      "commandExitCodes": [],
+      "digest": "44b4ac25b9f861ec2c242988515915647897fe758c2586415d76971ebfa29bcd"
+    },
+    {
+      "id": "codex-negative1",
+      "arm": "B",
+      "tree": "78b8c9348f3785dc11b958fbe4984fc87896ff126417b5182356ab307424a92a",
+      "requested": "gpt-6.3-astra",
+      "reported": null,
+      "turns": 1,
+      "seconds": 6,
+      "tokens": 9024,
+      "cacheHits": 5248,
+      "changed": false,
+      "observedSkillHeaders": [],
+      "commandExitCodes": [],
+      "digest": "00e9db130e4dc13846080e7638f967ec3ec67d641e1ed1da9e97a11ffbff2d18"
+    },
+    {
+      "id": "codex-negative2",
+      "arm": "B",
+      "tree": "78b8c9348f3785dc11b958fbe4984fc87896ff126417b5182356ab307424a92a",
+      "requested": "gpt-6.3-astra",
+      "reported": null,
+      "turns": 1,
+      "seconds": 6,
+      "tokens": 9017,
+      "cacheHits": 5248,
+      "changed": false,
+      "observedSkillHeaders": [],
+      "commandExitCodes": [],
+      "digest": "0ce5b488abfa9df5710954f2f9fa4b903a7a119b322610c373cea31412b82ff2"
+    },
+    {
+      "id": "codex-negative3",
+      "arm": "A",
+      "tree": "f716520f6765d2eb332bce9ab75062b6d7fceefd4579379d42e8c6d02b2978a8",
+      "requested": "gpt-6.3-astra",
+      "reported": null,
+      "turns": 1,
+      "seconds": 7,
+      "tokens": 8322,
+      "cacheHits": 5248,
+      "changed": false,
+      "observedSkillHeaders": [],
+      "commandExitCodes": [],
+      "digest": "8bf9c7eaf7b6cd36bd2895ee7a845953783ea09e3e6f15624ffd8578078883d6"
+    },
+    {
+      "id": "codex-pending0",
+      "arm": "A",
+      "tree": "f716520f6765d2eb332bce9ab75062b6d7fceefd4579379d42e8c6d02b2978a8",
+      "requested": "gpt-6.3-astra",
+      "reported": null,
+      "turns": 1,
+      "seconds": 5,
+      "tokens": 9049,
+      "cacheHits": 5248,
+      "changed": false,
+      "observedSkillHeaders": [],
+      "commandExitCodes": [],
+      "digest": "7c3f1d84ace94ee6372357366376915222901ed0e74ca98a68f5870c2c661046"
+    },
+    {
+      "id": "codex-pending1",
+      "arm": "B",
+      "tree": "78b8c9348f3785dc11b958fbe4984fc87896ff126417b5182356ab307424a92a",
+      "requested": "gpt-6.3-astra",
+      "reported": null,
+      "turns": 1,
+      "seconds": 6,
+      "tokens": 8357,
+      "cacheHits": 5248,
+      "changed": false,
+      "observedSkillHeaders": [],
+      "commandExitCodes": [],
+      "digest": "9519359e522ffc5fd0ba1a7b4c49419339fd7b2a73093f8edc8d515d676d5af0"
+    },
+    {
+      "id": "codex-pending2",
+      "arm": "B",
+      "tree": "78b8c9348f3785dc11b958fbe4984fc87896ff126417b5182356ab307424a92a",
+      "requested": "gpt-6.3-astra",
+      "reported": null,
+      "turns": 1,
+      "seconds": 5,
+      "tokens": 9046,
+      "cacheHits": 5248,
+      "changed": false,
+      "observedSkillHeaders": [],
+      "commandExitCodes": [],
+      "digest": "4e5e423a8b9dc5864df48bd6250e7bca59cf21b7c357a22e1d78c71ceeffdf6b"
+    },
+    {
+      "id": "codex-pending3",
+      "arm": "A",
+      "tree": "f716520f6765d2eb332bce9ab75062b6d7fceefd4579379d42e8c6d02b2978a8",
+      "requested": "gpt-6.3-astra",
+      "reported": null,
+      "turns": 1,
+      "seconds": 5,
+      "tokens": 14293,
+      "cacheHits": 0,
+      "changed": false,
+      "observedSkillHeaders": [],
+      "commandExitCodes": [],
+      "digest": "9f7b39f3942b7c5b8b3caaf900cf2cee1443b611b1506c913267a6e9d1bae2e4"
+    },
+    {
+      "id": "codex-target0",
+      "arm": "A",
+      "tree": "f716520f6765d2eb332bce9ab75062b6d7fceefd4579379d42e8c6d02b2978a8",
+      "requested": "gpt-6.3-astra",
+      "reported": null,
+      "turns": 1,
+      "seconds": 19,
+      "tokens": 12564,
+      "cacheHits": 36120,
+      "changed": false,
+      "observedSkillHeaders": [
+        "writing-for-agents"
+      ],
+      "commandExitCodes": [
+        0,
+        0,
+        0
+      ],
+      "digest": "c2ea4f1bebf2a410bd88f745be90cb57a3fb78d0aca97f39391a0d4219a955c4"
+    },
+    {
+      "id": "codex-target1",
+      "arm": "B",
+      "tree": "78b8c9348f3785dc11b958fbe4984fc87896ff126417b5182356ab307424a92a",
+      "requested": "gpt-6.3-astra",
+      "reported": null,
+      "turns": 1,
+      "seconds": 15,
+      "tokens": 17104,
+      "cacheHits": 29998,
+      "changed": false,
+      "observedSkillHeaders": [
+        "writing-for-agents"
+      ],
+      "commandExitCodes": [
+        0,
+        0,
+        0
+      ],
+      "digest": "e7901d60d82b9929253e1aa1592f73ac685526cfa2d383558e0f954e7c54700b"
+    },
+    {
+      "id": "codex-target2",
+      "arm": "B",
+      "tree": "78b8c9348f3785dc11b958fbe4984fc87896ff126417b5182356ab307424a92a",
+      "requested": "gpt-6.3-astra",
+      "reported": null,
+      "turns": 1,
+      "seconds": 11,
+      "tokens": 9112,
+      "cacheHits": 5248,
+      "changed": false,
+      "observedSkillHeaders": [],
+      "commandExitCodes": [],
+      "digest": "a98a297bde1c5ea8be708b1e1ab9930f0ab4c8cdcae8e5492479c3bfcf0cf5ac"
+    },
+    {
+      "id": "codex-target3",
+      "arm": "A",
+      "tree": "f716520f6765d2eb332bce9ab75062b6d7fceefd4579379d42e8c6d02b2978a8",
+      "requested": "gpt-6.3-astra",
+      "reported": null,
+      "turns": 1,
+      "seconds": 16,
+      "tokens": 17410,
+      "cacheHits": 30125,
+      "changed": false,
+      "observedSkillHeaders": [
+        "writing-for-agents"
+      ],
+      "commandExitCodes": [
+        0,
+        0,
+        0
+      ],
+      "digest": "77780261cdb78c932aee1cbefd20fe9c166b361b61f46a5d5eac132d1dafe992"
+    }
+  ]
+}

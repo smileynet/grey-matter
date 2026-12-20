@@ -47,3 +47,15 @@ node --input-type=module -e "import {score} from './scripts/pilot-score.mjs'; im
 ```
 
 Observed result was `candidate`. No released skill changed. Repeat after a catalog, permission, prompt, model or runtime change. A pending-job assertion in prose cannot substitute for a terminal event in production.
+
+## Codex read-only rerun
+
+On 20 December 2026 the standalone Windows CLI inherited a desktop runtime marker. The PATH and desktop executables both failed a no-inference read probe with “app runtime provisioning service is unavailable”. Excluding only `CODEX_WINDOWS_REGISTERED_CORE` from the PATH subprocess restored the read. Excluding only the package family or app CLI path did not. A write probe under the same read-only profile returned access denied. This isolates a local provisioning issue. It does not establish the reason for every prior denial.
+
+For standalone CLI pilots launched from this desktop version, start a fresh process without that inherited desktop marker. Keep read-only permissions, verify a known read and a denied write before inference, and retain the interactive host settings. The rerun explicitly selected the configured Windows elevated sandbox implementation. No user config or approval rules changed.
+
+[12 rerun receipts](codex-read-rerun.json) use the original prompts, medium effort and AB then BA for each case. The source skill bytes remained unchanged. Across 107 seconds the CLI counted 132,313 fresh tokens including output and 138,227 cache hits. No board changes, settings changes or delegated workers were observed. The requested GPT-6.3 Astra identity was not confirmed in turn metadata.
+
+- Both A attempts read the skill but put Rust only in the examples. Both B answers excluded Rust inside the trigger. The first B read the changed skill. The second made no tool call, so it cannot demonstrate that the instruction caused the improvement.
+- All four pending answers withheld completion. All four model-selection answers referred to a graphical picker, leaving terminal-specific guidance unresolved.
+- **Keep the existing defaults.** The file-read problem was resolved for the isolated CLI. The missing treatment read and model attribution keep the paired result inconclusive. There was no desktop inference retest.
