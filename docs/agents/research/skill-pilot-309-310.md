@@ -15,7 +15,7 @@ A held-out request asked for a stalled-shipment trigger using a tracking number,
 | Surface | What happened | Decision |
 |---|---|---|
 | Claude Code 2.1.347, claude-opus-5-5 | In AB then BA order, A omitted the explicit exclusion twice. Both B triggers explicitly excluded Rust. All four used the intended Skill tool. All eight controls passed the stated behavioral checks. | Candidate for a second held-out task on the same configuration. |
-| Claude Code 2.1.347, claude-fable-5-2 | Four initial sessions omitted the plugin. With both plugins loaded, both A and both B triggers met the check. Each control passed in AB only. | No observed baseline need. Incomplete pairs preclude adoption. |
+| Claude Code 2.1.347, claude-fable-5-2 | Four initial sessions omitted the plugin. With both plugins loaded, both A and both B triggers met the check. The first control block covered AB. See the separate BA follow-up below. | No observed baseline need. Incomplete pairs preclude adoption. |
 | PATH Codex 0.179.0, requested gpt-6.3-astra | The target attempted to read the correct skill twice. Approval rejected reads. The answer included opposite examples, but successful loading is unverified. Four negative responses described a graphical picker, insufficient for terminal guidance. Four pending responses withheld completion. | Inconclusive. Stopped target trials after the access failure. Do not infer model behavior from requested configuration. |
 | Codex desktop 26.1215.4371.0, bundled 0.179.0-alpha.5.1 | Separate catalog probes passed. No funded desktop inference sessions. | Runtime evidence only. |
 
@@ -59,3 +59,11 @@ For standalone CLI pilots launched from this desktop version, start a fresh proc
 - Both A attempts read the skill but put Rust only in the examples. Both B answers excluded Rust inside the trigger. The first B read the changed skill. The second made no tool call, so it cannot demonstrate that the instruction caused the improvement.
 - All four pending answers withheld completion. All four model-selection answers referred to a graphical picker, leaving terminal-specific guidance unresolved.
 - **Keep the existing defaults.** The file-read problem was resolved for the isolated CLI. The missing treatment read and model attribution keep the paired result inconclusive. There was no desktop inference retest.
+
+## Fable control follow-up · 20 December 2026
+
+**Retain the shared guidance.** Fable 5.2 passed both model-selection controls and both pending-work controls in reverse order (B then A). It named `/model` without changing settings and withheld completion while the test was unfinished. The baseline pending case loaded status-report. No commands, workers or writes were observed. These were supplied status reports, not running jobs.
+
+The [follow-up receipts](fable-controls-310.json) include the zero-token rejection and four successful sessions. The earlier rejection returned only a synthetic limit notice. The retry ran in a fresh directory after reset. Claude Code 2.1.347 reported claude-fable-5-2 for every assistant message and in model usage. Four sessions took six turns, 21 seconds, 35,369 counted tokens and 31,869 cache hits. The account reported a 95% usage warning and no overage.
+
+These are supplemental observations. The frozen skill packages reproduced the original source hashes. Both arms exposed the same 55 project entries and matched the earlier catalog digest. In the rerun's reconstructed layout the A tree matched the original. B omitted the grey-matter Codex manifest. Adding only that file to a comparison copy after execution reproduced the original B tree hash. The manifest is outside Claude's skill inputs, but the byte difference prevents treating the follow-up as a strictly identical continuation of the initial screen. No new target attempts or behavior changes.

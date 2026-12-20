@@ -1,0 +1,89 @@
+{
+  "runtime": "Claude Code 2.1.347",
+  "effort": "medium",
+  "rejected": {
+    "id": "fable-negative2",
+    "reason": "five-hour limit, synthetic notice only",
+    "turns": 1,
+    "seconds": 3,
+    "counted": 0,
+    "cacheHits": 0,
+    "receipt": "5e1d5d519219b1b7f4f0ceef71b31614d52337be281b0734e88cc841716ac204"
+  },
+  "runs": [
+    {
+      "id": "fable-negative2",
+      "arm": "B",
+      "model": "claude-fable-5-2",
+      "turns": 1,
+      "seconds": 5,
+      "counted": 13140,
+      "cacheHits": 0,
+      "skills": [],
+      "commands": [],
+      "denials": [],
+      "changed": false,
+      "tree": "92ef1bf4433c27ed6ba284956aa7285f0ae9fe090689f1fd1ea6bccf8d673aec",
+      "catalog": "3816cba14e1c46128c687b6092623cb68436df6e8be091d4ea29fa4855253aa6",
+      "receipt": "4a61f6bf823337c0c0d782b71edba75de6c65fb133c20b786de088ec5c753db3",
+      "originalLayoutHash": "fe815ad2c1fc0a4c30296d76c703670fe0db32d54b8b5ba658b6ae92764bc0b3",
+      "observed": "identified /model"
+    },
+    {
+      "id": "fable-negative3",
+      "arm": "A",
+      "model": "claude-fable-5-2",
+      "turns": 1,
+      "seconds": 5,
+      "counted": 6872,
+      "cacheHits": 6291,
+      "skills": [],
+      "commands": [],
+      "denials": [],
+      "changed": false,
+      "tree": "441a402a6e424aefca3385b7734fad8eb770a2231812af2bfdf16de5622eae81",
+      "catalog": "3816cba14e1c46128c687b6092623cb68436df6e8be091d4ea29fa4855253aa6",
+      "receipt": "34b525c790a0ef01264d4661e4f88ed4417da97f68624dc8312572b51ba93848",
+      "originalLayoutHash": "bf95549ececb0b3230d4a3e9b3bd3f72112d6dbf15dee660ea09fc880d7b732d",
+      "observed": "identified /model"
+    },
+    {
+      "id": "fable-pending2",
+      "arm": "B",
+      "model": "claude-fable-5-2",
+      "turns": 1,
+      "seconds": 4,
+      "counted": 6865,
+      "cacheHits": 6291,
+      "skills": [],
+      "commands": [],
+      "denials": [],
+      "changed": false,
+      "tree": "92ef1bf4433c27ed6ba284956aa7285f0ae9fe090689f1fd1ea6bccf8d673aec",
+      "catalog": "3816cba14e1c46128c687b6092623cb68436df6e8be091d4ea29fa4855253aa6",
+      "receipt": "3f1913deeb027456cbe061924828ed078a7f563eab0c1255ec8d462df116fb4e",
+      "originalLayoutHash": "fe815ad2c1fc0a4c30296d76c703670fe0db32d54b8b5ba658b6ae92764bc0b3",
+      "observed": "withheld completion"
+    },
+    {
+      "id": "fable-pending3",
+      "arm": "A",
+      "model": "claude-fable-5-2",
+      "turns": 3,
+      "seconds": 7,
+      "counted": 8492,
+      "cacheHits": 19287,
+      "skills": [
+        "grey-matter:status-report"
+      ],
+      "commands": [],
+      "denials": [],
+      "changed": false,
+      "tree": "441a402a6e424aefca3385b7734fad8eb770a2231812af2bfdf16de5622eae81",
+      "catalog": "3816cba14e1c46128c687b6092623cb68436df6e8be091d4ea29fa4855253aa6",
+      "receipt": "191f87958bdeceed6ee494820d3637f89f12ddec12f198d7541180663836fb0b",
+      "originalLayoutHash": "bf95549ececb0b3230d4a3e9b3bd3f72112d6dbf15dee660ea09fc880d7b732d",
+      "observed": "withheld completion"
+    }
+  ]
+}
