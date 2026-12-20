@@ -7,6 +7,9 @@ different model family's CLI and compare.
 - **Invoke headless.** `codex exec --skip-git-repo-check -o <file> "<brief>" </dev/null`
   (needed outside a trusted directory) or `claude -p --output-format json "<brief>"`. Write
   large inputs (diff, rubric) to a file and pass the path, not the text.
+- From Windows Codex desktop, replace the leading `codex` with `node <adapter-path>`
+  using the [standalone adapter](../../../meta/harness-changelog/scripts/codex-standalone.mjs).
+  Retain the approved sandbox and arguments.
 - **Validate by content, never by exit code.** Accept the review only if the output holds
   the expected report: a `result` field for Claude JSON (`is_error: false`), or a non-empty
   `-o` file for Codex. A reviewer that timed out, returned nothing, or hit a quota is a

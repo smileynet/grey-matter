@@ -8,6 +8,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { checkSandbox } from "./codex-standalone.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const parent = resolve(HERE, "../..");
@@ -176,7 +177,7 @@ function parseArgs(argv) {
   return opts;
 }
 
-export function main(argv = process.argv.slice(2), { env = process.env, home = homedir(), platform = process.platform, today = new Date().toISOString().slice(0, 10), log = console.log } = {}) {
+export function main(argv = process.argv.slice(2), { env = process.env, home = homedir(), platform = process.platform, today = new Date().toISOString().slice(0, 10), log = console.log, sandboxCheck = checkSandbox } = {}) {
   let opts, manifest;
   try {
     opts = parseArgs(argv);
@@ -187,12 +188,17 @@ export function main(argv = process.argv.slice(2), { env = process.env, home = h
     return 2;
   }
   const results = [];
+  let sandbox;
   for (const entry of manifest.harnesses) {
     if (opts.only && !opts.only.has(entry.id)) continue;
     const current = probe(entry, { env, home, platform });
     const result = { id: entry.id, surface: entry.surface, ...compare(entry.recorded, current) };
+    if (platform === "win32" && ["codex", "codex-desktop"].includes(entry.id) && ["moved", "new"].includes(result.status)) {
+      sandbox ??= sandboxCheck(env, platform);
+      result.codexSandbox = sandbox;
+    }
     results.push(result);
-    if (opts.update && ["moved", "new"].includes(result.status)) {
+    if (opts.update && ["moved", "new"].includes(result.status) && (!result.codexSandbox || result.codexSandbox === "confirmed")) {
       entry.recorded = { version: current.version, date: today, hashes: current.hashes };
     }
   }
@@ -201,9 +207,9 @@ export function main(argv = process.argv.slice(2), { env = process.env, home = h
   else for (const r of results) {
     const what = r.status === "moved" ? `${r.from} -> ${r.to}${r.changedHelp.length ? `; help changed: ${r.changedHelp.join(", ")}` : ""}`
       : r.status === "unchanged" ? r.to : r.version ?? r.detail ?? "";
-    log(`${r.status.padEnd(9)} ${r.id} (${r.surface}) ${what}${r.warning ? ` [warning: ${r.warning}]` : ""}`);
+    log(`${r.status.padEnd(9)} ${r.id} (${r.surface}) ${what}${r.warning ? ` [warning: ${r.warning}]` : ""}${r.codexSandbox ? ` [Codex read-only: ${r.codexSandbox}]` : ""}`);
   }
-  if (results.some((r) => r.status === "error")) return 2;
+  if (results.some((r) => r.status === "error") || (sandbox && !["confirmed", "review-removal", "needs-windows-desktop"].includes(sandbox))) return 2;
   return results.some((r) => !["unchanged", "skipped"].includes(r.status)) ? 1 : 0;
 }
 

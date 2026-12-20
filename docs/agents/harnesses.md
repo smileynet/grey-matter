@@ -84,6 +84,12 @@ Tier reflects the project's priority: primary (kiro-cli), secondary (codex), anc
   refresh ran `codex exec --help` only; no model session was started. For direct Windows
   process launch of a `.cmd` Codex shim, use the PowerShell application path exercised by
   `probe-critic-model.mjs`.
+- **Standalone Windows children of Codex desktop.** Use
+  `node skills/meta/harness-changelog/scripts/codex-standalone.mjs exec` followed
+  by the original authorized arguments. The adapter drops only
+  `CODEX_WINDOWS_REGISTERED_CORE` from the child environment. Native subagents,
+  app servers, plugin commands and other providers keep their environments.
+  [Revalidate on CLI or desktop drift](../../skills/meta/harness-changelog/SKILL.md#codex-on-windows).
 - **Invocation filter**: **honored, cleanly isolated**, a skill with
   `policy.allow_implicit_invocation: false` is absent from the model's catalog.
 - **Shell** (probed live 2026-10-26 in the Codex app; source read on 0.147): the account's

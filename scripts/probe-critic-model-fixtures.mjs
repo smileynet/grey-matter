@@ -80,6 +80,8 @@ function windowsCodexShim(t, { version = "0.166.0", solUnsupported = false } = {
 import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 const args = process.argv.slice(2);
+if ("CODEX_WINDOWS_REGISTERED_CORE" in process.env) throw Error("desktop provisioning marker leaked");
+if (process.env.CODEX_PERMISSION_PROFILE !== ":read-only") throw Error("permission profile lost");
 appendFileSync(process.env.CODEX_ARGS_LOG, JSON.stringify(args) + "\\n");
 if (args[0] === "--version") { console.log("codex-cli ${version}"); process.exit(0); }
 if (args.includes("gpt-9-no-such-model")) { console.log(JSON.stringify({ type: "error", message: "model_not_found" })); process.exit(1); }
@@ -107,6 +109,8 @@ console.log(JSON.stringify({ type: "item.completed", item: { type: "agent_messag
     CODEX_HOME: codexHome,
     CODEX_ARGS_LOG: log,
     GM_NODE_EXE: process.execPath,
+    CODEX_WINDOWS_REGISTERED_CORE: "1",
+    CODEX_PERMISSION_PROFILE: ":read-only",
     CODEX_APP_RUNTIME_CLI_PATH: "",
     OPENAI_API_KEY: "",
     HOME: root,

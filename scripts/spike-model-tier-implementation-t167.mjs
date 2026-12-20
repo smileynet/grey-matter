@@ -5,6 +5,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from
 import { delimiter, dirname, join } from "node:path";
 import { homedir } from "node:os";
 import { spawnSync } from "node:child_process";
+import { standaloneEnv } from "../skills/meta/harness-changelog/scripts/codex-standalone.mjs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseClaudeOutput, parseCodexOutput } from "./spike-model-eval.mjs";
 
@@ -122,7 +123,7 @@ const agentStarted = Date.now();
 const childPath = [dirname(process.execPath), process.env.PATH ?? ""].join(delimiter);
 const child = spawnSync(executable, commandArgs, {
   cwd: workDir,
-  env: { ...process.env, PATH: childPath },
+  env: standaloneEnv(provider, { ...process.env, PATH: childPath }),
   encoding: null,
   timeout: 120_000,
   maxBuffer: 32 * 1024 * 1024,

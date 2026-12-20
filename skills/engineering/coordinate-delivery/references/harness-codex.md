@@ -3,6 +3,13 @@
 For native GUI watching or answering, read [GUI watch qualifications](gui-watch.md).
 Verify exact worker/session mapping; app history does not prove live steering.
 
+For an authorized standalone Windows CLI from Codex desktop, use the
+[standalone adapter](../../../meta/harness-changelog/scripts/codex-standalone.mjs)
+with `exec` or `review` and the original arguments. It removes the inherited
+desktop provisioning marker only in the child. Keep the prescribed sandbox
+and approvals. Leave native agents, queues and app servers on their own paths.
+See [revalidation](../../../meta/harness-changelog/SKILL.md#codex-on-windows).
+
 Source: [ticket 127 results](../../../../docs/agents/research/harness-orchestration-primitives.md#spike-results-codex-2026-10-31),
 observed 2026-10-31 on CLI 0.166. Use the current exposed schema over old examples.
 

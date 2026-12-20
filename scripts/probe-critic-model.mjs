@@ -13,6 +13,7 @@
 // Proposal 14 (spike) and docs/agents/harnesses.md#critic-model hold the reasoning and recipes.
 
 import { spawnSync } from "node:child_process";
+import { standaloneEnv } from "../skills/meta/harness-changelog/scripts/codex-standalone.mjs";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
@@ -34,7 +35,7 @@ const WINDOWS_CODEX_DISPATCH = "$ErrorActionPreference = 'Stop'; $exe = Get-Comm
 
 const run = (cmd, args, { cwd, timeout, deadline, env } = {}) => {
   let executable = cmd, argv = args;
-  const childEnv = { ...process.env, ...env };
+  const childEnv = standaloneEnv(cmd, { ...process.env, ...env });
   if (process.platform === "win32" && cmd === "codex") {
     executable = join(process.env.SystemRoot || "C:\\Windows", "System32", "WindowsPowerShell", "v1.0", "powershell.exe");
     argv = ["-NoLogo", "-NoProfile", "-NonInteractive", "-Command", WINDOWS_CODEX_DISPATCH];

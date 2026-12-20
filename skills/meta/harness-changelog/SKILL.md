@@ -65,6 +65,24 @@ Harnesses update themselves silently. Kiro Crew moved 0.9.0 to 0.11.1 in the mid
    ```
    Commit the manifest with the reference edits, so the next run diffs against reviewed state.
 
+## Codex on Windows
+
+Run `node skills/meta/harness-changelog/scripts/harness-versions.mjs --only codex,codex-desktop`
+from desktop after either update. New versions or changed help trigger a single
+local read-only comparison against PATH Codex. No inference or network request
+is required. To repeat independently, run `node <skill-dir>/scripts/codex-standalone.mjs check`.
+
+- `confirmed` means the adapted CLI read a disposable SKILL.md and denied a
+  write while the inherited launch failed at desktop provisioning.
+- `review-removal` means both launches passed. Review retirement of the
+  workaround before accepting the new baseline.
+- `needs-windows-desktop` means the affected environment was absent. Recheck
+  from desktop. For any other result inspect the failure and preserve the
+  sandbox. Never retry with broader access.
+
+Windows `--update` leaves affected entries unrecorded unless confirmed.
+These checks qualify the standalone CLI only, without launching a native worker.
+
 ## Adding a harness or surface
 
 Add an entry to the manifest:

@@ -229,7 +229,7 @@
       "id": "critic-model-probe",
       "stage": "pre-merge",
       "catches": "the critic probe weakening launch argument safety, shared deadlines, streaming or evidence and sandbox truthfulness",
-      "scope": ["scripts/probe-critic-model.mjs", "scripts/probe-critic-model.test.mjs", "scripts/probe-critic-model-fixtures.mjs", "scripts/test-fixtures.mjs"],
+      "scope": ["scripts/probe-critic-model.mjs", "scripts/probe-critic-model.test.mjs", "scripts/probe-critic-model-fixtures.mjs", "scripts/test-fixtures.mjs", "skills/meta/harness-changelog/scripts/codex-standalone.mjs"],
       "run": ["node", "--test", "--test-timeout=60000", "scripts/probe-critic-model.test.mjs"],
       "timeout_s": 60,
       "measured": { "s": 0.3, "date": "2026-11-01", "host": "win" }

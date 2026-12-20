@@ -243,5 +243,5 @@ test("controller npm test uses the active Node executable path without inherited
 
   const result = testCommand(workDir, process.execPath);
   assert.equal(result.status, 0, result.stderr || result.stdout);
-  assert.match(result.stdout, /# pass 1/);
+  assert.deepEqual(parseTestCounts(result.stdout), { tests: 1, pass: 1, fail: 0, skipped: 0, cancelled: 0 });
 });

@@ -2,6 +2,7 @@
 // Run one frozen spike-0 implementation task through a native CLI and grade it independently.
 
 import { spawnSync } from "node:child_process";
+import { standaloneEnv } from "../skills/meta/harness-changelog/scripts/codex-standalone.mjs";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
@@ -309,6 +310,8 @@ function testCommand(workDir, nodeExe) {
 }
 
 function parseTestCounts(output) {
+  // Node 24 defaults to the spec reporter even when the controller pipes stdout.
+  output = output.replace(/^ℹ /gm, "# ");
   const tests = output.match(/^# tests (\d+)$/m)?.[1];
   const pass = output.match(/^# pass (\d+)$/m)?.[1];
   const failCount = output.match(/^# fail (\d+)$/m)?.[1];
@@ -391,7 +394,7 @@ async function main() {
     ? claudeArgs(options.model, options.effort, options["budget-usd"], prompt)
     : codexArgs(options.model, options.effort, workDir, prompt);
   const agentStarted = Date.now();
-  const agent = run(cliPath, args, { cwd: workDir });
+  const agent = run(cliPath, args, { cwd: workDir, env: standaloneEnv(options.adapter) });
   const durationMs = Date.now() - agentStarted;
   const stdoutName = options.adapter === "claude" ? "agent.stdout.json" : "agent.stdout.jsonl";
   const raw = {

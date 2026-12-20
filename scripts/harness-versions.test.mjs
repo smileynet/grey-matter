@@ -10,6 +10,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { checkSandbox, standaloneEnv } from "../skills/meta/harness-changelog/scripts/codex-standalone.mjs";
 import { compare, expand, helpHash, main, normalize, normalizeVersion, probe, readAsarJson } from "../skills/meta/harness-changelog/scripts/harness-versions.mjs";
 
 // A minimal app.asar: pickle size, header pickle, JSON header, then file data.
@@ -53,10 +54,66 @@ function sandbox(t, out) {
   ] }));
   const logs = [];
   const run = (...argv) => main(["--manifest", manifest, ...argv], { env: { ...process.env, FAKE_OUT: outFile }, home: "C:\\Users\\someone", today: "2026-11-01", log: (l) => logs.push(l) });
-  return { run, write, logs, manifest };
+  return { run, write, logs, manifest, outFile };
 }
 
 const base = { version: "1.0.0", help: { "--help": "usage: fake [run]\n", "run --help": "usage: fake run [--x]\n" } };
+
+const desktop = Object.freeze({ CODEX_WINDOWS_REGISTERED_CORE: "1", CODEX_PERMISSION_PROFILE: ":read-only", CODEX_APP_RUNTIME_CLI_PATH: "keep" });
+
+test("only the Windows standalone Codex child loses the desktop marker", () => {
+  const child = standaloneEnv("codex", { ...desktop, Codex_Windows_registered_core: "1" }, "win32");
+  assert.deepEqual(child, { CODEX_PERMISSION_PROFILE: ":read-only", CODEX_APP_RUNTIME_CLI_PATH: "keep" });
+  assert.equal(desktop.CODEX_WINDOWS_REGISTERED_CORE, "1");
+  assert.deepEqual(standaloneEnv("codex", child, "win32"), child);
+  assert.equal(standaloneEnv("claude", desktop, "win32"), desktop);
+  assert.equal(standaloneEnv("codex", desktop, "linux"), desktop);
+});
+
+test("sandbox evidence requires a read, a blocked write and a specific baseline failure", () => {
+  const ok = { status: 0, stdout: "read-ok write-denied\n", stderr: "" };
+  const missing = { status: 1, stderr: "app runtime provisioning service is unavailable" };
+  const probe = (adapted, inherited = missing) => checkSandbox(desktop, "win32", (exe, args, { env }) => {
+    assert.equal(exe, "codex.exe");
+    assert.deepEqual(args.slice(0, 4), ["sandbox", "-P", ":read-only", "--"]);
+    assert.equal(env.CODEX_PERMISSION_PROFILE, ":read-only");
+    return env.CODEX_WINDOWS_REGISTERED_CORE ? inherited : adapted;
+  });
+  assert.equal(probe(ok), "confirmed");
+  assert.equal(probe(ok, ok), "review-removal");
+  assert.equal(probe(ok, { status: 1, stderr: "unrelated" }), "unverified");
+  assert.equal(probe({ ...ok, stdout: "" }), "unverified");
+  assert.equal(probe({ error: Error("timeout") }), "unavailable");
+  assert.equal(checkSandbox({}, "win32", assert.fail), "needs-windows-desktop");
+  assert.equal(checkSandbox(desktop, "linux", assert.fail), "needs-windows-desktop");
+  assert.equal(checkSandbox(desktop, "win32", (_exe, _args, { cwd }) => {
+    writeFileSync(join(cwd, "write-control"), "escaped");
+    return ok;
+  }), "write-escaped");
+});
+
+test("CLI and desktop drift share one check and unverified changes stay visible", (t) => {
+  const { manifest, outFile, write } = sandbox(t, base);
+  const entry = JSON.parse(readFileSync(manifest)).harnesses[0];
+  writeFileSync(manifest, JSON.stringify({ harnesses: ["codex", "codex-desktop"].map(id => ({ ...entry, id })) }));
+  const run = (status, ...args) => {
+    let count = 0, report;
+    const code = main(["--manifest", manifest, "--json", ...args], {
+      platform: "win32", env: { ...process.env, FAKE_OUT: outFile },
+      sandboxCheck: () => { count++; return status; }, log: s => { report = JSON.parse(s); },
+    });
+    assert.equal(count, status ? 1 : 0);
+    assert(report.results.every(r => r.codexSandbox === status));
+    return code;
+  };
+  assert.equal(run("confirmed", "--update"), 1);
+  assert.equal(run(undefined), 0);
+  write({ ...base, version: "1.1.0" });
+  assert.equal(run("unverified", "--only", "codex-desktop", "--update"), 2);
+  assert.equal(run("review-removal", "--only", "codex", "--update"), 1);
+  assert.equal(run("confirmed", "--update"), 1);
+  assert.equal(run(undefined), 0);
+});
 
 test("a new harness is reported, recorded by --update, then unchanged", (t) => {
   const s = sandbox(t, base);
