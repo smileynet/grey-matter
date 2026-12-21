@@ -1908,3 +1908,57 @@ test("duplicate shared/antigravity discovery preserves foreign edits and resolve
     assert.equal(readFileSync(join(unrelatedDir, "SKILL.md"), "utf8"), unrelatedText);
   } finally { removeTree(sb.home); }
 });
+
+test("agy: Windows lock error hands off cleanly while non-lock install failure throws", () => {
+  const sb = homeSandbox();
+  try {
+    mkdirSync(join(sb.home, ".config", "grey-matter"), { recursive: true });
+    writeFileSync(join(sb.home, ".config", "grey-matter", "antigravity.json"), JSON.stringify({ classification: "personal", binding: machineBinding() }));
+    const existing = join(sb.home, ".gemini", "config", "plugins", "sample");
+    mkdirSync(existing, { recursive: true });
+    writeFileSync(join(existing, "sentinel.txt"), "keep-me\n");
+    const pack = join(sb.home, "pack");
+    mkdirSync(join(pack, ".claude-plugin"), { recursive: true });
+    writeFileSync(join(pack, ".claude-plugin", "plugin.json"), JSON.stringify({ name: "sample", version: "1.0.0" }));
+    mkdirSync(join(pack, "skills", "demo"), { recursive: true });
+    writeFileSync(join(pack, "skills", "demo", "SKILL.md"), "---\nname: demo\ndescription: demo skill\n---\nDemo\n");
+
+    const hook = join(sb.home, "fake-agy.cjs");
+    writeFileSync(hook, `
+      const cp = require("node:child_process");
+      for (const key of ["spawnSync", "execFileSync"]) {
+        const orig = cp[key];
+        cp[key] = function (bin, args, ...rest) {
+          if (!/(^|[\\\\/])agy(\\.exe)?$/i.test(bin)) return orig(bin, args, ...rest);
+          if (args[0] === "--version") return key === "spawnSync" ? { status: 0, stdout: "1.6.1\\n", stderr: "" } : "1.6.1\\n";
+          if (args[1] === "validate") return key === "spawnSync" ? { status: 0, stdout: "ok\\n", stderr: "" } : "ok\\n";
+          if (args[1] === "install") {
+            const msg = process.env.TEST_AGY_INSTALL_ERR || "";
+            if (key === "spawnSync") return { status: 1, stdout: "", stderr: msg };
+            throw Error(msg);
+          }
+          return orig(bin, args, ...rest);
+        };
+      }
+      require("node:module").syncBuiltinESMExports();
+    `);
+    const env = { ...sb.env, NODE_OPTIONS: `--require ${JSON.stringify(hook.replaceAll("\\", "/"))}` };
+
+    const locked = runWithEnv(["agy", "install", "--pack", pack], {
+      ...env,
+      TEST_AGY_INSTALL_ERR: "Error: failed to copy plugin: rename previous: Access is denied.\n",
+    });
+    assert.equal(locked.status, 0, locked.stdout + locked.stderr);
+    assert.match(locked.stdout, /warning: agy plugin sample could not be replaced/);
+    assert.match(locked.stdout, /agy plugin install /);
+    assert.equal(readFileSync(join(existing, "sentinel.txt"), "utf8"), "keep-me\n");
+
+    const other = runWithEnv(["agy", "install", "--pack", pack], {
+      ...env,
+      TEST_AGY_INSTALL_ERR: "fatal: corrupt manifest\n",
+    });
+    assert.notEqual(other.status, 0, other.stdout + other.stderr);
+    assert.match(other.stderr + other.stdout, /corrupt manifest/);
+    assert.equal(readFileSync(join(existing, "sentinel.txt"), "utf8"), "keep-me\n");
+  } finally { removeTree(sb.home); }
+});
