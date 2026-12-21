@@ -1,7 +1,7 @@
 ---
 id: "316"
 title: "Gracefully hand off Windows directory-lock errors during Antigravity plugin install"
-status: open
+status: in_progress
 blocked_by: []
 validation_criteria:
   - "agyDeploy in scripts/deploy.mjs catches Windows directory/file lock errors (Access is denied, EACCES, EPERM, EBUSY, being used by another process) during agy plugin install or non-CLI copy, logs a concise warning with the manual retry command, and preserves existing installed plugin bytes without aborting multi-harness deploy."
