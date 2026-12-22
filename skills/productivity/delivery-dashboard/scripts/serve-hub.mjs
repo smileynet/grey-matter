@@ -8,13 +8,13 @@
 //
 // Usage:
 //   node serve-hub.mjs [--root DIR]... [--registry FILE] [--host 127.0.0.1] [--port 8765] [--config FILE]
-//   node serve-hub.mjs --url DIR_OR_SLUG [--path REL_PATH] [--hash decisions|overview|plan] [--markdown] [--config FILE]
+//   node serve-hub.mjs --url DIR_OR_SLUG [--path REL_PATH] [--hash decisions|overview|plan] [--check] [--markdown] [--config FILE]
 //   node serve-hub.mjs --inbox [DIR_OR_SLUG] [--clear] [--config FILE]
 //   node serve-hub.mjs --wait DIR_OR_SLUG [--timeout SECONDS] [--config FILE]
 
 import { createServer } from "node:http";
 import { randomBytes } from "node:crypto";
-import { existsSync, watch } from "node:fs";
+import { existsSync, readFileSync, watch } from "node:fs";
 import { mkdir, readdir, readFile, realpath, rename, stat, writeFile } from "node:fs/promises";
 import { basename, extname, isAbsolute, join, relative, resolve } from "node:path";
 import { homedir } from "node:os";
@@ -347,15 +347,65 @@ function normalizeRelPath(rawPath) {
   return segments.map((s) => encodeURIComponent(s)).join("/");
 }
 
-export async function resolveProjectUrls(projectOrSlug, { path = "docs/status.html", hash = "", configPath = defaultHubConfigPath() } = {}) {
+function isSameOrChildPath(parent, child) {
+  const p = process.platform === "win32" ? resolve(parent).toLowerCase() : resolve(parent);
+  const c = process.platform === "win32" ? resolve(child).toLowerCase() : resolve(child);
+  const rel = relative(p, c);
+  return rel !== ".." && !rel.startsWith("../") && !rel.startsWith("..\\") && !isAbsolute(rel);
+}
+
+function resolveSlugAndProjectRoot(candidatePath, exists, rawTrimmed, config) {
+  const roots = Array.isArray(config?.roots) ? config.roots.map((r) => resolve(expandHome(String(r)))) : [];
+  if (exists && roots.length) {
+    for (const rootDir of roots) {
+      if (!isSameOrChildPath(rootDir, candidatePath)) continue;
+      const rel = relative(rootDir, candidatePath);
+      if (!rel) continue;
+      const parts = rel.split(/[\\/]+/).filter(Boolean);
+      const slug = parts[0];
+      if (slug && SLUG_RE.test(slug)) {
+        return {
+          slug,
+          projectRoot: join(rootDir, slug),
+          subPrefix: parts.slice(1).join("/"),
+        };
+      }
+    }
+  }
+  const slug = exists ? basename(candidatePath) : rawTrimmed;
+  if (!SLUG_RE.test(slug)) return null;
+  let projectRoot = exists ? candidatePath : null;
+  if (!projectRoot && roots.length) {
+    for (const rootDir of roots) {
+      const guess = join(rootDir, slug);
+      if (existsSync(guess)) {
+        projectRoot = guess;
+        break;
+      }
+    }
+  }
+  return { slug, projectRoot, subPrefix: "" };
+}
+
+export async function resolveProjectUrls(projectOrSlug, { path = "docs/status.html", hash = "", configPath = defaultHubConfigPath(), check = false } = {}) {
   const config = await readHubConfig(configPath);
   if (!config) return null;
   const trimmed = String(projectOrSlug ?? "").trim();
   if (!trimmed) return null;
   const candidatePath = resolve(expandHome(trimmed));
-  const slug = existsSync(candidatePath) ? basename(candidatePath) : trimmed;
-  if (!SLUG_RE.test(slug)) return null;
-  const relRoute = normalizeRelPath(path);
+  const exists = existsSync(candidatePath);
+  const located = resolveSlugAndProjectRoot(candidatePath, exists, trimmed, config);
+  if (!located) return null;
+  const { slug, projectRoot, subPrefix } = located;
+  let effectivePath = String(path ?? "docs/status.html").replace(/\\/g, "/").trim().replace(/^\/+|\/+$/g, "");
+  if (subPrefix) {
+    if (!effectivePath || effectivePath === "docs/status.html") {
+      effectivePath = "docs/status.html";
+    } else if (effectivePath !== subPrefix && !effectivePath.startsWith(`${subPrefix}/`)) {
+      effectivePath = `${subPrefix}/${effectivePath}`;
+    }
+  }
+  const relRoute = normalizeRelPath(effectivePath || "docs/status.html");
   if (!relRoute) return null;
   const frag = hash ? `#${String(hash).replace(/^#/, "")}` : "";
   const route = `/${encodeURIComponent(slug)}/${relRoute}${frag}`;
@@ -378,7 +428,42 @@ export async function resolveProjectUrls(projectOrSlug, { path = "docs/status.ht
   if (urls.mdnsUrl) mdParts.push(`[LAN (mDNS)](${urls.mdnsUrl})`);
   else if (urls.lanUrl) mdParts.push(`[LAN](${urls.lanUrl})`);
   if (urls.baseUrl) mdParts.push(`[Tailscale](${urls.baseUrl})`);
-  return { configured: true, slug, hub, urls, hubLinks, links, markdown: mdParts.join(" · ") };
+  const out = { configured: true, slug, hub, urls, hubLinks, links, markdown: mdParts.join(" · ") };
+  if (check) {
+    const warnings = [];
+    let servable = false;
+    const subPath = "/" + relRoute.split("/").map((s) => decodeURIComponent(s)).join("/");
+    if (!projectRoot) {
+      warnings.push(`Project root for '${slug}' not found in configured roots.`);
+    } else {
+      const dashPath = join(projectRoot, "docs", "status.html");
+      if (!existsSync(dashPath)) {
+        warnings.push(`Missing ${slug}/docs/status.html — serve-hub only serves repos with docs/status.html.`);
+      } else {
+        try {
+          const dashHtml = await readFile(dashPath, "utf8");
+          const allowed = linkedFiles(dashHtml, projectRoot);
+          const target = allowed.get(subPath);
+          if (!target) {
+            warnings.push(`Path '${subPath}' is not linked from ${slug}/docs/status.html (or its linked docs/*.html pages).`);
+          } else {
+            const [realRoot, realTarget] = await Promise.all([realpath(projectRoot), realpath(target)]);
+            if (!isAllowedPath(realRoot, realTarget)) {
+              warnings.push(`Path '${subPath}' resolves outside project root '${slug}'.`);
+            } else {
+              servable = true;
+            }
+          }
+        } catch (err) {
+          if (err?.code === "ENOENT") warnings.push(`Target file for '${subPath}' does not exist on disk.`);
+          else warnings.push(`Could not verify '${subPath}': ${err?.message || String(err)}`);
+        }
+      }
+    }
+    out.servable = servable;
+    out.warnings = warnings;
+  }
+  return out;
 }
 
 const MIME = {
@@ -419,22 +504,63 @@ function parseDashboardBlocks(html) {
 
 export function linkedFiles(html, root) {
   const dashboard = resolve(root, "docs/status.html");
+  const docsRoot = resolve(root, "docs");
   const files = new Map([["/docs/status.html", dashboard]]);
+  const queue = [];
+  function registerRelLink(baseUrlPath, baseFile, child) {
+    if (typeof child !== "string" || !child || child.startsWith("#") || child.startsWith("/") || /^[a-z][a-z0-9+.-]*:/i.test(child)) {
+      return;
+    }
+    try {
+      const url = new URL(child, `http://dashboard.invalid${baseUrlPath}`);
+      const file = fileURLToPath(new URL(child, pathToFileURL(baseFile)));
+      if (!isAllowedPath(root, file)) return;
+      if (files.has(url.pathname)) return;
+      files.set(url.pathname, file);
+      if (extname(file).toLowerCase() === ".html" && isAllowedPath(docsRoot, file)) {
+        queue.push([url.pathname, file, 1]);
+      }
+    } catch { /* ignore malformed relative URL */ }
+  }
   function visit(value) {
     if (!value || typeof value !== "object") return;
     for (const [key, child] of Object.entries(value)) {
-      if (["href", "src"].includes(key) && typeof child === "string" && child && !child.startsWith("#") && !child.startsWith("/") && !/^[a-z][a-z0-9+.-]*:/i.test(child)) {
-        try {
-          const url = new URL(child, "http://dashboard.invalid/docs/status.html");
-          const file = fileURLToPath(new URL(child, pathToFileURL(dashboard)));
-          if (isAllowedPath(root, file)) files.set(url.pathname, file);
-        } catch { /* ignore malformed relative URL */ }
+      if (["href", "src"].includes(key) && typeof child === "string") {
+        registerRelLink("/docs/status.html", dashboard, child);
       }
       visit(child);
     }
   }
   const { config, entries, tickets } = parseDashboardBlocks(html);
   visit(config); visit(entries); visit(tickets);
+
+  const attrRx = /(?:href|src)=["']([^"']+)["']/gi;
+  while (queue.length > 0) {
+    const [urlPath, filePath, depth] = queue.shift();
+    if (depth > 2) continue;
+    let docText;
+    try {
+      docText = readFileSync(filePath, "utf8");
+    } catch {
+      continue;
+    }
+    let m;
+    while ((m = attrRx.exec(docText)) !== null) {
+      const raw = m[1].trim();
+      if (!raw || raw.startsWith("#") || raw.startsWith("/") || /^[a-z][a-z0-9+.-]*:/i.test(raw)) continue;
+      try {
+        const targetUrl = new URL(raw, `http://dashboard.invalid${urlPath}`);
+        const targetFile = fileURLToPath(new URL(raw, pathToFileURL(filePath)));
+        const ext = extname(targetFile).toLowerCase();
+        if (!MIME[ext] || !isAllowedPath(root, targetFile) || !isAllowedPath(docsRoot, targetFile)) continue;
+        if (files.has(targetUrl.pathname)) continue;
+        files.set(targetUrl.pathname, targetFile);
+        if (ext === ".html" && depth < 2) {
+          queue.push([targetUrl.pathname, targetFile, depth + 1]);
+        }
+      } catch { /* ignore malformed relative URL */ }
+    }
+  }
   return files;
 }
 
@@ -758,6 +884,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       url: { type: "string" },
       path: { type: "string" },
       hash: { type: "string" },
+      check: { type: "boolean" },
       markdown: { type: "boolean" },
       inbox: { type: "boolean" },
       clear: { type: "boolean" },
@@ -767,10 +894,15 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   });
   const configPath = values.config ? resolve(expandHome(values.config)) : defaultHubConfigPath();
   if (values.url !== undefined) {
-    const resolved = await resolveProjectUrls(values.url, { path: values.path, hash: values.hash ?? "", configPath });
+    const resolved = await resolveProjectUrls(values.url, { path: values.path, hash: values.hash ?? "", configPath, check: Boolean(values.check) });
     if (!resolved) {
       if (!values.markdown) console.log(JSON.stringify({ configured: false }, null, 2));
       process.exit(1);
+    }
+    if (values.check && !resolved.servable) {
+      for (const w of resolved.warnings || []) console.error(`WARN: ${w}`);
+      console.log(values.markdown ? resolved.markdown : JSON.stringify(resolved, null, 2));
+      process.exit(2);
     }
     console.log(values.markdown ? resolved.markdown : JSON.stringify(resolved, null, 2));
     process.exit(0);

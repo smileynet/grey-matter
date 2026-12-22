@@ -320,3 +320,96 @@ test("serve-hub Tailscale inbox enforces loopback, identity, origin, size, and w
     rmSync(inboxDir, { recursive: true, force: true });
   }
 });
+
+test("serve-hub resolves subfolder slugs under roots, allows transitive docs HTML, and --check reports servability", async () => {
+  await withHub(({ root, outside }) => {
+    mkdirSync(join(root, "media-lab", "docs", "research"), { recursive: true });
+    writeFileSync(join(root, "media-lab", "README.md"), "unlinked root readme\n");
+    writeFileSync(join(root, "media-lab", ".env"), "SECRET=1\n");
+    writeFileSync(join(outside, "leak.html"), "<html>secret</html>");
+    symlinkSync(join(outside, "leak.html"), join(root, "media-lab", "docs", "research", "leak.html"));
+    writeFileSync(
+      join(root, "media-lab", "docs", "research", "guide.html"),
+      "<!doctype html><html><body>Guide</body></html>",
+    );
+    writeFileSync(
+      join(root, "media-lab", "docs", "index.html"),
+      '<!doctype html><html><body><a href="research/guide.html">Guide</a><a href="research/leak.html">Leak</a><a href="../README.md">Outside</a></body></html>',
+    );
+    writeFileSync(
+      join(root, "media-lab", "docs", "status.html"),
+      makeDashboard({
+        project: "Media Lab",
+        entries: [{ id: "1", date: "2026-12-22", title: "Hub", links: [{ href: "index.html" }] }],
+      }),
+    );
+
+    mkdirSync(join(root, "no-status", "docs"), { recursive: true });
+    writeFileSync(join(root, "no-status", "docs", "index.html"), "<html>no status</html>");
+  }, async ({ root, base }) => {
+    // Transitive docs HTML is served (depth 2: status -> index -> research/guide).
+    assert.equal((await fetch(`${base}/media-lab/docs/status.html`)).status, 200);
+    assert.equal((await fetch(`${base}/media-lab/docs/index.html`)).status, 200);
+    assert.equal((await fetch(`${base}/media-lab/docs/research/guide.html`)).status, 200);
+    // Security boundaries remain closed.
+    assert.equal((await fetch(`${base}/media-lab/README.md`)).status, 404);
+    assert.equal((await fetch(`${base}/media-lab/.env`)).status, 404);
+    assert.equal((await fetch(`${base}/media-lab/docs/research/leak.html`)).status, 404);
+
+    // Subfolder slug resolution and --check verification.
+    const cfgPath = join(root, ".hub-test.json");
+    writeFileSync(cfgPath, JSON.stringify({
+      baseUrl: "https://box.tailnet.ts.net",
+      mdnsUrl: "http://box.local:8765",
+      roots: [root],
+    }));
+
+    const sub = await resolveProjectUrls(join(root, "media-lab", "docs"), {
+      path: "index.html",
+      configPath: cfgPath,
+      check: true,
+    });
+    assert.equal(sub.slug, "media-lab");
+    assert.equal(sub.urls.mdnsUrl, "http://box.local:8765/media-lab/docs/index.html");
+    assert.equal(sub.servable, true);
+    assert.deepEqual(sub.warnings, []);
+
+    const guide = await resolveProjectUrls(join(root, "media-lab"), {
+      path: "docs/research/guide.html",
+      configPath: cfgPath,
+      check: true,
+    });
+    assert.equal(guide.servable, true);
+
+    const missingStatus = await resolveProjectUrls(join(root, "no-status"), {
+      path: "docs/index.html",
+      configPath: cfgPath,
+      check: true,
+    });
+    assert.equal(missingStatus.servable, false);
+    assert.match(missingStatus.warnings[0], /docs\/status\.html/);
+
+    const unlinked = await resolveProjectUrls(join(root, "media-lab"), {
+      path: "README.md",
+      configPath: cfgPath,
+      check: true,
+    });
+    assert.equal(unlinked.servable, false);
+    assert.match(unlinked.warnings[0], /not linked/);
+
+    // CLI --check exits 2 on unservable URL and 0 on servable URL.
+    const okMd = execFileSync(process.execPath, [
+      SERVE_HUB, "--url", join(root, "media-lab", "docs"), "--path", "index.html", "--check", "--markdown", "--config", cfgPath,
+    ], { encoding: "utf8" }).trim();
+    assert.equal(okMd, "[LAN (mDNS)](http://box.local:8765/media-lab/docs/index.html) · [Tailscale](https://box.tailnet.ts.net/media-lab/docs/index.html)");
+    let failStatus = 0;
+    try {
+      execFileSync(process.execPath, [
+        SERVE_HUB, "--url", join(root, "no-status"), "--path", "docs/index.html", "--check", "--markdown", "--config", cfgPath,
+      ], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+    } catch (err) {
+      failStatus = err.status;
+    }
+    assert.equal(failStatus, 2);
+  });
+});
