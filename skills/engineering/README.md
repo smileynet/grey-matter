@@ -24,6 +24,7 @@ sync by [`curate-docs`](../meta/curate-docs/SKILL.md).
 - [grilling](../productivity/grilling/SKILL.md): the interview primitive (lives in productivity; listed here for reach).
 - [tdd](./tdd/SKILL.md): the red-green agent feedback loop.
 - [code-review](./code-review/SKILL.md): two-axis (Standards + Spec) review of a diff, files findings as tickets.
+- [game-project-audit](./game-project-audit/SKILL.md): say "run a game project audit" to audit a whole game (not an app) through several lenses, then recheck, reconcile and rank the findings.
 - [pr](./pr/SKILL.md): shape a PR body (smallest visual, evidence, merge-danger call).
 - [diagnosing-bugs](./diagnosing-bugs/SKILL.md): a tight-feedback-loop method for the hard bugs.
 - [prototype](./prototype/SKILL.md): throwaway code to answer one design question (logic / UI / game branch).

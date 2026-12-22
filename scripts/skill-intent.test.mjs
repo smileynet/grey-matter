@@ -59,14 +59,14 @@ if (process.env.GM_FLAT_CATALOG) {
   });
 }
 
-test("pinned catalog permits exactly the planned delivery rename", () => {
+test("pinned catalog permits exactly the planned delivery rename and the listed additions", () => {
   assert(actual.has("coordinate-delivery"));
   assert(!actual.has("orchestrate"));
   assert.equal(fixture.implicit.length,34);
   assert.equal(fixture.explicit.length,17);
   const names = explicit => [...actual.keys()].filter(n => !!actual.get(n)["disable-model-invocation"] === explicit).sort();
   assert.deepEqual(names(true),fixture.explicit);
-  assert.deepEqual(names(false).map(n=>n==="coordinate-delivery"?"orchestrate":n).sort(),fixture.implicit);
+  assert.deepEqual(names(false).map(n=>n==="coordinate-delivery"?"orchestrate":n).sort(),[...fixture.implicit,...fixture.addedImplicit].sort());
 });
 
 for (const delivery of ["orchestrate","coordinate-delivery"]) {
@@ -75,7 +75,7 @@ for (const delivery of ["orchestrate","coordinate-delivery"]) {
       const alias = n => n==="coordinate-delivery" || n==="orchestrate" ? delivery : n;
       const visible = new Map([...actual.values()].filter(m=>!m["disable-model-invocation"])
         .map(m=>[alias(m.name),descriptions ? m.description : null]));
-      assert.equal(visible.size,34);
+      assert.equal(visible.size,34+fixture.addedImplicit.length);
       assert(!visible.has("handoff"));
       for (const [name, intent] of Object.entries(fixture.intents)) {
         assert.equal(intent.length,4);

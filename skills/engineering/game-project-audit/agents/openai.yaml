@@ -1,0 +1,3 @@
+interface:
+  display_name: "Game Project Audit"
+  short_description: "Audit a whole game project through several lenses and rank the findings"

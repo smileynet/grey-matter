@@ -162,6 +162,11 @@ Auditing a repo's existing skills, tool scripts, and agent guidance against grey
 **current** health/maintenance/optimization standards (`skills/meta/conformance-audit`, ticket
 42). Called by adopt-project and runnable standalone for ongoing upkeep. Context: skills (meta).
 
+### game-project-audit
+Auditing a whole **game** through several independent **lenses**, then rechecking, reconciling and
+ranking the findings (`skills/engineering/game-project-audit`). Read-only. Not for apps or services. Context: skills. _Avoid_: bare
+"audit" where conformance-audit (agent guidance) or research-audit (citations) could be meant.
+
 ## spike-options terms
 
 The vocabulary for the empirical decision discipline (`skills/engineering/spike-options`).
