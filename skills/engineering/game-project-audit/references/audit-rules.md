@@ -6,7 +6,7 @@ finding prefix.
 
 ---
 
-# Rules for the <date> audit of <project>
+# Rules for the <date> audit of <game>
 
 <N> audits run at the same time. A coordinator checks and merges the reports.
 Baseline: `<commit>`. Record the commit you read, and recheck a finding if its file has moved.
@@ -34,7 +34,7 @@ Baseline: `<commit>`. Record the commit you read, and recheck a finding if its f
   - Leave another audit's lock in place. Tell the coordinator if it is over 20 minutes old.
 - Commands: <test, launch and measure commands, with how long each takes>.
 - Launch only through <the project's own tools>. Keep profiles, saves, caches and telemetry separate
-  with <settings or variables that were checked to work>. Never touch real user data.
+  with <settings or variables that were checked to work>. Never touch real saves or player data.
 - Stop only processes you started.
 
 ## Evidence
@@ -49,14 +49,14 @@ Baseline: `<commit>`. Record the commit you read, and recheck a finding if its f
 - A few findings that matter beat many that do not.
 
 ## Scales
-- **Severity:** high means people lose work, get blocked or are misled, or a serious fault would go
+- **Severity:** high means players lose progress, get blocked or are misled, or a serious fault would go
   unnoticed. Medium means repeated friction or slower changes. Low means polish.
 - **Effort:** S is under half a day, M is one to two days, L is longer.
 
 ## Report format
 1. **Verdict:** three to five sentences, and a grade from A to F for each part with a one-line reason.
 2. **Findings**, most important first: ID (`<PREFIX>-01`), title, severity, verified or inferred,
-   evidence, why it matters to users or maintainers, recommendation, effort (S, M, L), risk of the
+   evidence, why it matters to players or maintainers, recommendation, effort (S, M, L), risk of the
    change, existing ticket.
 3. **Quick wins** and **structural work**, as ordered lists of IDs.
 4. **Leave alone:** what works, and why.

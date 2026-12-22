@@ -1,28 +1,32 @@
 ---
-name: project-audit
-description: "Audit a whole project across several areas at once (architecture, UI, assets, performance, tests, conformance), then recheck, reconcile and rank the findings into one decision list. Use when asked to \"run a project audit\" or for this skill by name. A passing \"deep dive\", \"review\" or \"health check\" does not ask for it."
+name: game-project-audit
+description: "Audit a whole game project, not an app or service, through several lenses at once (architecture, interface, art and 3D assets, frame time, tests, approved behavior), then recheck, reconcile and rank the findings into one decision list. Use when asked to \"run a game project audit\" or for this skill by name. A passing \"deep dive\", \"review\" or \"health check\" does not ask for it."
 ---
 
-# Project Audit
+# Game Project Audit
 
-Several independent audits look at one project, each through a different **lens**. A coordinator
+Several independent audits look at one game project, each through a different **lens**. A coordinator
 rechecks what they found, lets one lens correct another, and hands the owner one ranked list.
 
 The audit is **read-only** from start to finish. Its output is findings and decisions. Fixes,
 tickets and commits wait for the owner's answer.
 
+**Games only.** The evidence comes from playing the build, rendered frames, frame times, saved games
+and the packaged game. The game's own editors and build tools are in scope. An app, service, library
+or command-line tool needs other evidence, so if the project is not a game, say so and stop before
+step 1. Offer `improve-codebase-architecture`, which the owner invokes, for an app's structure.
+
 For a diff use [code-review](../code-review/SKILL.md). For a repo's skills and agent guidance use
-[conformance-audit](../../meta/conformance-audit/SKILL.md), unless skills or prompts are what the
-project ships. For one area, run its lens alone from
+[conformance-audit](../../meta/conformance-audit/SKILL.md). For one area, run its lens alone from
 [the catalogue](references/lenses.md) and skip the coordination.
 
 ## 1. Choose the lenses
 
-Start from the areas the owner named. If they named none, pick by what could hurt the project's
-users most. For each, write the question the owner wants answered.
+Start from the areas the owner named. If they named none, pick by what could hurt players most.
+For each, write the question the owner wants answered.
 
-Give an area its own audit when it needs its own **kind of evidence**: reading code, using the
-product, timing runs, seeding faults, or comparing against approved rules. Merge two areas that
+Give an area its own audit when it needs its own **kind of evidence**: reading code, playing the
+build, timing frames, seeding faults, or comparing against approved rules. Merge two areas that
 would use the same evidence. An area with a single open question becomes one check inside the
 nearest lens.
 [references/lenses.md](references/lenses.md) lists common lenses with the evidence each needs
@@ -39,10 +43,11 @@ Done when every lens has one question and its own evidence.
 Spend one pass finding what every audit would otherwise find separately, or get wrong:
 
 - the baseline commit, uncommitted work, and who else is changing this checkout
-- the version people use today (published build, hosted site), and how far it is behind the baseline
-- the project's own commands to test, launch and measure, and how long each takes, or that nobody knows
-- everyday commands with side effects: anything that commits, pushes, publishes, sends or writes to a
-  shared profile
+- the version players have today (store build, hosted page), and how far it is behind the baseline
+- the engine version, the target platforms, and which of those this machine can stand in for
+- the project's own commands to test, launch, package and measure, and how long each takes, or that nobody knows
+- everyday commands with side effects: anything that commits, pushes, publishes, sends or writes to
+  real saves
 - where approved intent lives (requirements, decisions, tickets) and which source wins
 - free disk space, and anything only one process can use at a time
 - project duties that follow a code change, which do not apply to an audit
@@ -105,7 +110,7 @@ Done when each finding is ranked, merged, or left in its report on purpose.
 
 Write the summary from [references/summary-template.md](references/summary-template.md). Order the
 work so that each batch makes the next one safer: small visible faults, then gaps in the safety
-net, then larger user-facing work, then structure. Close test gaps before removing tests.
+net, then larger player-facing work, then structure. Close test gaps before removing tests.
 
 Keep the owner's decisions apart from the findings, and put them first. Each one needs a
 recommendation, what changes if they agree, and a picture or a link to try it. Say what works and

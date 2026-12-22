@@ -5,7 +5,7 @@ what to do next. Detail stays in the reports, reached through finding IDs.
 
 ---
 
-# <Project> audit: combined findings
+# <Game> audit: combined findings
 
 <Date>, <platform>. Baseline `<commit>`, `<commit>` at the end. Tracked files changed: <none>.
 Reports: <links, with their prefixes>.
@@ -21,7 +21,7 @@ Effort: S is under half a day, M is one to two days, L is longer.
 
 ### Batch 1: visible faults with small fixes
 ### Batch 2: safety net, before any larger change
-### Batch 3: user-facing work
+### Batch 3: player-facing work
 ### Batch 4: structure
 
 Each batch is a table:

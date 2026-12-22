@@ -1,23 +1,23 @@
 # Lens catalogue
 
-Pick the lenses that answer the owner's question. Prefixes keep finding IDs unique once the reports
+Lenses for a game project. Pick the ones that answer the owner's question. Prefixes keep finding IDs unique once the reports
 are merged. "Common mistake" is what the coordinator should look for when rechecking.
 
 | Lens (prefix) | Question | Evidence it needs | Common mistake |
 |---|---|---|---|
 | Architecture and data (ARC) | What makes the next change slow or risky? | Dependency counts, a probe that changes one source and watches the consumer | Reporting size or style with no change it would make easier |
-| UI and UX (UX) | Where do people hesitate, misread or get stuck? | Full tasks through real input, in each supported language: rendered screens, or transcripts for a command line | Judging from code or a single screenshot |
-| Assets and visual quality (ART) | Which assets fall below the project's own standard? | Renders at the distance and lighting people see | Counting triangles or draws and calling the count a cost |
-| Performance (PERF) | What do people feel, and what causes it? | Repeated runs on one quiet machine, worst frames or slowest requests as well as the median | Averages that hide stalls. One device standing in for all. No limit left behind to catch the next slip |
+| Interface and controls (UX) | Where do players hesitate, misread or get stuck? | Full tasks on rendered screens through real input (keyboard, controller, touch), in each supported language | Judging from code or a single screenshot |
+| Art and 3D assets (ART) | Which assets fall below the project's own standard? | Renders at the distance and lighting players see | Counting triangles or draws and calling the count a cost |
+| Performance (PERF) | What do players feel, and what causes it? | Repeated runs on one quiet machine, with the worst frames as well as the median | Averages that hide stalls. One device standing in for all. No limit left behind to catch the next slip |
 | Tests (TEST) | What would break without anyone noticing? | Faults seeded in a scratch copy, with a clean control | Reading a green suite as protection |
-| Conformance (CONF) | Does the product do what was approved? | Approved rules compared with running behavior | Trusting a recorded match, or missing a rule's scope |
-| Reliability and data (REL) | Can it lose, corrupt or duplicate what people made? | Interrupted writes, two runs at once, old files opened by the new version | Trying only the clean path |
-| Security and privacy (SEC) | What can someone reach that they should not? | Trust boundaries, permissions, secrets, dependency advisories | Listing theoretical issues with no path to them |
+| Conformance (CONF) | Does the game do what was approved? | Approved rules compared with running behavior | Trusting a recorded match, or missing a rule's scope |
+| Saves and reliability (REL) | Can it lose, corrupt or duplicate a player's progress? | Interrupted saves, old saves opened by the new build, a half-finished session reloaded in the packaged game | Trying only the clean path |
+| Security and privacy (SEC) | What can someone reach that they should not? | Trust boundaries (mods, shared files, online play), permissions, secrets, dependency advisories | Listing theoretical issues with no path to them |
 | Docs and onboarding (DOC) | Can a newcomer get from clone to a first change? | Following the instructions on a clean checkout | Checking that pages exist |
 
-Existing skills go deeper on some lenses. Architecture can use the vocabulary in
-[codebase-design](../../codebase-design/SKILL.md), or
-[game-native-design](../../game-native-design/SKILL.md) for a frame loop. Performance can use
+Existing skills go deeper on some lenses. Architecture can use
+[game-native-design](../../game-native-design/SKILL.md) for the frame loop and the vocabulary in
+[codebase-design](../../codebase-design/SKILL.md) for the code around it. Performance can use
 [diagnosing-bugs](../../diagnosing-bugs/SKILL.md) once a stall reproduces.
 
 ## One finding through each lens
@@ -37,9 +37,9 @@ Real findings from two game audits. In each, the evidence the lens calls for dec
 
 | Subject | Counted or described by | Decided by |
 |---|---|---|
-| Counts and sizes, such as draw calls or bundle size | The lens that counted | PERF, with a measurement |
+| Counts and sizes, such as draw calls or download size | The lens that counted | PERF, with a measurement |
 | A rule the interface breaks | CONF | UX decides whether the rule or the interface should change, then the owner |
-| Slow tests | TEST | TEST. PERF covers the product |
+| Slow tests | TEST | TEST. PERF covers the game |
 | Duplicate data sources | ARC | ARC. TEST says whether a check would catch a mismatch |
 | Scripts and hooks that run other programs | SEC | SEC if someone hostile could use them, REL if they can hang or fail halfway |
 

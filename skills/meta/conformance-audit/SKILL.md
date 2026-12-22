@@ -90,8 +90,8 @@ When unsure which tier, it is needs-judgment. The safe tier is for the genuinely
 4. **Docs & organization** — `README.md` currency, `docs/` layout, relative links, stale or duplicate
    docs.
 
-The state of the product itself (its code, interface, speed, tests and approved behavior) belongs to
-[project-audit](../../engineering/project-audit/SKILL.md).
+The state of the product itself (its code, interface, speed, tests and approved behavior) is out of
+scope here. For a game, use [game-project-audit](../../engineering/game-project-audit/SKILL.md).
 
 **Out of scope — the conformance surface only.** Audit *organization, currency-drift signals,
 placement, links, duplication* — not content. Do **not** rewrite or fact-check documentation content
