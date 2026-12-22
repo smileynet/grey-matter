@@ -36,6 +36,9 @@
     "wizard",
     "writing-for-agents"
   ],
+  "addedImplicit": [
+    "project-audit"
+  ],
   "explicit": [
     "adopt-project",
     "curate-docs",
@@ -67,6 +70,12 @@
       "Reproduce before fixing",
       "Replan on an unexpected schema",
       "Failing replay followed by a verified correction"
+    ],
+    "project-audit": [
+      "Run a project audit before we plan the next milestone",
+      "The project is unchanged and the findings are ranked",
+      "A passing \"do a deep dive on this bug\" starts nothing",
+      "One rechecked summary with the decisions left to the owner"
     ],
     "prototype": [
       "Prototype whether this jump feels responsive",

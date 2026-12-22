@@ -25,6 +25,10 @@ observed 2026-10-31 on 2.1.316. Inspect live tool schemas before using these nam
 - Await completion notices. `SendMessage` resumes an idle worker, but native
   isolation removes an empty worktree when a questioning worker ends. Check it
   exists before resuming; otherwise redispatch with the recorded ANSWER.
+- A completion notice marks the end of a turn. A worker can end its turn while a
+  background command it started is still running, so its report may be unfinished
+  (observed 2026-12-22 with a side session). Accept a result after the worker states
+  that nothing it started is running and the promised file is complete.
 - Define consequential reviewers with only Read/Grep/Glob tools. Tool removal
   held under default and auto parent modes; permissionMode alone is weaker
   because parent modes override it. bypassPermissions was not tested and is
