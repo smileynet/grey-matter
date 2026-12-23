@@ -7,7 +7,7 @@ are merged. "Common mistake" is what the coordinator should look for when rechec
 |---|---|---|---|
 | Architecture and data (ARC) | What makes the next change slow or risky? | Dependency counts, a probe that changes one source and watches the consumer | Reporting size or style with no change it would make easier |
 | Interface and controls (UX) | Where do players hesitate, misread or get stuck? | Full tasks on rendered screens through real input (keyboard, controller, touch), in each supported language | Judging from code or a single screenshot |
-| Art and 3D assets (ART) | Which assets fall below the project's own standard? | Renders at the distance and lighting players see | Counting triangles or draws and calling the count a cost |
+| Art and 3D assets (ART) | Which assets fall below the project's own standard? | Renders at the distance and lighting players see, moving parts at both ends of their travel, and a coverage list | Auditing only the model files. Counting triangles or draws and calling the count a cost |
 | Performance (PERF) | What do players feel, and what causes it? | Repeated runs on one quiet machine, with the worst frames as well as the median | Averages that hide stalls. One device standing in for all. No limit left behind to catch the next slip |
 | Tests (TEST) | What would break without anyone noticing? | Faults seeded in a scratch copy, with a clean control | Reading a green suite as protection |
 | Conformance (CONF) | Does the game do what was approved? | Approved rules compared with running behavior | Trusting a recorded match, or missing a rule's scope |
@@ -19,6 +19,12 @@ Existing skills go deeper on some lenses. Architecture can use
 [game-native-design](../../game-native-design/SKILL.md) for the frame loop and the vocabulary in
 [codebase-design](../../codebase-design/SKILL.md) for the code around it. Performance can use
 [diagnosing-bugs](../../diagnosing-bugs/SKILL.md) once a stall reproduces.
+
+ART covers models, textures, materials, shaders, and meshes the code builds, such as ground, roads,
+walls and water. Its **coverage list** names every place that makes a mesh or loads an image, with a
+verdict or "not seen" beside each. Build the list from the code and the asset folders before judging
+anything. Sound, music, fonts and icons belong to no lens above, so give them a brief when the owner
+asks for every asset.
 
 ## One finding through each lens
 
