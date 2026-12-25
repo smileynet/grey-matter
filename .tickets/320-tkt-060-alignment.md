@@ -1,7 +1,7 @@
 ---
 id: "320"
 title: "Align grey-matter with tkt 0.6.0"
-status: open
+status: in_progress
 blocked_by: []
 priority: high
 validation_criteria:
@@ -10,6 +10,7 @@ validation_criteria:
   - "triage and orient commands work as written on installed 0.4.0 and draft 0.6.0"
   - "verify-tkt-usage passes against both executables"
 tags: ["stream:tooling", "kind:enhancement"]
+assignee: "claude"
 ---
 ## What to build
 
