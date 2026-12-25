@@ -111,18 +111,18 @@ Off. Validate after any edit: `node scripts/check-provider-fallback.mjs AGENTS.m
 <!-- tkt:begin -->
 ## Tickets
 
-This project uses tkt for work tracking. Run `tkt ready` to see what's available.
+Work is tracked with [tkt](https://github.com/smileynet/tkt) in `.tickets/`. Ticket files own lifecycle status and closure evidence; docs/plan.md owns intended human sequencing.
 
-Commands: ready, claim <id>, close <id> --check-all --evidence "..." --resolution "...", validate --brief
-Create: new <slug> --title "..." [--tags stream] [--blocked-by N,N] [--priority P]  (defaults to open)
-Edit: edit <id> --status backlog (park deferred work), --status open (unpark)
+```
+tkt ready                      # work that can start now
+tkt claim <id>                 # take it before you start
+tkt new <slug> --title "..."   # file work you discover
+tkt close <id> --check-all --evidence "..." --resolution "..."
+```
 
-Status: open (frontier, the default) -> in_progress -> done; backlog = parked, hidden from ready
-New work defaults to open. Use --status backlog only for deliberately deferred work, not actionable discovered work.
-Reach done only via `tkt close` - never hand-edit status to done (skips close gates).
+- The plan or an explicit user request selects the ticket. Claim it first, naming yourself with `--agent NAME` or `TKT_AGENT`.
+- Finish only with `tkt close`, giving one true `--evidence` per validation criterion. Never edit `status` by hand.
+- Park work with `tkt edit <id> --status backlog`. Retire it with `tkt cancel`.
 
-Workflow: tkt ready -> close <id> --check-all --resolution "done: what was shipped"
-For shared repos: tkt ready -> claim <id> -> work -> close <id> --check-all --resolution "..."
-Discovered work: tkt new <slug> --title "..." (open, a separate ticket; --blocked-by if it depends on current work)
-Tag new tickets with their work stream (--tags <stream>) in multi-stream projects.
+Read the full manual before you file, order, hand off or close tickets: `tkt manual`. `tkt capabilities -o json` lists every command and flag.
 <!-- tkt:end -->
