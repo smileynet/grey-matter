@@ -1,7 +1,7 @@
 ---
 id: "318"
 title: "End the skill install with the apps left on an older copy"
-status: open
+status: done
 blocked_by: []
 priority: high
 validation_criteria:
@@ -24,3 +24,12 @@ Change the copies together. `tkt` carries its own copy at `tools/deploy.mjs`, an
 Related: 316 (Antigravity lock), 280 and 288 (ZCode refresh).
 
 The owner, 2026-12-25: "File both".
+
+## Resolution (2026-12-25)
+
+done: deploy.mjs 1.14.0 ends an install with every app left on an older copy, the reason and the finishing command. It still exits 0: other apps are current and the rest needs the owner (recorded in distribution-maintenance.md and beside leftBehind). A machine classified as work is not listed. grey-matter ae85789, tkt 511f4b0
+
+### Verification
+1. ✓ With Antigravity locked and Codex off PATH, the last lines name both, with the reason and the command that finishes each. — "deploy.test.mjs 'install ends with every app left on an older copy': Antigravity locked and Codex off PATH, plus stale ZCode, DSH, Qwen and Kiro Crew, all named after 'installed N skills' with reason and command, exit 0"
+2. ✓ When every app is current, no such list is printed. — "Same test: with every copy made current the output ends at 'installed 1 skills.' and has no list"
+3. ✓ tkt's copy matches, the drift lint passes and deploy.test.mjs passes. — "tools/deploy.mjs in tkt is byte-identical (cmp SAME, 511f4b0). deploy.test.mjs 73 pass, 2 skipped (not run on Windows), 0 fail; validation and policy 13 pass; tkt's 9 pass. verdict pre-push: PASS (4 of 4 selected check(s) ran and passed); pre-merge selected no checks for these files"
