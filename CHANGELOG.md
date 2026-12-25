@@ -6,29 +6,6 @@ aims to follow Semantic Versioning (pre-1.0: breaking changes bump the minor).
 
 ## [Unreleased]
 
-### Changed
-- `status-report` explains how to ask for a decision: check it is still open, show the choices side by side with one recommended, use plain names and ask once.
-- `delivery-dashboard` compares every sentence of a feature with the answer being recorded, and keeps an answered decision marked "Planned" until someone has seen the result.
-- Ticket creation guidance now distinguishes sequential creation from shared reservations and explains recovery and offline drafts when the installed tkt supports them.
-
-### Fixed
-- `triage` retires `wontfix` tickets with `tkt cancel`; the close command it gave was refused by the close gates.
-- `orient` releases a stale claim with `tkt unclaim`, so the ticket becomes visible to other agents again.
-- ZCode and Codex refreshes no longer copy the whole checkout, including `.git` and `.scratch`. `deploy.mjs` builds a small `dist/local-plugin` folder (4 MB instead of 1.4 GB here) and moves an existing local registration to it. This also fixes ZCode refreshes that ran past their time limit.
-- `deploy.mjs` ends by listing every app still on an older copy of the skills, with the reason and the command that finishes it. It prints no list when every app is current.
-- The `delivery-dashboard` Plan tab now reads plan tables headed `| ID | Ticket | Status |` or `| id | title | status |`, not only `Work`, and warns when a plan has ticket rows it could not read.
-- Native release checks now require the Kimi package validator via `--kimi` for Kimi archives. Live installation and upgrades remain separate checks.
-- Release commands invoked through a symlinked directory now run and report errors instead of silently exiting successfully.
-
-### Changed
-- Plugin packages (`agy`, Kiro Crew, DSH, Qwen, copy-mode `.resources-*`, and release tarballs) now ship only runtime skill files, legal notices, declared `runtimeFiles`, and direct runtime docs, cutting built bundle size from ~114 MB to ~2.5 MB. Links to `.tickets/`, `docs/plan.md`, `docs/*.html`, `docs/agents/research/`, and `docs/agents/handoffs/` rewrite to pinned GitHub URLs, and `deploy.mjs check` enforces a 5 MB default budget.
-- The `delivery-dashboard` Plan tab's ticket flow now reads left to right as steps, with one line from each prerequisite to the work it unlocks, instead of wrapped rows joined by a shared rail. Cards are compact and show what each ticket unlocks; waiting work is slate rather than red. Above the graph, "Start here" ranks what can start by how much it unlocks, and "Longest remaining chain" names the critical path, which is also highlighted in the graph. Work streams become horizontal lanes. Existing dashboards pick this up when their renderer is refreshed from the template.
-
-### Removed
-- The model-tier spike harnesses for tickets 168-171 (13 scripts, their fixtures and four Windows-only gates) and the `windows-only.mjs` stopgap. The findings stay in `docs/agents/research/`; `model-tier-spikes-rerun.md` pins the last commit with the code and says how to rerun each spike.
-- The commit and push gates. The Claude plugin no longer installs a push hook (it ran in every project that installed grey-matter), and the Git pre-commit and pre-push hooks and their installer are gone. Proposal 18 rebuilds verification as three stages: pre-push, pre-merge and pre-release.
-- `check-repo.mjs`. `scripts/gates.json` declares every check with its stage, and `node scripts/gate.mjs <pre-push|pre-merge|pre-release>` runs them; `pre-release` runs every check, and the release product gate and platform workflow call it. A `gates-coverage` check fails when a check or test script runs in no stage.
-
 ### Added
 - `game-project-audit` (say "run a game project audit") looks at a whole game project from several angles at once (architecture, interface, art and 3D assets, performance, tests, approved behavior) without changing it. It is for games, not apps or services. A coordinator rechecks the main claims, resolves where the audits overlap or disagree, and gives you one ranked list with the decisions only you can make. It ships shared audit rules, a catalogue of lenses with a worked finding for each main one, and a summary template. The art lens covers textures, materials and meshes built in code, and asks for a list of everything it did and did not look at.
 - ZCode (Z.ai Desktop) is a deploy target. `deploy.mjs` carries it in the harness table (`~/.zcode/skills` own root, reads `~/.agents/skills`, project `.zcode`/`.agents`) with plugin detection, so an installed grey-matter plugin is ZCode's copy and nothing is duplicated; audit counts the plugin cache's skills. `install-agents-md.mjs` manages a block in `~/.zcode/AGENTS.md`. The plugin route uses the existing Claude manifest unchanged (ZCode reads `.claude-plugin/` natively).
@@ -47,7 +24,7 @@ aims to follow Semantic Versioning (pre-1.0: breaking changes bump the minor).
 - Claude Code plugin: add the `smileynet/tkt` and `smileynet/grey-matter` marketplaces, then `/plugin install grey-matter@grey-matter`. It brings in tkt's workflow skills as a dependency. Skills are namespaced (`/grey-matter:code-review`), so they no longer shadow Claude's bundled `/code-review`.
 - Kiro Crew: `deploy.mjs` builds a `grey-matter` app with every skill and installs and enables it, so Kiro Crew agents can load the skills. `node scripts/deploy.mjs kirocrew build` builds it alone; `--no-kirocrew` skips it. Reruns skip an unchanged app. When the gateway refuses (an agent is not the local owner, or the app is not yet trusted), deploy names the trust setting and prints only the steps left.
 - Antigravity (`agy`) plugins deliver the skills and their referenced resources through the canonical deployer.
-- `sync` skill: the inbound twin of `release` — pull the repo current and re-synchronize the coupled pieces (deployed skills, the tkt command surface, ticket IDs, repo invariants), then redeploy the skills to every harness. Orchestrates `verify-tkt-usage`, `check-repo.mjs`, and the installer; reports findings rather than gating the deploy.
+- `sync` skill: the inbound twin of `release` — pull the repo current and re-synchronize the coupled pieces (deployed skills, the tkt command surface, ticket IDs, repo invariants), then redeploy the skills to every harness. Orchestrates `verify-tkt-usage`, the repository checks, and the installer; reports findings rather than gating the deploy.
 - `release` can be started by the agent as well as by `/release`, and first checks for candidates already prepared or staged and how far main has moved past them. Publishing still waits for your explicit request, and now checks that the merge back into main keeps newer changelog entries under Unreleased.
 - Release tooling prepares approved local candidates, notes, plugin bundles and checksums without publication. Product and native checks bind evidence to the exact candidate; separately authorized publication uses reviewed artifacts and retries incomplete publication without changing the version.
 - `cheat-sheet` skill: a styled, live-generated reference card of every skill by category.
@@ -58,6 +35,11 @@ aims to follow Semantic Versioning (pre-1.0: breaking changes bump the minor).
 - `line-craft` skill: write fiction prose and dialogue so feeling is carried by acts and errands. It includes a revision pass and a self-testing catalog of sentimental shapes, which grows from lines the author rejects, plus a standalone checker. The moves come from a study of LucasArts adventure dialogue.
 
 ### Changed
+- `status-report` explains how to ask for a decision: check it is still open, show the choices side by side with one recommended, use plain names and ask once.
+- `delivery-dashboard` compares every sentence of a feature with the answer being recorded, and keeps an answered decision marked "Planned" until someone has seen the result.
+- Ticket creation guidance now distinguishes sequential creation from shared reservations and explains recovery and offline drafts when the installed tkt supports them.
+- Plugin packages (`agy`, Kiro Crew, DSH, Qwen, copy-mode `.resources-*`, and release tarballs) now ship only runtime skill files, legal notices, declared `runtimeFiles`, and direct runtime docs, cutting built bundle size from ~114 MB to ~2.5 MB. Links to `.tickets/`, `docs/plan.md`, `docs/*.html`, `docs/agents/research/`, and `docs/agents/handoffs/` rewrite to pinned GitHub URLs, and `deploy.mjs check` enforces a 5 MB default budget.
+- The `delivery-dashboard` Plan tab's ticket flow now reads left to right as steps, with one line from each prerequisite to the work it unlocks, instead of wrapped rows joined by a shared rail. Cards are compact and show what each ticket unlocks; waiting work is slate rather than red. Above the graph, "Start here" ranks what can start by how much it unlocks, and "Longest remaining chain" names the critical path, which is also highlighted in the graph. Work streams become horizontal lanes. Existing dashboards pick this up when their renderer is refreshed from the template.
 - The standing rules ask agents to classify each check's outcome (pass, assertion failure, skip, infrastructure error, timeout, survivor) rather than trusting exit 0, and to say what remains unknown. The writing guide adds reporting a gain that wasn't measured as "not demonstrated here" and counting distinct faults apart from failing assertions.
 - `implement` and `implement-spec` scale review to risk: the full two-axis `code-review` for stateful, public-interface, release, deploy, security or hard-to-reverse changes, and a spec check against the ticket otherwise. Each starts by naming the ticket's observable outcome and its main unresolved assumption, and every review writes its expectations from the ticket or spec before reading the diff.
 - `scripts/install-agents-md.mjs` installs the standing rules as a marked block inside each global instructions file, so your own rules can share it: it appends to a file without the block, updates only the block, and `uninstall` leaves the rest. It refuses a block you edited by hand or a file another tool generates (`--force` overrides). Files installed by earlier versions migrate on the next install. `--name` and `--source` install other blocks, such as a repo pointer from `init-project`.
@@ -68,7 +50,19 @@ aims to follow Semantic Versioning (pre-1.0: breaking changes bump the minor).
 - Code reviews compare repository standards and originating requirements, then require findings to be verified before fixes.
 - `adopt-project` treats skills a repo ships to its users as product: it audits them but no longer restructures them. `conformance-audit` reports grey-matter's own layout rules as not applicable on such repos.
 
+### Removed
+- The model-tier spike harnesses for tickets 168-171 (13 scripts, their fixtures and four Windows-only gates) and the `windows-only.mjs` stopgap. The findings stay in `docs/agents/research/`; `model-tier-spikes-rerun.md` pins the last commit with the code and says how to rerun each spike.
+- The commit and push gates. The Claude plugin no longer installs a push hook (it ran in every project that installed grey-matter), and the Git pre-commit and pre-push hooks and their installer are gone. Proposal 18 rebuilds verification as three stages: pre-push, pre-merge and pre-release.
+- `check-repo.mjs`. `scripts/gates.json` declares every check with its stage, and `node scripts/gate.mjs <pre-push|pre-merge|pre-release>` runs them; `pre-release` runs every check, and the release product gate and platform workflow call it. A `gates-coverage` check fails when a check or test script runs in no stage.
+
 ### Fixed
+- `triage` retires `wontfix` tickets with `tkt cancel`; the close command it gave was refused by the close gates.
+- `orient` releases a stale claim with `tkt unclaim`, so the ticket becomes visible to other agents again.
+- ZCode and Codex refreshes no longer copy the whole checkout, including `.git` and `.scratch`. `deploy.mjs` builds a small `dist/local-plugin` folder (4 MB instead of 1.4 GB here) and moves an existing local registration to it. This also fixes ZCode refreshes that ran past their time limit.
+- `deploy.mjs` ends by listing every app still on an older copy of the skills, with the reason and the command that finishes it. It prints no list when every app is current.
+- The `delivery-dashboard` Plan tab now reads plan tables headed `| ID | Ticket | Status |` or `| id | title | status |`, not only `Work`, and warns when a plan has ticket rows it could not read.
+- Native release checks now require the Kimi package validator via `--kimi` for Kimi archives. Live installation and upgrades remain separate checks.
+- Release commands invoked through a symlinked directory now run and report errors instead of silently exiting successfully.
 - `inspect-footprint.mjs` picks the same configured-root families on Linux and macOS as on Windows; before, a large root was cut in filesystem order, so a symlink escape could go unreported.
 - `node scripts/deploy.mjs` removes dead skill links that point into this checkout, left by an earlier deploy of a skill since renamed or removed. Other links, live or dead, are left alone.
 - Without the `agy` CLI, `node scripts/deploy.mjs` no longer replaces an Antigravity plugin folder it didn't install: a same-named folder or link is refused (`--force` overrides), and its own copy is marked so later runs can update it. A copy left by an earlier run has no mark yet, so update it once with `--force`. Global rules from `scripts/install-agents-md.mjs` now go to `$CODEX_HOME/AGENTS.md` when `CODEX_HOME` is set, beside the skills Codex loads.

@@ -149,7 +149,7 @@ Tier reflects the project's priority: primary (kiro-cli), secondary (codex), anc
 ### Kimi Work (ancillary)
 
 - **Package:** `node scripts/build-kimi-plugin.mjs` writes `dist/kimi-plugin/` with all
-  50 skills, their linked resources and 19 explicit commands. The standalone builder uses
+  52 skills, their linked resources and 17 explicit commands. The standalone builder uses
   the deployer's explicit-root copy mode; the default deploy does not register or install it.
 - **Register:** in a Kimi session, use the plugin-builder's `register_personal.sh` workflow
   on `dist/kimi-plugin`. It runs a rights scan and native validation, calls Kimi's official

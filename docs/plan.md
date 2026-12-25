@@ -729,3 +729,4 @@ The test-verification chat's scope and current order are recorded in the dedicat
 | 318 | End the skill install with the apps left on an older copy | ✅ done |
 | 319 | Give ZCode and Codex a small plugin folder instead of the whole checkout | ✅ done |
 | 320 | Align grey-matter with tkt 0.6.0 | ✅ done |
+| 321 | Release grey-matter 0.3.0 after tkt 0.6.0 and feat 0.8.0 | in_progress |
