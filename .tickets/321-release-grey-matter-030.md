@@ -8,7 +8,7 @@ validation_criteria:
   - "Product, native and upgrade checks pass on Windows, macOS and Linux for the exact candidate, with any accepted gap recorded"
   - "tkt v0.6.0 and feat v0.8.0 are observed published before grey-matter is published"
   - "v0.3.0 is published on GitHub with verified assets and stable points at the candidate"
-tags: ["stream:release", "kind:enhancement"]
+tags: ["kind:enhancement", "stream:tooling"]
 assignee: "claude"
 ---
 ## What to build
