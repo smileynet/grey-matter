@@ -4,7 +4,7 @@
 // Run: node --test scripts/delivery-dashboard.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,7 +13,7 @@ import { spawnSync } from "node:child_process";
 import { check } from "../skills/productivity/delivery-dashboard/scripts/check-dashboard.mjs";
 import { addEntry, formatEntries } from "../skills/productivity/delivery-dashboard/scripts/add-entry.mjs";
 import { compareReadinessIdentity } from "../skills/productivity/delivery-dashboard/scripts/readiness-identity.mjs";
-import { authoredExecutionOrder, authoritativeProjection, formatTicketsSnapshot, snapshot } from "../skills/productivity/delivery-dashboard/scripts/snapshot-tickets.mjs";
+import { authoredExecutionOrder, authoritativeProjection, formatTicketsSnapshot, snapshot, unreadPlanWarning } from "../skills/productivity/delivery-dashboard/scripts/snapshot-tickets.mjs";
 import { removeTree } from "./test-fixtures.mjs";
 
 const SKILL = resolve(dirname(fileURLToPath(import.meta.url)), "../skills/productivity/delivery-dashboard");
@@ -434,6 +434,31 @@ test("authored order deduplicates repeated plan rows without status-based renumb
   const snap = { executionOrder: authoredExecutionOrder(root), tickets: [tk("4", "open"), tk("2", "done"), tk("8", "backlog")] };
   snap.tickets[0].status = "done";
   assert.deepEqual(Array.from(api().executionSummary(snap).order), ["4", "2", "8"]);
+});
+
+test("plan tables are read under any middle heading, and unread ticket rows warn", (t) => {
+  const { dir, file } = dashboard(t, []);
+  mkdirSync(join(dir, "docs")); mkdirSync(join(dir, ".tickets"));
+  writeFileSync(join(dir, ".tickets/1-fixture.md"), "---\nid: 1\ntitle: Fixture\nstatus: open\n---\nBody\n");
+  const run = (cmd, args) => cmd === "git" ? BODY_ID + "\n" : args[0] === "sync-plan" ? "pass\n" : JSON.stringify(args[0] === "query" ? tk("1", "open") : { id: "1" }) + "\n";
+  const plan = (text) => {
+    writeFileSync(join(dir, "docs/plan.md"), text);
+    const taken = snapshot(file, { repo: dir, run }), checked = check(file, { repo: dir, run });
+    assert.equal(checked.ok, true, checked.errors.join("; "));
+    return { order: taken.executionOrder, warning: taken.warning, checked: checked.warnings.filter((w) => w.includes("docs/plan.md")) };
+  };
+  for (const heading of ["ID | Work | Status", "ID | Ticket | Status", "id | title | status"]) {
+    assert.deepEqual(plan(`| ${heading} |\n|---|---|---|\n| 1 | Fixture | open |\n`), { order: 1, warning: undefined, checked: [] }, heading);
+  }
+  const unread = plan("| Ticket | Lane | Ready? | Note |\n|---|---|---|---|\n| 1 | a | yes | b |\n");
+  assert.equal(unread.order, 0);
+  assert.match(unread.warning, /1 ticket row.*\| ID \| Work \| Status \|/);
+  assert.deepEqual(unread.checked, [unread.warning]);
+  for (const quiet of ["", "Prose only\n", "| ID | Work | Status |\n|---|---|---|\n", "| Year | Count |\n|---|---|\n| 2026 | 4 |\n"]) {
+    assert.deepEqual(plan(quiet), { order: 0, warning: undefined, checked: [] });
+  }
+  rmSync(join(dir, "docs/plan.md"));
+  assert.equal(unreadPlanWarning(dir, { tickets: [tk("1", "open")], executionOrder: [] }), null);
 });
 
 test("execution projection keeps dependencies separate and chooses the first eligible sequenced ticket", () => {

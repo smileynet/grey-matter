@@ -238,7 +238,10 @@ with `--repo`, ticket/plan/dashboard projection consistency. It does not verify 
 readiness registry.
 
 The Plan tab's execution numbers follow `gm-tickets.executionOrder`, a first-occurrence projection
-of ticket IDs from ordered tables in the maintained `docs/plan.md`. Status changes never renumber
+of ticket IDs from ordered tables in the maintained `docs/plan.md`. A table is read when it has
+three columns headed `ID`, any name (`Work`, `Ticket` and `Title` all work) and `Status`, in any
+letter case. When the plan has ticket rows but none sit in such a table, `snapshot-tickets.mjs` and
+`check-dashboard.mjs --repo` warn and name the expected heading. Status changes never renumber
 the queue. Duplicate appearances keep the first position. Every unfinished ticket remains in the
 graph and list; any ticket absent from the authored order is labeled Unscheduled. Prerequisites
 override the suggested order when selecting the next eligible ticket, while the graph contains

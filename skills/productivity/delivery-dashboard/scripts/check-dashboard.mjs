@@ -10,7 +10,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { execFileSync } from "node:child_process";
-import { authoritativeProjection } from "./snapshot-tickets.mjs";
+import { authoritativeProjection, unreadPlanWarning } from "./snapshot-tickets.mjs";
 
 const KINDS = ["shipped", "progress", "decision", "blocked", "learning"];
 const RUNGS = ["wireframe", "mocked", "live"];
@@ -239,6 +239,8 @@ export function check(path, { strict = false, repo, claim, agent, run = execFile
     if (!snapshotRowsSafe) err("full-board comparison requires a valid ticket snapshot; malformed ticket row or data");
     else try {
       const board = authoritativeProjection(resolve(repo), run);
+      const unread = unreadPlanWarning(resolve(repo), board);
+      if (unread) warn(unread);
       run("tkt", ["sync-plan", "--check", "--strict", "--brief"], { cwd: resolve(repo), encoding: "utf8", env: { ...process.env, TKT_ADVICE: "0" } });
       const fields = ["title", "status", "priority", "blocked_by", "tags", "gate", "body_id"];
       const expected = new Map(board.tickets.map((ticket) => [ticket.id, ticket]));

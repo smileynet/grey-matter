@@ -93,7 +93,8 @@ export function authoredExecutionOrder(repo) {
   const seen = new Set();
   let inTicketTable = false;
   for (const line of plan.split(/\r?\n/)) {
-    if (/^\|\s*ID\s*\|\s*Work\s*\|\s*Status\s*\|\s*$/i.test(line)) { inTicketTable = true; continue; }
+    // Any middle heading: tkt sync-plan reads the same three-column shape.
+    if (/^\|\s*ID\s*\|[^|]*\|\s*Status\s*\|\s*$/i.test(line)) { inTicketTable = true; continue; }
     if (!inTicketTable) continue;
     const cells = line.trim().replace(/^\||\|$/g, "").split("|").map((cell) => cell.trim());
     if (cells.length > 0 && cells.every((cell) => /^:?-{3,}:?$/.test(cell))) continue;
@@ -103,6 +104,14 @@ export function authoredExecutionOrder(repo) {
     if (id && !seen.has(id)) { seen.add(id); ids.push(id); }
   }
   return ids;
+}
+
+export function unreadPlanWarning(repo, { tickets, executionOrder }) {
+  const planPath = join(repo, "docs", "plan.md");
+  if (executionOrder.length || !existsSync(planPath)) return null;
+  const ids = new Set(tickets.map((ticket) => ticket.id));
+  const rows = readFileSync(planPath, "utf8").split(/\r?\n/).filter((line) => ids.has(line.match(/^\|\s*([^|]+?)\s*\|/)?.[1])).length;
+  return rows ? `docs/plan.md has ${rows} ticket row(s) but none were read, so the Plan tab has no order; head the table | ID | Work | Status |` : null;
 }
 
 export function formatTicketsSnapshot(data) {
@@ -131,7 +140,8 @@ export function snapshot(file, { repo, run = execFileSync, now = new Date() } = 
   const data = { generated: now.toISOString(), frontier, executionOrder, tickets };
   // Ticket titles are outside text: escape "<" so a title cannot close the script element.
   writeFileSync(file, html.replace(BLOCK, (_, open, close) => `${open}\n${formatTicketsSnapshot(data)}\n${close}`));
-  return { tickets: tickets.length, frontier: frontier.length, executionOrder: executionOrder.length };
+  const warning = unreadPlanWarning(cwd, data);
+  return { tickets: tickets.length, frontier: frontier.length, executionOrder: executionOrder.length, ...(warning && { warning }) };
 }
 
 // fileURLToPath, not URL.pathname: on Windows the pathname is /D:/..., so the CLI never ran.
@@ -140,6 +150,10 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const file = args.find((a, i) => !a.startsWith("--") && args[i - 1] !== "--repo");
   const repoAt = args.indexOf("--repo");
   if (!file || !existsSync(file)) { console.error("usage: snapshot-tickets.mjs <dashboard.html> [--repo DIR]"); process.exit(2); }
-  try { console.log(JSON.stringify(snapshot(file, { repo: repoAt >= 0 ? resolve(args[repoAt + 1]) : undefined }))); }
+  try {
+    const { warning, ...counts } = snapshot(file, { repo: repoAt >= 0 ? resolve(args[repoAt + 1]) : undefined });
+    console.log(JSON.stringify(counts));
+    if (warning) console.error(`warning: ${warning}`);
+  }
   catch (e) { console.error(e.message); process.exit(1); }
 }
