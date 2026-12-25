@@ -223,6 +223,33 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
     "date": "2026-12-25",
     "kind": "shipped",
     "fidelity": "live",
+    "id": "2026-12-25-tkt-060-alignment",
+    "tickets": [
+      "320"
+    ],
+    "title": "Skills and release notes are ready for tkt 0.6.0",
+    "summary": "Rejected requests and abandoned claims are now handled with commands that work. The release docs no longer point at tkt 0.5.0, which was dropped.",
+    "visual": {
+      "type": "steps",
+      "mode": "sequence",
+      "items": [
+        {
+          "label": "Test the draft tkt"
+        },
+        {
+          "label": "Fix two skill commands"
+        },
+        {
+          "label": "Update release docs"
+        }
+      ]
+    },
+    "details": "Checked against draft f00fedf and the installed 0.4.0 build. Both accept every tkt command the skills use. tkt 0.6.0 itself is not published."
+  },
+  {
+    "date": "2026-12-25",
+    "kind": "shipped",
+    "fidelity": "live",
     "id": "2026-12-25-small-plugin-folder",
     "tickets": [
       "319"
@@ -6407,9 +6434,9 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
 <!-- Ticket snapshot for the Plan tab. Generated: run scripts/snapshot-tickets.mjs; do not edit by hand. -->
 <script type="application/json" id="gm-tickets">
 {
-  "generated": "2026-12-25T16:25:18.651Z",
+  "generated": "2026-12-25T19:36:53.884Z",
   "frontier": ["87","89","107","143","144","164","212","247","254","256","265","308"],
-  "executionOrder": ["307","312","306","308","309","310","311","68","67","69","77","78","70","71","104","106","114","112","115","117","113","116","120","98","121","132","133","184","182","183","181","195","105","119","137","152","176","177","178","122","175","131","192","196","197","198","145","149","148","140","141","139","118","166","201","202","203","204","208","210","179","231","232","233","234","235","242","243","236","237","238","205","206","207","156","158","157","159","160","161","188","189","190","193","194","173","174","199","200","167","168","169","170","171","172","187","124","125","126","127","128","129","111","95","154","155","185","162","186","107","108","92","90","109","87","89","94","04","06","09","10","11","12","15","16","18","19","20","21","23","24","33","43","44","96","110","130","142","143","144","146","147","150","164","180","191","209","211","212","213","215","216","217","219","220","221","222","223","224","225","226","227","228","229","230","245","246","247","250","251","253","254","255","256","257","258","259","260","261","262","263","264","265","266","267","268","273","274","276","277","278","279","292","302","305","315","317","318","319"],
+  "executionOrder": ["307","312","306","308","309","310","311","68","67","69","77","78","70","71","104","106","114","112","115","117","113","116","120","98","121","132","133","184","182","183","181","195","105","119","137","152","176","177","178","122","175","131","192","196","197","198","145","149","148","140","141","139","118","166","201","202","203","204","208","210","179","231","232","233","234","235","242","243","236","237","238","205","206","207","156","158","157","159","160","161","188","189","190","193","194","173","174","199","200","167","168","169","170","171","172","187","124","125","126","127","128","129","111","95","154","155","185","162","186","107","108","92","90","109","87","89","94","04","06","09","10","11","12","15","16","18","19","20","21","23","24","33","43","44","96","110","130","142","143","144","146","147","150","164","180","191","209","211","212","213","215","216","217","219","220","221","222","223","224","225","226","227","228","229","230","245","246","247","250","251","253","254","255","256","257","258","259","260","261","262","263","264","265","266","267","268","273","274","276","277","278","279","292","302","305","315","317","318","319","320"],
   "tickets": [
     {"id":"01","title":"Adapt tkt as the ticket system and define required features","status":"done","priority":"high","blocked_by":[],"tags":[],"body_id":"64ad753c82e7b4cb8cab50b22939d8d299084ede"},
     {"id":"02","title":"Create a parallel set of game-centric lenses for the skills","status":"done","priority":"medium","blocked_by":[],"tags":[],"body_id":"177fb2bb2a598d60eb56f66f6bfb214398e1a369"},
@@ -6660,8 +6687,9 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
     {"id":"316","title":"Gracefully hand off Windows directory-lock errors during Antigravity plugin install","status":"done","blocked_by":[],"tags":["stream:tooling","kind:enhancement","triage:ready-for-agent"],"body_id":"040ea69c8914c210d76173d131a123618f3634a3"},
     {"id":"317","title":"Say so when the Plan tab can't read the plan","status":"done","priority":"medium","blocked_by":[],"tags":["stream:tooling","kind:bug","triage:ready-for-agent"],"body_id":"dae36b7c0a61c06ca4041fb0e9a8fd0f4862fcd0"},
     {"id":"318","title":"End the skill install with the apps left on an older copy","status":"done","priority":"high","blocked_by":[],"tags":["stream:tooling","kind:enhancement","triage:ready-for-agent"],"body_id":"3561b862192ab7dfc71280c709df63e173aa8ee0"},
-    {"id":"319","title":"Give ZCode and Codex a small plugin folder instead of the whole checkout","status":"done","priority":"high","blocked_by":[],"tags":["stream:tooling","kind:bug","triage:ready-for-agent"],"body_id":"38d1bf5acbddc50beccb91308ab3229cecf7bdfe"},
+    {"id":"319","title":"Give ZCode and Codex a small plugin folder instead of the whole checkout","status":"done","priority":"high","blocked_by":[],"tags":["stream:tooling","kind:bug","triage:ready-for-agent"],"body_id":"24b1e8f756e15f727199540765d84181a7dcab35"},
     {"id":"32","title":"Retire/trim the global frontier-work steering rule now that orient owns session-start","status":"done","priority":"low","blocked_by":[],"tags":["type:decision","stream:tooling"],"body_id":"9517e18c4b8f1d0fc418b7b746bbe923fef1e5ed"},
+    {"id":"320","title":"Align grey-matter with tkt 0.6.0","status":"done","priority":"high","blocked_by":[],"tags":["stream:tooling","kind:enhancement"],"body_id":"4192e49aa9c8f560a33467e0e2514cdea3bd4fff"},
     {"id":"33","title":"tkt: allow checking ACs on a superseded/closed ticket (or validate --fix to repair unchecked-acs-on-done)","status":"done","priority":"low","blocked_by":[],"tags":["type:chore","stream:tooling"],"body_id":"b5ee993ae7b3bb045c86b6aae28ea1ab13b25d1b"},
     {"id":"34","title":"Wire check-repo.mjs into CI (run the consistency checks on push/PR)","status":"done","priority":"low","blocked_by":[],"tags":["kind:enhancement","stream:tooling"],"body_id":"af8658d5068f04e131642a3f02d19624fb05218d"},
     {"id":"35","title":"Add a pre-push (or pre-commit) hook running check-repo.mjs for fast local feedback","status":"done","priority":"low","blocked_by":[],"tags":["kind:enhancement","stream:tooling"],"body_id":"92c744165c21f624de4e186b15873dbac15058be"},
