@@ -12,11 +12,13 @@ assignee: "claude"
 
 ## What to build
 
-Describe the change, why it is needed, and link its source (--spec or a #NN reference).
+ZCode and Codex copy a local marketplace folder whole. Registered from the checkout, they copied `.git`, `.references` and `.scratch` too, and ZCode's refresh ran past the installer's 4-minute limit. Build a small folder with only what the skills need and register that. Follows #318, whose closing list exposed the timeout.
 
 ## Acceptance criteria
 
-- [x] Define an observable result and how to verify it.
+- [x] ZCode and Codex refreshes finish, and a rerun reports both up to date. Evidence: live deploys 2026-12-25; grey-matter 363 files / 4 MB (was ~36,000 / 1.4 GB), tkt 62 files / 1 MB (was ~31,800).
+- [x] An existing registration on the checkout moves to the small folder. Evidence: `codex plugin list --json` and ZCode's `known_marketplaces.json`; covered by the Codex and refreshZcode tests.
+- [x] Installer tests pass. Evidence: deploy.test.mjs 73 pass, 2 skipped (Windows); validation and policy 13 pass; verdict pre-push PASS 4 of 4.
 
 ## Resolution (2026-12-25)
 
