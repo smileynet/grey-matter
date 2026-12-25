@@ -26,6 +26,11 @@ This cooperative control does not prevent direct use of external programs.
 
 ## Deployment and plugin updates
 
+ZCode and Codex copy a local marketplace folder whole, with no filter. The installer builds
+`dist/local-plugin` (manifests plus the files the skills link to) and registers that folder. A
+plugin registered from the checkout itself is moved to it on the next install. For a first
+install, register the checkout, install the plugin, then run `node scripts/deploy.mjs`.
+
 An install ends with "still on an older copy" when Codex, ZCode, Antigravity, DSH, Qwen or
 Kiro Crew could not be refreshed: each app, the reason and the command that finishes it. The
 run still exits 0, because the other apps are current and the rest needs the owner (close an

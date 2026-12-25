@@ -11,6 +11,7 @@ aims to follow Semantic Versioning (pre-1.0: breaking changes bump the minor).
 - Ticket creation guidance now distinguishes sequential creation from shared reservations and explains recovery and offline drafts when the installed tkt supports them.
 
 ### Fixed
+- ZCode and Codex refreshes no longer copy the whole checkout, including `.git` and `.scratch`. `deploy.mjs` builds a small `dist/local-plugin` folder (4 MB instead of 1.4 GB here) and moves an existing local registration to it. This also fixes ZCode refreshes that ran past their time limit.
 - `deploy.mjs` ends by listing every app still on an older copy of the skills, with the reason and the command that finishes it. It prints no list when every app is current.
 - The `delivery-dashboard` Plan tab now reads plan tables headed `| ID | Ticket | Status |` or `| id | title | status |`, not only `Work`, and warns when a plan has ticket rows it could not read.
 - Native release checks now require the Kimi package validator via `--kimi` for Kimi archives. Live installation and upgrades remain separate checks.

@@ -171,12 +171,21 @@ test("a current Codex plugin is observed without another refresh; cache drift re
     writeFileSync(join(pack, ".claude-plugin/plugin.json"), JSON.stringify(manifest));
     mkdirSync(join(pack, ".codex-plugin"));
     writeFileSync(join(pack, ".codex-plugin/plugin.json"), JSON.stringify(manifest));
-    cpSync(pack, cached, { recursive: true });
-    const env = { ...sb.env, TEST_PACK: pack, TEST_PLUGIN_LIST: JSON.stringify({ installed: [{ pluginId: "grey-matter@grey-matter", enabled: true, installedPath: cached, source: { source: "local", path: pack } }] }) };
+    // Untracked and history folders must not reach the folder Codex copies whole (#319).
+    for (const dir of [".git", ".references", ".scratch"]) { mkdirSync(join(pack, dir)); writeFileSync(join(pack, dir, "private.txt"), "no\n"); }
+    const staged = join(pack, "dist", "local-plugin"), log = join(sb.home, "codex-calls.jsonl");
+    const from = (path) => ({ ...sb.env, TEST_PACK: pack, TEST_PLUGIN_LIST: JSON.stringify({ installed: [{ pluginId: "grey-matter@grey-matter", enabled: true, installedPath: cached, source: { source: "local", path } }] }) });
+    const moved = runWithEnv(["--pack", pack, "--no-agy"], from(pack));
+    assert.equal(moved.status, 0, moved.stdout);
+    assert.deepEqual(readFileSync(log, "utf8").trim().split("\n").map(JSON.parse).slice(1), [
+      ["plugin", "marketplace", "remove", "grey-matter"], ["plugin", "marketplace", "add", staged], ["plugin", "add", "grey-matter@grey-matter", "--json"]]);
+    assert.deepEqual(readdirSync(staged).sort(), [".claude-plugin", ".codex-plugin", "AGENTS.md", "skills"]);
+    rmSync(log);
+    cpSync(staged, cached, { recursive: true });
+    const env = from(staged);
     const result = runWithEnv(["--pack", pack, "--no-agy"], env);
     assert.equal(result.status, 0, result.stdout);
     assert.match(result.stdout, /Codex plugin grey-matter@grey-matter is up to date/);
-    const log = join(sb.home, "codex-calls.jsonl");
     assert.ok(readFileSync(log, "utf8").trim().split("\n").map(JSON.parse).every((args) => args[1] === "list"));
     rmSync(join(cached, "skills/example/SKILL.md"));
     assert.equal(runWithEnv(["--pack", pack, "--no-agy"], env).status, 0);
@@ -499,6 +508,14 @@ fs.appendFileSync(${JSON.stringify(log)}, JSON.stringify(args) + "\\n");
       ["plugins", "enable", "grey-matter@grey-matter"],
     ]);
     assert.deepEqual(readdirSync(base).sort(), [PACK_VERSION], "only the newest cache dir remains");
+
+    // A marketplace still registered from the whole checkout is moved to the staged folder.
+    writeFileSync(join(sb.home, ".zcode", "cli", "plugins", "known_marketplaces.json"),
+      JSON.stringify({ version: 1, marketplaces: [{ id: "grey-matter", source: { source: "directory", path: packDir } }] }));
+    rmSync(log);
+    assert.equal(runWithEnv([], { ...sb.env, ZCODE_CLI: cli }).status, 0);
+    assert.deepEqual(JSON.parse(readFileSync(log, "utf8").split("\n")[0]),
+      { method: "plugins/marketplace/add", params: { workspace: { workspacePath: packDir, workspaceKey: packDir }, source: join(packDir, "dist", "local-plugin") } });
 
     const cliErr = join(sb.home, "zcode-cli-rpc-err.cjs");
     writeFileSync(cliErr, `#!${process.execPath}
@@ -890,7 +907,7 @@ test("Codex: default deploy refreshes the installed plugin once; dry-run and exp
     const calls = readFileSync(log, "utf8").trim().split("\n").map(JSON.parse);
     assert.equal(calls.filter((c) => c[1] === "add").length, 1);
     assert.equal(runWithEnv(["--root", join(sb.home, ".codex", "skills")], sb.env).status, 0);
-    assert.equal(readFileSync(log, "utf8").trim().split("\n").length, 2);
+    assert.equal(readFileSync(log, "utf8").trim().split("\n").length, 4, "list, move the marketplace (remove, add), install");
   } finally { removeTree(sb.home); }
 });
 
@@ -2012,11 +2029,9 @@ test("install ends with every app left on an older copy, and says nothing once a
     [/codex plugin add example@market/, /ZCODE_CLI/, /dsh plugin --profile headless add /, /qwen extensions link /, /agy plugin install /, /kirocrew app install /]
       .forEach((pattern, i) => assert.match(commands[i], pattern));
 
-    for (const [name, built] of Object.entries({ codex: null, zcode: null, dsh: "dsh-plugin", qwen: "qwen-extension", crew: "kirocrew-app" })) {
+    for (const [name, built] of Object.entries({ codex: "local-plugin", zcode: "local-plugin", dsh: "dsh-plugin", qwen: "qwen-extension", crew: "kirocrew-app" })) {
       rmSync(copies[name], { recursive: true });
-      for (const part of built ? [""] : ["skills", "AGENTS.md", ".codex-plugin", ".claude-plugin"]) {
-        cpSync(built ? join(pack, "dist", built) : join(pack, part), join(copies[name], part), { recursive: true });
-      }
+      cpSync(join(pack, "dist", built), copies[name], { recursive: true });
     }
     // Without the agy CLI the deployer replaces only a copy it owns, so start from none.
     rmSync(at(".gemini", "config", "plugins", "example"), { recursive: true });
