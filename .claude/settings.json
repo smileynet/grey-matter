@@ -1,0 +1,7 @@
+{
+  "skillOverrides": {
+    "release": "on",
+    "verify-tkt-usage": "on",
+    "harness-changelog": "on"
+  }
+}
