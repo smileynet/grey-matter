@@ -7,6 +7,7 @@ aims to follow Semantic Versioning (pre-1.0: breaking changes bump the minor).
 ## [Unreleased]
 
 ### Changed
+- `delivery-dashboard` compares every sentence of a feature with the answer being recorded, and keeps an answered decision marked "Planned" until someone has seen the result.
 - Ticket creation guidance now distinguishes sequential creation from shared reservations and explains recovery and offline drafts when the installed tkt supports them.
 
 ### Fixed

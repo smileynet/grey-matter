@@ -58,7 +58,9 @@ stays out of the way, under folds and links.
    for the user to paste into chat, with selectable text when copying is unavailable. Selections
    are drafts; record an answer only after the user submits it in chat (or via the hub's
    Tailscale inbox, picked up with `node <this skill's directory>/scripts/serve-hub.mjs --inbox .`
-   and archived with `--clear` once applied), and retain answered history. When the user plans
+   and archived with `--clear` once applied), and retain answered history. When recording an
+   answer, compare every sentence of the feature it names with it: "keep it as built" can still
+   contradict the wording. Its history says "Planned" until someone has seen the result. When the user plans
    to answer from mobile over Tailscale, start `node <this skill's directory>/scripts/serve-hub.mjs
    --wait . --timeout 1800` as a background task so reactive harnesses wake automatically on submit.
 
