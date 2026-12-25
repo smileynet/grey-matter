@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "kind": "release-gate",
+  "gate": "scope",
+  "product": "tkt",
+  "version": "0.6.0",
+  "candidateSha": "5da6c489ff66530b0721e6f5fa289ba4cc5b765a",
+  "status": "pass",
+  "blockers": [],
+  "summary": "Version 0.6.0 contains everything on the recorded source commit. 0.5.0 was dropped by the owner. The owner added ticket 90; tickets 147, 184, 269, 270 and 288 and the follow-ups 336, 338, 339, 340 and 341 wait until after 0.6.0.",
+  "evidence": [
+    "Owner, 2026-12-25: \"drop 0.5.0 and go straight to 0.6.0\".",
+    "Owner, 2026-12-25, asked which of tickets 90, 147, 184, 269, 270 and 288 must ship: \"Add #90\". Recorded on tkt ticket 313.",
+    "tkt ticket 90 is closed with its evidence at the source commit."
+  ],
+  "limits": "The deferral of the other five tickets is read from that answer. Tickets 336 and 338 to 341 are small follow-ups filed the same day. Staging readiness only; no publication authorization. Linux arm64 was built but not run. Kimi was checked with its package validator, not in the Kimi app. The installers ran against a local server, not the real download address.",
+  "publicationPerformed": false
+}

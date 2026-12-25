@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "kind": "release-gate",
+  "gate": "final-audit",
+  "product": "tkt",
+  "version": "0.6.0",
+  "candidateSha": "5da6c489ff66530b0721e6f5fa289ba4cc5b765a",
+  "status": "pass",
+  "blockers": [],
+  "summary": "An independent review found no blocker for this exact candidate: go for staging. Its rare remaining cases are on tkt ticket 341.",
+  "evidence": [
+    "Full audit of an earlier draft, bac02a7f6fba06efab947890a4a82e7c1f418a10, then of the changes up to bb30159188bcf5167302bfc37c34a2a2bdc23134, then of the changes up to this candidate. Each verdict was go for staging.",
+    "All 73 locked libraries match the crates.io checksums, none is withdrawn, and the OSV database lists no advisory for any of them (2026-12-25).",
+    "Known limits: a lock file or a ticket file can be left behind if another program holds it too long, and tkt open cuts links at joining characters."
+  ],
+  "limits": "The auditor is a separate AI agent, not a person. It read and probed the changes; it did not run the full suite. Staging readiness only; no publication authorization. Linux arm64 was built but not run. Kimi was checked with its package validator, not in the Kimi app. The installers ran against a local server, not the real download address.",
+  "publicationPerformed": false
+}

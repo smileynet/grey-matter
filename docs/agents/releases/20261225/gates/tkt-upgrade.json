@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "kind": "release-gate",
+  "gate": "upgrade",
+  "product": "tkt",
+  "version": "0.6.0",
+  "candidateSha": "5da6c489ff66530b0721e6f5fa289ba4cc5b765a",
+  "status": "pass",
+  "blockers": [],
+  "summary": "Projects made with the published 0.4.0 programs open unchanged in this candidate and keep working after the upgrade.",
+  "evidence": [
+    "Windows x64, macOS arm64, macOS x64 (under Rosetta) and Linux x64, using the sealed files of the build run: 0.4.0 and 0.6.0 read the same tickets and fields, reading changed no files, and claim, close, new, cancel, note, init and validate worked.",
+    "Known differences for upgraders are in the release notes, including the breaking changes."
+  ],
+  "limits": "Each test used one small throwaway project per system. Staging readiness only; no publication authorization. Linux arm64 was built but not run. Kimi was checked with its package validator, not in the Kimi app. The installers ran against a local server, not the real download address.",
+  "publicationPerformed": false
+}

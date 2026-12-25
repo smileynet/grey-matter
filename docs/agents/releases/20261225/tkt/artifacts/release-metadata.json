@@ -1,0 +1,915 @@
+{
+  "schema": 1,
+  "name": "tkt",
+  "version": "0.6.0",
+  "skills": 4,
+  "candidateSha": "5da6c489ff66530b0721e6f5fa289ba4cc5b765a",
+  "tag": "v0.6.0",
+  "compatibility": {
+    "status": "not-run",
+    "pairs": []
+  },
+  "verification": {
+    "structural": "pass",
+    "native": "not-run",
+    "platforms": []
+  },
+  "assets": [
+    {
+      "host": "codex",
+      "name": "tkt-0.6.0-codex.tar.gz",
+      "sha256": "d113e23aecb25c272636c683d3f362f4ac7852d6f10a66cb74acafe1b6deff84",
+      "files": {
+        ".agents/plugins/marketplace.json": {
+          "sha256": "4dc04e11c00d73ca1461ec9e47185b0cfa2da0d247c6e071f70310df9b06d025",
+          "executable": 0
+        },
+        ".claude-plugin/marketplace.json": {
+          "sha256": "569cf0702a3bb0d0b627559b7c237ff2f75a697b232c00e530b67f00cfc37093",
+          "executable": 0
+        },
+        ".claude-plugin/plugin.json": {
+          "sha256": "4c49bf68d86e58c5d19f50c3a0889a10b54136069b668d605f0da975f8ffdef7",
+          "executable": 0
+        },
+        ".codex-plugin/plugin.json": {
+          "sha256": "0d73946c359cc7bf8be409effcf80b9fac214fbffcb792d5d772b198cf2e7256",
+          "executable": 0
+        },
+        "LICENSE": {
+          "sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+          "executable": 0
+        },
+        "NOTICE": {
+          "sha256": "af72808dec32372af7e9c0585ea0da3316a4542b62ffb66bac69097566bcc823",
+          "executable": 0
+        },
+        "README.md": {
+          "sha256": "cdf10a516d4de9651b4f115327889b5f53c64092768a912ea63e0ecd36e10c61",
+          "executable": 0
+        },
+        "package-lock.json": {
+          "sha256": "34f2d9f7e2c3cab3c92bf2545190c687c265986753059933ed6c83ea83ab042f",
+          "executable": 0
+        },
+        "package.json": {
+          "sha256": "8a34a12bf557f57f8de3a5c5d5815ed7c7af2c742464aa81eafa07937a8136f4",
+          "executable": 0
+        },
+        "skills/tkt-core/LICENSE": {
+          "sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+          "executable": 0
+        },
+        "skills/tkt-core/SKILL.md": {
+          "sha256": "7eb132fa01a60def8549eca252404f86a2fbf36f881b9bf2fa5e6fe3ae2637d0",
+          "executable": 0
+        },
+        "skills/tkt-core/agents/openai.yaml": {
+          "sha256": "6fc5fd8b54c432439e0f196f0349664262ac3a49a4794295801c45cf9d7d61d9",
+          "executable": 0
+        },
+        "skills/tkt-core/references/audit-quality.md": {
+          "sha256": "ef822eadc7aca706fea0c4ea3f64a4d2bf5895471e1cdaabd14838bbef6bb66b",
+          "executable": 0
+        },
+        "skills/tkt-core/references/capabilities.md": {
+          "sha256": "0d04626844a756a56f7df94d3feb78bce4d39cd8df5c421aa76766036b03b46f",
+          "executable": 0
+        },
+        "skills/tkt-core/references/commands.md": {
+          "sha256": "dca4b8600b95ec8ef0fa618088106f5773cd0f33920f372149887c9f7f964f27",
+          "executable": 0
+        },
+        "skills/tkt-core/references/migration-assist.md": {
+          "sha256": "5e571f8e9dbd49dcd2b6b3b440522624a6a1747998c9059813671623c5cbd089",
+          "executable": 0
+        },
+        "skills/tkt-core/references/native-hooks.md": {
+          "sha256": "5ee5d531ef864c131c56cbcb40c10cc703cc3256237bcfb961202f61e71decd3",
+          "executable": 0
+        },
+        "skills/tkt-core/references/roles.md": {
+          "sha256": "36c2057839043e74f9c4e078a678630975fb7b761670126a63664b110bd592d8",
+          "executable": 0
+        },
+        "skills/tkt-core/references/ticket-format.md": {
+          "sha256": "5557f977dda465b327f6ead46a9023c7534d38a74a8e0550a5658340cade9479",
+          "executable": 0
+        },
+        "skills/tkt-core/references/ticket-standards.md": {
+          "sha256": "92c6af491ca4bbcd5e6fce0947b100cd2cf2c5876806ddbbd5a5c3a60dc8f8aa",
+          "executable": 0
+        },
+        "skills/tkt-core/references/wide-refactors.md": {
+          "sha256": "ff7abe65a60f753eb3fe68853a5667327e9a6b2600519fcf37483a9c0f21fe99",
+          "executable": 0
+        },
+        "skills/tkt-orient/LICENSE": {
+          "sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+          "executable": 0
+        },
+        "skills/tkt-orient/SKILL.md": {
+          "sha256": "043b8318a64a6dfff2eacde62d55c073d94876eeca73bf7e0afbc75ccacc7a14",
+          "executable": 0
+        },
+        "skills/tkt-orient/agents/openai.yaml": {
+          "sha256": "cbb91f4504455a9336157e219298539c88ea9735b09bdb770b280bcf35603343",
+          "executable": 0
+        },
+        "skills/tkt-reconcile/LICENSE": {
+          "sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+          "executable": 0
+        },
+        "skills/tkt-reconcile/SKILL.md": {
+          "sha256": "9c0b294f48f72737dd0f3654f80a128eb51ba88412622628b49943d9a9c5ba91",
+          "executable": 0
+        },
+        "skills/tkt-reconcile/agents/openai.yaml": {
+          "sha256": "02f0bdb1c4764f2fc5b5e987353940f762bcf3140aba7d0bf51d44fba635bfe8",
+          "executable": 0
+        },
+        "skills/tkt-work/LICENSE": {
+          "sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+          "executable": 0
+        },
+        "skills/tkt-work/SKILL.md": {
+          "sha256": "9fbf9f0b5b2c73e0fbbea70f33871113e91187db3cd7c823cde09ee13a33a3be",
+          "executable": 0
+        },
+        "skills/tkt-work/agents/openai.yaml": {
+          "sha256": "fe98e1e66fc6dad40fa66f24a8308e18789d04ae5de941e2777eb7151a46ec6e",
+          "executable": 0
+        },
+        "tools/LICENSE-grey-matter.txt": {
+          "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+          "executable": 0
+        },
+        "tools/check-skill-syntax.mjs": {
+          "sha256": "719fa7b0d4d001f08834055bf09edb5a0f8841e1e65a1b0c5213fef210f35711",
+          "executable": 0
+        },
+        "tools/deploy.mjs": {
+          "sha256": "80f641b8499a3fb6fd860e72c333a4706acde25648f7a22787950b2a74fb9f3f",
+          "executable": 0
+        },
+        "tools/probe-claude-validation.mjs": {
+          "sha256": "f30a7c2b75d94b677cee0b0df60c4a4c071a8ff88fcd1957669a73300635e0f8",
+          "executable": 0
+        },
+        "tools/release-artifacts.mjs": {
+          "sha256": "5a96096358ea83f289acf2ce22b8503e1c2dc29bd4cd557f663096173155554f",
+          "executable": 0
+        },
+        "tools/release-cargo-credentials.mjs": {
+          "sha256": "7120367b06ebb2bc9dc946aa576851331e38e073cb1e0bfbf5e2c5fbe75ec874",
+          "executable": 0
+        },
+        "tools/release-cargo-transport.py": {
+          "sha256": "cd0115a8579406838fca6652d65db5f9031f0c8b188245ebf59fd374d775b0f8",
+          "executable": 0
+        },
+        "tools/release-cargo-upload.mjs": {
+          "sha256": "dcded68ef82b73dc33edd77f6181fdb7cc4bd52011bc3e46238b32fe4d6ea794",
+          "executable": 0
+        },
+        "tools/release-ci-artifacts.mjs": {
+          "sha256": "7d5d84d2a9766f2daed58d7dff2fac6509c7599b546a49d875f1d0f47fd5f7ca",
+          "executable": 0
+        },
+        "tools/release-development.mjs": {
+          "sha256": "da576b0f363533cb84896c8e67e3aab61bcc3ff7d9c2259538e92c3020b04847",
+          "executable": 0
+        },
+        "tools/release-git.mjs": {
+          "sha256": "ee25375dc7b4bbb9e80d520ae069d667a4898124587072783f773e1d6b6c311c",
+          "executable": 0
+        },
+        "tools/release-github.mjs": {
+          "sha256": "2a16cae7e4b3bfe7843cd29e68c778574c6fe20392e393bdf49d78f4e77d03e0",
+          "executable": 0
+        },
+        "tools/release-native.mjs": {
+          "sha256": "e53109fae640b214bd64dab14ef14da9df87c2b0d9e49c3712eb8ed27c5ee5a7",
+          "executable": 0
+        },
+        "tools/release-product.mjs": {
+          "sha256": "44b0530dec3f7184c4a0362efeb40ad47ce0c8ec1133a80e9ede054535d6672e",
+          "executable": 0
+        },
+        "tools/release-publication.mjs": {
+          "sha256": "0d73b0b01c07f1aef09cf1f2169ef21ae5096fad12ed93cc04df69d27710239f",
+          "executable": 0
+        },
+        "tools/release-publish.mjs": {
+          "sha256": "1ece360b681e2556ca7f0eab90b81bdf1e76d950e3210099278019dd0d05df79",
+          "executable": 0
+        },
+        "tools/release-registry.mjs": {
+          "sha256": "73d0e49fc1eb9a92969d2d1b3b5d6dc2233dfed5e42fdcd56987e6a07b2f6d75",
+          "executable": 0
+        },
+        "tools/release-staging.mjs": {
+          "sha256": "07efe3abbcdff1ab8e59f769ca34f390378cd6376fa60e277d414550a41e7ea0",
+          "executable": 0
+        },
+        "tools/release-tkt-ci.mjs": {
+          "sha256": "6407a6945055435c0429236fae6d7d6e504ad9a7ab1e767cf2ac142d3e8537a0",
+          "executable": 0
+        },
+        "tools/release-tkt-publication.mjs": {
+          "sha256": "6f615e2004365fb0a065dac36ac9b36ecc8dbfc2f0189e38ea79583ed1a10f11",
+          "executable": 0
+        },
+        "tools/release-verify.mjs": {
+          "sha256": "f67fbfe1c81ee0b6ef937d4022c3f3538e0563ce4a6baaeba38847b00e1102b4",
+          "executable": 0
+        },
+        "tools/release-version.mjs": {
+          "sha256": "a607d58c6b632069a9bd6da4aedd915800ff40a2117c8444eb81d0b7ab96f869",
+          "executable": 0
+        },
+        "tools/release.mjs": {
+          "sha256": "d084d838a3a674eeaeb5670cca7d4566268aa8411d73f0c807241cfd47250745",
+          "executable": 0
+        }
+      }
+    },
+    {
+      "host": "claude",
+      "name": "tkt-0.6.0-claude.tar.gz",
+      "sha256": "b4fbc32fed2a4f63d318a9075d071a4901b5e91c479b19fe91e67d51788f861d",
+      "files": {
+        ".agents/plugins/marketplace.json": {
+          "sha256": "4dc04e11c00d73ca1461ec9e47185b0cfa2da0d247c6e071f70310df9b06d025",
+          "executable": 0
+        },
+        ".claude-plugin/claude-hooks.json": {
+          "sha256": "e4b35bf29bad1556cbf078fa23829892c350b503a03f4ee66ffdf5ae31c60b43",
+          "executable": 0
+        },
+        ".claude-plugin/hooks/pre-tool-use.mjs": {
+          "sha256": "078d51c4851f3528e628dfdd52c287e0edeaa4d034fabf99260bd354e009adda",
+          "executable": 0
+        },
+        ".claude-plugin/hooks/session-start.mjs": {
+          "sha256": "7086beab30a830fe644951319c3f331bf5333a7fc360425cf0765bafcb8e3d23",
+          "executable": 0
+        },
+        ".claude-plugin/hooks/ticket-context.mjs": {
+          "sha256": "c26f42d84db62b2c3317f4d3cf9d1be33f9f54b50d20f8a0b30a639b38dbcf9d",
+          "executable": 0
+        },
+        ".claude-plugin/marketplace.json": {
+          "sha256": "569cf0702a3bb0d0b627559b7c237ff2f75a697b232c00e530b67f00cfc37093",
+          "executable": 0
+        },
+        ".claude-plugin/plugin.json": {
+          "sha256": "d3a40cac92491cda67084a699df79ca2584f0c29ad45f025b65a64ea5740228f",
+          "executable": 0
+        },
+        ".codex-plugin/plugin.json": {
+          "sha256": "0d73946c359cc7bf8be409effcf80b9fac214fbffcb792d5d772b198cf2e7256",
+          "executable": 0
+        },
+        "LICENSE": {
+          "sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+          "executable": 0
+        },
+        "NOTICE": {
+          "sha256": "af72808dec32372af7e9c0585ea0da3316a4542b62ffb66bac69097566bcc823",
+          "executable": 0
+        },
+        "README.md": {
+          "sha256": "1e673cb5cb4418fb587645054c216c4c1c812019c9c2dd02c248cb7c7e8dcd8c",
+          "executable": 0
+        },
+        "package-lock.json": {
+          "sha256": "34f2d9f7e2c3cab3c92bf2545190c687c265986753059933ed6c83ea83ab042f",
+          "executable": 0
+        },
+        "package.json": {
+          "sha256": "8a34a12bf557f57f8de3a5c5d5815ed7c7af2c742464aa81eafa07937a8136f4",
+          "executable": 0
+        },
+        "skills/tkt-core/LICENSE": {
+          "sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+          "executable": 0
+        },
+        "skills/tkt-core/SKILL.md": {
+          "sha256": "7eb132fa01a60def8549eca252404f86a2fbf36f881b9bf2fa5e6fe3ae2637d0",
+          "executable": 0
+        },
+        "skills/tkt-core/agents/openai.yaml": {
+          "sha256": "6fc5fd8b54c432439e0f196f0349664262ac3a49a4794295801c45cf9d7d61d9",
+          "executable": 0
+        },
+        "skills/tkt-core/references/audit-quality.md": {
+          "sha256": "ef822eadc7aca706fea0c4ea3f64a4d2bf5895471e1cdaabd14838bbef6bb66b",
+          "executable": 0
+        },
+        "skills/tkt-core/references/capabilities.md": {
+          "sha256": "0d04626844a756a56f7df94d3feb78bce4d39cd8df5c421aa76766036b03b46f",
+          "executable": 0
+        },
+        "skills/tkt-core/references/commands.md": {
+          "sha256": "dca4b8600b95ec8ef0fa618088106f5773cd0f33920f372149887c9f7f964f27",
+          "executable": 0
+        },
+        "skills/tkt-core/references/migration-assist.md": {
+          "sha256": "5e571f8e9dbd49dcd2b6b3b440522624a6a1747998c9059813671623c5cbd089",
+          "executable": 0
+        },
+        "skills/tkt-core/references/native-hooks.md": {
+          "sha256": "5ee5d531ef864c131c56cbcb40c10cc703cc3256237bcfb961202f61e71decd3",
+          "executable": 0
+        },
+        "skills/tkt-core/references/roles.md": {
+          "sha256": "36c2057839043e74f9c4e078a678630975fb7b761670126a63664b110bd592d8",
+          "executable": 0
+        },
+        "skills/tkt-core/references/ticket-format.md": {
+          "sha256": "5557f977dda465b327f6ead46a9023c7534d38a74a8e0550a5658340cade9479",
+          "executable": 0
+        },
+        "skills/tkt-core/references/ticket-standards.md": {
+          "sha256": "92c6af491ca4bbcd5e6fce0947b100cd2cf2c5876806ddbbd5a5c3a60dc8f8aa",
+          "executable": 0
+        },
+        "skills/tkt-core/references/wide-refactors.md": {
+          "sha256": "ff7abe65a60f753eb3fe68853a5667327e9a6b2600519fcf37483a9c0f21fe99",
+          "executable": 0
+        },
+        "skills/tkt-orient/LICENSE": {
+          "sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+          "executable": 0
+        },
+        "skills/tkt-orient/SKILL.md": {
+          "sha256": "043b8318a64a6dfff2eacde62d55c073d94876eeca73bf7e0afbc75ccacc7a14",
+          "executable": 0
+        },
+        "skills/tkt-orient/agents/openai.yaml": {
+          "sha256": "cbb91f4504455a9336157e219298539c88ea9735b09bdb770b280bcf35603343",
+          "executable": 0
+        },
+        "skills/tkt-reconcile/LICENSE": {
+          "sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+          "executable": 0
+        },
+        "skills/tkt-reconcile/SKILL.md": {
+          "sha256": "9c0b294f48f72737dd0f3654f80a128eb51ba88412622628b49943d9a9c5ba91",
+          "executable": 0
+        },
+        "skills/tkt-reconcile/agents/openai.yaml": {
+          "sha256": "02f0bdb1c4764f2fc5b5e987353940f762bcf3140aba7d0bf51d44fba635bfe8",
+          "executable": 0
+        },
+        "skills/tkt-work/LICENSE": {
+          "sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+          "executable": 0
+        },
+        "skills/tkt-work/SKILL.md": {
+          "sha256": "9fbf9f0b5b2c73e0fbbea70f33871113e91187db3cd7c823cde09ee13a33a3be",
+          "executable": 0
+        },
+        "skills/tkt-work/agents/openai.yaml": {
+          "sha256": "fe98e1e66fc6dad40fa66f24a8308e18789d04ae5de941e2777eb7151a46ec6e",
+          "executable": 0
+        },
+        "tools/LICENSE-grey-matter.txt": {
+          "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+          "executable": 0
+        },
+        "tools/check-skill-syntax.mjs": {
+          "sha256": "719fa7b0d4d001f08834055bf09edb5a0f8841e1e65a1b0c5213fef210f35711",
+          "executable": 0
+        },
+        "tools/deploy.mjs": {
+          "sha256": "80f641b8499a3fb6fd860e72c333a4706acde25648f7a22787950b2a74fb9f3f",
+          "executable": 0
+        },
+        "tools/probe-claude-validation.mjs": {
+          "sha256": "f30a7c2b75d94b677cee0b0df60c4a4c071a8ff88fcd1957669a73300635e0f8",
+          "executable": 0
+        },
+        "tools/release-artifacts.mjs": {
+          "sha256": "5a96096358ea83f289acf2ce22b8503e1c2dc29bd4cd557f663096173155554f",
+          "executable": 0
+        },
+        "tools/release-cargo-credentials.mjs": {
+          "sha256": "7120367b06ebb2bc9dc946aa576851331e38e073cb1e0bfbf5e2c5fbe75ec874",
+          "executable": 0
+        },
+        "tools/release-cargo-transport.py": {
+          "sha256": "cd0115a8579406838fca6652d65db5f9031f0c8b188245ebf59fd374d775b0f8",
+          "executable": 0
+        },
+        "tools/release-cargo-upload.mjs": {
+          "sha256": "dcded68ef82b73dc33edd77f6181fdb7cc4bd52011bc3e46238b32fe4d6ea794",
+          "executable": 0
+        },
+        "tools/release-ci-artifacts.mjs": {
+          "sha256": "7d5d84d2a9766f2daed58d7dff2fac6509c7599b546a49d875f1d0f47fd5f7ca",
+          "executable": 0
+        },
+        "tools/release-development.mjs": {
+          "sha256": "da576b0f363533cb84896c8e67e3aab61bcc3ff7d9c2259538e92c3020b04847",
+          "executable": 0
+        },
+        "tools/release-git.mjs": {
+          "sha256": "ee25375dc7b4bbb9e80d520ae069d667a4898124587072783f773e1d6b6c311c",
+          "executable": 0
+        },
+        "tools/release-github.mjs": {
+          "sha256": "2a16cae7e4b3bfe7843cd29e68c778574c6fe20392e393bdf49d78f4e77d03e0",
+          "executable": 0
+        },
+        "tools/release-native.mjs": {
+          "sha256": "e53109fae640b214bd64dab14ef14da9df87c2b0d9e49c3712eb8ed27c5ee5a7",
+          "executable": 0
+        },
+        "tools/release-product.mjs": {
+          "sha256": "44b0530dec3f7184c4a0362efeb40ad47ce0c8ec1133a80e9ede054535d6672e",
+          "executable": 0
+        },
+        "tools/release-publication.mjs": {
+          "sha256": "0d73b0b01c07f1aef09cf1f2169ef21ae5096fad12ed93cc04df69d27710239f",
+          "executable": 0
+        },
+        "tools/release-publish.mjs": {
+          "sha256": "1ece360b681e2556ca7f0eab90b81bdf1e76d950e3210099278019dd0d05df79",
+          "executable": 0
+        },
+        "tools/release-registry.mjs": {
+          "sha256": "73d0e49fc1eb9a92969d2d1b3b5d6dc2233dfed5e42fdcd56987e6a07b2f6d75",
+          "executable": 0
+        },
+        "tools/release-staging.mjs": {
+          "sha256": "07efe3abbcdff1ab8e59f769ca34f390378cd6376fa60e277d414550a41e7ea0",
+          "executable": 0
+        },
+        "tools/release-tkt-ci.mjs": {
+          "sha256": "6407a6945055435c0429236fae6d7d6e504ad9a7ab1e767cf2ac142d3e8537a0",
+          "executable": 0
+        },
+        "tools/release-tkt-publication.mjs": {
+          "sha256": "6f615e2004365fb0a065dac36ac9b36ecc8dbfc2f0189e38ea79583ed1a10f11",
+          "executable": 0
+        },
+        "tools/release-verify.mjs": {
+          "sha256": "f67fbfe1c81ee0b6ef937d4022c3f3538e0563ce4a6baaeba38847b00e1102b4",
+          "executable": 0
+        },
+        "tools/release-version.mjs": {
+          "sha256": "a607d58c6b632069a9bd6da4aedd915800ff40a2117c8444eb81d0b7ab96f869",
+          "executable": 0
+        },
+        "tools/release.mjs": {
+          "sha256": "d084d838a3a674eeaeb5670cca7d4566268aa8411d73f0c807241cfd47250745",
+          "executable": 0
+        }
+      }
+    },
+    {
+      "host": "agy",
+      "name": "tkt-0.6.0-agy.tar.gz",
+      "sha256": "3a6b590bee1dc6887f248f6b434417059a047a001b07845f939e1ed8e8031b24",
+      "files": {
+        "LICENSE": {
+          "sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+          "executable": 0
+        },
+        "NOTICE": {
+          "sha256": "af72808dec32372af7e9c0585ea0da3316a4542b62ffb66bac69097566bcc823",
+          "executable": 0
+        },
+        "README.md": {
+          "sha256": "9aec9f07b9047a042df7cf04a50259083828d07de40e0e45d2557c8abcf5976f",
+          "executable": 0
+        },
+        "assets/logo.svg": {
+          "sha256": "cdcb2329c608c40eaea6471ef7e17937f94c5bfdcafebc4ce65dde59efbd82e6",
+          "executable": 0
+        },
+        "hooks/agy-session-start.mjs": {
+          "sha256": "04592f112178d041f9d94ffdc2498edf4c76ca1d1b048da3bf3377cfa45622ea",
+          "executable": 0
+        },
+        "hooks/ticket-context.mjs": {
+          "sha256": "c26f42d84db62b2c3317f4d3cf9d1be33f9f54b50d20f8a0b30a639b38dbcf9d",
+          "executable": 0
+        },
+        "hooks.json": {
+          "sha256": "bf6ae0ffb92f6aa3e3b5d9ae214e069016bcc31a4b9ae9ac1581f2655575adbd",
+          "executable": 0
+        },
+        "package-lock.json": {
+          "sha256": "34f2d9f7e2c3cab3c92bf2545190c687c265986753059933ed6c83ea83ab042f",
+          "executable": 0
+        },
+        "package.json": {
+          "sha256": "8a34a12bf557f57f8de3a5c5d5815ed7c7af2c742464aa81eafa07937a8136f4",
+          "executable": 0
+        },
+        "plugin.json": {
+          "sha256": "2039f8cda28c9363650b20d61484f21aea50b17bbf3cae2220a58e54f327aaf1",
+          "executable": 0
+        },
+        "rules/tickets.md": {
+          "sha256": "1bdf6f69cd60bcd751b0fa0d3828dac42bbca1b896b3bdf7c402404e86426971",
+          "executable": 0
+        },
+        "skills/tkt-core/LICENSE": {
+          "sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+          "executable": 0
+        },
+        "skills/tkt-core/SKILL.md": {
+          "sha256": "7eb132fa01a60def8549eca252404f86a2fbf36f881b9bf2fa5e6fe3ae2637d0",
+          "executable": 0
+        },
+        "skills/tkt-core/agents/openai.yaml": {
+          "sha256": "6fc5fd8b54c432439e0f196f0349664262ac3a49a4794295801c45cf9d7d61d9",
+          "executable": 0
+        },
+        "skills/tkt-core/references/audit-quality.md": {
+          "sha256": "ef822eadc7aca706fea0c4ea3f64a4d2bf5895471e1cdaabd14838bbef6bb66b",
+          "executable": 0
+        },
+        "skills/tkt-core/references/capabilities.md": {
+          "sha256": "0d04626844a756a56f7df94d3feb78bce4d39cd8df5c421aa76766036b03b46f",
+          "executable": 0
+        },
+        "skills/tkt-core/references/commands.md": {
+          "sha256": "dca4b8600b95ec8ef0fa618088106f5773cd0f33920f372149887c9f7f964f27",
+          "executable": 0
+        },
+        "skills/tkt-core/references/migration-assist.md": {
+          "sha256": "5e571f8e9dbd49dcd2b6b3b440522624a6a1747998c9059813671623c5cbd089",
+          "executable": 0
+        },
+        "skills/tkt-core/references/native-hooks.md": {
+          "sha256": "5ee5d531ef864c131c56cbcb40c10cc703cc3256237bcfb961202f61e71decd3",
+          "executable": 0
+        },
+        "skills/tkt-core/references/roles.md": {
+          "sha256": "36c2057839043e74f9c4e078a678630975fb7b761670126a63664b110bd592d8",
+          "executable": 0
+        },
+        "skills/tkt-core/references/ticket-format.md": {
+          "sha256": "5557f977dda465b327f6ead46a9023c7534d38a74a8e0550a5658340cade9479",
+          "executable": 0
+        },
+        "skills/tkt-core/references/ticket-standards.md": {
+          "sha256": "92c6af491ca4bbcd5e6fce0947b100cd2cf2c5876806ddbbd5a5c3a60dc8f8aa",
+          "executable": 0
+        },
+        "skills/tkt-core/references/wide-refactors.md": {
+          "sha256": "ff7abe65a60f753eb3fe68853a5667327e9a6b2600519fcf37483a9c0f21fe99",
+          "executable": 0
+        },
+        "skills/tkt-orient/LICENSE": {
+          "sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+          "executable": 0
+        },
+        "skills/tkt-orient/SKILL.md": {
+          "sha256": "043b8318a64a6dfff2eacde62d55c073d94876eeca73bf7e0afbc75ccacc7a14",
+          "executable": 0
+        },
+        "skills/tkt-orient/agents/openai.yaml": {
+          "sha256": "cbb91f4504455a9336157e219298539c88ea9735b09bdb770b280bcf35603343",
+          "executable": 0
+        },
+        "skills/tkt-reconcile/LICENSE": {
+          "sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+          "executable": 0
+        },
+        "skills/tkt-reconcile/SKILL.md": {
+          "sha256": "9c0b294f48f72737dd0f3654f80a128eb51ba88412622628b49943d9a9c5ba91",
+          "executable": 0
+        },
+        "skills/tkt-reconcile/agents/openai.yaml": {
+          "sha256": "02f0bdb1c4764f2fc5b5e987353940f762bcf3140aba7d0bf51d44fba635bfe8",
+          "executable": 0
+        },
+        "skills/tkt-work/LICENSE": {
+          "sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+          "executable": 0
+        },
+        "skills/tkt-work/SKILL.md": {
+          "sha256": "9fbf9f0b5b2c73e0fbbea70f33871113e91187db3cd7c823cde09ee13a33a3be",
+          "executable": 0
+        },
+        "skills/tkt-work/agents/openai.yaml": {
+          "sha256": "fe98e1e66fc6dad40fa66f24a8308e18789d04ae5de941e2777eb7151a46ec6e",
+          "executable": 0
+        },
+        "tools/LICENSE-grey-matter.txt": {
+          "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+          "executable": 0
+        },
+        "tools/check-skill-syntax.mjs": {
+          "sha256": "719fa7b0d4d001f08834055bf09edb5a0f8841e1e65a1b0c5213fef210f35711",
+          "executable": 0
+        },
+        "tools/deploy.mjs": {
+          "sha256": "80f641b8499a3fb6fd860e72c333a4706acde25648f7a22787950b2a74fb9f3f",
+          "executable": 0
+        },
+        "tools/probe-claude-validation.mjs": {
+          "sha256": "f30a7c2b75d94b677cee0b0df60c4a4c071a8ff88fcd1957669a73300635e0f8",
+          "executable": 0
+        },
+        "tools/release-artifacts.mjs": {
+          "sha256": "5a96096358ea83f289acf2ce22b8503e1c2dc29bd4cd557f663096173155554f",
+          "executable": 0
+        },
+        "tools/release-cargo-credentials.mjs": {
+          "sha256": "7120367b06ebb2bc9dc946aa576851331e38e073cb1e0bfbf5e2c5fbe75ec874",
+          "executable": 0
+        },
+        "tools/release-cargo-transport.py": {
+          "sha256": "cd0115a8579406838fca6652d65db5f9031f0c8b188245ebf59fd374d775b0f8",
+          "executable": 0
+        },
+        "tools/release-cargo-upload.mjs": {
+          "sha256": "dcded68ef82b73dc33edd77f6181fdb7cc4bd52011bc3e46238b32fe4d6ea794",
+          "executable": 0
+        },
+        "tools/release-ci-artifacts.mjs": {
+          "sha256": "7d5d84d2a9766f2daed58d7dff2fac6509c7599b546a49d875f1d0f47fd5f7ca",
+          "executable": 0
+        },
+        "tools/release-development.mjs": {
+          "sha256": "da576b0f363533cb84896c8e67e3aab61bcc3ff7d9c2259538e92c3020b04847",
+          "executable": 0
+        },
+        "tools/release-git.mjs": {
+          "sha256": "ee25375dc7b4bbb9e80d520ae069d667a4898124587072783f773e1d6b6c311c",
+          "executable": 0
+        },
+        "tools/release-github.mjs": {
+          "sha256": "2a16cae7e4b3bfe7843cd29e68c778574c6fe20392e393bdf49d78f4e77d03e0",
+          "executable": 0
+        },
+        "tools/release-native.mjs": {
+          "sha256": "e53109fae640b214bd64dab14ef14da9df87c2b0d9e49c3712eb8ed27c5ee5a7",
+          "executable": 0
+        },
+        "tools/release-product.mjs": {
+          "sha256": "44b0530dec3f7184c4a0362efeb40ad47ce0c8ec1133a80e9ede054535d6672e",
+          "executable": 0
+        },
+        "tools/release-publication.mjs": {
+          "sha256": "0d73b0b01c07f1aef09cf1f2169ef21ae5096fad12ed93cc04df69d27710239f",
+          "executable": 0
+        },
+        "tools/release-publish.mjs": {
+          "sha256": "1ece360b681e2556ca7f0eab90b81bdf1e76d950e3210099278019dd0d05df79",
+          "executable": 0
+        },
+        "tools/release-registry.mjs": {
+          "sha256": "73d0e49fc1eb9a92969d2d1b3b5d6dc2233dfed5e42fdcd56987e6a07b2f6d75",
+          "executable": 0
+        },
+        "tools/release-staging.mjs": {
+          "sha256": "07efe3abbcdff1ab8e59f769ca34f390378cd6376fa60e277d414550a41e7ea0",
+          "executable": 0
+        },
+        "tools/release-tkt-ci.mjs": {
+          "sha256": "6407a6945055435c0429236fae6d7d6e504ad9a7ab1e767cf2ac142d3e8537a0",
+          "executable": 0
+        },
+        "tools/release-tkt-publication.mjs": {
+          "sha256": "6f615e2004365fb0a065dac36ac9b36ecc8dbfc2f0189e38ea79583ed1a10f11",
+          "executable": 0
+        },
+        "tools/release-verify.mjs": {
+          "sha256": "f67fbfe1c81ee0b6ef937d4022c3f3538e0563ce4a6baaeba38847b00e1102b4",
+          "executable": 0
+        },
+        "tools/release-version.mjs": {
+          "sha256": "a607d58c6b632069a9bd6da4aedd915800ff40a2117c8444eb81d0b7ab96f869",
+          "executable": 0
+        },
+        "tools/release.mjs": {
+          "sha256": "d084d838a3a674eeaeb5670cca7d4566268aa8411d73f0c807241cfd47250745",
+          "executable": 0
+        }
+      }
+    },
+    {
+      "host": "kimi",
+      "name": "tkt-0.6.0-kimi.tar.gz",
+      "sha256": "7bb546f481c04ad8c928f9b5ba29fa70abb3a4301269c658633557eb927bef5e",
+      "files": {
+        "README.md": {
+          "sha256": "42b241fd29d8d045317f3692ee06570b388c0ccd2e163e1fe9fd2ecf2b4dee4b",
+          "executable": 0
+        },
+        "icon.png": {
+          "sha256": "0ce250566f7a7594c393e7e9580bb82500c5a91d62e27233bdc40a97ae74b151",
+          "executable": 0
+        },
+        "kimi.plugin.json": {
+          "sha256": "5fd77b34ec525c6536f2104dab330ad6333e47957bff92082eeab75b426f4ec1",
+          "executable": 0
+        },
+        "locales/zh-CN.json": {
+          "sha256": "2992afe80b38ac19d87f9b6d91a492c2ecddce64269ebeb646fa9e4b214026ab",
+          "executable": 0
+        },
+        "skills/.resources-tkt/LICENSE": {
+          "sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+          "executable": 0
+        },
+        "skills/.resources-tkt/NOTICE": {
+          "sha256": "af72808dec32372af7e9c0585ea0da3316a4542b62ffb66bac69097566bcc823",
+          "executable": 0
+        },
+        "skills/.resources-tkt/package-lock.json": {
+          "sha256": "34f2d9f7e2c3cab3c92bf2545190c687c265986753059933ed6c83ea83ab042f",
+          "executable": 0
+        },
+        "skills/.resources-tkt/package.json": {
+          "sha256": "8a34a12bf557f57f8de3a5c5d5815ed7c7af2c742464aa81eafa07937a8136f4",
+          "executable": 0
+        },
+        "skills/.resources-tkt/tools/LICENSE-grey-matter.txt": {
+          "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+          "executable": 0
+        },
+        "skills/.resources-tkt/tools/check-skill-syntax.mjs": {
+          "sha256": "719fa7b0d4d001f08834055bf09edb5a0f8841e1e65a1b0c5213fef210f35711",
+          "executable": 0
+        },
+        "skills/.resources-tkt/tools/deploy.mjs": {
+          "sha256": "80f641b8499a3fb6fd860e72c333a4706acde25648f7a22787950b2a74fb9f3f",
+          "executable": 0
+        },
+        "skills/.resources-tkt/tools/probe-claude-validation.mjs": {
+          "sha256": "f30a7c2b75d94b677cee0b0df60c4a4c071a8ff88fcd1957669a73300635e0f8",
+          "executable": 0
+        },
+        "skills/.resources-tkt/tools/release-artifacts.mjs": {
+          "sha256": "5a96096358ea83f289acf2ce22b8503e1c2dc29bd4cd557f663096173155554f",
+          "executable": 0
+        },
+        "skills/.resources-tkt/tools/release-cargo-credentials.mjs": {
+          "sha256": "7120367b06ebb2bc9dc946aa576851331e38e073cb1e0bfbf5e2c5fbe75ec874",
+          "executable": 0
+        },
+        "skills/.resources-tkt/tools/release-cargo-transport.py": {
+          "sha256": "cd0115a8579406838fca6652d65db5f9031f0c8b188245ebf59fd374d775b0f8",
+          "executable": 0
+        },
+        "skills/.resources-tkt/tools/release-cargo-upload.mjs": {
+          "sha256": "dcded68ef82b73dc33edd77f6181fdb7cc4bd52011bc3e46238b32fe4d6ea794",
+          "executable": 0
+        },
+        "skills/.resources-tkt/tools/release-ci-artifacts.mjs": {
+          "sha256": "7d5d84d2a9766f2daed58d7dff2fac6509c7599b546a49d875f1d0f47fd5f7ca",
+          "executable": 0
+        },
+        "skills/.resources-tkt/tools/release-development.mjs": {
+          "sha256": "da576b0f363533cb84896c8e67e3aab61bcc3ff7d9c2259538e92c3020b04847",
+          "executable": 0
+        },
+        "skills/.resources-tkt/tools/release-git.mjs": {
+          "sha256": "ee25375dc7b4bbb9e80d520ae069d667a4898124587072783f773e1d6b6c311c",
+          "executable": 0
+        },
+        "skills/.resources-tkt/tools/release-github.mjs": {
+          "sha256": "2a16cae7e4b3bfe7843cd29e68c778574c6fe20392e393bdf49d78f4e77d03e0",
+          "executable": 0
+        },
+        "skills/.resources-tkt/tools/release-native.mjs": {
+          "sha256": "e53109fae640b214bd64dab14ef14da9df87c2b0d9e49c3712eb8ed27c5ee5a7",
+          "executable": 0
+        },
+        "skills/.resources-tkt/tools/release-product.mjs": {
+          "sha256": "44b0530dec3f7184c4a0362efeb40ad47ce0c8ec1133a80e9ede054535d6672e",
+          "executable": 0
+        },
+        "skills/.resources-tkt/tools/release-publication.mjs": {
+          "sha256": "0d73b0b01c07f1aef09cf1f2169ef21ae5096fad12ed93cc04df69d27710239f",
+          "executable": 0
+        },
+        "skills/.resources-tkt/tools/release-publish.mjs": {
+          "sha256": "1ece360b681e2556ca7f0eab90b81bdf1e76d950e3210099278019dd0d05df79",
+          "executable": 0
+        },
+        "skills/.resources-tkt/tools/release-registry.mjs": {
+          "sha256": "73d0e49fc1eb9a92969d2d1b3b5d6dc2233dfed5e42fdcd56987e6a07b2f6d75",
+          "executable": 0
+        },
+        "skills/.resources-tkt/tools/release-staging.mjs": {
+          "sha256": "07efe3abbcdff1ab8e59f769ca34f390378cd6376fa60e277d414550a41e7ea0",
+          "executable": 0
+        },
+        "skills/.resources-tkt/tools/release-tkt-ci.mjs": {
+          "sha256": "6407a6945055435c0429236fae6d7d6e504ad9a7ab1e767cf2ac142d3e8537a0",
+          "executable": 0
+        },
+        "skills/.resources-tkt/tools/release-tkt-publication.mjs": {
+          "sha256": "6f615e2004365fb0a065dac36ac9b36ecc8dbfc2f0189e38ea79583ed1a10f11",
+          "executable": 0
+        },
+        "skills/.resources-tkt/tools/release-verify.mjs": {
+          "sha256": "f67fbfe1c81ee0b6ef937d4022c3f3538e0563ce4a6baaeba38847b00e1102b4",
+          "executable": 0
+        },
+        "skills/.resources-tkt/tools/release-version.mjs": {
+          "sha256": "a607d58c6b632069a9bd6da4aedd915800ff40a2117c8444eb81d0b7ab96f869",
+          "executable": 0
+        },
+        "skills/.resources-tkt/tools/release.mjs": {
+          "sha256": "d084d838a3a674eeaeb5670cca7d4566268aa8411d73f0c807241cfd47250745",
+          "executable": 0
+        },
+        "skills/tkt-core/LICENSE": {
+          "sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+          "executable": 0
+        },
+        "skills/tkt-core/SKILL.md": {
+          "sha256": "7eb132fa01a60def8549eca252404f86a2fbf36f881b9bf2fa5e6fe3ae2637d0",
+          "executable": 0
+        },
+        "skills/tkt-core/agents/openai.yaml": {
+          "sha256": "6fc5fd8b54c432439e0f196f0349664262ac3a49a4794295801c45cf9d7d61d9",
+          "executable": 0
+        },
+        "skills/tkt-core/references/audit-quality.md": {
+          "sha256": "ef822eadc7aca706fea0c4ea3f64a4d2bf5895471e1cdaabd14838bbef6bb66b",
+          "executable": 0
+        },
+        "skills/tkt-core/references/capabilities.md": {
+          "sha256": "0d04626844a756a56f7df94d3feb78bce4d39cd8df5c421aa76766036b03b46f",
+          "executable": 0
+        },
+        "skills/tkt-core/references/commands.md": {
+          "sha256": "dca4b8600b95ec8ef0fa618088106f5773cd0f33920f372149887c9f7f964f27",
+          "executable": 0
+        },
+        "skills/tkt-core/references/migration-assist.md": {
+          "sha256": "5e571f8e9dbd49dcd2b6b3b440522624a6a1747998c9059813671623c5cbd089",
+          "executable": 0
+        },
+        "skills/tkt-core/references/native-hooks.md": {
+          "sha256": "5ee5d531ef864c131c56cbcb40c10cc703cc3256237bcfb961202f61e71decd3",
+          "executable": 0
+        },
+        "skills/tkt-core/references/roles.md": {
+          "sha256": "36c2057839043e74f9c4e078a678630975fb7b761670126a63664b110bd592d8",
+          "executable": 0
+        },
+        "skills/tkt-core/references/ticket-format.md": {
+          "sha256": "5557f977dda465b327f6ead46a9023c7534d38a74a8e0550a5658340cade9479",
+          "executable": 0
+        },
+        "skills/tkt-core/references/ticket-standards.md": {
+          "sha256": "92c6af491ca4bbcd5e6fce0947b100cd2cf2c5876806ddbbd5a5c3a60dc8f8aa",
+          "executable": 0
+        },
+        "skills/tkt-core/references/wide-refactors.md": {
+          "sha256": "ff7abe65a60f753eb3fe68853a5667327e9a6b2600519fcf37483a9c0f21fe99",
+          "executable": 0
+        },
+        "skills/tkt-orient/LICENSE": {
+          "sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+          "executable": 0
+        },
+        "skills/tkt-orient/SKILL.md": {
+          "sha256": "043b8318a64a6dfff2eacde62d55c073d94876eeca73bf7e0afbc75ccacc7a14",
+          "executable": 0
+        },
+        "skills/tkt-orient/agents/openai.yaml": {
+          "sha256": "cbb91f4504455a9336157e219298539c88ea9735b09bdb770b280bcf35603343",
+          "executable": 0
+        },
+        "skills/tkt-reconcile/LICENSE": {
+          "sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+          "executable": 0
+        },
+        "skills/tkt-reconcile/SKILL.md": {
+          "sha256": "9c0b294f48f72737dd0f3654f80a128eb51ba88412622628b49943d9a9c5ba91",
+          "executable": 0
+        },
+        "skills/tkt-reconcile/agents/openai.yaml": {
+          "sha256": "02f0bdb1c4764f2fc5b5e987353940f762bcf3140aba7d0bf51d44fba635bfe8",
+          "executable": 0
+        },
+        "skills/tkt-work/LICENSE": {
+          "sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+          "executable": 0
+        },
+        "skills/tkt-work/SKILL.md": {
+          "sha256": "9fbf9f0b5b2c73e0fbbea70f33871113e91187db3cd7c823cde09ee13a33a3be",
+          "executable": 0
+        },
+        "skills/tkt-work/agents/openai.yaml": {
+          "sha256": "fe98e1e66fc6dad40fa66f24a8308e18789d04ae5de941e2777eb7151a46ec6e",
+          "executable": 0
+        }
+      }
+    }
+  ]
+}

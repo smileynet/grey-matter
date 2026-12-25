@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "kind": "release-gate",
+  "gate": "compatibility",
+  "product": "tkt",
+  "version": "0.6.0",
+  "candidateSha": "5da6c489ff66530b0721e6f5fa289ba4cc5b765a",
+  "status": "pass",
+  "blockers": [],
+  "summary": "This exact candidate works with feat 0.8.0 on Linux and macOS, with feat 0.7.1 on Windows, and with the grey-matter 0.3.0 candidate on Windows.",
+  "evidence": [
+    "feat session, 2026-12-25: provider check, paired.py, live tracker and workflow tests passed with feat 0.8.0 on Linux x64 and macOS arm64, using builds of this run. On Windows, paired.py passed with feat 0.7.1 and the live tracker test with feat 0.8.0. paired.py was not run with feat 0.8.0 on Windows.",
+    "grey-matter session, 2026-12-25, Windows only: command check with 0 findings, and 84 tests passed, with grey-matter 1d6f0165eb7ddccf4f9026c42a478e357f158847. macOS and Linux were not tested with grey-matter.",
+    "tkt ticket 313 records both results."
+  ],
+  "limits": "Staging readiness only; no publication authorization. Linux arm64 was built but not run. Kimi was checked with its package validator, not in the Kimi app. The installers ran against a local server, not the real download address.",
+  "publicationPerformed": false
+}

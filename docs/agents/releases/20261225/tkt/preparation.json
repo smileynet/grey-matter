@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "sourceSha": "3c8a1a5426108475a190fcead81a0eebc6c52331",
+  "candidateSha": "5da6c489ff66530b0721e6f5fa289ba4cc5b765a",
+  "version": "0.6.0",
+  "date": "2026-12-25",
+  "branch": "codex/release-tkt-0.6.0-3c8a1a54",
+  "fileHashes": {
+    ".claude-plugin/plugin.json": "d3a40cac92491cda67084a699df79ca2584f0c29ad45f025b65a64ea5740228f",
+    ".codex-plugin/plugin.json": "0d73946c359cc7bf8be409effcf80b9fac214fbffcb792d5d772b198cf2e7256",
+    ".kimi-plugin/kimi.plugin.json": "5fd77b34ec525c6536f2104dab330ad6333e47957bff92082eeab75b426f4ec1",
+    "qwen-extension.json": "d8da106a247c4f9136031365cf15ed4981f47af11c0a24304cea4b1414e13537",
+    "Cargo.toml": "1a02ade7d33f8dd5f3e988c2ef86ef32535c9a18eadecb185b155efa8dd1ff5b",
+    "Cargo.lock": "e1e4fce47459cadd4257008515b4210c01a420709788e58c675ded03e8d3559a",
+    "CHANGELOG.md": "e2a5240c53faf1eecb408db4ddf785f630dfd227b0babe55659540fc64f12054"
+  },
+  "notesSha256": "2da5f73a21f5708693c144df4ae28f47b320fc5c8f8ce05dd72c8a78782d9223"
+}

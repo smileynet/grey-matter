@@ -1,0 +1,14 @@
+{
+  "repository": "smileynet/tkt",
+  "repositoryId": 1316150092,
+  "workflowId": 330592177,
+  "runId": 51850169938,
+  "runAttempt": 1,
+  "artifactId": 17873347661,
+  "sealJobId": 160302524291,
+  "zipSize": 11593511,
+  "zipSha256": "bc58605c50649274d54c556985432c504dfa0ee2bce2dddec27e2b175dde71b3",
+  "sealSha256": "6ee1b0e7d54713aa53ca49ea23437feb83db26b201194756d6a2483b1abdf362",
+  "candidateSha": "5da6c489ff66530b0721e6f5fa289ba4cc5b765a",
+  "version": "0.6.0"
+}

@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "kind": "release-staging",
+  "status": "staged",
+  "entries": [
+    {
+      "product": "grey-matter",
+      "version": "0.2.0",
+      "candidateSha": "05792a71c7e936b3ed26a623933bbfa224d7b93c",
+      "repository": "smileynet/grey-matter",
+      "note": "Named because the format needs both products. Not staged here: it has no gates, so the publication reader refuses it."
+    },
+    {
+      "product": "tkt",
+      "version": "0.6.0",
+      "candidateSha": "5da6c489ff66530b0721e6f5fa289ba4cc5b765a",
+      "sourceSha": "3c8a1a5426108475a190fcead81a0eebc6c52331",
+      "repository": "smileynet/tkt",
+      "metadataSha256": "f03b08e60be5a2fcf3f2d9e4d7d04985f5fb15dcd541109e12194b74221b0b96",
+      "verificationSha256": "feb704bbbd064fade15b6797b4783f6b42489995992471d6dbad733a87e0fdf5",
+      "notes": {
+        "file": "docs/agents/releases/20261225/tkt/release-notes.md",
+        "sha256": "2da5f73a21f5708693c144df4ae28f47b320fc5c8f8ce05dd72c8a78782d9223"
+      },
+      "gates": {
+        "scope": {
+          "file": "docs/agents/releases/20261225/gates/tkt-scope.json",
+          "sha256": "d530fe92ac54ae6b576295d455692559803cec3f1f0bb1b99798aa9fe941ba81"
+        },
+        "compatibility": {
+          "file": "docs/agents/releases/20261225/gates/tkt-compatibility.json",
+          "sha256": "a4c9c9750ca3d621d20dd33c19792c8fdb680e2ebd3d2a23d128e19067dc234d"
+        },
+        "upgrade": {
+          "file": "docs/agents/releases/20261225/gates/tkt-upgrade.json",
+          "sha256": "439d9be0972b08e21926db6ab07740115257ae3c2baca346a8076f19e59bb294"
+        },
+        "platform-approval": {
+          "file": "docs/agents/releases/20261225/gates/tkt-platform-approval.json",
+          "sha256": "8ce68142453323865a6d86d672a8d68f5f42d7818820a682d75390f5e5de7c12"
+        },
+        "final-audit": {
+          "file": "docs/agents/releases/20261225/gates/tkt-final-audit.json",
+          "sha256": "dce4ed1e1d2b90a9122dc5c8e67582fd03a2843cd375aa6f6d36615c10a9382a"
+        },
+        "staging": {
+          "file": "docs/agents/releases/20261225/gates/tkt-staging.json",
+          "sha256": "223384c5cbaa5fd8f309e2280a4fc663c406c02a773158655c482f21b3238389"
+        }
+      },
+      "tagRecord": {
+        "file": "docs/agents/releases/20261225/tkt/annotated-tag.txt",
+        "sha256": "c5d1b0ef3d00ae3fc001700d25ba4825e5a46f189b5fbed9b46ed0ba86bae087",
+        "objectSha": "7fd8820c999088955f5b796843d1fb41bf786e8d"
+      },
+      "ci": {
+        "file": "docs/agents/releases/20261225/tkt/ci-identity.json",
+        "sha256": "9e7b832ef11f3c325507f2779cd945ed6a3092711d62968015b370411d8398c3"
+      },
+      "publication": {
+        "workflowSha": "5da6c489ff66530b0721e6f5fa289ba4cc5b765a",
+        "workflowId": 394865280,
+        "branch": "refs/heads/codex/release-tkt-0.6.0-3c8a1a54",
+        "tag": {
+          "file": "docs/agents/releases/20261225/tkt/annotated-tag.txt",
+          "objectSha": "7fd8820c999088955f5b796843d1fb41bf786e8d"
+        }
+      }
+    }
+  ]
+}
