@@ -1,7 +1,7 @@
 ---
 id: "317"
 title: "Say so when the Plan tab can't read the plan"
-status: open
+status: in_progress
 blocked_by: []
 priority: medium
 validation_criteria:
