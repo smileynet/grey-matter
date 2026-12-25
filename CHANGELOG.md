@@ -7,6 +7,7 @@ aims to follow Semantic Versioning (pre-1.0: breaking changes bump the minor).
 ## [Unreleased]
 
 ### Changed
+- `status-report` explains how to ask for a decision: check it is still open, show the choices side by side with one recommended, use plain names and ask once.
 - `delivery-dashboard` compares every sentence of a feature with the answer being recorded, and keeps an answered decision marked "Planned" until someone has seen the result.
 - Ticket creation guidance now distinguishes sequential creation from shared reservations and explains recovery and offline drafts when the installed tkt supports them.
 
