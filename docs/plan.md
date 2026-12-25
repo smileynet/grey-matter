@@ -725,4 +725,4 @@ The test-verification chat's scope and current order are recorded in the dedicat
 | 315 | Preserve read-only Codex skill access from Windows desktop dispatch | ✅ done |
 | 317 | Say so when the Plan tab can't read the plan | ✅ done |
 | 318 | End the skill install with the apps left on an older copy | ✅ done |
-| 319 | Give ZCode and Codex a small plugin folder instead of the whole checkout | in_progress |
+| 319 | Give ZCode and Codex a small plugin folder instead of the whole checkout | ✅ done |
