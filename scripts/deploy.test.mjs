@@ -460,6 +460,7 @@ process.exit(1);
     const refused = runWithEnv([], { ...sb.env, ZCODE_CLI: fail });
     assert.equal(refused.status, 0, refused.stdout);
     assert.match(refused.stdout, /ZCode plugin refresh did not finish/);
+    assert.match(refused.stdout, /installed \d+ skills\.\n\nstill on an older copy:\n  ZCode \(grey-matter\): its refresh did not finish\n    node [^\n]*\n$/);
     assert.match(refused.stdout, /node .*zcode-cli-fail\.cjs plugins marketplace update grey-matter && node .* plugins update grey-matter@grey-matter/);
   } finally { removeTree(sb.home); }
 });
@@ -1466,6 +1467,7 @@ test("kirocrew: an owner refusal prints the remaining steps, without gateway noi
     assert.doesNotMatch(r.stdout, /Third-party apps/);
     assert.match(r.stdout, /kirocrew app install \S*kirocrew-app && kirocrew app enable grey-matter/);
     assert.ok(!verbs(kc.calls()).includes("enable"), "no enable after a refused install");
+    assert.match(r.stdout, /installed \d+ skills\.\n\nstill on an older copy:\n  Kiro Crew \(grey-matter\): kirocrew app install did not finish\n    kirocrew app install [^\n]*\n$/);
   } finally { removeTree(sb.home); }
 });
 
@@ -1960,5 +1962,65 @@ test("agy: Windows lock error hands off cleanly while non-lock install failure t
     assert.notEqual(other.status, 0, other.stdout + other.stderr);
     assert.match(other.stderr + other.stdout, /corrupt manifest/);
     assert.equal(readFileSync(join(existing, "sentinel.txt"), "utf8"), "keep-me\n");
+  } finally { removeTree(sb.home); }
+});
+
+test("install ends with every app left on an older copy, and says nothing once all are current", () => {
+  const sb = homeSandbox();
+  try {
+    const pack = smallPack(sb.home), at = (...parts) => join(sb.home, ...parts);
+    const put = (path, text = "old\n") => { mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, text); };
+    put(join(pack, ".codex-plugin", "plugin.json"), JSON.stringify({ name: "example", version: "1.0.0" }));
+    for (const name of ["codex", "codex.exe"]) rmSync(at("bin", name), { force: true });
+    put(at(".codex", "config.toml"), '[plugins."example@market"]\nenabled = true\n');
+    put(at(".zcode", "cli", "config.json"), JSON.stringify({ plugins: { enabledPlugins: { "example@market": true } } }));
+    put(at(".dsh", "profiles", "headless", "package.json"), JSON.stringify({ dsh: { profile: { bundles: ["@smileynet/dsh-example"] } } }));
+    const copies = {
+      codex: at(".codex", "plugins", "cache", "market", "example", "1.0.0"),
+      zcode: at(".zcode", "cli", "plugins", "cache", "market", "example", "1.0.0"),
+      dsh: at(".dsh", "profiles", "headless", "node_modules", "@smileynet", "dsh-example"),
+      qwen: at(".qwen", "extensions", "example"),
+      crew: at(".kiro", "crew", "apps", "example"),
+    };
+    for (const dir of Object.values(copies)) put(join(dir, "old.txt"));
+    put(join(copies.qwen, "qwen-extension.json"), "{}");
+    put(at(".gemini", "config", "plugins", "example", "old.txt"));
+    const hook = at("fake-agy.cjs");
+    writeFileSync(hook, `
+      const cp = require("node:child_process");
+      for (const key of ["spawnSync", "execFileSync"]) {
+        const orig = cp[key];
+        cp[key] = function (bin, args, ...rest) {
+          if (bin !== "agy") return orig(bin, args, ...rest);
+          return args[1] === "install" ? { status: 1, stdout: "", stderr: "Access is denied." } : { status: 0, stdout: "", stderr: "" };
+        };
+      }
+      require("node:module").syncBuiltinESMExports();
+    `);
+    const env = { ...sb.env, NODE_OPTIONS: `${sb.env.NODE_OPTIONS ?? ""} --require ${JSON.stringify(hook.replaceAll("\\", "/"))}` };
+
+    const stale = runWithEnv(["--pack", pack], env);
+    assert.equal(stale.status, 0, stale.stdout);
+    const tail = stale.stdout.split("installed 1 skills.\n\nstill on an older copy:\n")[1];
+    assert.ok(tail, stale.stdout);
+    const lines = tail.trimEnd().split("\n");
+    assert.deepEqual(lines.filter((_, i) => i % 2 === 0).map((line) => line.trim().split(" (example)")[0]),
+      ["Codex", "ZCode", "DSH profile headless", "Qwen", "Antigravity", "Kiro Crew"]);
+    const commands = lines.filter((_, i) => i % 2 === 1);
+    [/codex plugin add example@market/, /ZCODE_CLI/, /dsh plugin --profile headless add /, /qwen extensions link /, /agy plugin install /, /kirocrew app install /]
+      .forEach((pattern, i) => assert.match(commands[i], pattern));
+
+    for (const [name, built] of Object.entries({ codex: null, zcode: null, dsh: "dsh-plugin", qwen: "qwen-extension", crew: "kirocrew-app" })) {
+      rmSync(copies[name], { recursive: true });
+      for (const part of built ? [""] : ["skills", "AGENTS.md", ".codex-plugin", ".claude-plugin"]) {
+        cpSync(built ? join(pack, "dist", built) : join(pack, part), join(copies[name], part), { recursive: true });
+      }
+    }
+    // Without the agy CLI the deployer replaces only a copy it owns, so start from none.
+    rmSync(at(".gemini", "config", "plugins", "example"), { recursive: true });
+    const current = runWithEnv(["--pack", pack], sb.env);
+    assert.equal(current.status, 0, current.stdout);
+    assert.doesNotMatch(current.stdout, /older copy/);
+    assert.match(current.stdout, /installed 1 skills\.\n$/);
   } finally { removeTree(sb.home); }
 });

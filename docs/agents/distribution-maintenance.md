@@ -26,6 +26,12 @@ This cooperative control does not prevent direct use of external programs.
 
 ## Deployment and plugin updates
 
+An install ends with "still on an older copy" when Codex, ZCode, Antigravity, DSH, Qwen or
+Kiro Crew could not be refreshed: each app, the reason and the command that finishes it. The
+run still exits 0, because the other apps are current and the rest needs the owner (close an
+app, approve a step). Read the last lines, not the exit code. A machine classified as `work`
+is not listed for Antigravity.
+
 ### Delivery skill migration
 
 Replace explicit `grey-matter:orchestrate` calls with `grey-matter:coordinate-delivery`.
