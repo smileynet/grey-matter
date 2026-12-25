@@ -1,7 +1,7 @@
 ---
 id: "321"
 title: "Release grey-matter 0.3.0 after tkt 0.6.0 and feat 0.8.0"
-status: open
+status: in_progress
 blocked_by: []
 priority: high
 validation_criteria:
@@ -9,6 +9,7 @@ validation_criteria:
   - "tkt v0.6.0 and feat v0.8.0 are observed published before grey-matter is published"
   - "v0.3.0 is published on GitHub with verified assets and stable points at the candidate"
 tags: ["stream:release", "kind:enhancement"]
+assignee: "claude"
 ---
 ## What to build
 
