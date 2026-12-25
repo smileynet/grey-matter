@@ -1,7 +1,7 @@
 ---
 id: "317"
 title: "Say so when the Plan tab can't read the plan"
-status: in_progress
+status: done
 blocked_by: []
 priority: medium
 validation_criteria:
@@ -24,3 +24,12 @@ Must do:
 That project now has its own check for this in `ops/decisions.py`. Other projects can still hit it.
 
 The owner, 2026-12-25: "File both".
+
+## Resolution (2026-12-25)
+
+done: the Plan tab reads any three-column ID/.../Status table, as tkt sync-plan does, and snapshot-tickets and check-dashboard --repo warn when a plan has ticket rows but none were read
+
+### Verification
+1. ✓ A plan headed Ticket fills the Plan tab just as one headed Work does. — "scripts/delivery-dashboard.test.mjs: 'plan tables are read under any middle heading' covers Work, Ticket and title headings; 68/68 pass. On real plans feat reads 10 and system-health 44 rows, both 0 before"
+2. ✓ A plan with ticket rows under an unknown heading prints a warning that names the expected heading. — "Same test: a Ticket/Lane/Ready?/Note table yields a warning naming | ID | Work | Status | from both snapshot and check"
+3. ✓ A project without a plan, or with an empty one, gets no warning. — "Same test: empty plan, prose, header-only table, unrelated table and missing plan file give no warning. verdict pre-merge: PASS (3 of 3 selected check(s) ran and passed)"
