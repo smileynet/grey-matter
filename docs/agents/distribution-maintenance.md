@@ -29,7 +29,10 @@ This cooperative control does not prevent direct use of external programs.
 ZCode and Codex copy a local marketplace folder whole, with no filter. The installer builds
 `dist/local-plugin` (manifests plus the files the skills link to) and registers that folder. A
 plugin registered from the checkout itself is moved to it on the next install. For a first
-install, register the checkout, install the plugin, then run `node scripts/deploy.mjs`.
+install, register the checkout, install the plugin, then run `node scripts/deploy.mjs`. On a
+machine still registered from the checkouts, deploy tkt first (`node tools/deploy.mjs` there):
+updating grey-matter in ZCode also re-copies its dependency tkt, and the whole tkt checkout
+ran past the time limit (observed 2026-12-25).
 
 An install ends with "still on an older copy" when Codex, ZCode, Antigravity, DSH, Qwen or
 Kiro Crew could not be refreshed: each app, the reason and the command that finishes it. The
