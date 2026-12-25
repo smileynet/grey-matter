@@ -723,3 +723,5 @@ The test-verification chat's scope and current order are recorded in the dedicat
 | 302 | Explore diff-hunk carry-forward checks for multi-round critic reviews | backlog |
 | 305 | Align grey-matter with branch-aware tkt allocation | ✅ done |
 | 315 | Preserve read-only Codex skill access from Windows desktop dispatch | ✅ done |
+| 317 | Say so when the Plan tab can't read the plan | ✅ done |
+| 318 | End the skill install with the apps left on an older copy | open |
