@@ -81,7 +81,7 @@ The flow:
 3. If yes: append the request to "Prior requests".
 4. If no: create a file with the concept name, the reason, and the first prior request.
 5. Comment on the ticket (and the external item, if any) explaining the decision and linking the file, with the AI disclaimer.
-6. Close the ticket `wontfix`.
+6. Cancel the ticket as `wontfix` (`tkt cancel <id> --reason wontfix --note "..."`).
 
 ## Updating or removing
 

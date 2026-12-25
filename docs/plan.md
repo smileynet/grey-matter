@@ -21,10 +21,12 @@ evidence limits, dependency flow and expandable ticket log in two tabs.
 
 The coordinated [release plan](agents/proposals/09-release-readiness.md) and
 [release contract](agents/release-contract.md) define scope and acceptance.
-User-approved staging versions: grey-matter 0.2.0 and tkt 0.5.0. Publication follows successful verification and staging. The October staging and native checks below cover only the
+Approved for staging in October: grey-matter 0.2.0 and tkt 0.5.0. On 2026-12-25 the user dropped the unpublished tkt 0.5.0; tkt 0.6.0 is the next tkt release (tkt #313), so the staged October pair no longer applies. Publication follows successful verification and staging. The October staging and native checks below cover only the
 recorded commits.
 
-### Approved tkt 0.5.0 refresh
+### Dropped: tkt 0.5.0 refresh
+
+Superseded on 2026-12-25 by tkt 0.6.0; kept as the record of the December 12 scope.
 
 Keep the approved version and prepare a new candidate from current main after
 reviewing Unreleased. It includes work originally assigned to 0.6.0, including
@@ -39,9 +41,9 @@ pair. Reconcile the following release scope against what actually ships.
 
 ### December 12 allocation update
 
-The [tkt 0.5.0 build](https://github.com/smileynet/tkt/actions/runs/48999981573) covers candidate `f48e54b`. Native verification and staging remain outstanding. The owner requested publication once gates pass. Live Kimi checks resume no earlier than December 20. Keep the reviewed candidate separate from later allocation changes.
+The [tkt 0.5.0 build](https://github.com/smileynet/tkt/actions/runs/48999981573) covers candidate `f48e54b`. That candidate is retired and its open checks moved to tkt #313. The tkt Kimi check waits until after 0.6.0 (tkt #336).
 
-Grey-matter ticket 305 adds version-aware guidance for the next minor. The [tkt allocation work](https://github.com/smileynet/tkt/blob/main/docs/agents/ticket-number-allocation.md) targets 0.6.0 after 0.5.0. Keep one creator until all writers upgrade and the protected reservation branch is initialized. The next grey-matter preparation target is 0.3.0 because the source manifest already reads 0.2.0.
+Grey-matter ticket 305 adds version-aware guidance for the next minor. The [tkt allocation work](https://github.com/smileynet/tkt/blob/main/docs/agents/ticket-number-allocation.md) ships in 0.6.0. Keep one creator until all writers upgrade and the protected reservation branch is initialized. The next grey-matter preparation target is 0.3.0 because the source manifest already reads 0.2.0.
 
 ## Active release thread
 
@@ -726,3 +728,4 @@ The test-verification chat's scope and current order are recorded in the dedicat
 | 317 | Say so when the Plan tab can't read the plan | ✅ done |
 | 318 | End the skill install with the apps left on an older copy | ✅ done |
 | 319 | Give ZCode and Codex a small plugin folder instead of the whole checkout | ✅ done |
+| 320 | Align grey-matter with tkt 0.6.0 | in_progress |

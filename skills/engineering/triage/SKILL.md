@@ -93,7 +93,7 @@ Whether the maintainer names a tkt ticket or an external issue/PR, the flow is t
    - `ready-for-agent`: write an agent brief into the ticket ([AGENT-BRIEF.md](AGENT-BRIEF.md)) and tag `triage:ready-for-agent`.
    - `ready-for-human`: same brief structure, noting why it can't be delegated (judgement calls, external access, design decisions, manual testing). Tag `triage:ready-for-human`.
    - `needs-info`: post triage notes (template below) to the ticket, and to the external item if there is one. Tag `triage:needs-info`.
-   - `wontfix`: tag `triage:wontfix` and close the ticket (`tkt close <id> --resolution "..."`). The comment depends on *why*:
+   - `wontfix`: tag `triage:wontfix` and retire the ticket with `tkt cancel <id> --reason wontfix --note "..."`; `tkt close` is for delivered work and refuses unmet criteria. The comment depends on *why*:
      - **Already implemented**: point to where it lives; do **not** write to `.out-of-scope/` (that KB is for *rejected* requests, not built ones, or it poisons the dedup check).
      - **Rejected (bug)**: polite explanation, then close.
      - **Rejected (enhancement)**: write to `.out-of-scope/`, link to it from the comment, then close ([OUT-OF-SCOPE.md](OUT-OF-SCOPE.md)).

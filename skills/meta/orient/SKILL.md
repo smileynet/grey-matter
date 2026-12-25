@@ -115,8 +115,8 @@ Classify any `in_progress` ticket:
 - **Live** — recent commits advance it → resume it (that's your pick, step 1).
 - **Stale** — claimed, no advancing commits (a crashed/context-exhausted session, or a
   seed-claim from e.g. a review session). **Flag and offer, never auto-release.** Default
-  proposal: "#NN is a stale claim — I'll release it (`tkt edit <id> --status open`) and
-  take the top ready ticket instead" — but releasing another identity's claim is the
+  proposal: "#NN is a stale claim — I'll release it (`tkt unclaim <id> --older-than 24h`, which only
+  lists it until `--apply`) and take the top ready ticket instead" — but releasing another identity's claim is the
   user's call, so surface it rather than silently doing it.
 
 Then glance at the **latest `.scratch/` handoff** if one exists (handoff writes one at

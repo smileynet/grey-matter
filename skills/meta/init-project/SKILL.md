@@ -75,8 +75,8 @@ so later runs update them without touching the repo's own text: write them to a 
 `.scratch/`, then `node scripts/install-agents-md.mjs --name pointer --source <that file> --target AGENTS.md`.
 Set up only what is installed:
 
-- **tkt** (ticket tracker): run `tkt init` if `.tickets/` is absent; it writes the
-  tracking block into `AGENTS.md`. Point at `docs/agents/tkt-conventions.md` for the tag
+- **tkt** (ticket tracker): run `tkt init --write` if `.tickets/` is absent; it adds a
+  short tracking block to `AGENTS.md`, and `tkt manual` prints the full rules (from tkt 0.6.0). Point at `docs/agents/tkt-conventions.md` for the tag
   vocabulary, epic convention, and lifecycle. Confirm the gitignored `.context` and the
   push setting fit this repo.
 - **domain-modeling / game-modeling**: a `GLOSSARY.md` (and `docs/adr/`) are created

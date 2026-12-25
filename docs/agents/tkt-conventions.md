@@ -24,9 +24,9 @@ Physical layout:
 
 ## Ticket numbers across branches
 
-Use the ID returned by the CLI. Never calculate the next number from a checkout. Check `tkt capabilities` for `allocation` and `draft` before using them. Older clients, including the 0.5.0 candidate, need one designated ticket creator across all branches. Publish each creation before the next request.
+Use the ID returned by the CLI. Never calculate the next number from a checkout. Check `tkt capabilities` for `allocation` and `draft` before using them. Clients without them, including published 0.4.0, need one designated ticket creator across all branches. Publish each creation before the next request.
 
-With the allocation feature planned for tkt 0.6.0, observation checks the tracked upstream and the project's integration branch. Two concurrent writers can still choose the same number. Only use parallel creation after the maintainer has reconciled outstanding branches, protected and initialized the shared ledger, enabled `[allocation] mode = "reserve"` and upgraded every writer. Never merge the ledger branch. Do not change the publication upstream to choose a number.
+From tkt 0.6.0, creation checks the tracked upstream and the project's integration branch. Without reservations, two concurrent writers can still choose the same number. Reservations are off unless a project sets `[allocation] mode = "reserve"`; grey-matter has not. Only use parallel creation after the maintainer has reconciled outstanding branches, protected and initialized the shared ledger, enabled that setting and upgraded every writer. GitHub branch protection with reservations is unrehearsed as of 2026-12-25. Never merge the ledger branch. Do not change the publication upstream to choose a number.
 
 In reserve mode use `tkt new` or `tkt batch` normally. Keep the request key from JSON. On interruption inspect `tkt allocation` and Git status. Publish an existing commit before clearing its marker. Retry the identical request only if no ticket was created. Use `tkt draft <slug> --body "text"` offline. Dry-run IDs are illustrative. Never fall back to hand-numbering or disabling reservation. Review proposed merges for duplicate IDs.
 
@@ -66,6 +66,12 @@ In reserve mode use `tkt new` or `tkt batch` normally. Keep the request key from
   **cancelled** ticket to open and preserves its history; this does not establish
   support for reopening a done ticket. Inspect current `close`, `cancel` and
   `reopen` help before relying on lifecycle behavior from an older version.
+- **Do not force a close to get past a gate.** Fix the gate, or cancel the ticket if the work
+  will not be done. `tkt close --force` past an unmet gate needs `--resolution` saying why
+  (from 0.6.0), and `tkt audit` lists it as `forced-closure`.
+- **Upgrade every writer on a board together.** Published 0.4.0 skips tickets that a newer
+  client cancelled, and its `validate` fails.
+- `tkt note 01 02 --append "..."` puts one note on several tickets in one commit (from 0.6.0).
 - Use `--status backlog` only for deliberately parked work.
 - grey-matter's `.tickets/config.toml` has push enabled, so `new`/`claim`/`close`
   commit and push. Await each Git push or tkt mutation through its final result
@@ -128,6 +134,10 @@ It also optionally records `assignee` from `--agent` / `TKT_AGENT` (causing
 `tkt ready` to skip tickets owned by another identity). Solo serial workflows
 leave `assignee` unset and rely on the `in_progress` soft lock; adopt `--agent`
 when running parallel agents.
+
+Release a stale claim with `tkt unclaim <id> --older-than 24h`, which shows the owner and idle
+time and changes nothing until you add `--apply`. `tkt edit <id> --status open` keeps the old
+`assignee`, so the ticket stays hidden from everyone else.
 
 ## PRs
 

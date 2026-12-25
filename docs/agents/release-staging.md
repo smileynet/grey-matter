@@ -62,7 +62,7 @@ The tkt entry additionally carries `publication` before it can be executed by
 {
   "workflowSha": "<exact candidate C>",
   "workflowId": 123,
-  "branch": "refs/heads/codex/release-tkt-0.5.0-example",
+  "branch": "refs/heads/codex/release-tkt-0.6.0-example",
   "tag": { "file": "staging/tkt-tag.txt", "objectSha": "<annotated tag object SHA-1>" }
 }
 ```

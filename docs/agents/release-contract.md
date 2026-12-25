@@ -13,7 +13,7 @@ and tested boundaries.
 
 ## Allocation compatibility
 
-Keep the tkt 0.5.0 candidate independent of the 0.6.0 allocation work. For grey-matter, this guidance remains compatible with older installations through capability detection. Verify both a legacy client and the candidate before recommending reserve mode. Record concurrent creation, interruption recovery, batch, import and offline evidence in the tkt release ticket. Keep deployed versions at their published values until the corresponding release passes verification.
+tkt 0.6.0 is the first tkt release after 0.4.0 and carries the allocation work; the unpublished 0.5.0 was dropped on 2026-12-25. For grey-matter, this guidance remains compatible with older installations through capability detection. Verify both a legacy client and the candidate before recommending reserve mode. Record concurrent creation, interruption recovery, batch, import and offline evidence in the tkt release ticket. Keep deployed versions at their published values until the corresponding release passes verification.
 
 ## Release identity and version authority
 
@@ -46,8 +46,9 @@ fixes bump patch, additions minor and breaks major. Behavior-changing instructio
 count as product changes even when no binary changes. The highest applicable bump
 wins; purely development-only edits may wait for the next product release.
 
-The user approved grey-matter 0.2.0 and tkt 0.5.0 on 2026-10-23. An approved version
-stays approved until published; preparing it again from newer source is a new
+The user approved grey-matter 0.2.0 and tkt 0.5.0 on 2026-10-23, then dropped tkt 0.5.0
+for 0.6.0 on 2026-12-25 (tkt #300-302). An approved version
+stays approved until published or dropped by the user; preparing it again from newer source is a new
 candidate under the same version. No preparation or recovery command silently chooses or increments a version.
 
 The [local draft mechanics](release-preparation.md) and [artifact layer](release-artifacts.md)

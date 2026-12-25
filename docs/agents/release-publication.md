@@ -90,7 +90,7 @@ The [parent-loss probe](research/cargo-parent-loss-probe.md) records cleanup and
 uncertain-upload controls; [the product receipt](research/evidence/publication-product-20261024.json)
 records the real tkt 0.4.0 development gate with the publisher's toolchain. Ticket
 68's independent review accepted these scoped capabilities. They do not prove the
-final 0.5.0 candidate, hostile same-user isolation or production publication.
+final release candidate, hostile same-user isolation or production publication.
 
 On failure, the CLI retains C/R and last observed channel states/URLs in its JSON
 report. An attempted stable promotion remains `unconfirmed` until verified. Reports
