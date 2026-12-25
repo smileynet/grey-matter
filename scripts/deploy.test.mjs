@@ -517,6 +517,8 @@ if (args[0] === "app-server" && args[1] === "--stdio") {
     const failed = runWithEnv([], { ...sb.env, ZCODE_CLI: cliErr });
     assert.equal(failed.status, 0, failed.stdout);
     assert.match(failed.stdout, /ZCode plugin refresh did not finish \(boom\)/);
+    assert.match(failed.stdout, /still on an older copy:\n  ZCode \(grey-matter\): its refresh did not finish\n    node [^\n]*deploy\.mjs\n$/);
+    assert.doesNotMatch(failed.stdout, /plugins marketplace update/);
   } finally { removeTree(sb.home); }
 });
 
