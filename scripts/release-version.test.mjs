@@ -50,11 +50,10 @@ test("malformed TOML and duplicate root lock entries fail version inspection", (
   assert.throws(() => inspectVersions(input.read, input.has), /Cargo.lock root package/);
 });
 
-test("optional Kimi manifest joins version inspection and candidate edits", () => {
-  const kimi = ".kimi-plugin/kimi.plugin.json";
-  let input = source({ [kimi]: '{"name":"example","version":"0.9.0"}' });
-  assert.throws(() => inspectVersions(input.read, input.has), /source version mismatch.*kimi\.plugin\.json/);
-  input = source({ [kimi]: '{"name":"example","version":"0.1.0"}' });
+for (const file of [".kimi-plugin/kimi.plugin.json", ".kiro-crew/app.json"]) test(`optional ${file} joins version inspection and candidate edits`, () => {
+  let input = source({ [file]: '{"name":"example","version":"0.9.0"}' });
+  assert.throws(() => inspectVersions(input.read, input.has), (error) => error.message === `source version mismatch: ${file}`);
+  input = source({ [file]: '{"name":"example","version":"0.1.0"}' });
   const result = versionEdits(input.read, input.has, "0.2.0", "2026-11-08");
-  assert.equal(JSON.parse(result.files.get(kimi)).version, "0.2.0");
+  assert.equal(JSON.parse(result.files.get(file)).version, "0.2.0");
 });

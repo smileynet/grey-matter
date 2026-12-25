@@ -22,7 +22,7 @@ release commit across GitHub and every supported plugin format.
 
 | Product | Authority | Derived surfaces |
 | --- | --- | --- |
-| grey-matter | `.claude-plugin/plugin.json` version | `.codex-plugin/plugin.json`, `.kimi-plugin/kimi.plugin.json`, generated agy plugin.json, `vX.Y.Z` annotated tag, GitHub release and bundle metadata |
+| grey-matter | `.claude-plugin/plugin.json` version | `.codex-plugin/plugin.json`, `.kimi-plugin/kimi.plugin.json`, `.kiro-crew/app.json`, generated agy plugin.json, `vX.Y.Z` annotated tag, GitHub release and bundle metadata |
 | tkt | Cargo.toml package.version | Cargo.lock root package version, crate/binaries, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.kimi-plugin/kimi.plugin.json`, root plugin.json, generated agy manifest, tag/release and asset metadata |
 
 Marketplace entries use the pack manifest's version; they carry no competing version.
