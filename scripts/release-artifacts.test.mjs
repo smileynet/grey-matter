@@ -202,7 +202,7 @@ test("CLI validation failures use structured fail/exit 1", () => fixture(({ out 
 for (const change of ["extra", "changed bytes", "missing", "version", "dangling", "short-readme"]) test(`verify rejects resealed archive with ${change} defect`, () => fixture(({ dir, out, build }) => {
   const metadata = build(), asset = metadata.assets.find((item) => item.host === "agy");
   const tree = join(dir, "tamper"); mkdirSync(tree);
-  tar.extract({ file: join(out, asset.name), cwd: tree, sync: true, chmod: true });
+  tar.extractSync({ file: join(out, asset.name), cwd: tree, chmod: true });
   if (change === "extra") put(join(tree, "extra.txt"), "unlisted");
   if (change === "changed bytes") writeFileSync(join(tree, "docs/guide.md"), Buffer.from("changed raw payload\r\n"));
   if (change === "missing") rmSync(join(tree, "docs/guide.md"));
@@ -210,7 +210,7 @@ for (const change of ["extra", "changed bytes", "missing", "version", "dangling"
   if (change === "dangling") { const path = join(tree, "docs/guide.md"); put(path, "[Missing](missing.md)\n"); asset.files["docs/guide.md"].sha256 = hash(readFileSync(path)); }
   if (change === "short-readme") { const path = join(tree, "README.md"); put(path, "too short\n"); asset.files["README.md"].sha256 = hash(readFileSync(path)); }
   const files = change === "extra" ? [...Object.keys(asset.files), "extra.txt"] : Object.keys(asset.files).filter((path) => existsSync(join(tree, path)));
-  tar.create({ cwd: tree, file: join(out, asset.name), gzip: true, sync: true, portable: true, noMtime: true }, files);
+  tar.createSync({ cwd: tree, file: join(out, asset.name), gzip: true, portable: true, noMtime: true }, files);
   asset.sha256 = hash(readFileSync(join(out, asset.name)));
   const metadataBytes = Buffer.from(JSON.stringify(metadata, null, 2) + "\n");
   put(join(out, "release-metadata.json"), metadataBytes);
