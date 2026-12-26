@@ -1,0 +1,5 @@
+interface:
+  display_name: "Multi-Harness Sweep"
+  short_description: "Run blind, quote-verified multi-harness repository sweeps"
+policy:
+  allow_implicit_invocation: false

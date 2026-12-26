@@ -102,6 +102,14 @@
       "measured": { "s": 0.4, "date": "2026-12-26", "host": "win" }
     },
     {
+      "id": "multi-harness-sweep",
+      "stage": "pre-merge",
+      "catches": "regressions in multi-harness-sweep packet filtering, redaction, citation verification, license fingerprinting, and report generation",
+      "scope": ["skills/engineering/multi-harness-sweep/"],
+      "run": ["node", "skills/engineering/multi-harness-sweep/scripts/self-test.mjs"],
+      "timeout_s": 30
+    },
+    {
       "id": "gates-coverage",
       "stage": "pre-push",
       "catches": "a new check or test script that no stage runs, so it silently never gates anything",

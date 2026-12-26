@@ -65,7 +65,7 @@ test("pinned catalog permits exactly the planned delivery rename and the listed 
   assert.equal(fixture.implicit.length,34);
   assert.equal(fixture.explicit.length,17);
   const names = explicit => [...actual.keys()].filter(n => !!actual.get(n)["disable-model-invocation"] === explicit).sort();
-  assert.deepEqual(names(true),fixture.explicit);
+  assert.deepEqual(names(true), [...fixture.explicit, ...(fixture.addedExplicit || [])].sort());
   assert.deepEqual(names(false).map(n=>n==="coordinate-delivery"?"orchestrate":n).sort(),[...fixture.implicit,...fixture.addedImplicit].sort());
 });
 
@@ -85,7 +85,8 @@ for (const delivery of ["orchestrate","coordinate-delivery"]) {
       }
       for (const [kind,prompt,allowed,proof] of fixture.controls) {
         assert(prompt && proof);
-        for (const n of allowed) assert(kind==="explicit" ? fixture.explicit.includes(n) : visible.has(alias(n)));
+        const allExplicit = [...fixture.explicit, ...(fixture.addedExplicit || [])];
+        for (const n of allowed) assert(kind==="explicit" ? allExplicit.includes(n) : visible.has(alias(n)));
       }
       assert.deepEqual(fixture.controls.map(c=>c[0]),["negative","ambiguous","explicit-only","explicit","pending","unknown-model"]);
     });

@@ -16,6 +16,7 @@ sync by [`curate-docs`](../meta/curate-docs/SKILL.md).
 - [implement-spec](./implement-spec/SKILL.md): build a whole spec across the frontier on one integration branch.
 - [wayfinder](./wayfinder/SKILL.md): chart a too-big effort as a map of decision tickets.
 - [improve-codebase-architecture](./improve-codebase-architecture/SKILL.md): survey deepening opportunities as a visual report, then grill one.
+- [multi-harness-sweep](./multi-harness-sweep/SKILL.md): run blind, quote-verified multi-harness repository sweeps (claude, codex, qwen, agy) via headless Packet Mode.
 
 ## Model-invoked
 
