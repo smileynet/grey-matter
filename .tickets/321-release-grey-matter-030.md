@@ -17,7 +17,11 @@ Prepare, verify, stage and publish grey-matter 0.3.0, the first GitHub release. 
 
 Follow docs/agents/release-contract.md. The user approved turning on immutable releases for the repository; it is on.
 
-Open: Antigravity needs an owner classification on the macOS and Linux machines, or an accepted gap.
+Antigravity: the owner classified the macOS and Linux machines as personal on 2026-12-25, so it is tested on all three systems.
+
+Before any `resume`: if the publisher stops after "create draft", wait until `gh release list` shows the v0.3.0 draft. Resuming while GitHub's list lags would create a second draft (#323).
+
+Upgrade tests start from 0.1.0, the only published version, and from the local 0.2.0 installs.
 
 ## Acceptance criteria
 
