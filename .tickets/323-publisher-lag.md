@@ -1,0 +1,25 @@
+---
+id: "323"
+title: "Release publisher waits for GitHub to catch up and retries failed reads"
+status: open
+blocked_by: []
+validation_criteria:
+  - "A fake GitHub whose release list, asset list or immutable flag lags no longer stops publication, and never yields a second draft"
+  - "A failed read is retried a bounded number of times; a write is never repeated"
+  - "tkt has synced the shared files and removed its own workaround"
+tags: ["stream:tooling", "kind:bug"]
+---
+## What to build
+
+Two weaknesses in the shared publisher, found by the tkt session's audit on 2026-12-25 and confirmed by reading the code here:
+
+1. `apply()` in scripts/release-publish.mjs inspects once after each write. If GitHub's list lags behind the write, it stops with 'success was not observed'. A resume that runs while the list still lags sees no draft and creates a second one; the next inspection then stops on 'multiple releases match the candidate tag'.
+2. scripts/release-github.mjs does not retry a failed read, so one failed request stops the run, possibly after main and the tag are pushed.
+
+Both stops are resumable, so 0.3.0 ships without this (#321). Prior art: tkt commit 8da4e59, tools/publish-reviewed.mjs (retryReads, ciReleaseApi).
+
+## Acceptance criteria
+
+- [ ] Lagging lists and flags are waited for, with a bound.
+- [ ] Failed reads are retried; writes are not.
+- [ ] tkt uses the shared version.
