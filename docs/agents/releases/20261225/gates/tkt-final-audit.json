@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "kind": "release-gate",
+  "gate": "final-audit",
+  "product": "tkt",
+  "version": "0.6.0",
+  "candidateSha": "ce324c97cc24c38863ffd18020fb61d11ee67728",
+  "status": "pass",
+  "blockers": [],
+  "summary": "An independent review found no blocker for this exact candidate: go for staging. Its rare remaining cases are on tkt ticket 341.",
+  "evidence": [
+    "Full audit of an earlier draft, bac02a7f6fba06efab947890a4a82e7c1f418a10, then of every later change up to this candidate. The review refused cb7a07e14b1078102cb3bc4935af7f79ce7a37cb and f03588161b116fce6d332f931a9269ae5b01a6c8 because publishing would have stopped partway; both faults are fixed here.",
+    "The publishing logic was simulated with one failure at each of its 188 GitHub requests, longer outages, stale lists and changed files. Nothing wrong was published and the crate was never sent twice.",
+    "The Rust source, locked libraries, skills and tests are identical to 5da6c489ff66530b0721e6f5fa289ba4cc5b765a. All 73 locked libraries matched the crates.io checksums, none was withdrawn, and the OSV database listed no advisory for any of them (2026-12-25).",
+    "Known limits: creating, filling and publishing a real GitHub release and sending the crate have not been tried. A restarted publishing run could create a second draft if GitHub's release list lags; it then stops."
+  ],
+  "limits": "The auditor is a separate AI agent, not a person. It read and probed the changes; it did not run the full suite. Staging readiness only; no publication authorization. Linux arm64 was built but not run. Kimi was checked with its package validator, not in the Kimi app. The installers ran against a local server, not the real download address.",
+  "publicationPerformed": false
+}

@@ -1,0 +1,113 @@
+### Added
+- Opted-in repositories can resolve Feat with `tkt feature-provider -o json`. Required closure checks now verify the installed executable and bridge identity. Migrate the policy provider to `feat` and the local override to `tkt.featPath`. Any Feat release that keeps the same protocol works, including 0.8.0. Update tkt before Feat: older builds of tkt refuse Feat 0.8.0.
+- A plan can list only the next few tickets. Set `plan.partial = true` and `tkt sync-plan` checks and repairs just the rows it has. Without it, `--fix` now says how many rows it is adding when there are more than three.
+- `tkt new` and `tkt batch` name existing tickets with similar titles, including closed ones, so repeats are easier to catch. Nothing is blocked, and `TKT_ADVICE=0` turns it off. Repeats worded differently are not found.
+- Commands find a ticket by its number without the leading zeros, so `tkt claim 1` claims `01`. If two tickets fit, nothing changes and both are named.
+- `tkt note 01 02 03 --append "..."` puts the same note on several tickets in one commit. If any ID is wrong, none are changed.
+- A project can refuse notes and claims that do not name their author, with `identity.required = true`. It is off by default; an unnamed note or claim then prints how to add a name.
+- Ticket changes made on a branch other than the default now say so, because others will not see them until that branch is merged. JSON results carry the same `branch` details.
+- Reserve open tickets for one agent with `tkt assign ID... --to AGENT`, without starting them. `ready` hides them from everyone else. Clear the assignee with `tkt unassign`.
+- `tkt edit --status open` (or `backlog`) on a claimed ticket now says who it is still assigned to, since `ready` hides it from other agents, and how to clear that.
+- `tkt open ID` opens the first web link in a ticket in your browser. `--list` prints all of them and opens nothing.
+- Find claims nobody is working on with `tkt unclaim --older-than 24h`. It shows each owner, age and last note, and returns them to open only with `--apply`.
+- A close without proof now shows in the ticket. The Resolution marks each unproven validation criterion with ✗ instead of ✓, `close` lists them in its warning, and `tkt audit` reports them as `unproven-criteria`, or as `low-evidence-closure` when no evidence was given at all.
+- `tkt doctor` names each project push or close setting that is looser than your own, and how to use yours. `tkt init` no longer overrides settings your user config already has.
+- Observe the integration branch alongside the publication upstream. Opt into shared Git reservations for new tickets, batches and imports. Inspect interrupted requests with `tkt allocation` and save unnumbered offline work with `tkt draft`. Check proposed merges for conflicting ticket numbers.
+- Filter the frontier with `tkt ready --priority high` to include high and higher priorities. Tickets without a priority count as medium.
+- Search titles and bodies with `query --match`, require every specified exact tag with repeated `--tag`, and select output columns with `--fields`.
+- Replace a ticket body with `edit --body` from text, `@FILE` or stdin (`-`) while preserving notes.
+- Read final ticket IDs and repository-relative paths from JSON creation results, including the ordered `tickets` array for batch creation.
+- Audit reports now include severity counts and an `outcome`. Warning-only results report `pass_with_warnings` and still exit successfully.
+- Build a Kimi plugin archive, use the Qwen Code extension with conditional rules and a direct-done guard, and inspect tickets through read-only DSH tools.
+- Install a source build with `bash tools/install-local.sh` and identify it by commit in `tkt --version`.
+- Inspect prepared mutation effects in JSON previews, including conditional notifications and unresolved remote outcomes, without fetching missing Git objects.
+- Explicit optional native write nudges for Claude and Codex, with owned configuration merging, read-only checks and removal.
+- Optional trusted lifecycle notifications after ticket publication, with bounded direct-child execution and advisory failure reporting.
+- Report current completed work from verified Git transitions, with visible unknown dates and an inclusive UTC weekly window.
+- Import open GitHub issues with bounded read-only extraction, preserved source snapshots, explicit local validation and recoverable create-only replay.
+- Append dated, attributable ticket notes from explicit text, files or stdin while preserving lifecycle, existing content and unrelated staged work.
+- Preview and revert a recognized new, claim or close at HEAD while preserving history, prior ticket/plan content and local commits when publication fails.
+- Generate a deterministic whole-project plan table, preview it without writes, and refresh an owned region while preserving human narrative.
+- Explicitly install, inspect and remove a project advisory pre-commit hook while preserving existing hooks and keeping commits nonblocking.
+- See missing source, acceptance and validation slots on the project frontier without changing readiness or making strict validation block on those advisories.
+- Active tickets receive an advisory when they lack a source reference; projects can explicitly require provenance without changing the ready queue.
+- Configure update-check cadence in user settings with positive hours/days or disable it with `never`, while preserving environment and privacy overrides.
+- Scope the ready queue to direct children of one parent while retaining normal readiness, ownership and ordering rules.
+- Move unchecked acceptance criteria to another ticket with explicit transfer markers and linked provenance, without marking the work completed; interrupted transfers can be retried without duplicating criteria.
+- Query exposes every stored frontmatter field and separates unfinished blockers from historical dependencies; ready JSON includes the same pending-blocker field.
+- Query can bypass tag context without changing it and reports when context narrows results.
+- Retire tickets as cancelled with explicit reasons and replacement/dependency handling; reopen them without discarding history.
+- Ticket commits preserve unrelated staged work, and support invocation-local deferred pushing with actionable push-failure details.
+- Creation accepts full body text, files or stdin and named body templates; default prompts still trigger unfilled-ticket validation.
+- Claims record optional agent ownership and the frontier hides work assigned to other identities.
+- Configuration can write and unset shared project settings with native typed values and atomic replacement.
+- Edit can replace, clear, add and remove tags without hand-editing ticket files or changing active context.
+- New, batch and edit can set a parent; edit can clear it, and query can select children. Invalid parent targets and cycles are rejected before writes.
+- Inspect computed direct-child progress with separate cancellation counts; parent containers leave the ready queue and close explicitly through the normal acceptance and evidence gates. Parent/assignee fields and label policies are optional additions, so existing tickets remain valid.
+- Validation enforces declared label values and single-select namespaces while leaving undeclared tags unrestricted.
+- Project configuration can declare label namespaces with a single-select policy and a closed value list; invalid declarations report configuration errors.
+- Help and initialization guide agents to complete command schemas, project instructions and separately installed workflow skills.
+- Tickets can allow or exclude named agents independently of tags and machine capabilities. Identify invocations with `--agent` or `TKT_AGENT`; discovery and claims share the policy, with `claim --force` as an explicit override.
+- Codex and Antigravity plugin packaging supplies the four ticket workflows: `tkt-core`, `tkt-orient`, `tkt-work` and `tkt-reconcile`. Install the tkt CLI separately.
+- `audit.resolution_baseline_id` can grandfather historical resolution-quality findings while keeping acceptance-criteria and evidence checks active.
+- Release maintenance can prepare and verify approved candidates without publication, then use a separately authorized reviewed CI publisher with per-channel recovery.
+- Claude Code sessions show the launch project's ticket frontier and work in progress when tkt is on PATH. Requires Claude 2.1.310+ and Node 22+.
+- tkt is installable as a Claude Code plugin: `/plugin marketplace add smileynet/tkt`, then
+  `/plugin install tkt@tkt`
+
+### Changed
+- Commands that change tickets start fewer Git programs, so they finish sooner on Windows.
+- **Upgrade everyone on a project together.** 0.4.0 cannot read tickets retired with `tkt cancel`: it skips them with a warning and its `validate` fails.
+- `tkt validate --strict` has new checks, so a project that passed with 0.4.0 can now fail. Rerun it before relying on it in scripts.
+- Commands stop on an invalid setting that 0.4.0 accepted, and name the setting, its file and the allowed values.
+- On Windows, the 0.4.0 skill may be a copied folder, which the cleanup command leaves in place. The upgrade section of the README says which folders to remove.
+- **Breaking:** ticket commits no longer run commit hooks, such as a secret scanner. To run them as 0.4.0 did, set `hooks = "run"` under `[commit]` in `.tickets/config.toml`.
+- **Breaking:** `tkt close --force` past an unmet gate now needs `--resolution` saying why. The ticket records which gates it passed, and `tkt audit` lists it as `forced-closure`.
+- `tkt init --write` now puts a block under 1,500 characters in agent instruction files instead of about 16,000. The full rules are in `tkt manual`. Running it again shortens an existing block, keeps your own text and refreshes a manual you moved to another file.
+- Plugin manifests share a source and declare their skills directory. Workflow skills include Codex metadata and a simplification review before closure. Antigravity gains hook and rule support.
+- Release configuration lives in dist-workspace.toml, with the same targets and installation settings.
+- Closure guidance distinguishes observed checks, attributed reports and user outcomes, and records artifact promotion, cleanup and scoped retention.
+- Claiming, closing, and editing ticket status keep existing default plan rows current in the same commit. Plan repair also adds missing tickets.
+- **Breaking:** compiling tkt now requires Rust 1.85.0 or newer. Update Rust with
+  `rustup update stable`, or use a pre-built binary.
+- `node tools/deploy.mjs` selects roots so installed Claude/Codex plugins count as the skill copy and refreshes local plugins. Audits identify unowned skill directories and duplicate loading across configured packs. The bash wrapper remains an alternative entry point; no extra deploy step is needed.
+
+### Fixed
+- On Windows, tkt waits up to about a second when another program, such as a virus scanner, briefly holds a file it is saving or removing. Before, the command failed with "Access is denied".
+- The bundled `serde_json` is now 1.0.157, which fixes three published security advisories.
+- If a ticket cannot be saved, the plan and any other tickets in the same command go back to how they were, so you can retry.
+- `tkt new` and `tkt batch` stop before creating anything when your checkout is behind and has uncommitted changes. Before, the new ticket was created, then deleted when the push failed.
+- `tkt init -q` no longer prints the agent instruction block. `tkt init --agent-only -q` still does.
+- The Windows installer checks its download and stops if the file is damaged or altered. Before, only the macOS and Linux installer did.
+- Release packaging now verifies both bundled hook files against the candidate and rejects missing, duplicate or altered copies.
+- Apple Silicon release builds use the macOS 15 image after GitHub retired macOS 14.
+- Native release checks now require the Kimi package validator via `--kimi` for Kimi archives. Live installation and upgrades remain separate checks.
+- Release commands invoked through a symlinked directory now run and report errors instead of silently exiting successfully.
+- New and batch creation check remote IDs even with `--no-push`, reducing collisions while keeping commits local.
+- Session startup works under ZCode and GUI hosts with a minimal PATH.
+- Telemetry dry runs preserve consent and event data, including on Windows where platform folders ignore environment redirection.
+- Ticket edits, configuration, session context and initialization preserve changed source snapshots and failed writes; creation and relocation refuse files that arrive during preparation.
+- Migration preserves original tickets when publication fails, refuses foreign destinations and conflicting backups, and prepares readable complete output before writing.
+- Dry-run diagnostics leave file logs untouched, including local validate/rebase preview modes, while explicit stderr debug formats remain available.
+- Plan checks catch plain-done and nonterminal lifecycle mismatches and report unknown status cells, while preserving advisory reports and prose.
+- Deep closure audits distinguish quoted template examples from actual unfinished sections, including checked placeholder criteria.
+- Quiet mode preserves structured JSON success output when combined with JSON output selection.
+- Collision recovery reports possibly stale prose citations without changing bodies; validation warns about missing local ticket references.
+- DO_NOT_TRACK disables update requests and cache creation/refresh, alongside the existing CI and explicit updater opt-outs.
+- Invalid known configuration values report contextual validation errors instead of silently weakening evidence, push or filtering policy.
+- Skipped invalid tickets produce structured stderr warnings in JSON mode and respect ASCII warning symbols.
+- Enabling debug through user configuration defaults to the log file, keeping stderr clean unless a format is explicitly selected.
+- Parent validation catches missing targets, self-parent references and cycles independently of prerequisite links.
+- Config output and help show the actual user configuration path for the active environment.
+- Generic creation and status-edit commands reject `done`, keeping completion behind the close gates.
+- Validation recognizes imported identifiers matching the complete filename stem while retaining mismatch detection.
+- Malformed configuration assignments report a validation failure instead of an operational crash.
+- Hand-authored tickets missing an ID can be repaired with `tkt lint` when their numeric-prefix filename and remaining fields are valid.
+- Agents and automation can discover every command and flag through the capabilities manifest, including aliases, supported lifecycle values and modes that write files.
+- `node tools/deploy.mjs` removes dead skill links that point into this checkout, left by an earlier deploy of a skill since renamed or removed (such as the old `tkt` skill after the four-skill split). Other links, live or dead, are left alone.
+- Without the `agy` CLI, `node tools/deploy.mjs` no longer replaces an Antigravity plugin folder it didn't install: a same-named folder or link is refused (`--force` overrides), and its own copy is marked so later runs can update it. A copy left by an earlier run has no mark yet, so update it once with `--force`.
+- Workflow skills use supported tag-context queries and preserve the previous scope during temporary filtering.
+- Upgrades from v0.4.0 can preview and remove old skill symlinks before installing the four workflow skills, while preserving unrelated files and source checkouts.
+- Local Claude plugin audits use the active checkout rather than stale cache folders. Failed or foreign source checks preserve existing skill copies during deployment.
+- Plugin archives retain their referenced runtime resources and license notices when extracted away from the source checkout.
+- Packaged binaries report their own source identity, and published crates exclude scratch, plugin packages and maintainer files.

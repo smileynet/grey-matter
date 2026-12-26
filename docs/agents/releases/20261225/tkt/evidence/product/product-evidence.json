@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "mode": "product-evidence",
+  "publishable": false,
+  "candidateSha": "ce324c97cc24c38863ffd18020fb61d11ee67728",
+  "product": "tkt",
+  "version": "0.6.0",
+  "platform": {
+    "os": "win32",
+    "release": "10.0.26300",
+    "arch": "x64",
+    "node": "v24.22.3"
+  },
+  "commands": [
+    [
+      "mise",
+      "run",
+      "check:release"
+    ]
+  ],
+  "checks": [
+    {
+      "command": [
+        "mise",
+        "run",
+        "check:release"
+      ],
+      "started": "2026-12-26T01:49:27.618Z",
+      "finished": "2026-12-26T01:52:00.411Z",
+      "exit": 0,
+      "signal": null,
+      "error": null,
+      "log": "1-product.log",
+      "sha256": "f3cb4f89270acba2efdb3377d1145c5d157ea0633360f9d7bb59af82a9c6eba8"
+    }
+  ],
+  "pending": [
+    "native",
+    "scope",
+    "compatibility",
+    "remaining-platforms"
+  ]
+}

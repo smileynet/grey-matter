@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "kind": "release-gate",
+  "gate": "staging",
+  "product": "tkt",
+  "version": "0.6.0",
+  "candidateSha": "ce324c97cc24c38863ffd18020fb61d11ee67728",
+  "status": "pass",
+  "blockers": [],
+  "summary": "The carrier holds the sealed plugin archives, evidence, notes and tag text for this exact candidate, and binds the GitHub build by its run, file and seal digests.",
+  "evidence": [
+    "inventory.json hashes every carrier file.",
+    "verify.mjs reads the pushed commit with the publication reader and checks the live GitHub build."
+  ],
+  "limits": "The grey-matter entry is a reference only. It has no gates, so nothing can be published from it. Staging readiness only; no publication authorization. Linux arm64 was built but not run. Kimi was checked with its package validator, not in the Kimi app. The installers ran against a local server, not the real download address.",
+  "publicationPerformed": false
+}

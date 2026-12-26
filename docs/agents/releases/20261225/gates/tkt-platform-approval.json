@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "kind": "release-gate",
+  "gate": "platform-approval",
+  "product": "tkt",
+  "version": "0.6.0",
+  "candidateSha": "ce324c97cc24c38863ffd18020fb61d11ee67728",
+  "status": "pass",
+  "blockers": [],
+  "summary": "All five platform builds succeeded, and the checks passed on Windows, macOS and Linux.",
+  "evidence": [
+    "GitHub Actions run 51879820682: every job succeeded for the exact candidate.",
+    "verify.log and verification.json in tkt/evidence (Windows 11 x64): product checks and all four plugin packages (Claude, Codex, Antigravity, Kimi) passed.",
+    "macOS 27 arm64 and Ubuntu 26.04 x64: full Rust suite on the exact candidate, 588 passed, 0 failed, 1 ignored on each; clippy and tooling checks passed.",
+    "Installers from the sealed files: install, custom folder, missing file and altered file behaved correctly on Windows (PowerShell 5.1 and 7), macOS and Linux."
+  ],
+  "limits": "Staging readiness only; no publication authorization. Linux arm64 was built but not run. Kimi was checked with its package validator, not in the Kimi app. The installers ran against a local server, not the real download address.",
+  "publicationPerformed": false
+}

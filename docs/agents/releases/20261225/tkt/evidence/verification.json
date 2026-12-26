@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "mode": "candidate-verification",
+  "publishable": false,
+  "candidateSha": "ce324c97cc24c38863ffd18020fb61d11ee67728",
+  "product": "tkt",
+  "version": "0.6.0",
+  "metadataSha256": "99ea88aecab9b2db733db0b82fcf89b8a8a45e995477ca68f414ec4b06c920b4",
+  "phases": {
+    "product": "pass",
+    "native": "pass"
+  },
+  "plan": {
+    "product": [
+      [
+        "mise",
+        "run",
+        "check:release"
+      ]
+    ],
+    "native": [
+      {
+        "host": "codex",
+        "asset": "tkt-0.6.0-codex.tar.gz",
+        "sha256": "8abcca19a2589642d9ba5759e9190ff0eb0769ecda9b73b415808a2982170385",
+        "binary": "codex"
+      },
+      {
+        "host": "claude",
+        "asset": "tkt-0.6.0-claude.tar.gz",
+        "sha256": "ee57929b0f3fbba51e71426442bed414c3ee446f9d5e682acc4890e7b7f60b5f",
+        "binary": "claude"
+      },
+      {
+        "host": "agy",
+        "asset": "tkt-0.6.0-agy.tar.gz",
+        "sha256": "e43f885b48157c23f2d526d79d78a760e3ef75ac2540fa45eccf91ea1ab79269",
+        "binary": "agy"
+      },
+      {
+        "host": "kimi",
+        "asset": "tkt-0.6.0-kimi.tar.gz",
+        "sha256": "1a79f4366cd9d08430c2636d95795d73e73f405ab4492e249407c2af45b73cf0",
+        "binary": "D:/code/tkt-release-0.6.0-10/kimi/validate_plugin.py"
+      }
+    ]
+  },
+  "pending": [
+    "scope",
+    "compatibility",
+    "upgrade",
+    "platform-approval",
+    "final-audit",
+    "staging"
+  ],
+  "started": "2026-12-26T01:49:27.356Z",
+  "productEvidence": {
+    "file": "product/product-evidence.json",
+    "sha256": "4659799b1ddfcddbbc9e03fa2238b28d9a256f6e7025a78d15bc64c3264ad401",
+    "platform": {
+      "os": "win32",
+      "release": "10.0.26300",
+      "arch": "x64",
+      "node": "v24.22.3"
+    }
+  },
+  "nativeEvidence": {
+    "file": "native/native-evidence.json",
+    "sha256": "d4acf19a7e0d09d5a7c0ec3dc52e7950b4890b4e675864732e17b97382748778",
+    "platform": {
+      "os": "win32",
+      "release": "10.0.26300",
+      "arch": "x64"
+    },
+    "isolation": {
+      "homes": "disposable",
+      "credentials": "environment allowlist; no user configuration",
+      "network": "not-enforced"
+    }
+  },
+  "finished": "2026-12-26T01:52:05.996Z"
+}

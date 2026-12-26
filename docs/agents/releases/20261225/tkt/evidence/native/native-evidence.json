@@ -1,0 +1,704 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "mode": "native-evidence",
+  "publishable": false,
+  "candidateSha": "ce324c97cc24c38863ffd18020fb61d11ee67728",
+  "product": "tkt",
+  "version": "0.6.0",
+  "platform": {
+    "os": "win32",
+    "release": "10.0.26300",
+    "arch": "x64"
+  },
+  "isolation": {
+    "homes": "disposable",
+    "credentials": "environment allowlist; no user configuration",
+    "network": "not-enforced"
+  },
+  "plan": [
+    {
+      "host": "codex",
+      "asset": "tkt-0.6.0-codex.tar.gz",
+      "sha256": "8abcca19a2589642d9ba5759e9190ff0eb0769ecda9b73b415808a2982170385",
+      "binary": "codex"
+    },
+    {
+      "host": "claude",
+      "asset": "tkt-0.6.0-claude.tar.gz",
+      "sha256": "ee57929b0f3fbba51e71426442bed414c3ee446f9d5e682acc4890e7b7f60b5f",
+      "binary": "claude"
+    },
+    {
+      "host": "agy",
+      "asset": "tkt-0.6.0-agy.tar.gz",
+      "sha256": "e43f885b48157c23f2d526d79d78a760e3ef75ac2540fa45eccf91ea1ab79269",
+      "binary": "agy"
+    },
+    {
+      "host": "kimi",
+      "asset": "tkt-0.6.0-kimi.tar.gz",
+      "sha256": "1a79f4366cd9d08430c2636d95795d73e73f405ab4492e249407c2af45b73cf0",
+      "binary": "D:/code/tkt-release-0.6.0-10/kimi/validate_plugin.py"
+    }
+  ],
+  "rows": [
+    {
+      "host": "codex",
+      "asset": "tkt-0.6.0-codex.tar.gz",
+      "assetSha256": "8abcca19a2589642d9ba5759e9190ff0eb0769ecda9b73b415808a2982170385",
+      "status": "pass",
+      "expectedSkills": [
+        "tkt-core",
+        "tkt-orient",
+        "tkt-reconcile",
+        "tkt-work"
+      ],
+      "checks": [
+        {
+          "command": [
+            "codex",
+            "--version"
+          ],
+          "exit": 0,
+          "stdout": "codex-cli 0.179.0\n",
+          "stderr": "WARNING: proceeding, even though we could not create PATH aliases: CODEX_HOME points to \"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\release-native-EN9NVL\\\\codex-home\\\\.codex\", but that path does not exist\n"
+        },
+        {
+          "command": [
+            "codex",
+            "plugin",
+            "marketplace",
+            "add",
+            "D:\\code\\tkt-release-0.6.0-10\\tmp\\release-native-EN9NVL\\codex",
+            "--json"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"marketplaceName\": \"tkt\",\n  \"installedRoot\": \"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\release-native-EN9NVL\\\\codex\",\n  \"alreadyAdded\": false\n}\n",
+          "stderr": "WARNING: proceeding, even though we could not create PATH aliases: Cannot create Codex helper binaries because CODEX_HOME resolves to \"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\release-native-EN9NVL\\\\codex-home\\\\.codex\" under the system temporary directory \"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\\". Set CODEX_HOME to an existing writable directory outside the system temporary directory.\n"
+        },
+        {
+          "command": [
+            "codex",
+            "plugin",
+            "add",
+            "tkt@tkt",
+            "--json"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"pluginId\": \"tkt@tkt\",\n  \"name\": \"tkt\",\n  \"marketplaceName\": \"tkt\",\n  \"version\": \"0.6.0\",\n  \"installedPath\": \"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\release-native-EN9NVL\\\\codex-home\\\\.codex\\\\plugins\\\\cache\\\\tkt\\\\tkt\\\\0.6.0\",\n  \"authPolicy\": \"ON_INSTALL\"\n}\n",
+          "stderr": "WARNING: proceeding, even though we could not create PATH aliases: Cannot create Codex helper binaries because CODEX_HOME resolves to \"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\release-native-EN9NVL\\\\codex-home\\\\.codex\" under the system temporary directory \"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\\". Set CODEX_HOME to an existing writable directory outside the system temporary directory.\n"
+        }
+      ],
+      "nativeVersion": "codex-cli 0.179.0",
+      "catalog": {
+        "skills": [
+          {
+            "name": "tkt:tkt-core",
+            "path": "D:\\code\\tkt-release-0.6.0-10\\tmp\\release-native-EN9NVL\\codex-home\\.codex\\plugins\\cache\\tkt\\tkt\\0.6.0\\skills\\tkt-core\\SKILL.md"
+          },
+          {
+            "name": "tkt:tkt-orient",
+            "path": "D:\\code\\tkt-release-0.6.0-10\\tmp\\release-native-EN9NVL\\codex-home\\.codex\\plugins\\cache\\tkt\\tkt\\0.6.0\\skills\\tkt-orient\\SKILL.md"
+          },
+          {
+            "name": "tkt:tkt-reconcile",
+            "path": "D:\\code\\tkt-release-0.6.0-10\\tmp\\release-native-EN9NVL\\codex-home\\.codex\\plugins\\cache\\tkt\\tkt\\0.6.0\\skills\\tkt-reconcile\\SKILL.md"
+          },
+          {
+            "name": "tkt:tkt-work",
+            "path": "D:\\code\\tkt-release-0.6.0-10\\tmp\\release-native-EN9NVL\\codex-home\\.codex\\plugins\\cache\\tkt\\tkt\\0.6.0\\skills\\tkt-work\\SKILL.md"
+          }
+        ],
+        "errors": [],
+        "installedFilesMatched": 53
+      }
+    },
+    {
+      "host": "claude",
+      "asset": "tkt-0.6.0-claude.tar.gz",
+      "assetSha256": "ee57929b0f3fbba51e71426442bed414c3ee446f9d5e682acc4890e7b7f60b5f",
+      "status": "pass",
+      "expectedSkills": [
+        "tkt-core",
+        "tkt-orient",
+        "tkt-reconcile",
+        "tkt-work"
+      ],
+      "checks": [
+        {
+          "command": [
+            "claude",
+            "--version"
+          ],
+          "exit": 0,
+          "stdout": "2.1.347 (Claude Code)\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "D:\\code\\tkt-release-0.6.0-10\\node\\node.exe",
+            "D:\\code\\tkt-release-0.6.0-10\\worktree\\tools\\probe-claude-validation.mjs",
+            "--pack",
+            "D:\\code\\tkt-release-0.6.0-10\\tmp\\release-native-EN9NVL\\claude",
+            "--snapshot",
+            "--binary",
+            "claude"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"status\": \"pass\",\n  \"metrics\": {\n    \"skills\": 4,\n    \"nativeChecks\": 3,\n    \"copiedSkillsMatched\": 4,\n    \"trackedSnapshotFiles\": 57\n  },\n  \"version\": \"2.1.347 (Claude Code)\",\n  \"pack\": \"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\release-native-EN9NVL\\\\claude\",\n  \"sourceSnapshot\": \"extracted snapshot bytes\",\n  \"runs\": [\n    {\n      \"args\": [\n        \"plugin\",\n        \"validate\",\n        \"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\claude-validation-y5Qozw\\\\source\\\\.claude-plugin\\\\plugin.json\",\n        \"--strict\",\n        \"--json\"\n      ],\n      \"exit\": 0,\n      \"stderr\": \"\",\n      \"result\": {\n        \"success\": true,\n        \"strict\": true,\n        \"target\": \"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\claude-validation-y5Qozw\\\\source\\\\.claude-plugin\\\\plugin.json\",\n        \"manifest\": {\n          \"file\": \"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\claude-validation-y5Qozw\\\\source\\\\.claude-plugin\\\\plugin.json\",\n          \"type\": \"plugin\",\n          \"errors\": [],\n          \"warnings\": [],\n          \"notes\": [],\n          \"gatingHooks\": [],\n          \"wasm\": [],\n          \"modules\": []\n        },\n        \"contents\": [],\n        \"provides\": {\n          \"modules\": [],\n          \"hooks\": [\n            {\n              \"event\": \"SessionStart\",\n              \"type\": \"command\",\n              \"command\": \"node \\\"${CLAUDE_PLUGIN_ROOT}/.claude-plugin/hooks/session-start.mjs\\\"\"\n            },\n            {\n              \"event\": \"PreToolUse\",\n              \"matcher\": \"^Edit$|^Write$|^edit$|^write_file$\",\n              \"type\": \"command\",\n              \"command\": \"node \\\"${CLAUDE_PLUGIN_ROOT}/.claude-plugin/hooks/pre-tool-use.mjs\\\"\"\n            }\n          ],\n          \"mcpServers\": [],\n          \"lspServers\": [],\n          \"monitors\": [],\n          \"skills\": [\n            \"tkt:tkt-core\",\n            \"tkt:tkt-orient\",\n            \"tkt:tkt-reconcile\",\n            \"tkt:tkt-work\"\n          ],\n          \"commands\": [],\n          \"agents\": [],\n          \"outputStyles\": [],\n          \"themes\": [],\n          \"workflows\": [],\n          \"bin\": []\n        },\n        \"hosts\": {\n          \"named\": [],\n          \"unread\": [\n            {\n              \"kind\": \"hooks\",\n              \"name\": \"SessionStart\",\n              \"reason\": \"process\"\n            },\n            {\n              \"kind\": \"hooks\",\n              \"name\": \"PreToolUse\",\n              \"reason\": \"process\"\n            },\n            {\n              \"kind\": \"skills\",\n              \"name\": \"tkt:tkt-core\",\n              \"reason\": \"process\"\n            },\n            {\n              \"kind\": \"skills\",\n              \"name\": \"tkt:tkt-orient\",\n              \"reason\": \"process\"\n            },\n            {\n              \"kind\": \"skills\",\n              \"name\": \"tkt:tkt-reconcile\",\n              \"reason\": \"process\"\n            },\n            {\n              \"kind\": \"skills\",\n              \"name\": \"tkt:tkt-work\",\n              \"reason\": \"process\"\n            }\n          ],\n          \"declared\": {\n            \"plugin\": false,\n            \"servers\": []\n          }\n        },\n        \"runs\": {\n          \"mcpServerEnv\": [],\n          \"mcpHeadersHelpers\": [],\n          \"mcpBundlesNotListed\": [],\n          \"lspServerEnv\": [],\n          \"skillHooks\": [],\n          \"inlineShell\": [],\n          \"subagentStatusLine\": [],\n          \"optionDefaults\": []\n        },\n        \"advice\": [],\n        \"directory\": {\n          \"profile\": null,\n          \"findings\": [\n            {\n              \"code\": \"ICON_MISSING\",\n              \"title\": \"No icon\",\n              \"severity\": \"warning\",\n              \"blocking\": false,\n              \"hold\": false,\n              \"file\": \".claude-plugin/plugin.json\",\n              \"field\": \"icon\",\n              \"message\": \"No icon found in the plugin. The validator looked for `icon` in plugin.json and for a file at .claude-plugin/icon.png or .svg, assets/icon.png or .svg, or a similar path.\",\n              \"fix\": \"Add a square PNG to the plugin folder at .claude-plugin/icon.png, or a square JPEG at .claude-plugin/icon.jpg with `icon` in plugin.json set to it: 512 to 2048 px on each side, under 2 MB. SVG and WebP are not accepted. That file may become the listing icon only once: the first time the plugin is saved or submitted in the developer portal. Adding or changing it later does not change the icon.\"\n            }\n          ],\n          \"undecided\": [],\n          \"incomplete\": false,\n          \"failure\": null,\n          \"notes\": [\n            \"This folder also holds a marketplace manifest. The plugin directory treats such a folder as a plugin, so these checks cover only the plugin in this folder. To check another plugin that the marketplace lists, run validate on that plugin's folder.\"\n          ]\n        }\n      }\n    },\n    {\n      \"args\": [\n        \"plugin\",\n        \"validate\",\n        \"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\claude-validation-y5Qozw\\\\source\\\\.claude-plugin\\\\marketplace.json\",\n        \"--strict\",\n        \"--json\"\n      ],\n      \"exit\": 0,\n      \"stderr\": \"\",\n      \"result\": {\n        \"success\": true,\n        \"strict\": true,\n        \"target\": \"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\claude-validation-y5Qozw\\\\source\\\\.claude-plugin\\\\marketplace.json\",\n        \"manifest\": {\n          \"file\": \"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\claude-validation-y5Qozw\\\\source\\\\.claude-plugin\\\\marketplace.json\",\n          \"type\": \"marketplace\",\n          \"errors\": [],\n          \"warnings\": [],\n          \"notes\": [],\n          \"gatingHooks\": [],\n          \"wasm\": [],\n          \"modules\": []\n        },\n        \"contents\": [],\n        \"provides\": null,\n        \"hosts\": null,\n        \"runs\": {\n          \"mcpServerEnv\": [],\n          \"mcpHeadersHelpers\": [],\n          \"mcpBundlesNotListed\": [],\n          \"lspServerEnv\": [],\n          \"skillHooks\": [],\n          \"inlineShell\": [],\n          \"subagentStatusLine\": [],\n          \"optionDefaults\": [],\n          \"entries\": []\n        },\n        \"advice\": [],\n        \"directory\": null\n      }\n    },\n    {\n      \"args\": [\n        \"plugin\",\n        \"validate\",\n        \"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\claude-validation-y5Qozw\\\\components\\\\skills\",\n        \"--strict\",\n        \"--json\"\n      ],\n      \"exit\": 0,\n      \"stderr\": \"\",\n      \"result\": {\n        \"success\": true,\n        \"strict\": true,\n        \"target\": \"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\claude-validation-y5Qozw\\\\components\\\\skills\",\n        \"manifest\": null,\n        \"contents\": [],\n        \"provides\": null,\n        \"hosts\": null,\n        \"runs\": null,\n        \"advice\": [],\n        \"directory\": null\n      }\n    }\n  ],\n  \"seed\": {\n    \"exit\": 1,\n    \"detected\": true,\n    \"result\": {\n      \"success\": false,\n      \"strict\": true,\n      \"target\": \"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\claude-validation-y5Qozw\\\\components\\\\skills\",\n      \"manifest\": null,\n      \"contents\": [\n        {\n          \"file\": \"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\claude-validation-y5Qozw\\\\components\\\\skills\\\\tkt-core\\\\SKILL.md\",\n          \"type\": \"skill\",\n          \"errors\": [\n            {\n              \"path\": \"description\",\n              \"message\": \"description must be a string, got array. At runtime this value is dropped.\",\n              \"code\": null\n            }\n          ],\n          \"warnings\": [],\n          \"notes\": [],\n          \"gatingHooks\": [],\n          \"wasm\": [],\n          \"modules\": []\n        }\n      ],\n      \"provides\": null,\n      \"hosts\": null,\n      \"runs\": null,\n      \"advice\": [],\n      \"directory\": null\n    }\n  },\n  \"readmeControl\": {\n    \"exit\": 0,\n    \"detected\": true,\n    \"result\": {\n      \"success\": true,\n      \"strict\": false,\n      \"target\": \"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\claude-validation-y5Qozw\\\\source\\\\.claude-plugin\\\\plugin.json\",\n      \"manifest\": {\n        \"file\": \"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\claude-validation-y5Qozw\\\\source\\\\.claude-plugin\\\\plugin.json\",\n        \"type\": \"plugin\",\n        \"errors\": [],\n        \"warnings\": [],\n        \"notes\": [],\n        \"gatingHooks\": [],\n        \"wasm\": [],\n        \"modules\": []\n      },\n      \"contents\": [],\n      \"provides\": {\n        \"modules\": [],\n        \"hooks\": [\n          {\n            \"event\": \"SessionStart\",\n            \"type\": \"command\",\n            \"command\": \"node \\\"${CLAUDE_PLUGIN_ROOT}/.claude-plugin/hooks/session-start.mjs\\\"\"\n          },\n          {\n            \"event\": \"PreToolUse\",\n            \"matcher\": \"^Edit$|^Write$|^edit$|^write_file$\",\n            \"type\": \"command\",\n            \"command\": \"node \\\"${CLAUDE_PLUGIN_ROOT}/.claude-plugin/hooks/pre-tool-use.mjs\\\"\"\n          }\n        ],\n        \"mcpServers\": [],\n        \"lspServers\": [],\n        \"monitors\": [],\n        \"skills\": [\n          \"tkt:tkt-core\",\n          \"tkt:tkt-orient\",\n          \"tkt:tkt-reconcile\",\n          \"tkt:tkt-work\"\n        ],\n        \"commands\": [],\n        \"agents\": [],\n        \"outputStyles\": [],\n        \"themes\": [],\n        \"workflows\": [],\n        \"bin\": []\n      },\n      \"hosts\": {\n        \"named\": [],\n        \"unread\": [\n          {\n            \"kind\": \"hooks\",\n            \"name\": \"SessionStart\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"hooks\",\n            \"name\": \"PreToolUse\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"tkt:tkt-core\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"tkt:tkt-orient\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"tkt:tkt-reconcile\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"tkt:tkt-work\",\n            \"reason\": \"process\"\n          }\n        ],\n        \"declared\": {\n          \"plugin\": false,\n          \"servers\": []\n        }\n      },\n      \"runs\": {\n        \"mcpServerEnv\": [],\n        \"mcpHeadersHelpers\": [],\n        \"mcpBundlesNotListed\": [],\n        \"lspServerEnv\": [],\n        \"skillHooks\": [],\n        \"inlineShell\": [],\n        \"subagentStatusLine\": [],\n        \"optionDefaults\": []\n      },\n      \"advice\": [],\n      \"directory\": {\n        \"profile\": null,\n        \"findings\": [\n          {\n            \"code\": \"README_MISSING\",\n            \"title\": \"README missing\",\n            \"severity\": \"error\",\n            \"blocking\": true,\n            \"hold\": false,\n            \"file\": \"README.md\",\n            \"field\": \"\",\n            \"message\": \"This plugin has no README.md. People who install it and the directory's automated review read the README to learn what it does; the first line of a README in the plugin folder also stands in as the listing summary when plugin.json has no description.\",\n            \"fix\": \"Add a README.md to the plugin folder describing what the plugin does, how to use it, and any setup it needs, in at least 40 words. A README at the repository root also counts for a plugin in a sub-folder.\"\n          },\n          {\n            \"code\": \"ICON_MISSING\",\n            \"title\": \"No icon\",\n            \"severity\": \"warning\",\n            \"blocking\": false,\n            \"hold\": false,\n            \"file\": \".claude-plugin/plugin.json\",\n            \"field\": \"icon\",\n            \"message\": \"No icon found in the plugin. The validator looked for `icon` in plugin.json and for a file at .claude-plugin/icon.png or .svg, assets/icon.png or .svg, or a similar path.\",\n            \"fix\": \"Add a square PNG to the plugin folder at .claude-plugin/icon.png, or a square JPEG at .claude-plugin/icon.jpg with `icon` in plugin.json set to it: 512 to 2048 px on each side, under 2 MB. SVG and WebP are not accepted. That file may become the listing icon only once: the first time the plugin is saved or submitted in the developer portal. Adding or changing it later does not change the icon.\"\n          }\n        ],\n        \"undecided\": [],\n        \"incomplete\": false,\n        \"failure\": null,\n        \"notes\": [\n          \"This folder also holds a marketplace manifest. The plugin directory treats such a folder as a plugin, so these checks cover only the plugin in this folder. To check another plugin that the marketplace lists, run validate on that plugin's folder.\"\n        ]\n      }\n    }\n  },\n  \"hashes\": [\n    {\n      \"name\": \"tkt-core\",\n      \"sha256\": \"7eb132fa01a60def8549eca252404f86a2fbf36f881b9bf2fa5e6fe3ae2637d0\"\n    },\n    {\n      \"name\": \"tkt-orient\",\n      \"sha256\": \"043b8318a64a6dfff2eacde62d55c073d94876eeca73bf7e0afbc75ccacc7a14\"\n    },\n    {\n      \"name\": \"tkt-reconcile\",\n      \"sha256\": \"9c0b294f48f72737dd0f3654f80a128eb51ba88412622628b49943d9a9c5ba91\"\n    },\n    {\n      \"name\": \"tkt-work\",\n      \"sha256\": \"9fbf9f0b5b2c73e0fbbea70f33871113e91187db3cd7c823cde09ee13a33a3be\"\n    }\n  ],\n  \"errors\": []\n}\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "claude",
+            "--plugin-dir",
+            "D:\\code\\tkt-release-0.6.0-10\\tmp\\release-native-EN9NVL\\claude",
+            "plugin",
+            "details",
+            "tkt"
+          ],
+          "exit": 0,
+          "stdout": "tkt 0.6.0\n  Description: Git-native ticket tracker and workflow skills (tkt-core, tkt-orient, tkt-work, tkt-reconcile): track tasks as markdown files in .tickets/ and work the dependency-graph frontier. Requires the tkt CLI on PATH. Supports optional project feature gates.\n  Source: tkt@inline\n\nComponent inventory\n  Skills (4)  tkt-core, tkt-orient, tkt-reconcile, tkt-work\n  Agents (0)\n  Hooks (2)  SessionStart, PreToolUse  (harness-only — no model context cost)\n  MCP servers (0)\n  LSP servers (0)\n\nProjected token cost\n  Always-on:   ~234 tok   added to every session\n\nPer-component (rounded)\n  component      always-on  on-invoke\n  tkt-core             ~50        ~5k\n  tkt-orient           ~60      ~2.1k\n  tkt-reconcile        ~60      ~2.7k\n  tkt-work             ~60      ~4.2k\n\n  On-invoke cost is paid each time a skill or agent fires.\n  Token counts are estimates and may differ from actual usage.\n",
+          "stderr": ""
+        }
+      ],
+      "nativeVersion": "2.1.347 (Claude Code)",
+      "seededProbe": {
+        "status": "pass",
+        "metrics": {
+          "skills": 4,
+          "nativeChecks": 3,
+          "copiedSkillsMatched": 4,
+          "trackedSnapshotFiles": 57
+        },
+        "version": "2.1.347 (Claude Code)",
+        "pack": "D:\\code\\tkt-release-0.6.0-10\\tmp\\release-native-EN9NVL\\claude",
+        "sourceSnapshot": "extracted snapshot bytes",
+        "runs": [
+          {
+            "args": [
+              "plugin",
+              "validate",
+              "D:\\code\\tkt-release-0.6.0-10\\tmp\\claude-validation-y5Qozw\\source\\.claude-plugin\\plugin.json",
+              "--strict",
+              "--json"
+            ],
+            "exit": 0,
+            "stderr": "",
+            "result": {
+              "success": true,
+              "strict": true,
+              "target": "D:\\code\\tkt-release-0.6.0-10\\tmp\\claude-validation-y5Qozw\\source\\.claude-plugin\\plugin.json",
+              "manifest": {
+                "file": "D:\\code\\tkt-release-0.6.0-10\\tmp\\claude-validation-y5Qozw\\source\\.claude-plugin\\plugin.json",
+                "type": "plugin",
+                "errors": [],
+                "warnings": [],
+                "notes": [],
+                "gatingHooks": [],
+                "wasm": [],
+                "modules": []
+              },
+              "contents": [],
+              "provides": {
+                "modules": [],
+                "hooks": [
+                  {
+                    "event": "SessionStart",
+                    "type": "command",
+                    "command": "node \"${CLAUDE_PLUGIN_ROOT}/.claude-plugin/hooks/session-start.mjs\""
+                  },
+                  {
+                    "event": "PreToolUse",
+                    "matcher": "^Edit$|^Write$|^edit$|^write_file$",
+                    "type": "command",
+                    "command": "node \"${CLAUDE_PLUGIN_ROOT}/.claude-plugin/hooks/pre-tool-use.mjs\""
+                  }
+                ],
+                "mcpServers": [],
+                "lspServers": [],
+                "monitors": [],
+                "skills": [
+                  "tkt:tkt-core",
+                  "tkt:tkt-orient",
+                  "tkt:tkt-reconcile",
+                  "tkt:tkt-work"
+                ],
+                "commands": [],
+                "agents": [],
+                "outputStyles": [],
+                "themes": [],
+                "workflows": [],
+                "bin": []
+              },
+              "hosts": {
+                "named": [],
+                "unread": [
+                  {
+                    "kind": "hooks",
+                    "name": "SessionStart",
+                    "reason": "process"
+                  },
+                  {
+                    "kind": "hooks",
+                    "name": "PreToolUse",
+                    "reason": "process"
+                  },
+                  {
+                    "kind": "skills",
+                    "name": "tkt:tkt-core",
+                    "reason": "process"
+                  },
+                  {
+                    "kind": "skills",
+                    "name": "tkt:tkt-orient",
+                    "reason": "process"
+                  },
+                  {
+                    "kind": "skills",
+                    "name": "tkt:tkt-reconcile",
+                    "reason": "process"
+                  },
+                  {
+                    "kind": "skills",
+                    "name": "tkt:tkt-work",
+                    "reason": "process"
+                  }
+                ],
+                "declared": {
+                  "plugin": false,
+                  "servers": []
+                }
+              },
+              "runs": {
+                "mcpServerEnv": [],
+                "mcpHeadersHelpers": [],
+                "mcpBundlesNotListed": [],
+                "lspServerEnv": [],
+                "skillHooks": [],
+                "inlineShell": [],
+                "subagentStatusLine": [],
+                "optionDefaults": []
+              },
+              "advice": [],
+              "directory": {
+                "profile": null,
+                "findings": [
+                  {
+                    "code": "ICON_MISSING",
+                    "title": "No icon",
+                    "severity": "warning",
+                    "blocking": false,
+                    "hold": false,
+                    "file": ".claude-plugin/plugin.json",
+                    "field": "icon",
+                    "message": "No icon found in the plugin. The validator looked for `icon` in plugin.json and for a file at .claude-plugin/icon.png or .svg, assets/icon.png or .svg, or a similar path.",
+                    "fix": "Add a square PNG to the plugin folder at .claude-plugin/icon.png, or a square JPEG at .claude-plugin/icon.jpg with `icon` in plugin.json set to it: 512 to 2048 px on each side, under 2 MB. SVG and WebP are not accepted. That file may become the listing icon only once: the first time the plugin is saved or submitted in the developer portal. Adding or changing it later does not change the icon."
+                  }
+                ],
+                "undecided": [],
+                "incomplete": false,
+                "failure": null,
+                "notes": [
+                  "This folder also holds a marketplace manifest. The plugin directory treats such a folder as a plugin, so these checks cover only the plugin in this folder. To check another plugin that the marketplace lists, run validate on that plugin's folder."
+                ]
+              }
+            }
+          },
+          {
+            "args": [
+              "plugin",
+              "validate",
+              "D:\\code\\tkt-release-0.6.0-10\\tmp\\claude-validation-y5Qozw\\source\\.claude-plugin\\marketplace.json",
+              "--strict",
+              "--json"
+            ],
+            "exit": 0,
+            "stderr": "",
+            "result": {
+              "success": true,
+              "strict": true,
+              "target": "D:\\code\\tkt-release-0.6.0-10\\tmp\\claude-validation-y5Qozw\\source\\.claude-plugin\\marketplace.json",
+              "manifest": {
+                "file": "D:\\code\\tkt-release-0.6.0-10\\tmp\\claude-validation-y5Qozw\\source\\.claude-plugin\\marketplace.json",
+                "type": "marketplace",
+                "errors": [],
+                "warnings": [],
+                "notes": [],
+                "gatingHooks": [],
+                "wasm": [],
+                "modules": []
+              },
+              "contents": [],
+              "provides": null,
+              "hosts": null,
+              "runs": {
+                "mcpServerEnv": [],
+                "mcpHeadersHelpers": [],
+                "mcpBundlesNotListed": [],
+                "lspServerEnv": [],
+                "skillHooks": [],
+                "inlineShell": [],
+                "subagentStatusLine": [],
+                "optionDefaults": [],
+                "entries": []
+              },
+              "advice": [],
+              "directory": null
+            }
+          },
+          {
+            "args": [
+              "plugin",
+              "validate",
+              "D:\\code\\tkt-release-0.6.0-10\\tmp\\claude-validation-y5Qozw\\components\\skills",
+              "--strict",
+              "--json"
+            ],
+            "exit": 0,
+            "stderr": "",
+            "result": {
+              "success": true,
+              "strict": true,
+              "target": "D:\\code\\tkt-release-0.6.0-10\\tmp\\claude-validation-y5Qozw\\components\\skills",
+              "manifest": null,
+              "contents": [],
+              "provides": null,
+              "hosts": null,
+              "runs": null,
+              "advice": [],
+              "directory": null
+            }
+          }
+        ],
+        "seed": {
+          "exit": 1,
+          "detected": true,
+          "result": {
+            "success": false,
+            "strict": true,
+            "target": "D:\\code\\tkt-release-0.6.0-10\\tmp\\claude-validation-y5Qozw\\components\\skills",
+            "manifest": null,
+            "contents": [
+              {
+                "file": "D:\\code\\tkt-release-0.6.0-10\\tmp\\claude-validation-y5Qozw\\components\\skills\\tkt-core\\SKILL.md",
+                "type": "skill",
+                "errors": [
+                  {
+                    "path": "description",
+                    "message": "description must be a string, got array. At runtime this value is dropped.",
+                    "code": null
+                  }
+                ],
+                "warnings": [],
+                "notes": [],
+                "gatingHooks": [],
+                "wasm": [],
+                "modules": []
+              }
+            ],
+            "provides": null,
+            "hosts": null,
+            "runs": null,
+            "advice": [],
+            "directory": null
+          }
+        },
+        "readmeControl": {
+          "exit": 0,
+          "detected": true,
+          "result": {
+            "success": true,
+            "strict": false,
+            "target": "D:\\code\\tkt-release-0.6.0-10\\tmp\\claude-validation-y5Qozw\\source\\.claude-plugin\\plugin.json",
+            "manifest": {
+              "file": "D:\\code\\tkt-release-0.6.0-10\\tmp\\claude-validation-y5Qozw\\source\\.claude-plugin\\plugin.json",
+              "type": "plugin",
+              "errors": [],
+              "warnings": [],
+              "notes": [],
+              "gatingHooks": [],
+              "wasm": [],
+              "modules": []
+            },
+            "contents": [],
+            "provides": {
+              "modules": [],
+              "hooks": [
+                {
+                  "event": "SessionStart",
+                  "type": "command",
+                  "command": "node \"${CLAUDE_PLUGIN_ROOT}/.claude-plugin/hooks/session-start.mjs\""
+                },
+                {
+                  "event": "PreToolUse",
+                  "matcher": "^Edit$|^Write$|^edit$|^write_file$",
+                  "type": "command",
+                  "command": "node \"${CLAUDE_PLUGIN_ROOT}/.claude-plugin/hooks/pre-tool-use.mjs\""
+                }
+              ],
+              "mcpServers": [],
+              "lspServers": [],
+              "monitors": [],
+              "skills": [
+                "tkt:tkt-core",
+                "tkt:tkt-orient",
+                "tkt:tkt-reconcile",
+                "tkt:tkt-work"
+              ],
+              "commands": [],
+              "agents": [],
+              "outputStyles": [],
+              "themes": [],
+              "workflows": [],
+              "bin": []
+            },
+            "hosts": {
+              "named": [],
+              "unread": [
+                {
+                  "kind": "hooks",
+                  "name": "SessionStart",
+                  "reason": "process"
+                },
+                {
+                  "kind": "hooks",
+                  "name": "PreToolUse",
+                  "reason": "process"
+                },
+                {
+                  "kind": "skills",
+                  "name": "tkt:tkt-core",
+                  "reason": "process"
+                },
+                {
+                  "kind": "skills",
+                  "name": "tkt:tkt-orient",
+                  "reason": "process"
+                },
+                {
+                  "kind": "skills",
+                  "name": "tkt:tkt-reconcile",
+                  "reason": "process"
+                },
+                {
+                  "kind": "skills",
+                  "name": "tkt:tkt-work",
+                  "reason": "process"
+                }
+              ],
+              "declared": {
+                "plugin": false,
+                "servers": []
+              }
+            },
+            "runs": {
+              "mcpServerEnv": [],
+              "mcpHeadersHelpers": [],
+              "mcpBundlesNotListed": [],
+              "lspServerEnv": [],
+              "skillHooks": [],
+              "inlineShell": [],
+              "subagentStatusLine": [],
+              "optionDefaults": []
+            },
+            "advice": [],
+            "directory": {
+              "profile": null,
+              "findings": [
+                {
+                  "code": "README_MISSING",
+                  "title": "README missing",
+                  "severity": "error",
+                  "blocking": true,
+                  "hold": false,
+                  "file": "README.md",
+                  "field": "",
+                  "message": "This plugin has no README.md. People who install it and the directory's automated review read the README to learn what it does; the first line of a README in the plugin folder also stands in as the listing summary when plugin.json has no description.",
+                  "fix": "Add a README.md to the plugin folder describing what the plugin does, how to use it, and any setup it needs, in at least 40 words. A README at the repository root also counts for a plugin in a sub-folder."
+                },
+                {
+                  "code": "ICON_MISSING",
+                  "title": "No icon",
+                  "severity": "warning",
+                  "blocking": false,
+                  "hold": false,
+                  "file": ".claude-plugin/plugin.json",
+                  "field": "icon",
+                  "message": "No icon found in the plugin. The validator looked for `icon` in plugin.json and for a file at .claude-plugin/icon.png or .svg, assets/icon.png or .svg, or a similar path.",
+                  "fix": "Add a square PNG to the plugin folder at .claude-plugin/icon.png, or a square JPEG at .claude-plugin/icon.jpg with `icon` in plugin.json set to it: 512 to 2048 px on each side, under 2 MB. SVG and WebP are not accepted. That file may become the listing icon only once: the first time the plugin is saved or submitted in the developer portal. Adding or changing it later does not change the icon."
+                }
+              ],
+              "undecided": [],
+              "incomplete": false,
+              "failure": null,
+              "notes": [
+                "This folder also holds a marketplace manifest. The plugin directory treats such a folder as a plugin, so these checks cover only the plugin in this folder. To check another plugin that the marketplace lists, run validate on that plugin's folder."
+              ]
+            }
+          }
+        },
+        "hashes": [
+          {
+            "name": "tkt-core",
+            "sha256": "7eb132fa01a60def8549eca252404f86a2fbf36f881b9bf2fa5e6fe3ae2637d0"
+          },
+          {
+            "name": "tkt-orient",
+            "sha256": "043b8318a64a6dfff2eacde62d55c073d94876eeca73bf7e0afbc75ccacc7a14"
+          },
+          {
+            "name": "tkt-reconcile",
+            "sha256": "9c0b294f48f72737dd0f3654f80a128eb51ba88412622628b49943d9a9c5ba91"
+          },
+          {
+            "name": "tkt-work",
+            "sha256": "9fbf9f0b5b2c73e0fbbea70f33871113e91187db3cd7c823cde09ee13a33a3be"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "host": "agy",
+      "asset": "tkt-0.6.0-agy.tar.gz",
+      "assetSha256": "e43f885b48157c23f2d526d79d78a760e3ef75ac2540fa45eccf91ea1ab79269",
+      "status": "pass",
+      "expectedSkills": [
+        "tkt-core",
+        "tkt-orient",
+        "tkt-reconcile",
+        "tkt-work"
+      ],
+      "checks": [
+        {
+          "command": [
+            "agy",
+            "--version"
+          ],
+          "exit": 0,
+          "stdout": "1.6.4\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "agy",
+            "plugin",
+            "validate",
+            "D:\\code\\tkt-release-0.6.0-10\\tmp\\release-native-EN9NVL\\agy",
+            "--strict",
+            "--json"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"dir\": \"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\release-native-EN9NVL\\\\agy\",\n  \"manifest\": \"plugin.json\",\n  \"name\": \"tkt\",\n  \"agentPluginsSpec\": false,\n  \"components\": {\n    \"agents\": 0,\n    \"hooks\": 1,\n    \"mcpServers\": 0,\n    \"rules\": 1,\n    \"sidecars\": 0,\n    \"skills\": 4,\n    \"themes\": 0\n  },\n  \"findings\": []\n}\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "agy",
+            "plugin",
+            "install",
+            "D:\\code\\tkt-release-0.6.0-10\\tmp\\release-native-EN9NVL\\agy"
+          ],
+          "exit": 0,
+          "stdout": "  [ok]    tkt\n          ✔ skills      : 4 installed (tkt-core, tkt-orient, tkt-reconcile, tkt-work)\n          ✔ rules       : 1 installed (tickets)\n          ✔ hooks       : 1 installed (tkt-session-start)\n          Installed to D:\\code\\tkt-release-0.6.0-10\\tmp\\release-native-EN9NVL\\agy-home\\.gemini\\config\\plugins\\tkt\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "agy",
+            "--output-format",
+            "json",
+            "--print",
+            "/skills"
+          ],
+          "exit": 0,
+          "stdout": "{\"conversation_id\":\"\",\"status\":\"SUCCESS\",\"response\":\"agy-customizations\\tComprehensive guide and reference for the Antigravity Customization System. Use to explain how customizations work, their loading priority, discovery mechanisms, and to guide the creation of skills, rules, plugins, hooks, and MCP servers.\\nantigravity-guide\\tGuide and live docs workflow for Google Antigravity (AGY, `agy` CLI, App, IDE, extensions, Python SDK). Activate for questions on Antigravity features, models, sign-in, plans, Google Workspace, Gemini for business (Team Standard and Team Premium), pay-as-you-go (PAYG), pricing, billing, quotas, AI credits, upgrades, releases, or customizations—including short names (\\\"Neon\\\", \\\"Helium\\\", \\\"Carbon\\\", \\\"Hydrogen\\\", \\\"Argon\\\", \\\"Orchestrator\\\") when asking about models or plans, not unrelated products like Neon Postgres.\\nautomation\\tInteractive guide to design, create, verify, and troubleshoot scheduled background automations. Use this skill when the user wants to create an automated or recurring scheduled task (e.g. \\\"summarize my emails every morning\\\", \\\"every Monday send me a to-do list\\\") or diagnose why an existing scheduled automation missed or failed to deliver. Also triggered by the /automation slash command.\\ndocument_deliverables\\tProduces and verifies spreadsheets (.xlsx), documents (.docx), slide decks (.pptx), and PDFs (.pdf). Use when creating, editing, or filling .xlsx, .docx, .pptx, or .pdf files. Don't use for plain Markdown, source code, JSON/CSV/YAML data files, or interactive HTML widgets.\\nmigrate-agent-settings\\tMigrates the user's MCP servers, skills, slash commands, subagents, and instruction files from other coding agents (Claude Code, Codex, Cursor, Gemini CLI) into one new Antigravity plugin. Use when the user wants to bring over, import, or migrate their setup or config from another agent or tool. Don't use for installing Marketplace plugins or authoring a new plugin from scratch (use the plugin skill).\\nmigrate-workflows\\tAutomatically migrate legacy workflows to modern skills across global and workspace configurations. Scans for existing workflows, creates target SKILL.md files, and safely archives old workflow files.\\nrun-workflow\\tHow to write and run a dynamic workflow script with the `run_workflow` tool: a Python script that orchestrates many agents with `agent`, `parallel`, `pipeline`, and `phase`. Use when a task splits into many independent or staged pieces of agent work (fan out over files, modules, bugs, or review angles, then aggregate), or when the user asks for a workflow. Don't use for a single delegated task (use a subagent) or for legacy workflow files (see migrate-workflows).\\nswarm\\t(Preview \\u0026 Quota Heavy) Run a swarm: several agents working in parallel on one task, each in its own conversation, collaborating through a shared message board. Use when the work splits into pieces that can be done at the same time, or when a second pair of eyes should check the first pair's work.\\ntkt:tkt-core\\tTrack git-native Markdown tickets in .tickets/ and compute the dependency-graph frontier. Use for tkt commands: ready, new, claim, close, edit, backlog/defer, blocked-by task graphs, and validate.\\ntkt:tkt-orient\\tStart-of-session pickup from docs/plan.md and .tickets/: read the frontier and in-progress threads, flag stale WIP, and propose the next ticket. Use when starting/resuming a session or asking 'where were we?' / 'what's next?'.\\ntkt:tkt-reconcile\\tEnd-of-session ticket and plan sync: update stale tickets, capture untracked work, and re-sequence docs/plan.md to match priorities and work streams. Use when wrapping up, auditing ticket health, or asked 'is everything captured?'.\\ntkt:tkt-work\\tClaim and execute a ready frontier ticket: verify premises against primary sources, implement, verify acceptance criteria, and close with evidence. Use when working the frontier, starting ticket NN, or doing the next ticket.\\n\",\"duration_seconds\":0,\"num_turns\":0,\"usage\":{\"input_tokens\":0,\"output_tokens\":0,\"thinking_tokens\":0,\"cache_read_tokens\":0,\"total_tokens\":0},\"command\":{\"name\":\"skills\",\"data\":{\"skills\":[{\"name\":\"agy-customizations\",\"description\":\"Comprehensive guide and reference for the Antigravity Customization System. Use to explain how customizations work, their loading priority, discovery mechanisms, and to guide the creation of skills, rules, plugins, hooks, and MCP servers.\",\"path\":\"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\release-native-EN9NVL\\\\agy-home\\\\.gemini\\\\antigravity-cli\\\\builtin\\\\skills\\\\agy-customizations\\\\SKILL.md\",\"builtin\":true,\"model_invocable\":true},{\"name\":\"antigravity-guide\",\"description\":\"Guide and live docs workflow for Google Antigravity (AGY, `agy` CLI, App, IDE, extensions, Python SDK). Activate for questions on Antigravity features, models, sign-in, plans, Google Workspace, Gemini for business (Team Standard and Team Premium), pay-as-you-go (PAYG), pricing, billing, quotas, AI credits, upgrades, releases, or customizations—including short names (\\\"Neon\\\", \\\"Helium\\\", \\\"Carbon\\\", \\\"Hydrogen\\\", \\\"Argon\\\", \\\"Orchestrator\\\") when asking about models or plans, not unrelated products like Neon Postgres.\",\"path\":\"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\release-native-EN9NVL\\\\agy-home\\\\.gemini\\\\antigravity-cli\\\\builtin\\\\skills\\\\antigravity_guide\\\\SKILL.md\",\"builtin\":true,\"model_invocable\":true},{\"name\":\"automation\",\"description\":\"Interactive guide to design, create, verify, and troubleshoot scheduled background automations. Use this skill when the user wants to create an automated or recurring scheduled task (e.g. \\\"summarize my emails every morning\\\", \\\"every Monday send me a to-do list\\\") or diagnose why an existing scheduled automation missed or failed to deliver. Also triggered by the /automation slash command.\",\"path\":\"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\release-native-EN9NVL\\\\agy-home\\\\.gemini\\\\antigravity-cli\\\\builtin\\\\skills\\\\automation\\\\SKILL.md\",\"builtin\":true,\"model_invocable\":true},{\"name\":\"document_deliverables\",\"description\":\"Produces and verifies spreadsheets (.xlsx), documents (.docx), slide decks (.pptx), and PDFs (.pdf). Use when creating, editing, or filling .xlsx, .docx, .pptx, or .pdf files. Don't use for plain Markdown, source code, JSON/CSV/YAML data files, or interactive HTML widgets.\",\"path\":\"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\release-native-EN9NVL\\\\agy-home\\\\.gemini\\\\antigravity-cli\\\\builtin\\\\skills\\\\document_deliverables\\\\SKILL.md\",\"builtin\":true,\"model_invocable\":true},{\"name\":\"migrate-agent-settings\",\"description\":\"Migrates the user's MCP servers, skills, slash commands, subagents, and instruction files from other coding agents (Claude Code, Codex, Cursor, Gemini CLI) into one new Antigravity plugin. Use when the user wants to bring over, import, or migrate their setup or config from another agent or tool. Don't use for installing Marketplace plugins or authoring a new plugin from scratch (use the plugin skill).\",\"path\":\"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\release-native-EN9NVL\\\\agy-home\\\\.gemini\\\\antigravity-cli\\\\builtin\\\\skills\\\\migrate-agent-settings\\\\SKILL.md\",\"builtin\":true,\"model_invocable\":true},{\"name\":\"migrate-workflows\",\"description\":\"Automatically migrate legacy workflows to modern skills across global and workspace configurations. Scans for existing workflows, creates target SKILL.md files, and safely archives old workflow files.\",\"path\":\"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\release-native-EN9NVL\\\\agy-home\\\\.gemini\\\\antigravity-cli\\\\builtin\\\\skills\\\\migrate-workflows\\\\SKILL.md\",\"builtin\":true,\"model_invocable\":true},{\"name\":\"run-workflow\",\"description\":\"How to write and run a dynamic workflow script with the `run_workflow` tool: a Python script that orchestrates many agents with `agent`, `parallel`, `pipeline`, and `phase`. Use when a task splits into many independent or staged pieces of agent work (fan out over files, modules, bugs, or review angles, then aggregate), or when the user asks for a workflow. Don't use for a single delegated task (use a subagent) or for legacy workflow files (see migrate-workflows).\",\"path\":\"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\release-native-EN9NVL\\\\agy-home\\\\.gemini\\\\antigravity-cli\\\\builtin\\\\skills\\\\run-workflow\\\\SKILL.md\",\"builtin\":true,\"model_invocable\":true},{\"name\":\"swarm\",\"description\":\"(Preview \\u0026 Quota Heavy) Run a swarm: several agents working in parallel on one task, each in its own conversation, collaborating through a shared message board. Use when the work splits into pieces that can be done at the same time, or when a second pair of eyes should check the first pair's work.\",\"path\":\"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\release-native-EN9NVL\\\\agy-home\\\\.gemini\\\\antigravity-cli\\\\builtin\\\\skills\\\\native_swarm\\\\SKILL.md\",\"builtin\":true,\"model_invocable\":false},{\"name\":\"tkt:tkt-core\",\"description\":\"Track git-native Markdown tickets in .tickets/ and compute the dependency-graph frontier. Use for tkt commands: ready, new, claim, close, edit, backlog/defer, blocked-by task graphs, and validate.\",\"path\":\"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\release-native-EN9NVL\\\\agy-home\\\\.gemini\\\\config\\\\plugins\\\\tkt\\\\skills\\\\tkt-core\\\\SKILL.md\",\"plugin\":\"tkt\",\"builtin\":false,\"model_invocable\":true},{\"name\":\"tkt:tkt-orient\",\"description\":\"Start-of-session pickup from docs/plan.md and .tickets/: read the frontier and in-progress threads, flag stale WIP, and propose the next ticket. Use when starting/resuming a session or asking 'where were we?' / 'what's next?'.\",\"path\":\"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\release-native-EN9NVL\\\\agy-home\\\\.gemini\\\\config\\\\plugins\\\\tkt\\\\skills\\\\tkt-orient\\\\SKILL.md\",\"plugin\":\"tkt\",\"builtin\":false,\"model_invocable\":true},{\"name\":\"tkt:tkt-reconcile\",\"description\":\"End-of-session ticket and plan sync: update stale tickets, capture untracked work, and re-sequence docs/plan.md to match priorities and work streams. Use when wrapping up, auditing ticket health, or asked 'is everything captured?'.\",\"path\":\"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\release-native-EN9NVL\\\\agy-home\\\\.gemini\\\\config\\\\plugins\\\\tkt\\\\skills\\\\tkt-reconcile\\\\SKILL.md\",\"plugin\":\"tkt\",\"builtin\":false,\"model_invocable\":true},{\"name\":\"tkt:tkt-work\",\"description\":\"Claim and execute a ready frontier ticket: verify premises against primary sources, implement, verify acceptance criteria, and close with evidence. Use when working the frontier, starting ticket NN, or doing the next ticket.\",\"path\":\"D:\\\\code\\\\tkt-release-0.6.0-10\\\\tmp\\\\release-native-EN9NVL\\\\agy-home\\\\.gemini\\\\config\\\\plugins\\\\tkt\\\\skills\\\\tkt-work\\\\SKILL.md\",\"plugin\":\"tkt\",\"builtin\":false,\"model_invocable\":true}]}}}\n",
+          "stderr": ""
+        }
+      ],
+      "nativeVersion": "1.6.4",
+      "catalog": {
+        "skills": [
+          {
+            "name": "tkt:tkt-core",
+            "description": "Track git-native Markdown tickets in .tickets/ and compute the dependency-graph frontier. Use for tkt commands: ready, new, claim, close, edit, backlog/defer, blocked-by task graphs, and validate.",
+            "path": "D:\\code\\tkt-release-0.6.0-10\\tmp\\release-native-EN9NVL\\agy-home\\.gemini\\config\\plugins\\tkt\\skills\\tkt-core\\SKILL.md",
+            "plugin": "tkt",
+            "builtin": false,
+            "model_invocable": true
+          },
+          {
+            "name": "tkt:tkt-orient",
+            "description": "Start-of-session pickup from docs/plan.md and .tickets/: read the frontier and in-progress threads, flag stale WIP, and propose the next ticket. Use when starting/resuming a session or asking 'where were we?' / 'what's next?'.",
+            "path": "D:\\code\\tkt-release-0.6.0-10\\tmp\\release-native-EN9NVL\\agy-home\\.gemini\\config\\plugins\\tkt\\skills\\tkt-orient\\SKILL.md",
+            "plugin": "tkt",
+            "builtin": false,
+            "model_invocable": true
+          },
+          {
+            "name": "tkt:tkt-reconcile",
+            "description": "End-of-session ticket and plan sync: update stale tickets, capture untracked work, and re-sequence docs/plan.md to match priorities and work streams. Use when wrapping up, auditing ticket health, or asked 'is everything captured?'.",
+            "path": "D:\\code\\tkt-release-0.6.0-10\\tmp\\release-native-EN9NVL\\agy-home\\.gemini\\config\\plugins\\tkt\\skills\\tkt-reconcile\\SKILL.md",
+            "plugin": "tkt",
+            "builtin": false,
+            "model_invocable": true
+          },
+          {
+            "name": "tkt:tkt-work",
+            "description": "Claim and execute a ready frontier ticket: verify premises against primary sources, implement, verify acceptance criteria, and close with evidence. Use when working the frontier, starting ticket NN, or doing the next ticket.",
+            "path": "D:\\code\\tkt-release-0.6.0-10\\tmp\\release-native-EN9NVL\\agy-home\\.gemini\\config\\plugins\\tkt\\skills\\tkt-work\\SKILL.md",
+            "plugin": "tkt",
+            "builtin": false,
+            "model_invocable": true
+          }
+        ],
+        "numTurns": 0,
+        "invocationPoliciesMatched": true,
+        "installedFilesMatched": 55
+      }
+    },
+    {
+      "host": "kimi",
+      "asset": "tkt-0.6.0-kimi.tar.gz",
+      "assetSha256": "1a79f4366cd9d08430c2636d95795d73e73f405ab4492e249407c2af45b73cf0",
+      "status": "pass",
+      "expectedSkills": [
+        "tkt-core",
+        "tkt-orient",
+        "tkt-reconcile",
+        "tkt-work"
+      ],
+      "checks": [
+        {
+          "command": [
+            "python",
+            "D:\\code\\tkt-release-0.6.0-10\\kimi\\validate_plugin.py",
+            "D:\\code\\tkt-release-0.6.0-10\\tmp\\release-native-EN9NVL\\kimi"
+          ],
+          "exit": 0,
+          "stdout": "OK: no issues\r\n=> OK  (0 error, 0 warning)\r\n",
+          "stderr": ""
+        }
+      ],
+      "nativeVersion": "validate_plugin.py@ee15f108afdefdb196ac218ad163c67527ae70a2d36928485117fbb829a366f8",
+      "validatorSha256": "ee15f108afdefdb196ac218ad163c67527ae70a2d36928485117fbb829a366f8",
+      "scope": "package-only"
+    }
+  ],
+  "pending": [
+    "product",
+    "scope",
+    "compatibility",
+    "upgrade",
+    "remaining-platforms"
+  ],
+  "started": "2026-12-26T01:52:00.697Z",
+  "tooling": {
+    "release-native.mjs": "e53109fae640b214bd64dab14ef14da9df87c2b0d9e49c3712eb8ed27c5ee5a7",
+    "release-artifacts.mjs": "5a96096358ea83f289acf2ce22b8503e1c2dc29bd4cd557f663096173155554f",
+    "probe-claude-validation.mjs": "f30a7c2b75d94b677cee0b0df60c4a4c071a8ff88fcd1957669a73300635e0f8"
+  },
+  "finished": "2026-12-26T01:52:04.947Z"
+}

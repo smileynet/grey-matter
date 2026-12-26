@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "status": "staged",
+  "files": [
+    {
+      "file": "docs/agents/releases/20261225/.gitattributes",
+      "size": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "file": "docs/agents/releases/20261225/README.md",
+      "size": 1327,
+      "sha256": "0928d9786b744b6c2ce3bdfeaaa6a0e3e7b0e93ef484c1b038846fe0408f036a"
+    },
+    {
+      "file": "docs/agents/releases/20261225/gates/tkt-compatibility.json",
+      "size": 1281,
+      "sha256": "2deb2cb4805dae7d901f210daf52af6e35827af0f1a65fa57e0601639f34564d"
+    },
+    {
+      "file": "docs/agents/releases/20261225/gates/tkt-final-audit.json",
+      "size": 1767,
+      "sha256": "1cb7ab219b9975fbfe8605f4ffb0f6ffa99b6672b77520a4e51b922f093e9577"
+    },
+    {
+      "file": "docs/agents/releases/20261225/gates/tkt-platform-approval.json",
+      "size": 1186,
+      "sha256": "5236666cd9242431b3596aef5bc37d99c5f439c014b766961ce07e15aa760804"
+    },
+    {
+      "file": "docs/agents/releases/20261225/gates/tkt-scope.json",
+      "size": 1150,
+      "sha256": "dc04ddb113d8d7db62c8acdd9cb7b562b0eacc0952f3d261e53a04a040891364"
+    },
+    {
+      "file": "docs/agents/releases/20261225/gates/tkt-staging.json",
+      "size": 933,
+      "sha256": "4e48551fb6623e14cfec88be7ce70d7d6c775cb9ecff7208bb762960d208cca1"
+    },
+    {
+      "file": "docs/agents/releases/20261225/gates/tkt-upgrade.json",
+      "size": 1043,
+      "sha256": "f4606bee2b94218cce29c419f83128f9f241ef4a32570d5505d4093491acd683"
+    },
+    {
+      "file": "docs/agents/releases/20261225/index.json",
+      "size": 3012,
+      "sha256": "01c05493416da4049b5c8c27836cdc9f3ef6cef91ab59024d7cae87e6dbbaac3"
+    },
+    {
+      "file": "docs/agents/releases/20261225/installation.md",
+      "size": 659,
+      "sha256": "b702a6968dde437fa23184be5c4509784da3697fc1e7142ae728a613942dd551"
+    },
+    {
+      "file": "docs/agents/releases/20261225/publication.md",
+      "size": 1625,
+      "sha256": "b3e2463668a7ad291ade64d35acddd39056d526994d07a996327a7d082902f24"
+    },
+    {
+      "file": "docs/agents/releases/20261225/tkt/CHANGELOG.snapshot.txt",
+      "size": 26334,
+      "sha256": "2ffb84c8b0965e3b8a0b479f2dcaf6e1a0529bb0e3cac2485eb8906210fbcb7b"
+    },
+    {
+      "file": "docs/agents/releases/20261225/tkt/README.snapshot.txt",
+      "size": 32806,
+      "sha256": "045339527421a172430931bfca56cdd21a21937a5723a5862a7d1afba5559dfa"
+    },
+    {
+      "file": "docs/agents/releases/20261225/tkt/annotated-tag.txt",
+      "size": 122,
+      "sha256": "e077b8cd0580b26984010420649d6880daa0a1f76cf4bdb2f601a6ef9b1cde30"
+    },
+    {
+      "file": "docs/agents/releases/20261225/tkt/artifacts/SHA256SUMS",
+      "size": 442,
+      "sha256": "c91bef16a4b0b2c0a911322cf59c8e9c58e1524907f1d88004f3dfb72d2c4677"
+    },
+    {
+      "file": "docs/agents/releases/20261225/tkt/artifacts/release-metadata.json",
+      "size": 37886,
+      "sha256": "99ea88aecab9b2db733db0b82fcf89b8a8a45e995477ca68f414ec4b06c920b4"
+    },
+    {
+      "file": "docs/agents/releases/20261225/tkt/artifacts/tkt-0.6.0-agy.tar.gz",
+      "size": 136290,
+      "sha256": "e43f885b48157c23f2d526d79d78a760e3ef75ac2540fa45eccf91ea1ab79269"
+    },
+    {
+      "file": "docs/agents/releases/20261225/tkt/artifacts/tkt-0.6.0-claude.tar.gz",
+      "size": 137651,
+      "sha256": "ee57929b0f3fbba51e71426442bed414c3ee446f9d5e682acc4890e7b7f60b5f"
+    },
+    {
+      "file": "docs/agents/releases/20261225/tkt/artifacts/tkt-0.6.0-codex.tar.gz",
+      "size": 135225,
+      "sha256": "8abcca19a2589642d9ba5759e9190ff0eb0769ecda9b73b415808a2982170385"
+    },
+    {
+      "file": "docs/agents/releases/20261225/tkt/artifacts/tkt-0.6.0-kimi.tar.gz",
+      "size": 147073,
+      "sha256": "1a79f4366cd9d08430c2636d95795d73e73f405ab4492e249407c2af45b73cf0"
+    },
+    {
+      "file": "docs/agents/releases/20261225/tkt/ci-identity.json",
+      "size": 468,
+      "sha256": "e670a228fde6e6571562857b2a1cc4ffc568ca5ddaae93fd94427f971e42a5b3"
+    },
+    {
+      "file": "docs/agents/releases/20261225/tkt/evidence/native/native-evidence.json",
+      "size": 53501,
+      "sha256": "d4acf19a7e0d09d5a7c0ec3dc52e7950b4890b4e675864732e17b97382748778"
+    },
+    {
+      "file": "docs/agents/releases/20261225/tkt/evidence/product/1-product.log",
+      "size": 58402,
+      "sha256": "f3cb4f89270acba2efdb3377d1145c5d157ea0633360f9d7bb59af82a9c6eba8"
+    },
+    {
+      "file": "docs/agents/releases/20261225/tkt/evidence/product/product-evidence.json",
+      "size": 861,
+      "sha256": "4659799b1ddfcddbbc9e03fa2238b28d9a256f6e7025a78d15bc64c3264ad401"
+    },
+    {
+      "file": "docs/agents/releases/20261225/tkt/evidence/verification.json",
+      "size": 2207,
+      "sha256": "5bde0f15dc72229172abd6517a9fe9406288aa722ecd536794dd66b573778446"
+    },
+    {
+      "file": "docs/agents/releases/20261225/tkt/preparation.json",
+      "size": 1003,
+      "sha256": "e8fbf557e84ed6e14cb59dc8147972dba4c2f9610fbdfb8d2ed0dade4c71c4fc"
+    },
+    {
+      "file": "docs/agents/releases/20261225/tkt/release-notes.md",
+      "size": 16227,
+      "sha256": "2da5f73a21f5708693c144df4ae28f47b320fc5c8f8ce05dd72c8a78782d9223"
+    },
+    {
+      "file": "docs/agents/releases/20261225/verify.mjs",
+      "size": 2188,
+      "sha256": "52217e3949cfca81b5ca124094c831bcc8776c6fdd6e0f6eea4455ccf2be1c0e"
+    }
+  ]
+}
