@@ -37,7 +37,7 @@ their existing modes; publication uses this explicit Node entry point.
 
 After publication is authorized, repeat the same command with `--execute`. It checks
 immutable-release policy, prepares and fully checks a development integration in an
-owned clone, then pushes main/candidate/tag atomically. It creates or resumes the matching draft, uploads the complete five-asset
+owned clone, then pushes main/candidate/tag atomically. It creates or resumes the matching draft, uploads the complete six-asset
 set, publishes, verifies immutable bytes and promotes stable. Unsupported atomic
 pushes stop without sequential fallback. Stable promotion is a separate verified
 step after publication.

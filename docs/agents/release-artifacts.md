@@ -21,7 +21,7 @@ The commit must contain a supported pack and its deploy engine. `verify` uses an
 isolated extraction directory and needs no source checkout. Both return structured
 JSON: pass/0, known validation failure/1, unexpected operational error/2.
 
-The directory contains three host tar.gz files, release-metadata.json and SHA256SUMS.
+The directory contains four host tar.gz files, release-metadata.json and SHA256SUMS.
 Metadata records the candidate SHA, version, tag name, skill count, per-file hashes
 and executable bits, asset hashes and compatibility/verification status. The native
 and platform fields remain `not-run`/empty until the candidate verification layer

@@ -133,17 +133,26 @@ function recordMeasurements(file, source, measurements) {
   return edits.length;
 }
 
+// Git passes the hook a URL instead of a name when the push names a URL, as the release publisher
+// does; without the name, every tracking ref looks unpublished and the whole history is scanned.
+function remoteName(remote = "origin") {
+  const names = git("remote") ?? [];
+  if (names.includes(remote)) return remote;
+  return names.find((name) => [["--all"], ["--push", "--all"]].some((args) => git("remote", "get-url", ...args, name)?.includes(remote))) ?? remote;
+}
+
 // Paths changed by what is being published; null when the range cannot be known, which selects
 // every check (unknown history selects more, never less).
 function pushedPaths(input, remote, tips, ranges) {
   const paths = new Set();
   let unknown = false;
-  const published = git("for-each-ref", "--format=%(objectname)", `refs/remotes/${remote ?? "origin"}/`);
+  remote = remoteName(remote);
+  const published = git("for-each-ref", "--format=%(objectname)", `refs/remotes/${remote}/`);
   for (const line of input.split(/\r?\n/).filter(Boolean)) {
     const [, localSha, , remoteSha] = line.trim().split(/\s+/);
     if (!localSha || ZERO.test(localSha)) continue;
     tips.add(localSha);
-    const range = remoteSha && !ZERO.test(remoteSha) ? [`${remoteSha}..${localSha}`] : [localSha, "--not", `--remotes=${remote ?? "origin"}`];
+    const range = remoteSha && !ZERO.test(remoteSha) ? [`${remoteSha}..${localSha}`] : [localSha, "--not", `--remotes=${remote}`];
     // Path selection keeps the exact ref range; privacy excludes the remote history
     // observed now, before another check or concurrent fetch can move tracking refs.
     const excluded = published && [...new Set([...published, ...(remoteSha && !ZERO.test(remoteSha) ? [remoteSha] : [])])];

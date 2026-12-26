@@ -35,6 +35,7 @@ aims to follow Semantic Versioning (pre-1.0: breaking changes bump the minor).
 - `line-craft` skill: write fiction prose and dialogue so feeling is carried by acts and errands. It includes a revision pass and a self-testing catalog of sentimental shapes, which grows from lines the author rejects, plus a standalone checker. The moves come from a study of LucasArts adventure dialogue.
 
 ### Changed
+- The ticket skills need the tkt CLI 0.6.0 or later: `triage` uses `tkt cancel` and `orient` uses `tkt unclaim`, which older versions do not have. Upgrade everyone who shares a project's tickets together, because tkt 0.4.0 cannot read cancelled tickets.
 - `status-report` explains how to ask for a decision: check it is still open, show the choices side by side with one recommended, use plain names and ask once.
 - `delivery-dashboard` compares every sentence of a feature with the answer being recorded, and keeps an answered decision marked "Planned" until someone has seen the result.
 - Ticket creation guidance now distinguishes sequential creation from shared reservations and explains recovery and offline drafts when the installed tkt supports them.
@@ -52,8 +53,8 @@ aims to follow Semantic Versioning (pre-1.0: breaking changes bump the minor).
 
 ### Removed
 - The model-tier spike harnesses for tickets 168-171 (13 scripts, their fixtures and four Windows-only gates) and the `windows-only.mjs` stopgap. The findings stay in `docs/agents/research/`; `model-tier-spikes-rerun.md` pins the last commit with the code and says how to rerun each spike.
-- The commit and push gates. The Claude plugin no longer installs a push hook (it ran in every project that installed grey-matter), and the Git pre-commit and pre-push hooks and their installer are gone. Proposal 18 rebuilds verification as three stages: pre-push, pre-merge and pre-release.
-- `check-repo.mjs`. `scripts/gates.json` declares every check with its stage, and `node scripts/gate.mjs <pre-push|pre-merge|pre-release>` runs them; `pre-release` runs every check, and the release product gate and platform workflow call it. A `gates-coverage` check fails when a check or test script runs in no stage.
+- The commit and push gates. The Claude plugin no longer installs a push hook (it ran in every project that installed grey-matter), and the old Git pre-commit and pre-push hooks and their installer are gone. Proposal 18 rebuilds verification as three stages: pre-push, pre-merge and pre-release.
+- `check-repo.mjs`. `scripts/gates.json` declares every check with its stage, and `node scripts/gate.mjs <pre-push|pre-merge|pre-release>` runs them, and `git config core.hooksPath .githooks` turns on an optional pre-push hook for a clone; `pre-release` runs every check, and the release product gate and platform workflow call it. A `gates-coverage` check fails when a check or test script runs in no stage.
 
 ### Fixed
 - `triage` retires `wontfix` tickets with `tkt cancel`; the close command it gave was refused by the close gates.

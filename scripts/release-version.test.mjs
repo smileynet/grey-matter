@@ -13,9 +13,9 @@ function source(changes = {}) {
 }
 
 test("last Unreleased section omits version footer links and hidden comments from notes", () => {
-  const { read, has } = source({ "CHANGELOG.md": "## [Unreleased]\n\n<!-- editorial -->\n### Added\n- Visible change.\n\n[Unreleased]: https://example.invalid/compare/v0.1.0...HEAD\n[0.1.0]: https://example.invalid/releases/tag/v0.1.0\n" });
+  const { read, has } = source({ "CHANGELOG.md": "## [Unreleased]\n\n<!-- editorial -->\n### Added\n- Visible change, marked with `<!-- id -->`.\n\n[Unreleased]: https://example.invalid/compare/v0.1.0...HEAD\n[0.1.0]: https://example.invalid/releases/tag/v0.1.0\n" });
   const result = versionEdits(read, has, "0.2.0", "2026-10-23");
-  assert.equal(result.notes, "### Added\n- Visible change.\n");
+  assert.equal(result.notes, "### Added\n- Visible change, marked with `<!-- id -->`.\n");
   assert.match(result.files.get("CHANGELOG.md"), /\[Unreleased\]: https:\/\/example.invalid\/compare\/v0.2.0\.\.\.HEAD/);
 });
 

@@ -53,7 +53,8 @@ claude plugin install grey-matter@grey-matter
 ```
 
 The dependency installs tkt's workflow skills. Install the
-[`tkt` CLI](https://github.com/smileynet/tkt#install) separately. The plugin adds one session-start
+[`tkt` CLI](https://github.com/smileynet/tkt#install) 0.6.0 or later separately; the ticket
+skills use commands that older versions do not have. The plugin adds one session-start
 hook, which only shows notices left by this repo's auto-sync.
 
 ### Kimi plugin
@@ -67,8 +68,8 @@ node scripts/build-kimi-plugin.mjs
 From a Kimi session, use the plugin-builder's personal-registration workflow to register
 `dist/kimi-plugin`, then open **Personal** and click **＋** beside **Grey Matter**.
 Registration does not install the plugin. The package contains all 52 skills and 17
-explicit commands, with no hooks, MCP servers or setup script. Install the `tkt` CLI and
-`tkt-core` skill separately for ticket workflows.
+explicit commands, with no hooks, MCP servers or setup script. Install the `tkt` CLI (0.6.0 or
+later) and `tkt-core` skill separately for ticket workflows.
 
 For a new version, rebuild and register the same output directory, choose **Update**
 in **Personal** when offered, then check the skill in a fresh chat. Registration alone
@@ -84,7 +85,7 @@ codex plugin add grey-matter@grey-matter
 ```
 
 Install `tkt@tkt` separately from `smileynet/tkt` for ticket workflow skills, and
-install the tkt CLI separately.
+install the tkt CLI (0.6.0 or later) separately.
 User-level standing rules still use `scripts/install-agents-md.mjs`.
 
 For local development, replace `smileynet/grey-matter` with the checkout's absolute path.

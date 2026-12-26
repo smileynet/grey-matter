@@ -149,6 +149,16 @@ test("a two-ref push selects from the union of both ranges", () => fixture([chec
   assert.ok(ran(r.out, "a") && ran(r.out, "b") && !ran(r.out, "c"), r.out);
 }));
 
+test("a push to a remote's URL is judged like a push to its name", () => fixture([check("a", ["a/"]), check("readme", ["README.md"])], ({ git, commit, run, push }) => {
+  const url = "https://example.invalid/owner/repo.git";
+  git("remote", "add", "origin", url);
+  const head = commit("a/x");
+  const pushed = (remote) => run(["pre-push", "--stdin", "--remote", remote], { input: push(head, ZERO, "refs/heads/topic") });
+  assert.match(pushed("origin").out, /1 of 2 check.*1 changed path/);
+  assert.match(pushed(url).out, /1 of 2 check.*1 changed path/);
+  assert.match(pushed("https://example.invalid/other.git").out, /2 of 2 check/, "an unknown URL still selects more");
+}));
+
 test("a new branch is judged by the commits the remote does not have", () => fixture([check("a", ["a/"]), check("readme", ["README.md"])], ({ git, commit, run, push }) => {
   git("checkout", "-qb", "topic");
   const head = commit("a/one.txt");
