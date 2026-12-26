@@ -177,7 +177,8 @@ test("a current Codex plugin is observed without another refresh; cache drift re
     const from = (path) => ({ ...sb.env, TEST_PACK: pack, TEST_PLUGIN_LIST: JSON.stringify({ installed: [{ pluginId: "grey-matter@grey-matter", enabled: true, installedPath: cached, source: { source: "local", path } }] }) });
     const moved = runWithEnv(["--pack", pack, "--no-agy"], from(pack));
     assert.equal(moved.status, 0, moved.stdout);
-    assert.deepEqual(readFileSync(log, "utf8").trim().split("\n").map(JSON.parse).slice(1), [
+    assert.deepEqual(readFileSync(log, "utf8").trim().split("\n").map(JSON.parse), [
+      ["plugin", "list", "--marketplace", "grey-matter", "--json"],
       ["plugin", "marketplace", "remove", "grey-matter"], ["plugin", "marketplace", "add", staged], ["plugin", "add", "grey-matter@grey-matter", "--json"]]);
     assert.deepEqual(readdirSync(staged).sort(), [".claude-plugin", ".codex-plugin", "AGENTS.md", "skills"]);
     rmSync(log);
