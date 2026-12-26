@@ -1,11 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
 import { githubReleaseApi } from "./release-github.mjs";
 
 function fixture(responses, execute = false) {
   const calls = [];
   const api = githubReleaseApi({ execute, run(args, input) {
-    calls.push({ args, input });
+    const file = args[args.indexOf("--input") + 1];
+    calls.push({ args, input, file, uploaded: args.includes("--input") && file !== "-" ? readFileSync(file) : undefined });
     const value = responses.shift();
     if (value instanceof Error) return { status: 1, stderr: value.message };
     return { status: 0, stdout: typeof value === "string" ? value : JSON.stringify(value) };
@@ -56,7 +58,8 @@ test("GitHub writes require opt-in and use verified tags, exact bytes and typed 
   assert.equal(f.calls[0].input, notes);
   const bytes = Buffer.from([0, 255, 10]);
   f.api.upload("owner/repo", 1, { name: "bundle.tgz", bytes });
-  assert.deepEqual(f.calls[1].input, bytes);
+  assert.deepEqual(f.calls[1].uploaded, bytes); assert.equal(f.calls[1].input, undefined);
+  assert.equal(existsSync(f.calls[1].file), false);
   assert.match(f.calls[1].args.at(-1), /^https:\/\/uploads.github.com\/repos\/owner\/repo\//);
   f.api.publish("owner/repo", 1);
   assert.ok(f.calls[2].args.includes("PATCH")); assert.deepEqual(JSON.parse(f.calls[2].input), { draft: false });
