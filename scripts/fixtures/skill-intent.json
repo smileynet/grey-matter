@@ -37,7 +37,8 @@
     "writing-for-agents"
   ],
   "addedImplicit": [
-    "game-project-audit"
+    "game-project-audit",
+    "tool-surface-audit"
   ],
   "explicit": [
     "adopt-project",

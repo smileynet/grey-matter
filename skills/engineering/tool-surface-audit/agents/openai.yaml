@@ -1,0 +1,3 @@
+interface:
+  display_name: "Tool Surface Audit"
+  short_description: "Audit MCP bloat, convert stateless servers to CLIs, and retire stale agent tools"

@@ -56,6 +56,7 @@ Not feature work, just upkeep.
 - **game-project-audit** answers "what state is this game in, and what should we do first?" It is for games, not apps or services. Say "run a game project audit" to start it. Several read-only audits (architecture, interface, art, performance, tests, conformance) look at the game at once, then a coordinator rechecks, reconciles and ranks what they found. The owner picks a batch and **to-tickets** slices it. For one diff use **code-review**; for the repo's agent guidance use **conformance-audit** below.
 - **curate-docs** keeps the knowledge base tended: promote a mature note into a skill, move a skill's private reference into its `references/`, prune stale docs. (It also owns keeping this map honest.)
 - **conformance-audit** measures a repo's skills, tool scripts, agent guidance, and docs against grey-matter's *current* standards, then applies the mechanically-safe fixes behind an approval gate (judgment calls are surfaced, not auto-applied). Standalone it re-conforms a repo as the guidance drifts; `adopt-project` calls it as a pipeline step.
+- **tool-surface-audit** audits MCP tool bloat, decides CLI vs. MCP, converts stateless servers into agent-first JSON CLIs, and verifies/retires deprecated agent tools across repos and machines.
 - **repository-artifact-hygiene** classifies source assets, generated evidence and reproducible inputs before choosing Git, LFS or bundles. Inspect staged candidates during work; use a selected tree or bounded history for an explicit audit. It owns storage/retention/retrieval assessment and the close-time rule for a ticket's scratch and build artifacts (promote, keep with a lifecycle scope, or delete), while report format, Git operations, billing and machine-wide cleanup retain their owners.
 
 ## Vocabulary underneath
@@ -65,6 +66,7 @@ References that run *beneath* the other skills, each the single source of truth 
 - **domain-modeling** / **game-modeling**: sharpen the project's *domain* language (DDD-style for apps; the game-domain counterpart for game systems). The active discipline grill-with-docs drives to keep `GLOSSARY.md` clean.
 - **codebase-design**: the deep-module vocabulary (module, interface, depth, seam, adapter, leverage, locality) for a module's *shape*. **game-native-design**: the game-native philosophy (the loop, simulation state, determinism, feel) that keeps game code from feeling like a web app. tdd and improve-codebase-architecture speak both, routed by project type.
 - **data-modeling**: the *shape of data*, so invalid states can't be constructed (sum types, wrapper types, parse at the boundary, one fact in one place), and when to stop. codebase-design calls it when an interface carries data; code-review passes its review lens when a diff changes types or schemas.
+- **tool-surface-design.md** (`docs/agents/tool-surface-design.md`): the single source of truth for choosing CLI vs. opt-in MCP, the agent-first CLI contract (`--schema`, `--out-json`, semantic exit codes), cross-OS config hygiene, and tool retirement.
 
 ## Phase boundaries
 

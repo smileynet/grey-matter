@@ -75,7 +75,7 @@ When unsure which tier, it is needs-judgment. The safe tier is for the genuinely
 ## The four artifact classes
 
 1. **Skills** — `SKILL.md` frontmatter, invocation policy and its sidecar, bucket/index placement.
-2. **Tool scripts** — wired into a consistency check, or dead/orphaned?
+2. **Tool scripts** — wired into a consistency check, or dead/orphaned? For repo MCP configs (`.mcp.json`, `.codex/config.toml`, `.kiro/settings/mcp.json`, `opencode.json`, `.crush.json`, `plugins/*-mcp/`), run `node scripts/check-mcp-hygiene.mjs --repo <target>`: hardcoded OS paths, ephemeral temp paths, missing relative entrypoints, divergent duplicate server keys, and non-disabled companion `*-mcp` plugins are **safe-auto-fix** / mechanical findings; zero-reference servers, overlapping dual MCPs, or stateless MCP wrappers are **needs-judgment** (route conversions to `tool-surface-audit`).
 3. **Agent guidance** — `AGENTS.md` / `CLAUDE.md` / steering: pointer-style not reference-bloated, no
    no-ops, no duplication of a skill's job, and everything it names still resolves. From a
    grey-matter checkout, `node scripts/check-guidance.mjs --repo <target> --no-global` reads the
@@ -109,7 +109,7 @@ Consume these; do not copy them into a new rubric (a fourth copy drifts):
   in their repo. When checking links by hand, skip fenced code and inline code spans (link-shaped
   example syntax there is not a link); adopt-project's `relocate-knowledge.mjs check-links` does this.
 - **Judgment tier** — the convention docs: `writing-for-agents`, `docs/agents/doc-conventions.md`,
-  `docs/agents/skill-frontmatter.md`, and the `readme` / `curate-docs` standards. A judgment finding
+  `docs/agents/skill-frontmatter.md`, `docs/agents/tool-surface-design.md`, and the `readme` / `curate-docs` standards. A judgment finding
   cites the doc it violates, so it rests on a real rule, not an opinion.
 
 **Grey-matter-internal rules are N/A on foreign skills.** Bucket READMEs, the `compass` router, and

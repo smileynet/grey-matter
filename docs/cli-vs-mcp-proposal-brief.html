@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>grey-matter — CLI vs. MCP Guidance Proposal</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#070b14;
+  --panel:#0f172a;
+  --card:#152038;
+  --line:rgba(148,163,184,.18);
+  --text:#eef4ff;
+  --muted:#9fb1cf;
+  --dim:#6f83a6;
+  --cyan:#22d3ee;
+  --mint:#34d399;
+  --rose:#fb7185;
+  --amber:#f59e0b;
+  --violet:#a855f7;
+  --r:16px;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(960px 440px at 10% -6%,rgba(168,85,247,.15),transparent 62%),
+    radial-gradient(840px 420px at 88% -8%,rgba(34,211,238,.14),transparent 60%),
+    radial-gradient(660px 360px at 50% 102%,rgba(52,211,153,.10),transparent 60%),
+    var(--bg);
+  color:var(--text);
+  font:15.5px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  padding-bottom:96px;
+}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(7,11,20,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1120px;margin:0 auto;padding:12px clamp(16px,3vw,28px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
+.brand-dot{width:10px;height:10px;border-radius:50%;background:var(--violet);box-shadow:0 0 12px var(--violet),0 0 22px rgba(168,85,247,.55)}
+.nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nav a{font-size:13px;font-weight:500;color:var(--muted);padding:6px 12px;border-radius:999px;border:1px solid transparent}
+.nav a:hover{color:var(--text);background:rgba(34,211,238,.09);border-color:rgba(34,211,238,.3);text-decoration:none}
+.nav a.hub{border-color:var(--line);color:var(--dim)}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,3vw,28px)}
+.hero{padding:36px 0 18px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--violet);margin-bottom:12px}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--violet);box-shadow:0 0 10px var(--violet)}
+h1{margin:0 0 10px;font-size:clamp(30px,4.8vw,46px);line-height:1.1;letter-spacing:-.025em;max-width:22ch}
+.lead{margin:0;color:var(--muted);font-size:clamp(15.5px,2vw,18px);max-width:64ch}
+.hero-cta{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.cta-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;color:#052e22;background:var(--mint);border:none;cursor:pointer;box-shadow:0 0 22px rgba(52,211,153,.35)}
+.cta-btn:hover{background:#4ee7b0;text-decoration:none}
+.ghost-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;font-weight:600;font-size:13.5px;color:var(--muted);background:rgba(15,23,42,.8);border:1px solid var(--line);cursor:pointer}
+.ghost-btn:hover{color:var(--text);border-color:rgba(34,211,238,.45);text-decoration:none}
+
+.glance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+@media(max-width:740px){.glance-grid{grid-template-columns:1fr}}
+.glance{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;position:relative;overflow:hidden}
+.glance::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--accent,var(--cyan));box-shadow:0 0 18px var(--accent,var(--cyan))}
+.glance.rose{--accent:var(--rose)} .glance.mint{--accent:var(--mint)} .glance.violet{--accent:var(--violet)}
+.glance-kicker{font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--accent);font-weight:700}
+.glance-val{font-size:32px;font-weight:800;margin:4px 0 2px;letter-spacing:-.02em;line-height:1.15}
+.glance-val small{font-size:15px;font-weight:600;color:var(--muted);margin-left:4px}
+.glance-desc{margin:0;font-size:13.5px;color:var(--muted)}
+
+section.block{padding-top:44px;scroll-margin-top:68px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h2{margin:0;font-size:clamp(22px,3vw,28px);letter-spacing:-.015em}
+.sec-sub{margin:0;font-size:14px;color:var(--muted)}
+
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.svg-wrap{width:100%;overflow-x:auto}
+.svg-wrap svg{display:block;width:100%;height:auto;min-width:620px}
+
+.map-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.map-grid{grid-template-columns:1fr}}
+.mcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.mcard-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.mcard h3{margin:0;font-size:16px;font-weight:700}
+.mcard p{margin:0;font-size:13.5px;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.05em}
+.pill.cyan{color:var(--cyan);background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.35)}
+.pill.mint{color:var(--mint);background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35)}
+.pill.amber{color:var(--amber);background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35)}
+.pill.violet{color:var(--violet);background:rgba(168,85,247,.12);border:1px solid rgba(168,85,247,.35)}
+
+.decision-list{display:flex;flex-direction:column;gap:14px}
+.dec-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.dec-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.dec-q{margin:0;font-size:17px;font-weight:700}
+.dec-tag{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--cyan)}
+.dec-why{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.opt-label{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;cursor:pointer;background:var(--card);border:1px solid var(--line)}
+.opt-label:hover{border-color:rgba(34,211,238,.45)}
+.opt-label.selected{background:rgba(52,211,153,.09);border-color:rgba(52,211,153,.6)}
+.opt-label input{margin-top:3px;accent-color:var(--mint)}
+.opt-title{display:block;font-weight:700;font-size:14px;color:var(--text)}
+.opt-desc{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.note-box{width:100%;margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0a1120;color:var(--text);font:inherit;font-size:13.5px;resize:vertical;min-height:38px}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(7,11,20,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.dock-in{max-width:1120px;margin:0 auto;padding:12px clamp(16px,3vw,28px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.dock-status{font-size:13.5px;color:var(--muted)}
+.dock-actions{display:flex;gap:10px;flex-wrap:wrap}
+#copyOut{display:none;margin-top:14px;padding:14px;border-radius:12px;background:#050811;border:1px solid rgba(52,211,153,.4);font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#d6fcef;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><span class="brand-dot"></span>grey-matter · Proposal 28</div>
+    <nav class="nav">
+      <a href="#why">What It Prevents</a>
+      <a href="#design">Lean Fit</a>
+      <a href="#decide">Decisions</a>
+      <a class="hub" href="status.html">Status Hub</a>
+      <a class="hub" href="agents/proposals/28-cli-vs-mcp-tool-surface-guidance.md">Full Proposal</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">grey-matter Evolution · Proposal Only</div>
+    <h1>Stop tool bloat before it spreads across repos.</h1>
+    <p class="lead">Across 52 skills, grey-matter has zero guidance on when to build a simple command vs. a heavy server connection. This lean addition closes all six issues we just spent today cleaning up — without bloating the skill list.</p>
+    <div class="hero-cta">
+      <a class="cta-btn" href="#decide">Pick Your Scope &darr;</a>
+      <a class="ghost-btn" href="agents/proposals/28-cli-vs-mcp-tool-surface-guidance.md">Read Full Proposal</a>
+    </div>
+
+    <div class="glance-grid">
+      <div class="glance rose">
+        <div class="glance-kicker">Current Coverage</div>
+        <div class="glance-val">0<small>rules</small></div>
+        <p class="glance-desc">Nothing guides CLI vs. MCP creation, packaging, auditing, or retirement today.</p>
+      </div>
+      <div class="glance violet">
+        <div class="glance-kicker">Proposed Footprint</div>
+        <div class="glance-val">1 + 1<small>skill + doc</small></div>
+        <p class="glance-desc">One reference doc, one on-cue audit skill, and tiny updates to existing skills.</p>
+      </div>
+      <div class="glance mint">
+        <div class="glance-kicker">Always-On Cost</div>
+        <div class="glance-val">+1<small>line</small></div>
+        <p class="glance-desc">Adds just one standing rule to global instructions; details load only when needed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="why">
+    <div class="sec-head">
+      <h2>Today&rsquo;s 6 Pain Points &rarr; How grey-matter Prevents Them</h2>
+      <p class="sec-sub">Every piece maps directly to real failures caught across your four machines today.</p>
+    </div>
+    <div class="map-grid">
+      <article class="mcard">
+        <div class="mcard-top"><h3>288-tool &amp; 175-tool idle bloat</h3><span class="pill mint">Rule + Audit</span></div>
+        <p>Default to fast commands. Heavy connections ship disabled by default inside separate opt-in plugins, with a hard tool-count budget.</p>
+      </article>
+      <article class="mcard">
+        <div class="mcard-top"><h3>Read-only tools wrapped in servers</h3><span class="pill cyan">Design Doc</span></div>
+        <p>Clear rule in design guidance: if a tool only reads files, checks databases, or runs batch steps, build a standalone command — not a server.</p>
+      </article>
+      <article class="mcard">
+        <div class="mcard-top"><h3>6 KB JSON dumps into chat</h3><span class="pill cyan">CLI Contract</span></div>
+        <p>Standardizes compact self-descriptions, file-saved JSON with short summary pointers, and predictable exit meanings across projects.</p>
+      </article>
+      <article class="mcard">
+        <div class="mcard-top"><h3>Broken Windows paths &amp; dead temp files</h3><span class="pill amber">Auto Checker</span></div>
+        <p>A tiny offline check catches hardcoded machine paths, dead temp folders, missing scripts, and duplicate server entries automatically.</p>
+      </article>
+      <article class="mcard">
+        <div class="mcard-top"><h3>Dormant tools &amp; 1.72 GB leftovers</h3><span class="pill mint">Audit Skill</span></div>
+        <p>A repeatable retirement check verifies running jobs, schedules, references, and last-used timestamps before archiving old tools.</p>
+      </article>
+      <article class="mcard">
+        <div class="mcard-top"><h3>SSH login blocks on macOS Keychain</h3><span class="pill violet">Ops Guidance</span></div>
+        <p>Documents non-interactive credential pitfalls up front so multi-machine fleets don&rsquo;t stall during routine syncs.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="design">
+    <div class="sec-head">
+      <h2>How It Fits Without Bloating grey-matter</h2>
+      <p class="sec-sub">One single source of truth feeds every existing workflow seam.</p>
+    </div>
+    <div class="panel svg-wrap">
+      <svg viewBox="0 0 880 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture showing how CLI vs MCP guidance fits into grey-matter">
+        <defs>
+          <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="3" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <!-- Lines -->
+        <g stroke="#334155" stroke-width="2" fill="none">
+          <path d="M185 125 L250 125"/>
+          <path d="M480 95 L555 58"/>
+          <path d="M480 125 L555 125"/>
+          <path d="M480 155 L555 192"/>
+        </g>
+        <!-- Node 1: Standing Rule -->
+        <rect x="20" y="88" width="165" height="74" rx="14" fill="#152038" stroke="#a855f7" stroke-width="1.8"/>
+        <text x="102" y="117" text-anchor="middle" fill="#c084fc" font-size="11" font-weight="700" font-family="system-ui">STANDING RULE</text>
+        <text x="102" y="137" text-anchor="middle" fill="#eef4ff" font-size="13.5" font-weight="700" font-family="system-ui">global/AGENTS.md</text>
+        <text x="102" y="153" text-anchor="middle" fill="#9fb1cf" font-size="11" font-family="system-ui">+1 line (CLI-first)</text>
+
+        <!-- Node 2: Single Source of Truth -->
+        <rect x="250" y="72" width="230" height="106" rx="16" fill="#111e38" stroke="#22d3ee" stroke-width="2.2" filter="url(#glow)"/>
+        <text x="365" y="102" text-anchor="middle" fill="#22d3ee" font-size="11" font-weight="700" font-family="system-ui">SINGLE SOURCE OF TRUTH</text>
+        <text x="365" y="126" text-anchor="middle" fill="#eef4ff" font-size="15" font-weight="700" font-family="system-ui">tool-surface-design.md</text>
+        <text x="365" y="146" text-anchor="middle" fill="#9fb1cf" font-size="11.5" font-family="system-ui">Rubric · CLI contract · Plugin split</text>
+        <text x="365" y="163" text-anchor="middle" fill="#6f83a6" font-size="10.5" font-family="system-ui">0 always-on tokens</text>
+
+        <!-- Node 3a: New Skill -->
+        <rect x="555" y="24" width="295" height="68" rx="14" fill="#152038" stroke="#34d399" stroke-width="1.8"/>
+        <text x="702" y="48" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700" font-family="system-ui">NEW ON-CUE SKILL</text>
+        <text x="702" y="68" text-anchor="middle" fill="#eef4ff" font-size="14" font-weight="700" font-family="system-ui">tool-surface-audit</text>
+        <text x="702" y="83" text-anchor="middle" fill="#9fb1cf" font-size="11" font-family="system-ui">Inventory → measure → spike → clean up</text>
+
+        <!-- Node 3b: Existing Skills -->
+        <rect x="555" y="99" width="295" height="54" rx="14" fill="#152038" stroke="rgba(148,163,184,.38)" stroke-width="1.5"/>
+        <text x="702" y="123" text-anchor="middle" fill="#eef4ff" font-size="13.5" font-weight="700" font-family="system-ui">5 Existing Skill Touchpoints</text>
+        <text x="702" y="141" text-anchor="middle" fill="#9fb1cf" font-size="11" font-family="system-ui">codebase-design · conformance · init/adopt · retro</text>
+
+        <!-- Node 3c: Mechanical Checker -->
+        <rect x="555" y="162" width="295" height="64" rx="14" fill="#152038" stroke="#f59e0b" stroke-width="1.8"/>
+        <text x="702" y="185" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="700" font-family="system-ui">OFFLINE CHECKER (&lt; 1 SEC)</text>
+        <text x="702" y="205" text-anchor="middle" fill="#eef4ff" font-size="13.5" font-weight="700" font-family="system-ui">check-mcp-hygiene.mjs</text>
+        <text x="702" y="219" text-anchor="middle" fill="#9fb1cf" font-size="11" font-family="system-ui">Hardcoded paths · dead temp dirs · duplicates</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="block" id="decide">
+    <div class="sec-head">
+      <h2>Approve What to Build in grey-matter</h2>
+      <p class="sec-sub">Recommended defaults are pre-selected. Adjust and copy back to chat.</p>
+    </div>
+    <div class="decision-list" id="decisionList"></div>
+    <pre id="copyOut"></pre>
+  </section>
+</main>
+
+<div class="dock">
+  <div class="dock-in">
+    <div class="dock-status" id="dockStatus">5 decisions ready</div>
+    <div class="dock-actions">
+      <button type="button" class="ghost-btn" id="resetBtn">Reset Recommended</button>
+      <button type="button" class="cta-btn" id="copyBtn">Copy Decisions to Chat</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DECISIONS = [
+  {
+    id: 'D1', tag: 'Single Source of Truth', q: 'Add the canonical CLI-vs-MCP design guide (docs/agents/tool-surface-design.md)',
+    why: 'Captures the decision rubric, compact CLI contract, plugin split, SSH auth tips, and retirement checklist with zero always-on token cost.',
+    rec: 'yes',
+    options: [
+      { v: 'yes', label: 'Add it (Recommended)', desc: 'One reference doc that all skills and checks point to.' },
+      { v: 'no', label: 'Skip', desc: 'Keep rules inline inside skills instead.' }
+    ]
+  },
+  {
+    id: 'D2', tag: 'Skill Surface', q: 'Add one focused on-cue skill: tool-surface-audit',
+    why: 'Repeatable procedure across repos/machines (audit → measure → spike → approve → clean up) without diluting trigger precision.',
+    rec: 'new_skill',
+    options: [
+      { v: 'new_skill', label: 'Add 1 skill: tool-surface-audit (Recommended)', desc: 'Clear trigger for MCP bloat audits, CLI conversions, and tool retirement.' },
+      { v: 'fold', label: 'Fold into conformance-audit only', desc: 'Add zero new skills; keep everything inside conformance-audit.' }
+    ]
+  },
+  {
+    id: 'D3', tag: 'Existing Seams', q: 'Wire tiny pointers into existing grey-matter skills',
+    why: 'Catches bad tool choices during design, onboarding, audits, and retros automatically.',
+    rec: 'all',
+    options: [
+      { v: 'all', label: 'Update all 5 touchpoints (Recommended)', desc: 'codebase-design, conformance-audit, init/adopt-project, retro, plus compass/cheat-sheet.' },
+      { v: 'minimal', label: 'Only conformance-audit + compass', desc: 'Keep other skills untouched.' }
+    ]
+  },
+  {
+    id: 'D4', tag: 'Mechanical Guardrail', q: 'Add an offline config hygiene checker (check-mcp-hygiene.mjs)',
+    why: 'Mechanically catches hardcoded OS paths, dead temp paths, missing scripts, and duplicate server configs before they ship.',
+    rec: 'yes',
+    options: [
+      { v: 'yes', label: 'Build it (Recommended)', desc: 'Read-only, zero-dependency Node script run in < 1 second.' },
+      { v: 'later', label: 'Defer', desc: 'Ship docs and skills first; add script later.' }
+    ]
+  },
+  {
+    id: 'D5', tag: 'Global Rule', q: 'Add 1 line to global/AGENTS.md preferring CLI-first',
+    why: 'Keeps standing rules lean (14 → 15 lines) while setting the default in every fresh session.',
+    rec: 'yes',
+    options: [
+      { v: 'yes', label: 'Add 1 line (Recommended)', desc: 'Short default pointing to tool-surface-design.md.' },
+      { v: 'no', label: 'Leave global/AGENTS.md as-is', desc: 'Rely on skill triggers and repo docs only.' }
+    ]
+  }
+];
+
+const state = {}, notes = {};
+DECISIONS.forEach(d => { state[d.id] = d.rec; notes[d.id] = ''; });
+const listEl = document.getElementById('decisionList');
+const copyOut = document.getElementById('copyOut');
+const dockStatus = document.getElementById('dockStatus');
+
+function render() {
+  listEl.innerHTML = '';
+  DECISIONS.forEach(d => {
+    const card = document.createElement('div');
+    card.className = 'dec-card';
+    card.innerHTML = `
+      <div class="dec-head"><h3 class="dec-q">${d.id} · ${d.q}</h3><span class="dec-tag">${d.tag}</span></div>
+      <p class="dec-why">${d.why}</p>
+      <div class="opts">
+        ${d.options.map(o => `
+          <label class="opt-label ${state[d.id] === o.v ? 'selected' : ''}">
+            <input type="radio" name="${d.id}" value="${o.v}" ${state[d.id] === o.v ? 'checked' : ''}>
+            <span><span class="opt-title">${o.label}</span><span class="opt-desc">${o.desc}</span></span>
+          </label>`).join('')}
+      </div>
+      <textarea class="note-box" placeholder="Optional note...">${notes[d.id] || ''}</textarea>`;
+    card.querySelectorAll('input[type="radio"]').forEach(inp => inp.addEventListener('change', () => { state[d.id] = inp.value; render(); }));
+    card.querySelector('textarea').addEventListener('input', e => { notes[d.id] = e.target.value; });
+    listEl.appendChild(card);
+  });
+  dockStatus.textContent = `${DECISIONS.length} decisions ready (defaults pre-selected)`;
+}
+
+document.getElementById('copyBtn').addEventListener('click', async () => {
+  const lines = ['grey-matter Proposal 28 (CLI vs MCP) decisions:'];
+  DECISIONS.forEach(d => {
+    const opt = d.options.find(o => o.v === state[d.id]);
+    let l = `- ${d.id}: ${opt ? opt.label.replace(' (Recommended)', '') : state[d.id]}`;
+    if (notes[d.id].trim()) l += ` — Note: ${notes[d.id].trim()}`;
+    lines.push(l);
+  });
+  const txt = lines.join('\n');
+  copyOut.textContent = txt;
+  copyOut.style.display = 'block';
+  try { await navigator.clipboard.writeText(txt); dockStatus.textContent = 'Copied! Paste into chat to implement.'; }
+  catch { dockStatus.textContent = 'Ready below — select and copy manually.'; }
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  DECISIONS.forEach(d => { state[d.id] = d.rec; notes[d.id] = ''; });
+  copyOut.style.display = 'none';
+  render();
+});
+render();
+</script>
+</body>
+</html>

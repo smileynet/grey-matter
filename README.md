@@ -67,7 +67,7 @@ node scripts/build-kimi-plugin.mjs
 
 From a Kimi session, use the plugin-builder's personal-registration workflow to register
 `dist/kimi-plugin`, then open **Personal** and click **＋** beside **Grey Matter**.
-Registration does not install the plugin. The package contains all 52 skills and 17
+Registration does not install the plugin. The package contains all 53 skills and 17
 explicit commands, with no hooks, MCP servers or setup script. Install the `tkt` CLI (0.6.0 or
 later) and `tkt-core` skill separately for ticket workflows.
 
@@ -123,7 +123,7 @@ Native validation, source-documentation audits, and update procedures are descri
 
 ## Status
 
-The set contains 52 skills, with Claude, Codex, Antigravity and Kimi plugin packaging
+The set contains 53 skills, with Claude, Codex, Antigravity and Kimi plugin packaging
 plus deployment for the other supported harnesses. Kimi installation, discovery, linked
 resources and user/model invocation are verified; update behavior remains unprobed.
 Release preparation, verification and recovery are implemented; each release still needs

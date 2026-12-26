@@ -73,6 +73,7 @@ vs low, it does not branch the pipeline (see Archetypes).
 Read before writing anything. Inventory the **cross-harness agent layer**: `.kiro/`,
 `AGENTS.md`/`AGENT.md`, `CLAUDE.md`/`GEMINI.md`, `.cursorrules` + `.cursor/rules/*.mdc`,
 `.github/copilot-instructions.md`, `.windsurfrules` + `.windsurf/rules/*`, `.clinerules/*`, `.rules/*`,
+MCP configs (`.mcp.json`, `.codex/config.toml`, `.kiro/settings/mcp.json`, `opencode.json`, `.crush.json` — check via `check-mcp-hygiene.mjs` and [tool-surface-design.md](../../../docs/agents/tool-surface-design.md)),
 `CONTRIBUTING.md`/`DEVELOPMENT.md`, `.scratch/`/`.memory/`, any `SKILL.md`, a tracker (`.tickets/` or
 other), `GLOSSARY.md`, `docs/`, `.references/`. Detect the **build/test command** (justfile /
 package.json / Cargo.toml / project.godot / Makefile / pyproject / go.mod / mise.toml) and run it

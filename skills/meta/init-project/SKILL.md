@@ -93,6 +93,7 @@ Set up only what is installed:
   the owner declares `Verification phase: stability`: vendor grey-matter's `scripts/gate.mjs` and
   `.githooks/pre-push`, write `scripts/gates.json` with each check's scope and measured time, and
   run `git config core.hooksPath .githooks` only on the owner's opt-in.
+- **tool surfaces**: default repo automation and agent helpers to composable JSON CLIs per [tool-surface-design.md](../../../docs/agents/tool-surface-design.md); if an MCP server is genuinely needed, keep it opt-in (`"disabled": true` in a companion plugin) with relative paths only.
 - **provider fallback**: add the `## Provider fallback` section in its off state, exactly as
   scaffolded in [provider switching](../../../docs/agents/provider-switching.md#scaffold-start-from-the-off-state),
   then validate it with `node scripts/check-provider-fallback.mjs AGENTS.md` from a grey-matter checkout.

@@ -84,6 +84,24 @@
       "measured": { "s": 0.3, "date": "2026-11-01", "host": "win" }
     },
     {
+      "id": "mcp-hygiene",
+      "stage": "pre-push",
+      "catches": "hardcoded OS paths, ephemeral temp paths, missing relative entrypoints, divergent duplicate MCP keys, or non-disabled companion *-mcp plugins",
+      "scope": [".mcp.json", ".agents/mcp_config.json", ".kiro/settings/mcp.json", "opencode.json", ".crush.json", ".codex/config.toml", "plugins/", "scripts/check-mcp-hygiene.mjs"],
+      "run": ["node", "scripts/check-mcp-hygiene.mjs"],
+      "timeout_s": 10,
+      "measured": { "s": 0.2, "date": "2026-12-26", "host": "win" }
+    },
+    {
+      "id": "mcp-hygiene-test",
+      "stage": "pre-merge",
+      "catches": "regressions in the offline MCP config hygiene checker",
+      "scope": ["scripts/check-mcp-hygiene.mjs", "scripts/check-mcp-hygiene.test.mjs"],
+      "run": ["node", "--test", "scripts/check-mcp-hygiene.test.mjs"],
+      "timeout_s": 30,
+      "measured": { "s": 0.4, "date": "2026-12-26", "host": "win" }
+    },
+    {
       "id": "gates-coverage",
       "stage": "pre-push",
       "catches": "a new check or test script that no stage runs, so it silently never gates anything",

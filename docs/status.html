@@ -220,6 +220,98 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
 <script type="application/json" id="gm-entries">
 [
   {
+    "date": "2026-12-26",
+    "kind": "shipped",
+    "fidelity": "live",
+    "id": "2026-12-26-cli-vs-mcp-shipped",
+    "title": "CLI-vs-MCP guidance, audit skill, and path checker are live",
+    "summary": "grey-matter now steers agents toward lightweight commands by default, catches broken or duplicate MCP configs automatically, and adds one focused audit skill.",
+    "changes": [
+      "Added one shared tool-surface design guide with zero always-on token cost",
+      "Added tool-surface-audit skill plus light pointers across five existing skills",
+      "Added an offline MCP hygiene checker and one standing CLI-first global rule"
+    ],
+    "try": {
+      "label": "Open Decision Brief",
+      "href": "cli-vs-mcp-proposal-brief.html"
+    },
+    "links": [
+      {
+        "label": "Proposal 28",
+        "href": "agents/proposals/28-cli-vs-mcp-tool-surface-guidance.md"
+      },
+      {
+        "label": "Design Guide",
+        "href": "agents/tool-surface-design.md"
+      }
+    ],
+    "visual": {
+      "type": "steps",
+      "mode": "sequence",
+      "items": [
+        {
+          "label": "Design guide"
+        },
+        {
+          "label": "Audit skill"
+        },
+        {
+          "label": "Skill pointers"
+        },
+        {
+          "label": "Path checker"
+        }
+      ]
+    },
+    "details": "All five Proposal 28 decisions (D1-D5) implemented, tested, and wired into gates.json."
+  },
+  {
+    "date": "2026-12-26",
+    "kind": "decision",
+    "fidelity": "wireframe",
+    "id": "2026-12-26-cli-vs-mcp-proposal",
+    "title": "Proposed CLI-vs-MCP tool guidance awaits your picks",
+    "summary": "A lean four-part proposal covers choosing commands over always-on servers, compact output, cross-machine hygiene, and retiring old tools.",
+    "changes": [
+      "One shared design guide for when to build commands vs. opt-in servers",
+      "One focused audit skill to inspect, measure, and clean up tool clutter",
+      "Light pointers in five existing skills plus a fast offline path checker"
+    ],
+    "try": {
+      "label": "Open Decision Brief",
+      "href": "cli-vs-mcp-proposal-brief.html"
+    },
+    "links": [
+      {
+        "label": "Decision Brief (HTML)",
+        "href": "cli-vs-mcp-proposal-brief.html"
+      },
+      {
+        "label": "Proposal 28 (Markdown)",
+        "href": "agents/proposals/28-cli-vs-mcp-tool-surface-guidance.md"
+      }
+    ],
+    "visual": {
+      "type": "steps",
+      "mode": "sequence",
+      "items": [
+        {
+          "label": "Design guide"
+        },
+        {
+          "label": "Audit skill"
+        },
+        {
+          "label": "Skill pointers"
+        },
+        {
+          "label": "Path checker"
+        }
+      ]
+    },
+    "details": "Proposal only — no existing grey-matter skills, scripts, or global instructions have been changed yet. Pick D1–D5 in the decision brief and paste back to start."
+  },
+  {
     "date": "2026-12-25",
     "kind": "shipped",
     "fidelity": "live",
