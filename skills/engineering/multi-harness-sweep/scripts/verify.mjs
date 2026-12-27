@@ -230,6 +230,8 @@ export function detectVendorFamily(modelId) {
   if (m.includes("gpt") || m.includes("codex") || /^o\d/.test(m)) return "openai";
   if (m.includes("gemini") || m.includes("neon") || m.includes("carbon") || m.includes("helium") || m.includes("hydrogen")) return "google";
   if (m.includes("qwen")) return "alibaba";
+  if (m.includes("glm") || m.includes("zai") || m.includes("zhipu")) return "glm";
+  if (m.includes("deepseek")) return "deepseek";
   return "other";
 }
 

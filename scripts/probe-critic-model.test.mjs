@@ -13,11 +13,11 @@ test("each harness records the model it ran on, from its own record", { skip: po
   const claude = await probeWith(env, "claude");
   assert.equal(claude.status, "ok"); assert.equal(claude.recorded, "claude-opus-5-5"); assert.equal(claude.evidence, "modelUsage");
   const codex = await probeWith(env, "codex");
-  assert.equal(codex.status, "ok"); assert.equal(codex.recorded, "gpt-6.1-sol"); assert.equal(codex.effort, "high"); assert.equal(codex.evidence, "rollout turn_context");
+  assert.equal(codex.status, "ok"); assert.equal(codex.recorded, "gpt-6.3-astra"); assert.equal(codex.effort, "high"); assert.equal(codex.evidence, "rollout turn_context");
   const oc = await probeWith(env, "opencode");
-  assert.equal(oc.status, "ok"); assert.equal(oc.recorded, "zai-coding-plan/glm-5.3"); assert.equal(oc.evidence, "opencode export");
+  assert.equal(oc.status, "ok"); assert.equal(oc.recorded, "zai-coding-plan/glm-5.4"); assert.equal(oc.evidence, "opencode export");
   const ocV2 = await probeWith(sandbox(t, { only: ["opencode"], opencodeV2: true }), "opencode");
-  assert.equal(ocV2.status, "ok"); assert.equal(ocV2.recorded, "zai-coding-plan/glm-5.3"); assert.equal(ocV2.effort, "high"); assert.equal(ocV2.evidence, "opencode session export");
+  assert.equal(ocV2.status, "ok"); assert.equal(ocV2.recorded, "zai-coding-plan/glm-5.4"); assert.equal(ocV2.effort, "high"); assert.equal(ocV2.evidence, "opencode session export");
   assert.equal(ocV2.refusesMissingModel, "pass");
 });
 
@@ -33,7 +33,7 @@ test("Codex reaches a .cmd shim through a path with spaces and metacharacters", 
 
 test("a canonical Codex model ID remains one argument through a .cmd shim under a path with metacharacters", { skip: process.platform !== "win32" }, async (t) => {
   const env = windowsCodexShim(t);
-  const model = "org/gpt-6.1-sol";
+  const model = "org/gpt-6.3-astra";
   const r = await probeWith(env, "codex", { ceilings: { ...CEILINGS, codex: model } });
   assert.equal(r.status, "below-ceiling");
   const calls = readFileSync(env.log, "utf8").trim().split(/\r?\n/).map((line) => JSON.parse(line));

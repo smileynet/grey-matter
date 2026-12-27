@@ -42,14 +42,14 @@ case "$*" in *patched.txt*)
 esac
 tid=01aaaaaa-bbbb-cccc-dddd-000000000001
 d="$CODEX_HOME/sessions/2026/10/27"; mkdir -p "$d"
-echo '{"type":"turn_context","payload":{"model":"${opts.codexModel ?? "gpt-6.1-sol"}","effort":"high"}}' > "$d/rollout-2026-10-27T00-00-00-$tid.jsonl"
+echo '{"type":"turn_context","payload":{"model":"${opts.codexModel ?? "gpt-6.3-astra"}","effort":"high"}}' > "$d/rollout-2026-10-27T00-00-00-$tid.jsonl"
 echo '{"type":"thread.started","thread_id":"'$tid'"}'
 echo '{"type":"item.completed","item":{"type":"agent_message","text":"OK"}}'`);
   if (only.includes("opencode")) {
     const ocV2 = opts.opencodeV2 ?? false;
     exe(bin, "opencode", ocV2 ? `
 [ "$1" = "--version" ] && { echo "opencode ${opts.opencodeVersion ?? "2.4.1"}"; exit 0; }
-if [ "$1" = "session" ] && [ "$2" = "export" ]; then echo '{"info":{"id":"ses_fake"},"messages":[{"type":"assistant","agent":"build","model":{"providerID":"zai-coding-plan","id":"${opts.opencodeModel ?? "glm-5.3"}","variant":"high"},"content":[]}]}'; exit 0; fi
+if [ "$1" = "session" ] && [ "$2" = "export" ]; then echo '{"info":{"id":"ses_fake"},"messages":[{"type":"assistant","agent":"build","model":{"providerID":"zai-coding-plan","id":"${opts.opencodeModel ?? "glm-5.4"}","variant":"high"},"content":[]}]}'; exit 0; fi
 if [ "$1" = "export" ]; then echo "unknown command export" >&2; exit 1; fi
 case "$*" in *--variant*) echo "unknown flag --variant" >&2; exit 1;; esac
 case "$*" in *--standalone*) ;; *) echo "missing --standalone" >&2; exit 1;; esac
@@ -94,7 +94,7 @@ ${solUnsupported ? `console.log(JSON.stringify({ type: "error", status: 400, err
 const tid = "01aaaaaa-bbbb-cccc-dddd-000000000001";
 const dir = join(process.env.CODEX_HOME, "sessions", "2026", "10", "27");
 mkdirSync(dir, { recursive: true });
-writeFileSync(join(dir, "rollout-2026-10-27T00-00-00-" + tid + ".jsonl"), JSON.stringify({ type: "turn_context", payload: { model: "gpt-6.1-sol", effort: "high" } }) + "\\n");
+writeFileSync(join(dir, "rollout-2026-10-27T00-00-00-" + tid + ".jsonl"), JSON.stringify({ type: "turn_context", payload: { model: "gpt-6.3-astra", effort: "high" } }) + "\\n");
 console.log(JSON.stringify({ type: "thread.started", thread_id: tid }));
 console.log(JSON.stringify({ type: "item.completed", item: { type: "agent_message", text: "OK" } }));
 `;

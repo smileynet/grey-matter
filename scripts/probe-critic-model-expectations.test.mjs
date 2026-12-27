@@ -37,7 +37,7 @@ test("Codex below the documented GPT-6.1 Terra minimum reports the floor before 
 
 test("a GPT-6.1 Sol rejection stays an availability diagnostic because no CLI floor is published", { skip: posixOnly }, async (t) => {
   const env = sandbox(t, { codexVersion: "0.158.9", solUnsupported: true });
-  const r = await probeWith(env, "codex");
+  const r = await probeWith(env, "codex", { ceilings: { ...CEILINGS, codex: "gpt-6.1-sol" } });
   assert.equal(r.status, "model-unavailable");
   assert.match(r.note, /no documented CLI minimum/i);
   assert.match(r.note, /plan, client and workspace/i);
@@ -54,7 +54,7 @@ test("Codex .cmd rejects a below-floor Terra version before invoking a model", {
 
 test("Codex .cmd Sol unsupported response explains the unresolved model availability", { skip: process.platform !== "win32" }, async (t) => {
   const env = windowsCodexShim(t, { version: "0.158.9", solUnsupported: true });
-  const r = await probeWith(env, "codex");
+  const r = await probeWith(env, "codex", { ceilings: { ...CEILINGS, codex: "gpt-6.1-sol" } });
   assert.equal(r.status, "model-unavailable");
   assert.match(r.note, /no documented CLI minimum/i);
   assert.match(r.note, /plan, client and workspace/i);

@@ -10,7 +10,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { redactSecrets, writeBoundedLog } from "./process-util.mjs";
 import { collectGitPacket, fingerprintLicenseText, formatPacketForPrompt } from "./packet.mjs";
-import { verifyReviewAgainstPacket } from "./verify.mjs";
+import { verifyReviewAgainstPacket, detectVendorFamily } from "./verify.mjs";
 import codexAdapter from "./adapters/codex.mjs";
 import claudeAdapter from "./adapters/claude.mjs";
 
@@ -344,6 +344,17 @@ await check("sweep.mjs status, gc, and invalid --canary work cleanly", () => {
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
+});
+
+await check("detectVendorFamily separates glm and deepseek from other", () => {
+  assert.equal(detectVendorFamily("zai-coding-plan/glm-5.4#high"), "glm");
+  assert.equal(detectVendorFamily("zhipu/glm-5"), "glm");
+  assert.equal(detectVendorFamily("deepseek/deepseek-flash#high"), "deepseek");
+  assert.equal(detectVendorFamily("qwen4-max"), "alibaba");
+  assert.equal(detectVendorFamily("gpt-6.3-astra"), "openai");
+  assert.equal(detectVendorFamily("claude-opus-5-5"), "anthropic");
+  assert.equal(detectVendorFamily("gemini-4-carbon-medium"), "google");
+  assert.equal(detectVendorFamily("mystery-model-x"), "other");
 });
 
 console.log(`ALL SELF-TESTS PASSED (${passed} passed, ${skipped} skipped)`);

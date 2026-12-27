@@ -10,8 +10,8 @@
 // Exit: 1 on any `fail` finding (or any self-test failure), 2 on a usage error, else 0.
 
 import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { dirname, join, resolve } from "node:path";
 
 const STARTER = join(dirname(fileURLToPath(import.meta.url)), "..", "references", "shapes.json");
 
@@ -45,7 +45,7 @@ export function selfTest(shapes) {
   return problems;
 }
 
-const isMain = process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/\\/g, "/"));
+const isMain = Boolean(process.argv[1]) && pathToFileURL(resolve(process.argv[1])).href === import.meta.url;
 if (isMain) {
   const argv = process.argv.slice(2);
   const ci = argv.indexOf("--catalog");

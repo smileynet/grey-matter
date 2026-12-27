@@ -20,10 +20,13 @@ import { join } from "node:path";
 
 export const CEILINGS = {
   claude: "opus",
-  codex: "gpt-6.1-sol",
+  codex: "gpt-6.3-astra",
   kiro: "claude-opus-5-5",
-  opencode: "zai-coding-plan/glm-5.3",
+  opencode: "zai-coding-plan/glm-5.4",
+  qwen: "qwen4-max",
+  agy: "gemini-4-carbon-medium",
 };
+export const DISQUALIFIED_CRITIC_MODELS = ["gpt-6.2-astra", "gpt-6-luna", "cydonia-24b", "qwen4-max@low"];
 const CODEX_MODEL_MINIMUMS = { "gpt-6.1-terra": "0.159.0" };
 // Kiro offers no alias, so the probe picks the strongest Claude it lists, in this order.
 const KIRO_ORDER = ["claude-opus-5-5", "claude-opus-5", "claude-opus-4.8", "claude-opus-4.7", "claude-opus-4.6", "claude-opus-4.5"];

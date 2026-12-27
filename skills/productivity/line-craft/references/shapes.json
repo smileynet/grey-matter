@@ -1,11 +1,13 @@
 {
   "format": "voice-shapes-catalog",
-  "version": 1,
-  "notes": "STARTER catalog for the line-craft skill (format: CATALOG.md). Seeded from the writing workspace house catalog (D:/code/writing/_spikes/suite/data/voice-shapes.json, tkt 84/85); the examples are that project's author-rejected lines and their accepted rewrites. Copy into a project and grow it from the project's own rejections.",
+  "version": 2,
+  "notes": "STARTER catalog v2 for the line-craft skill (format: CATALOG.md). RE2-safe regex subset (JS/Python/Rust compatible, zero lookarounds/backrefs) with optional domains (prose|spoken|sung|ui) and waivable flag. Seeded from the writing workspace house catalog (D:/code/writing/_spikes/suite/data/voice-shapes.json, tkt 84/85).",
   "shapes": [
     {
       "ruleId": "fragment-kicker",
       "severity": "fail",
+      "domains": ["prose"],
+      "waivable": true,
       "pattern": "\\bNot [a-z]+(?: [a-z]+){0,2}\\. Not [a-z]+(?: [a-z]+){0,2}\\. [A-Z][a-z]+(?: [a-z]+){0,2}\\.",
       "flags": "g",
       "message": "three-fragment kicker (\"Not X. Not Y. Z.\") delivers the verdict as a drumbeat",
@@ -22,6 +24,8 @@
     {
       "ruleId": "dialogue-gloss",
       "severity": "fail",
+      "domains": ["prose"],
+      "waivable": true,
       "pattern": "\\b(?:said|says|asked|told \\w+) it (?:like|as if|as though)\\b[^.!?]*[.!?]",
       "flags": "gi",
       "message": "the narrator explains how a line was said instead of letting the next beat show it",
@@ -38,6 +42,8 @@
     {
       "ruleId": "whatever-become",
       "severity": "fail",
+      "domains": ["prose"],
+      "waivable": true,
       "pattern": "\\bwhatever (?:the rest of )?(?:she|he|they|it|her|him|them)(?: had)? (?:become|turned into)\\b[^.!?]*",
       "flags": "gi",
       "message": "ominous non-description: names that something changed without saying what",
@@ -54,6 +60,8 @@
     {
       "ruleId": "vague-something",
       "severity": "warn",
+      "domains": ["prose"],
+      "waivable": true,
       "pattern": "\\bsomething (?:that was )?(?:still|past|no longer|more than|less than)\\b[^.,;!?]*",
       "flags": "gi",
       "message": "abstraction standing in for a person (\"something that was still a person\")",
@@ -75,6 +83,8 @@
     {
       "ruleId": "callback-gloss",
       "severity": "warn",
+      "domains": ["prose"],
+      "waivable": true,
       "pattern": "\\bIt was what [^.!?]*(?:asked|said|wanted|told)[^.!?]*[.!?]|\\bhanded back\\b",
       "flags": "g",
       "message": "the narrator points at the story's own earlier line and asks the reader to feel the echo",
@@ -91,7 +101,9 @@
     {
       "ruleId": "aphoristic-closer",
       "severity": "warn",
-      "pattern": "(?:^|[.!?] )((?:Someone|Somebody|A (?:man|woman|person)|The kind of \\w+) who [^.!?]+\\.)(?= #|\\s*$)",
+      "domains": ["prose"],
+      "waivable": true,
+      "pattern": "(?:^|[.!?] )((?:Someone|Somebody|A (?:man|woman|person)|The kind of \\w+) who [^.!?]+\\.)(?: #|\\s*$)",
       "flags": "g",
       "message": "a verbless verdict closes the line (\"Someone who triaged even her own leaving.\")",
       "move": "end on the act",
