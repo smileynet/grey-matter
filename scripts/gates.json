@@ -86,8 +86,8 @@
     {
       "id": "mcp-hygiene",
       "stage": "pre-push",
-      "catches": "hardcoded OS paths, ephemeral temp paths, missing relative entrypoints, divergent duplicate MCP keys, or non-disabled companion *-mcp plugins",
-      "scope": [".mcp.json", ".agents/mcp_config.json", ".kiro/settings/mcp.json", "opencode.json", ".crush.json", ".codex/config.toml", "plugins/", "scripts/check-mcp-hygiene.mjs"],
+      "catches": "hardcoded OS paths, ephemeral temp paths, missing relative entrypoints, relative binary commands, .godot/mcp-godot.json binary overrides, divergent duplicate MCP keys, or non-disabled companion *-mcp plugins",
+      "scope": [".mcp.json", ".agents/mcp_config.json", ".kiro/settings/mcp.json", "opencode.json", ".crush.json", ".codex/config.toml", ".godot/mcp-godot.json", "plugins/", "scripts/check-mcp-hygiene.mjs"],
       "run": ["node", "scripts/check-mcp-hygiene.mjs"],
       "timeout_s": 10,
       "measured": { "s": 0.2, "date": "2026-12-26", "host": "win" }
@@ -100,6 +100,46 @@
       "run": ["node", "--test", "scripts/check-mcp-hygiene.test.mjs"],
       "timeout_s": 30,
       "measured": { "s": 0.4, "date": "2026-12-26", "host": "win" }
+    },
+    {
+      "id": "skill-sanitation",
+      "stage": "pre-push",
+      "catches": "bidi/zero-width Unicode, hardcoded non-home OS paths, symlinks/reparse points, or prose raw-HTML script vectors inside skills/",
+      "scope": ["skills/", "scripts/check-skill-sanitation.mjs"],
+      "run": ["node", "scripts/check-skill-sanitation.mjs"],
+      "timeout_s": 10
+    },
+    {
+      "id": "skill-sanitation-test",
+      "stage": "pre-merge",
+      "catches": "regressions in the skills/ sanitation checker (bidi/ZW, non-home paths, junctions, raw HTML outside fences)",
+      "scope": ["scripts/check-skill-sanitation.mjs", "scripts/check-skill-sanitation.test.mjs"],
+      "run": ["node", "--test", "scripts/check-skill-sanitation.test.mjs"],
+      "timeout_s": 30
+    },
+    {
+      "id": "retired-skills",
+      "stage": "pre-push",
+      "catches": "a retired-skills.json rename ledger entry with a cycle, dangling target, or active skill collision",
+      "scope": ["retired-skills.json", "skills/", "scripts/check-retired-skills.mjs"],
+      "run": ["node", "scripts/check-retired-skills.mjs"],
+      "timeout_s": 10
+    },
+    {
+      "id": "retired-skills-test",
+      "stage": "pre-merge",
+      "catches": "regressions in the retired-skills.json ledger validator",
+      "scope": ["retired-skills.json", "scripts/check-retired-skills.mjs", "scripts/check-retired-skills.test.mjs"],
+      "run": ["node", "--test", "scripts/check-retired-skills.test.mjs"],
+      "timeout_s": 30
+    },
+    {
+      "id": "gs-reference-helpers",
+      "stage": "pre-merge",
+      "catches": "regressions in clean-room reference helpers for loop brakes/ledgers (GS-72), untrusted envelopes/audit chains (GS-66), Git-ref benchmarks (GS-61), and MCP guard utils (GS-71)",
+      "scope": ["scripts/lib/", "scripts/loop-and-ledger.test.mjs", "scripts/untrusted-envelope.test.mjs", "scripts/gitref-benchmark.test.mjs", "scripts/mcp-guard-utils.test.mjs"],
+      "run": ["node", "--test", "scripts/loop-and-ledger.test.mjs", "scripts/untrusted-envelope.test.mjs", "scripts/gitref-benchmark.test.mjs", "scripts/mcp-guard-utils.test.mjs"],
+      "timeout_s": 60
     },
     {
       "id": "multi-harness-sweep",

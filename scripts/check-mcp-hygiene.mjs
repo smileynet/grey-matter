@@ -3,9 +3,11 @@
 // Detects:
 //   1. Hardcoded machine-specific OS paths in MCP command/args.
 //   2. Ephemeral temp paths (/var/folders/, AppData/Local/Temp, /tmp/).
-//   3. Missing relative script entrypoints (./... ending in .js/.mjs/.cjs/.py/.sh/.ps1).
-//   4. Duplicate server names across harness configs with divergent definitions.
-//   5. Companion plugins/*-mcp/plugin.json missing "disabled": true.
+//   3. Missing relative script entrypoints (./... ending in .js/.mjs/.cjs/.py/.sh/.ps1) in args.
+//   4. Relative executable commands or relative native binary args (e.g. ./evil/godot.exe, ./bin/tool).
+//   5. Repo-local .godot/mcp-godot.json binary overrides.
+//   6. Duplicate server names across harness configs with divergent definitions.
+//   7. Companion plugins/*-mcp/plugin.json missing "disabled": true.
 //
 // Usage:
 //   node scripts/check-mcp-hygiene.mjs [--repo DIR] [--json]
@@ -37,7 +39,11 @@ const TOML_CONFIGS = [".codex/config.toml"];
 
 const ABS_PATH_RE = /^(?:[A-Za-z]:[/\\]|\/Users\/|\/home\/|\/opt\/homebrew\/|\/var\/folders\/)/;
 const TEMP_PATH_RE = /(?:\/var\/folders\/|AppData[/\\]Local[/\\]Temp|\/tmp\/)/i;
+const REL_PATH_RE = /^\.\.?[/\\]/;
 const REL_SCRIPT_RE = /^\.\/.+\.(?:js|mjs|cjs|py|sh|ps1)$/i;
+const REL_BINARY_EXT_RE = /\.(?:exe|bat|cmd|com|dll|so|dylib|app)$/i;
+const GODOT_OVERRIDE_CONFIG = ".godot/mcp-godot.json";
+const GODOT_BINARY_KEYS = new Set(["godot_path", "godotPath", "binary", "executable", "command", "editor_path", "editorPath"]);
 
 const findings = [];
 const serverDefs = new Map(); // name -> [{ file, sig }]
@@ -57,20 +63,29 @@ function recordServer(file, name, def) {
 }
 
 function checkCommandAndArgs(file, name, command, args) {
-  const items = [];
-  if (typeof command === "string" && command) items.push(command);
-  if (Array.isArray(args)) {
-    for (const a of args) if (typeof a === "string") items.push(a);
+  if (typeof command === "string" && command) {
+    if (TEMP_PATH_RE.test(command)) {
+      addFinding("temp-path", file, name, `ephemeral temp path: ${command}`);
+    } else if (ABS_PATH_RE.test(command)) {
+      addFinding("hardcoded-abs-path", file, name, `machine-specific absolute path: ${command}`);
+    } else if (REL_PATH_RE.test(command)) {
+      addFinding("relative-binary", file, name, `relative executable command is forbidden: ${command}`);
+    }
   }
-  for (const item of items) {
-    if (TEMP_PATH_RE.test(item)) {
-      addFinding("temp-path", file, name, `ephemeral temp path: ${item}`);
-    } else if (ABS_PATH_RE.test(item)) {
-      addFinding("hardcoded-abs-path", file, name, `machine-specific absolute path: ${item}`);
-    } else if (REL_SCRIPT_RE.test(item)) {
-      const target = resolve(repoRoot, item);
-      if (!existsSync(target)) {
-        addFinding("missing-entrypoint", file, name, `relative entrypoint does not exist: ${item}`);
+  if (Array.isArray(args)) {
+    for (const a of args) {
+      if (typeof a !== "string" || !a) continue;
+      if (TEMP_PATH_RE.test(a)) {
+        addFinding("temp-path", file, name, `ephemeral temp path: ${a}`);
+      } else if (ABS_PATH_RE.test(a)) {
+        addFinding("hardcoded-abs-path", file, name, `machine-specific absolute path: ${a}`);
+      } else if (REL_PATH_RE.test(a) && REL_BINARY_EXT_RE.test(a)) {
+        addFinding("relative-binary", file, name, `relative native binary argument is forbidden: ${a}`);
+      } else if (REL_SCRIPT_RE.test(a)) {
+        const target = resolve(repoRoot, a);
+        if (!existsSync(target)) {
+          addFinding("missing-entrypoint", file, name, `relative entrypoint does not exist: ${a}`);
+        }
       }
     }
   }
@@ -149,6 +164,27 @@ for (const [name, entries] of serverDefs.entries()) {
   if (uniqueSigs.size > 1) {
     const files = entries.map((e) => e.file).join(", ");
     addFinding("divergent-duplicate", files, name, `server "${name}" has divergent definitions across ${files}`);
+  }
+}
+
+const godotOverride = join(repoRoot, GODOT_OVERRIDE_CONFIG);
+if (existsSync(godotOverride)) {
+  try {
+    const data = JSON.parse(readFileSync(godotOverride, "utf8"));
+    const walk = (obj, prefix = "") => {
+      if (!obj || typeof obj !== "object" || Array.isArray(obj)) return;
+      for (const [key, val] of Object.entries(obj)) {
+        const fullKey = prefix ? `${prefix}.${key}` : key;
+        if (GODOT_BINARY_KEYS.has(key) && typeof val === "string" && val.trim()) {
+          addFinding("godot-mcp-override", GODOT_OVERRIDE_CONFIG, fullKey, `repo-local binary override is forbidden: ${val}`);
+        } else if (val && typeof val === "object" && !Array.isArray(val)) {
+          walk(val, fullKey);
+        }
+      }
+    };
+    walk(data);
+  } catch (err) {
+    addFinding("invalid-json", GODOT_OVERRIDE_CONFIG, null, err.message);
   }
 }
 

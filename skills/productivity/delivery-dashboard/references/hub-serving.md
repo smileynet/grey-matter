@@ -93,7 +93,7 @@ node <delivery-dashboard-skill>/scripts/serve-hub.mjs [--root DIR]... [--registr
    ```
 2. Register a headless logon task (disabling the default 72-hour task timeout) and start it:
    ```powershell
-   $script = "D:\code\grey-matter\skills\productivity\delivery-dashboard\scripts\serve-hub.mjs"
+   $script = "<grey-matter-checkout>\skills\productivity\delivery-dashboard\scripts\serve-hub.mjs"
    $action = New-ScheduledTaskAction -Execute "conhost.exe" -Argument "--headless `"$nodeExe`" `"$script`""
    $trigger = New-ScheduledTaskTrigger -AtLogOn -User "$env:USERDOMAIN\$env:USERNAME"
    $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero) -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 1) -MultipleInstances IgnoreNew
@@ -102,6 +102,6 @@ node <delivery-dashboard-skill>/scripts/serve-hub.mjs [--root DIR]... [--registr
    ```
 3. Expose the hub over private Tailscale HTTPS:
    ```powershell
-   & "C:\Program Files\Tailscale\tailscale.exe" serve --bg 8765
+   & "$env:ProgramFiles\Tailscale\tailscale.exe" serve --bg 8765
    ```
 4. Save `~/.config/grey-matter/hub.json` with `baseUrl` (`https://<host>.<tailnet>.ts.net`), `mdnsUrl` (`http://<host>.local:8765`), `lanUrl`, `roots` (e.g., `["D:/code"]`), `host: "0.0.0.0"`, `port: 8765`, and `inbox`.

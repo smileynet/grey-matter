@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Work one skill at a time. Never batch, never pre-commit a verdict across skills. For
 the skill under review, produce a committed review note, a decision the user makes, and
-(on a keep/adapt/new) the authored skill. The source set lives at `d:\code\skills`.
+(on a keep/adapt/new) the authored skill. The source set lives at `~/code/skills` (your local clone of `mattpocock/skills`).
 
 ## The lens
 
@@ -44,7 +44,7 @@ Evaluate the skill through these, in order:
 
 ## Process
 
-1. **Re-read** the skill's `SKILL.md` and every sibling fresh from `d:\code\skills`,
+1. **Re-read** the skill's `SKILL.md` and every sibling fresh from `~/code/skills`,
    never from memory.
 2. **Research** related topics, best practices, and prior art via subagents, from
    **credible sources** (primary authors, official docs, peer-reviewed or well-regarded
