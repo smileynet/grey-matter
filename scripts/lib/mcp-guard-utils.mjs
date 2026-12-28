@@ -6,6 +6,8 @@ import { copyFileSync, mkdirSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 export const DESCRIPTION_CHAR_CAP = 2048;
+export const MAX_LEV_DISTANCE = 2;
+export const MAX_SUGGEST_KEY_LEN = 128;
 
 export function checkToolDescriptionCap(tools, { cap = DESCRIPTION_CHAR_CAP } = {}) {
   const violations = [];
@@ -20,21 +22,43 @@ export function checkToolDescriptionCap(tools, { cap = DESCRIPTION_CHAR_CAP } = 
   return { ok: violations.length === 0, maxObserved, cap, violations };
 }
 
-export function levenshtein(a, b) {
-  const s = String(a);
-  const t = String(b);
+export function levenshtein(a, b, maxDistance = Infinity) {
+  let s = String(a);
+  let t = String(b);
+  if (s.length < t.length) [s, t] = [t, s];
   const m = s.length;
   const n = t.length;
-  const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
-  for (let i = 0; i <= m; i++) dp[i][0] = i;
-  for (let j = 0; j <= n; j++) dp[0][j] = j;
+  const bounded = Number.isFinite(maxDistance);
+  const inf = bounded ? maxDistance + 1 : 0;
+  if (bounded && m - n > maxDistance) return inf;
+  if (n === 0) return bounded && m > maxDistance ? inf : m;
+
+  let prev = new Int32Array(n + 1);
+  let curr = new Int32Array(n + 1);
+  for (let j = 0; j <= n; j++) prev[j] = j;
+
   for (let i = 1; i <= m; i++) {
-    for (let j = 1; j <= n; j++) {
-      const cost = s[i - 1] === t[j - 1] ? 0 : 1;
-      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+    const jStart = bounded ? Math.max(1, i - maxDistance) : 1;
+    const jEnd = bounded ? Math.min(n, i + maxDistance) : n;
+    curr[0] = i;
+    if (jStart > 1) curr[jStart - 1] = inf;
+    let rowMin = jStart === 1 ? curr[0] : inf;
+    const sc = s[i - 1];
+    for (let j = jStart; j <= jEnd; j++) {
+      const cost = sc === t[j - 1] ? 0 : 1;
+      const val = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+      curr[j] = val;
+      if (val < rowMin) rowMin = val;
     }
+    if (bounded && jEnd < n) curr[jEnd + 1] = inf;
+    if (bounded && rowMin > maxDistance) return inf;
+    const tmp = prev;
+    prev = curr;
+    curr = tmp;
   }
-  return dp[m][n];
+
+  const ans = prev[n];
+  return bounded && ans > maxDistance ? inf : ans;
 }
 
 function splitWords(key) {
@@ -46,18 +70,25 @@ function splitWords(key) {
 }
 
 function suggestClosestKey(unknownKey, allowedKeys) {
-  const uWords = new Set(splitWords(unknownKey));
+  const unknownStr = String(unknownKey);
+  const skipLev = unknownStr.length > MAX_SUGGEST_KEY_LEN;
+  const boundedUnknown = skipLev ? unknownStr.slice(0, MAX_SUGGEST_KEY_LEN) : unknownStr;
+  const uLower = boundedUnknown.toLowerCase();
+  const uWords = new Set(splitWords(boundedUnknown));
   let bestOverlap = null;
   let bestLev = null;
 
   for (const key of allowedKeys) {
-    const kWords = splitWords(key);
+    const keyStr = String(key);
+    if (keyStr.length > MAX_SUGGEST_KEY_LEN) continue;
+    const kWords = splitWords(keyStr);
     const overlap = kWords.filter((w) => uWords.has(w)).length;
     if (overlap > 0 && (!bestOverlap || overlap > bestOverlap.overlap)) {
       bestOverlap = { key, overlap, via: "word_overlap" };
     }
-    const dist = levenshtein(unknownKey.toLowerCase(), key.toLowerCase());
-    if (dist <= 2 && (!bestLev || dist < bestLev.dist)) {
+    if (skipLev || Math.abs(unknownStr.length - keyStr.length) > MAX_LEV_DISTANCE) continue;
+    const dist = levenshtein(uLower, keyStr.toLowerCase(), MAX_LEV_DISTANCE);
+    if (dist <= MAX_LEV_DISTANCE && (!bestLev || dist < bestLev.dist)) {
       bestLev = { key, dist, via: "levenshtein" };
     }
   }

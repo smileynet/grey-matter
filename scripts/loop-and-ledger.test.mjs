@@ -71,3 +71,61 @@ test("SubagentLedger: catches lying worker claim and records broken mutation", (
   assert.deepEqual(diff.falseClaims, ["edit_file weapon.gd"]);
   assert.equal(diff.clean, false);
 });
+
+test("LoopBrakes: failed reads are never cached as synthetic ok:true duplicates (H1)", () => {
+  const b = new LoopBrakes();
+  let calls = 0;
+  const r1 = b.record("read_file", { path: "secret.gd" }, () => {
+    calls++;
+    return { ok: false, error: "permission_denied" };
+  });
+  const r2 = b.record("read_file", { path: "secret.gd" }, () => {
+    calls++;
+    return { ok: true, text: "now readable" };
+  });
+  const r3 = b.record("read_file", { path: "secret.gd" }, () => {
+    calls++;
+    return { ok: true, text: "should withhold" };
+  });
+  assert.equal(calls, 2);
+  assert.equal(r1.withheld, false);
+  assert.equal(r1.result.ok, false);
+  assert.equal(r2.withheld, false);
+  assert.equal(r2.result.ok, true);
+  assert.equal(r3.status, "withheld_duplicate");
+  assert.equal(r3.withheld, true);
+});
+
+test("LoopBrakes: failed free reread clears stale cache entry instead of caching failure (H1)", () => {
+  const b = new LoopBrakes();
+  b.record("read_file", { path: "a.gd" }, () => ({ ok: true, text: "v1" }));
+  b.record("edit_file", { path: "a.gd" }, () => ({ ok: false, error: "old_string_miss" }));
+  const reread = b.record("read_file", { path: "a.gd" }, () => ({ ok: false, error: "io_error" }));
+  const retry = b.record("read_file", { path: "a.gd" }, () => ({ ok: true, text: "v2" }));
+  assert.equal(reread.status, "served_free_reread");
+  assert.equal(reread.result.ok, false);
+  assert.equal(retry.status, "served");
+  assert.equal(retry.withheld, false);
+  assert.equal(retry.result.text, "v2");
+});
+
+test("LoopBrakes: successful mutations invalidate aggregate queries and both move endpoints (H2)", () => {
+  const b = new LoopBrakes();
+  b.record("check", {}, () => ({ ok: true, issues: 0 }));
+  b.record("list_dir", { dir: "src" }, () => ({ ok: true, files: ["a.gd"] }));
+  b.record("search", { query: "foo" }, () => ({ ok: true, hits: 1 }));
+  b.record("read_file", { path: "src/a.gd" }, () => ({ ok: true, text: "a" }));
+  b.record("read_file", { path: "src/b.gd" }, () => ({ ok: true, text: "old b" }));
+
+  // Failed mutation (unrelated error) keeps cache intact.
+  b.record("edit_file", { path: "src/a.gd" }, () => ({ ok: false, error: "disk_full" }));
+  assert.equal(b.record("check", {}, () => ({ ok: true, issues: 99 })).withheld, true);
+
+  // Successful move invalidates aggregate checks and both move endpoints.
+  b.record("move_file", { from: "src/a.gd", to: "src/b.gd" }, () => ({ ok: true }));
+  assert.equal(b.record("check", {}, () => ({ ok: true, issues: 1 })).withheld, false);
+  assert.equal(b.record("list_dir", { dir: "src" }, () => ({ ok: true, files: ["b.gd"] })).withheld, false);
+  assert.equal(b.record("search", { query: "foo" }, () => ({ ok: true, hits: 0 })).withheld, false);
+  assert.equal(b.record("read_file", { path: "src/a.gd" }, () => ({ ok: false, error: "not_found" })).withheld, false);
+  assert.equal(b.record("read_file", { path: "src/b.gd" }, () => ({ ok: true, text: "a" })).withheld, false);
+});

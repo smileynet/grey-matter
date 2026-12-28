@@ -39,10 +39,22 @@ export class LoopBrakes {
     return `${tool}:${canonicalJson(args ?? {})}`;
   }
 
-  _invalidatePath(filePath) {
-    if (!filePath) return;
-    for (const [sig] of this.cache) {
-      if (sig.includes(JSON.stringify(filePath))) this.cache.delete(sig);
+  _extractPaths(args) {
+    if (!args || typeof args !== "object") return [];
+    const keys = ["path", "from", "to", "source", "destination", "src", "dst", "oldPath", "newPath", "old_path", "new_path"];
+    const paths = [];
+    for (const k of keys) {
+      if (typeof args[k] === "string" && args[k]) paths.push(args[k]);
+    }
+    return paths;
+  }
+
+  _invalidateAllReads(paths = []) {
+    // Clear the full read/check cache so aggregate queries (check({}), search, grep,
+    // list_dir) and both endpoints of moves/renames cannot stay stale after a mutation.
+    this.cache.clear();
+    for (const p of paths) {
+      this.pendingFreeReread.delete(p);
     }
   }
 
@@ -58,7 +70,11 @@ export class LoopBrakes {
         this.pendingFreeReread.delete(filePath);
         const result = execute();
         const stateHash = result?.stateHash ?? hashValue(result);
-        this.cache.set(sig, { result, stateHash });
+        if (result?.ok !== false) {
+          this.cache.set(sig, { result, stateHash });
+        } else {
+          this.cache.delete(sig);
+        }
         this.withheldStreak = 0;
         this.history.push({ tool, sig, stateHash, withheld: false });
         return {
@@ -94,12 +110,15 @@ export class LoopBrakes {
     if (isMutating) {
       if (result?.error === "old_string_miss" && filePath) {
         this.pendingFreeReread.add(filePath);
-      } else if (result?.ok !== false && filePath) {
-        this._invalidatePath(filePath);
+      } else if (result?.ok !== false) {
+        this._invalidateAllReads(this._extractPaths(args));
       }
       this.withheldStreak = 0;
     } else if (isRead) {
-      this.cache.set(sig, { result, stateHash });
+      // Never cache failed reads as successful state; allow retries on failure.
+      if (result?.ok !== false) {
+        this.cache.set(sig, { result, stateHash });
+      }
       this.withheldStreak = 0;
     }
 

@@ -41,6 +41,22 @@ test("findUnknownParams catches nested typos (levenshtein <= 2) and truncated ke
   assert.deepEqual(issues[1], { path: "options.save_ptha", hint: { key: "save_path", dist: 2, via: "levenshtein" } });
 });
 
+test("levenshtein bounded rolling-row and findUnknownParams handle long keys without quadratic memory (M3)", () => {
+  assert.equal(levenshtein("abcdef", "abcxef", 2), 1);
+  assert.equal(levenshtein("abcdef", "abxyef", 2), 2);
+  assert.equal(levenshtein("abcdef", "xyzdef", 2), 3);
+  assert.equal(levenshtein("a", "abcdef", 2), 3);
+  assert.equal(levenshtein("", "", 2), 0);
+  assert.equal(levenshtein("ab", "", 2), 2);
+  assert.equal(levenshtein("abc", "", 2), 3);
+
+  const longKey = "x".repeat(50_000);
+  const schema = { save_path: true, parent_path: true, depth: true };
+  const issues = findUnknownParams({ [longKey]: 1 }, schema);
+  assert.equal(issues.length, 1);
+  assert.equal(issues[0].hint, null);
+});
+
 test("copyDirManual preserves bytes across Windows non-ASCII nested directories", () => {
   const root = mkdtempSync(join(tmpdir(), "gm-manual-copy-"));
   try {

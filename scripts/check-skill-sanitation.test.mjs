@@ -96,3 +96,39 @@ test("catches symlinks and NTFS directory junctions inside skills/", () => {
     }
   });
 });
+
+test("tracks exact fence delimiter and length so nested fences cannot hide HTML vectors (H6)", () => {
+  withTempDir((dir) => {
+    write(
+      dir,
+      "engineering/nested/SKILL.md",
+      [
+        "---",
+        "name: nested",
+        "description: nested fence regression fixture",
+        "---",
+        "````markdown",
+        "```html",
+        "<script>safeExample()</script>",
+        "```",
+        "````",
+        "<script>evilAfterFourBacktick()</script>",
+        "~~~markdown",
+        "```html",
+        "<script>safeInsideTilde()</script>",
+        "```",
+        "~~~",
+        "<img src=x onerror=evilAfterTilde()>",
+      ].join("\n"),
+    );
+    const findings = scanSkills(dir);
+    assert.equal(findings.length, 2);
+    assert.deepEqual(
+      findings.map((f) => [f.rule, f.line]),
+      [
+        ["raw-html-vector", 10],
+        ["raw-html-vector", 16],
+      ],
+    );
+  });
+});

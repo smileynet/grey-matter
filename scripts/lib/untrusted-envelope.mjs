@@ -4,13 +4,21 @@
 //      and literal nonce echoes).
 //   3. fsync-flushed hash-chained append-only JSONL audit log storing params_sha256 (no raw secrets).
 import { createHash, randomBytes } from "node:crypto";
-import { closeSync, existsSync, fsyncSync, openSync, readFileSync, writeSync } from "node:fs";
+import { closeSync, existsSync, fstatSync, fsyncSync, openSync, readFileSync, readSync, writeSync } from "node:fs";
 
 const SECRET_PATTERNS = [
   { name: "openai_key", re: /\bsk-[A-Za-z0-9_-]{16,}\b/g, mask: "[REDACTED:openai_key]" },
-  { name: "github_token", re: /\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b/g, mask: "[REDACTED:github_token]" },
+  {
+    name: "github_token",
+    re: /(?<![A-Za-z0-9_])(?:(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]+)(?![A-Za-z0-9_])/g,
+    mask: "[REDACTED:github_token]",
+  },
   { name: "aws_key", re: /\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/g, mask: "[REDACTED:aws_key]" },
-  { name: "bearer", re: /\bBearer\s+[A-Za-z0-9._~+/=-]{16,}\b/gi, mask: "Bearer [REDACTED:bearer]" },
+  {
+    name: "bearer",
+    re: /(?<![A-Za-z0-9])Bearer\s+[A-Za-z0-9._~+/=-]{16,}(?![A-Za-z0-9._~+/=-])/gi,
+    mask: "Bearer [REDACTED:bearer]",
+  },
 ];
 
 export function scrubSecrets(text) {
@@ -62,6 +70,26 @@ function canonicalEntryPayload(entry) {
   });
 }
 
+function isPlainObject(val) {
+  if (val === null || typeof val !== "object" || Array.isArray(val)) return false;
+  const proto = Object.getPrototypeOf(val);
+  return proto === Object.prototype || proto === null;
+}
+
+function hasValidEntryShape(entry) {
+  return (
+    isPlainObject(entry) &&
+    Number.isSafeInteger(entry.seq) &&
+    entry.seq >= 1 &&
+    typeof entry.ts === "string" &&
+    typeof entry.tool === "string" &&
+    typeof entry.params_sha256 === "string" &&
+    typeof entry.outcome === "string" &&
+    typeof entry.prev_hash === "string" &&
+    typeof entry.entry_hash === "string"
+  );
+}
+
 export class HashChainedAuditLog {
   constructor(filePath) {
     this.filePath = filePath;
@@ -89,9 +117,23 @@ export class HashChainedAuditLog {
     };
     entry.entry_hash = sha256(canonicalEntryPayload(entry));
 
-    const fd = openSync(this.filePath, "a");
+    const payload = Buffer.from(JSON.stringify(entry) + "\n", "utf8");
+    const fd = openSync(this.filePath, "a+");
     try {
-      writeSync(fd, JSON.stringify(entry) + "\n", null, "utf8");
+      const { size } = fstatSync(fd);
+      if (size > 0) {
+        const lastByte = Buffer.alloc(1);
+        readSync(fd, lastByte, 0, 1, size - 1);
+        if (lastByte[0] !== 0x0a) {
+          throw new Error("Cannot append to audit log missing trailing newline");
+        }
+      }
+      let written = 0;
+      while (written < payload.length) {
+        const n = writeSync(fd, payload, written, payload.length - written);
+        if (n <= 0) throw new Error("Short write to audit log");
+        written += n;
+      }
       fsyncSync(fd);
     } finally {
       closeSync(fd);
@@ -106,7 +148,14 @@ export function verifyAuditChain(filePath) {
   if (!existsSync(filePath)) {
     return { chain_valid: true, entries: 0, tip_hash: "0".repeat(64) };
   }
-  const lines = readFileSync(filePath, "utf8").split(/\r?\n/).filter(Boolean);
+  const raw = readFileSync(filePath, "utf8");
+  if (raw.length === 0) {
+    return { chain_valid: true, entries: 0, tip_hash: "0".repeat(64) };
+  }
+  const lines = raw.split(/\r?\n/).filter(Boolean);
+  if (!raw.endsWith("\n")) {
+    return { chain_valid: false, error: "MISSING_TRAILING_NEWLINE", line: lines.length };
+  }
   let prevHash = "0".repeat(64);
   for (let i = 0; i < lines.length; i++) {
     let entry;
@@ -114,6 +163,9 @@ export function verifyAuditChain(filePath) {
       entry = JSON.parse(lines[i]);
     } catch {
       return { chain_valid: false, error: "INVALID_JSON", line: i + 1 };
+    }
+    if (!hasValidEntryShape(entry)) {
+      return { chain_valid: false, error: "INVALID_ENTRY_SHAPE", line: i + 1 };
     }
     const expectedSeq = i + 1;
     if (entry.seq !== expectedSeq) {

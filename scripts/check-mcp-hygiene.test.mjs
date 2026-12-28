@@ -23,8 +23,8 @@ function write(root, rel, content) {
   writeFileSync(full, content, "utf8");
 }
 
-function runCheck(repo) {
-  const r = spawnSync(process.execPath, [checker, "--repo", repo, "--json"], { encoding: "utf8" });
+function runCheck(repo, extraArgs = []) {
+  const r = spawnSync(process.execPath, [checker, "--repo", repo, ...extraArgs, "--json"], { encoding: "utf8" });
   return { status: r.status, body: JSON.parse(r.stdout) };
 }
 
@@ -122,5 +122,61 @@ test("clean .godot/mcp-godot.json without binary overrides passes", () => {
     const res = runCheck(dir);
     assert.equal(res.status, 0);
     assert.equal(res.body.findings.length, 0);
+  });
+});
+
+test("flags relative paths without leading dot, drive-relative paths, POSIX abs, and UNC paths (B1)", () => {
+  withTempRepo((dir) => {
+    write(
+      dir,
+      ".mcp.json",
+      JSON.stringify({
+        mcpServers: {
+          relSlash: { command: "bin/server.exe", args: [] },
+          relBackslash: { command: "tools\\server.cmd", args: [] },
+          relNoExt: { command: "vendor/mcp/server", args: [] },
+          driveRel: { command: "D:evil.exe", args: [] },
+          posixAbs: { command: "/usr/local/bin/mcp-server", args: [] },
+          uncWin: { command: "\\\\server\\share\\mcp.exe", args: [] },
+          uncSlash: { command: "//server/share/mcp.exe", args: [] },
+          argBinNoDot: { command: "node", args: ["bin/helper.exe"] },
+          bareOk: { command: "npx", args: ["-y", "@scope/pkg"] },
+          allowlisted: { command: "/opt/approved/mcp-server", args: [] },
+        },
+      }),
+    );
+    const res = runCheck(dir, ["--allow-abs", "/opt/approved/mcp-server"]);
+    assert.equal(res.status, 1);
+    const rules = new Set(res.body.findings.map((f) => `${f.rule}:${f.server}`));
+    assert.ok(rules.has("relative-binary:relSlash"));
+    assert.ok(rules.has("relative-binary:relBackslash"));
+    assert.ok(rules.has("relative-binary:relNoExt"));
+    assert.ok(rules.has("relative-binary:driveRel"));
+    assert.ok(rules.has("hardcoded-abs-path:posixAbs"));
+    assert.ok(rules.has("hardcoded-abs-path:uncWin"));
+    assert.ok(rules.has("hardcoded-abs-path:uncSlash"));
+    assert.ok(rules.has("relative-binary:argBinNoDot"));
+    assert.equal(res.body.findings.some((f) => f.server === "bareOk"), false);
+    assert.equal(res.body.findings.some((f) => f.server === "allowlisted"), false);
+  });
+});
+
+test("allow-abs does not bypass relative executable paths or temp paths", () => {
+  withTempRepo((dir) => {
+    write(
+      dir,
+      ".mcp.json",
+      JSON.stringify({
+        mcpServers: {
+          relBypass: { command: "bin/server.exe", args: [] },
+          tmpBypass: { command: "/tmp/server", args: [] },
+        },
+      }),
+    );
+    const res = runCheck(dir, ["--allow-abs", "bin/server.exe", "--allow-abs", "/tmp/server"]);
+    assert.equal(res.status, 1);
+    const rules = new Set(res.body.findings.map((f) => `${f.rule}:${f.server}`));
+    assert.ok(rules.has("relative-binary:relBypass"));
+    assert.ok(rules.has("temp-path:tmpBypass"));
   });
 });

@@ -7,7 +7,8 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const EXEC_ERROR_RE = /\b(?:SyntaxError|ReferenceError|TypeError|ModuleNotFoundError|Cannot find module)\b/;
+const EXEC_ERROR_RE = /\b(?:SyntaxError|ReferenceError|TypeError|RangeError|URIError|EvalError|ModuleNotFoundError|Cannot find module|ENOENT|ERR_MODULE_NOT_FOUND)\b/;
+const DEFAULT_FAIL_MARKER_RE = /\bASSERT_FAIL\b/;
 
 function extractErrorLine(stderr) {
   const lines = String(stderr ?? "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
@@ -15,7 +16,15 @@ function extractErrorLine(stderr) {
   return lines.find((l) => EXEC_ERROR_RE.test(l)) ?? lines[0] ?? "";
 }
 
-function runCommandInRef({ repo, ref, command, args = [], timeoutMs = 2000 }) {
+function runCommandInRef({
+  repo,
+  ref,
+  command,
+  args = [],
+  timeoutMs = 2000,
+  failMarker = DEFAULT_FAIL_MARKER_RE,
+  failExitCodes = [],
+}) {
   const dir = mkdtempSync(join(tmpdir(), "gm-bench-wt-"));
   const add = spawnSync("git", ["worktree", "add", "--detach", "--quiet", dir, ref], {
     cwd: repo,
@@ -35,27 +44,54 @@ function runCommandInRef({ repo, ref, command, args = [], timeoutMs = 2000 }) {
       windowsHide: true,
     });
     const elapsedMs = Number((performance.now() - start).toFixed(2));
+    const stdout = (res.stdout || "").trim();
+    const stderr = (res.stderr || "").trim();
     if (res.error?.code === "ETIMEDOUT") {
-      return { outcome: "timeout", exitCode: null, elapsedMs, stdout: (res.stdout || "").trim(), stderr: (res.stderr || "").trim() };
+      return { outcome: "timeout", exitCode: null, elapsedMs, stdout, stderr };
     }
     if (res.error) {
       return { outcome: "exec_error", exitCode: null, elapsedMs, error: res.error.message };
     }
-    if (res.status !== 0 && EXEC_ERROR_RE.test(res.stderr || "")) {
+    if (res.signal || res.status === null) {
+      return {
+        outcome: "exec_error",
+        exitCode: res.status,
+        signal: res.signal ?? null,
+        elapsedMs,
+        stdout,
+        stderr,
+        error: res.signal ? `TERMINATED_BY_SIGNAL:${res.signal}` : "NULL_EXIT_STATUS",
+      };
+    }
+    if (res.status === 0) {
+      return { outcome: "pass", exitCode: 0, elapsedMs, stdout, stderr };
+    }
+    if (EXEC_ERROR_RE.test(stderr)) {
       return {
         outcome: "exec_error",
         exitCode: res.status,
         elapsedMs,
-        stdout: (res.stdout || "").trim(),
+        stdout,
         stderr: extractErrorLine(res.stderr),
       };
     }
+    const failExitCodeSet = failExitCodes instanceof Set ? failExitCodes : new Set(failExitCodes);
+    const hasMarker =
+      failMarker instanceof RegExp
+        ? failMarker.test(stdout) || failMarker.test(stderr)
+        : typeof failMarker === "string" && failMarker.length > 0
+          ? stdout.includes(failMarker) || stderr.includes(failMarker)
+          : false;
+    if (hasMarker || failExitCodeSet.has(res.status)) {
+      return { outcome: "fail", exitCode: res.status, elapsedMs, stdout, stderr };
+    }
     return {
-      outcome: res.status === 0 ? "pass" : "fail",
+      outcome: "exec_error",
       exitCode: res.status,
       elapsedMs,
-      stdout: (res.stdout || "").trim(),
-      stderr: (res.stderr || "").trim(),
+      stdout,
+      stderr,
+      error: "UNRECOGNIZED_FAILURE_EXIT",
     };
   } finally {
     spawnSync("git", ["worktree", "remove", "--force", dir], { cwd: repo, stdio: "ignore" });
@@ -63,25 +99,42 @@ function runCommandInRef({ repo, ref, command, args = [], timeoutMs = 2000 }) {
   }
 }
 
-export function verifyBenchmarkCase({ repo, bugRef, fixRef, command, args = [], timeoutMs = 2000 }) {
-  const onBug = runCommandInRef({ repo, ref: bugRef, command, args, timeoutMs });
+export function verifyBenchmarkCase({
+  repo,
+  bugRef,
+  fixRef,
+  command,
+  args = [],
+  timeoutMs = 2000,
+  failMarker = DEFAULT_FAIL_MARKER_RE,
+  failExitCodes = [],
+}) {
+  const onBug = runCommandInRef({ repo, ref: bugRef, command, args, timeoutMs, failMarker, failExitCodes });
   if (onBug.outcome === "pass") {
     return { verified: false, reason: "INVALID_GRADER_PASSES_ON_BUG", onBug, llmCalls: 0 };
   }
   if (onBug.outcome !== "fail") {
     return { verified: false, reason: `BUG_REF_${onBug.outcome.toUpperCase()}`, onBug, llmCalls: 0 };
   }
-  const onFix = runCommandInRef({ repo, ref: fixRef, command, args, timeoutMs });
+  const onFix = runCommandInRef({ repo, ref: fixRef, command, args, timeoutMs, failMarker, failExitCodes });
   if (onFix.outcome !== "pass") {
     return { verified: false, reason: `FIX_REF_${onFix.outcome.toUpperCase()}`, onBug, onFix, llmCalls: 0 };
   }
   return { verified: true, onBug, onFix, llmCalls: 0 };
 }
 
-export function compareBenchmarkRefs({ repo, refs, command, args = [], timeoutMs = 2000 }) {
+export function compareBenchmarkRefs({
+  repo,
+  refs,
+  command,
+  args = [],
+  timeoutMs = 2000,
+  failMarker = DEFAULT_FAIL_MARKER_RE,
+  failExitCodes = [],
+}) {
   const results = refs.map((ref) => ({
     ref,
-    ...runCommandInRef({ repo, ref, command, args, timeoutMs }),
+    ...runCommandInRef({ repo, ref, command, args, timeoutMs, failMarker, failExitCodes }),
   }));
   const passed = results.filter((r) => r.outcome === "pass").length;
   const failed = results.filter((r) => r.outcome === "fail").length;

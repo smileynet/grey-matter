@@ -10,7 +10,7 @@
 //   7. Companion plugins/*-mcp/plugin.json missing "disabled": true.
 //
 // Usage:
-//   node scripts/check-mcp-hygiene.mjs [--repo DIR] [--json]
+//   node scripts/check-mcp-hygiene.mjs [--repo DIR] [--allow-abs PATH]... [--json]
 // Exit 0 = clean, 1 = findings.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -20,6 +20,7 @@ import { parseArgs } from "node:util";
 const { values } = parseArgs({
   options: {
     repo: { type: "string" },
+    "allow-abs": { type: "string", multiple: true, default: [] },
     json: { type: "boolean", default: false },
   },
   allowPositionals: false,
@@ -27,6 +28,7 @@ const { values } = parseArgs({
 
 const defaultRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const repoRoot = resolve(values.repo || defaultRoot);
+const allowlistedAbsPaths = new Set(values["allow-abs"]);
 
 const JSON_CONFIGS = [
   ".mcp.json",
@@ -38,8 +40,12 @@ const JSON_CONFIGS = [
 const TOML_CONFIGS = [".codex/config.toml"];
 
 const ABS_PATH_RE = /^(?:[A-Za-z]:[/\\]|\/Users\/|\/home\/|\/opt\/homebrew\/|\/var\/folders\/)/;
+const POSIX_ABS_RE = /^\//;
+const UNC_PATH_RE = /^(?:\\\\|\/\/)[^\\/]+[/\\][^\\/]+/;
+const DRIVE_RELATIVE_RE = /^[A-Za-z]:(?![/\\])/;
+const HAS_PATH_SEP_RE = /[/\\]/;
+const URL_SCHEME_RE = /^[A-Za-z][A-Za-z0-9+.-]*:\/\//;
 const TEMP_PATH_RE = /(?:\/var\/folders\/|AppData[/\\]Local[/\\]Temp|\/tmp\/)/i;
-const REL_PATH_RE = /^\.\.?[/\\]/;
 const REL_SCRIPT_RE = /^\.\/.+\.(?:js|mjs|cjs|py|sh|ps1)$/i;
 const REL_BINARY_EXT_RE = /\.(?:exe|bat|cmd|com|dll|so|dylib|app)$/i;
 const GODOT_OVERRIDE_CONFIG = ".godot/mcp-godot.json";
@@ -66,9 +72,17 @@ function checkCommandAndArgs(file, name, command, args) {
   if (typeof command === "string" && command) {
     if (TEMP_PATH_RE.test(command)) {
       addFinding("temp-path", file, name, `ephemeral temp path: ${command}`);
-    } else if (ABS_PATH_RE.test(command)) {
-      addFinding("hardcoded-abs-path", file, name, `machine-specific absolute path: ${command}`);
-    } else if (REL_PATH_RE.test(command)) {
+    } else if (UNC_PATH_RE.test(command)) {
+      if (!allowlistedAbsPaths.has(command)) {
+        addFinding("hardcoded-abs-path", file, name, `UNC absolute path: ${command}`);
+      }
+    } else if (ABS_PATH_RE.test(command) || POSIX_ABS_RE.test(command)) {
+      if (!allowlistedAbsPaths.has(command)) {
+        addFinding("hardcoded-abs-path", file, name, `machine-specific absolute path: ${command}`);
+      }
+    } else if (DRIVE_RELATIVE_RE.test(command)) {
+      addFinding("relative-binary", file, name, `drive-relative executable command is forbidden: ${command}`);
+    } else if (HAS_PATH_SEP_RE.test(command)) {
       addFinding("relative-binary", file, name, `relative executable command is forbidden: ${command}`);
     }
   }
@@ -77,9 +91,17 @@ function checkCommandAndArgs(file, name, command, args) {
       if (typeof a !== "string" || !a) continue;
       if (TEMP_PATH_RE.test(a)) {
         addFinding("temp-path", file, name, `ephemeral temp path: ${a}`);
+      } else if (UNC_PATH_RE.test(a)) {
+        if (!allowlistedAbsPaths.has(a)) {
+          addFinding("hardcoded-abs-path", file, name, `UNC absolute path: ${a}`);
+        }
       } else if (ABS_PATH_RE.test(a)) {
-        addFinding("hardcoded-abs-path", file, name, `machine-specific absolute path: ${a}`);
-      } else if (REL_PATH_RE.test(a) && REL_BINARY_EXT_RE.test(a)) {
+        if (!allowlistedAbsPaths.has(a)) {
+          addFinding("hardcoded-abs-path", file, name, `machine-specific absolute path: ${a}`);
+        }
+      } else if (DRIVE_RELATIVE_RE.test(a) && REL_BINARY_EXT_RE.test(a)) {
+        addFinding("relative-binary", file, name, `drive-relative native binary argument is forbidden: ${a}`);
+      } else if (!URL_SCHEME_RE.test(a) && HAS_PATH_SEP_RE.test(a) && REL_BINARY_EXT_RE.test(a)) {
         addFinding("relative-binary", file, name, `relative native binary argument is forbidden: ${a}`);
       } else if (REL_SCRIPT_RE.test(a)) {
         const target = resolve(repoRoot, a);

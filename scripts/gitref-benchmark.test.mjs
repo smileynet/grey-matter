@@ -42,7 +42,7 @@ test("verifyBenchmarkCase accepts valid bug->fail/fix->pass grader and rejects a
     fixRef: f.fixed,
     command: process.execPath,
     args: realGrader,
-    timeoutMs: 2000,
+    timeoutMs: 5000,
   });
   assert.equal(verified.verified, true);
   assert.equal(verified.onBug.outcome, "fail");
@@ -55,31 +55,108 @@ test("verifyBenchmarkCase accepts valid bug->fail/fix->pass grader and rejects a
     fixRef: f.fixed,
     command: process.execPath,
     args: ["-e", "console.log('BROKEN_GRADER: pass');"],
-    timeoutMs: 2000,
+    timeoutMs: 5000,
   });
   assert.equal(weak.verified, false);
   assert.equal(weak.reason, "INVALID_GRADER_PASSES_ON_BUG");
 });
 
-test("compareBenchmarkRefs isolates timeout and SyntaxError exec_error from scoredPassRate", (t) => {
+test("verifyBenchmarkCase treats missing-fixture, runtime, and signal exits as exec_error (H3)", (t) => {
+  const f = makeFixtureRepo(t);
+
+  // Unrecognized nonzero exit (no ASSERT_FAIL marker and no opted-in failExitCodes).
+  const missingFixture = verifyBenchmarkCase({
+    repo: f.repo,
+    bugRef: f.buggy,
+    fixRef: f.fixed,
+    command: process.execPath,
+    args: ["-e", "console.error('missing fixture data.json'); process.exit(1);"],
+    timeoutMs: 5000,
+  });
+  assert.equal(missingFixture.verified, false);
+  assert.equal(missingFixture.onBug.outcome, "exec_error");
+  assert.equal(missingFixture.onBug.error, "UNRECOGNIZED_FAILURE_EXIT");
+
+  // ENOENT / runtime error even if stdout contains ASSERT_FAIL.
+  const enoent = verifyBenchmarkCase({
+    repo: f.repo,
+    bugRef: f.buggy,
+    fixRef: f.fixed,
+    command: process.execPath,
+    args: ["-e", "console.log('ASSERT_FAIL'); console.error('Error: ENOENT: no such file'); process.exit(2);"],
+    timeoutMs: 5000,
+    failExitCodes: [2],
+  });
+  assert.equal(enoent.verified, false);
+  assert.equal(enoent.onBug.outcome, "exec_error");
+
+  // Signal termination (SIGKILL) is classified as exec_error, never fail.
+  // On Windows, libuv implements self-SIGKILL via TerminateProcess(1) so signal may be null.
+  const killed = verifyBenchmarkCase({
+    repo: f.repo,
+    bugRef: f.buggy,
+    fixRef: f.fixed,
+    command: process.execPath,
+    args: ["-e", "process.kill(process.pid, 'SIGKILL');"],
+    timeoutMs: 5000,
+  });
+  assert.equal(killed.verified, false);
+  assert.equal(killed.onBug.outcome, "exec_error");
+  if (process.platform === "win32") {
+    assert.ok(killed.onBug.signal === "SIGKILL" || killed.onBug.error === "UNRECOGNIZED_FAILURE_EXIT");
+  } else {
+    assert.equal(killed.onBug.signal, "SIGKILL");
+  }
+});
+
+test("compareBenchmarkRefs isolates SyntaxError exec_error from scoredPassRate with generous startup timeout (M4)", (t) => {
   const f = makeFixtureRepo(t);
   const cmp = compareBenchmarkRefs({
     repo: f.repo,
-    refs: [f.buggy, f.fixed, f.timeout, f.execError],
+    refs: [f.buggy, f.fixed, f.execError],
     command: process.execPath,
-    args: ["-e", "import('./calc.mjs').then(m => process.exit(m.sum(4, 6) === 10 ? 0 : 2))"],
-    timeoutMs: 350,
+    args: ["-e", "import('./calc.mjs').then(m => { if (m.sum(4, 6) !== 10) { console.log('ASSERT_FAIL'); process.exit(2); } })"],
+    timeoutMs: 5000,
   });
-  assert.equal(cmp.totalRuns, 4);
+  assert.equal(cmp.totalRuns, 3);
   assert.equal(cmp.scoredRuns, 2);
   assert.equal(cmp.passed, 1);
   assert.equal(cmp.failed, 1);
-  assert.equal(cmp.timeouts, 1);
+  assert.equal(cmp.timeouts, 0);
   assert.equal(cmp.execErrors, 1);
   assert.equal(cmp.scoredPassRate, 0.5);
   const errResult = cmp.results.find((r) => r.ref === f.execError);
   assert.equal(errResult.outcome, "exec_error");
   assert.match(errResult.stderr, /SyntaxError/);
+
+  // Explicit dedicated failExitCodes works when opted in.
+  const byExitCode = compareBenchmarkRefs({
+    repo: f.repo,
+    refs: [f.buggy, f.fixed],
+    command: process.execPath,
+    args: ["-e", "import('./calc.mjs').then(m => process.exit(m.sum(4, 6) === 10 ? 0 : 2))"],
+    timeoutMs: 5000,
+    failExitCodes: [2],
+  });
+  assert.equal(byExitCode.passed, 1);
+  assert.equal(byExitCode.failed, 1);
+  assert.equal(byExitCode.execErrors, 0);
+});
+
+test("compareBenchmarkRefs classifies deliberately nonterminating fixture as timeout (M4)", (t) => {
+  const f = makeFixtureRepo(t);
+  const cmp = compareBenchmarkRefs({
+    repo: f.repo,
+    refs: [f.timeout],
+    command: process.execPath,
+    args: ["-e", "import('./calc.mjs').then(m => m.sum(4, 6))"],
+    timeoutMs: 800,
+  });
+  assert.equal(cmp.totalRuns, 1);
+  assert.equal(cmp.scoredRuns, 0);
+  assert.equal(cmp.timeouts, 1);
+  assert.equal(cmp.scoredPassRate, null);
+  assert.equal(cmp.results[0].outcome, "timeout");
 });
 
 test("groupTraceBursts keeps args opt-in and detects repeated error loops", () => {

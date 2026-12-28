@@ -55,7 +55,8 @@ export function scanSkills(skillsDir = DEFAULT_SKILLS) {
       const text = readFileSync(full, "utf8");
       const lines = text.split(/\r?\n/);
       const isSkillMd = entry === "SKILL.md";
-      let inFence = false;
+      let fenceChar = null;
+      let fenceLen = 0;
 
       for (let i = 0; i < lines.length; i++) {
         const line = lines[i];
@@ -72,11 +73,25 @@ export function scanSkills(skillsDir = DEFAULT_SKILLS) {
         }
 
         if (isSkillMd) {
-          if (/^\s*(?:```|~~~)/.test(line)) {
-            inFence = !inFence;
-            continue;
+          const fenceMatch = /^\s*(`{3,}|~{3,})(.*)$/.exec(line);
+          if (fenceMatch) {
+            const marker = fenceMatch[1];
+            const rest = fenceMatch[2];
+            const ch = marker[0];
+            if (fenceChar === null) {
+              // Per CommonMark, backtick fence info strings cannot contain backticks.
+              if (ch !== "`" || !rest.includes("`")) {
+                fenceChar = ch;
+                fenceLen = marker.length;
+                continue;
+              }
+            } else if (ch === fenceChar && marker.length >= fenceLen && rest.trim() === "") {
+              fenceChar = null;
+              fenceLen = 0;
+              continue;
+            }
           }
-          if (!inFence) {
+          if (fenceChar === null) {
             const proseOnly = line.replace(/`[^`]*`/g, "");
             if (RAW_HTML_VECTOR_RE.test(proseOnly)) {
               add("raw-html-vector", full, lineNo, `raw HTML script/handler vector in SKILL.md prose: ${line.trim()}`);
