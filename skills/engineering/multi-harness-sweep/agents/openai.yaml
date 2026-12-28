@@ -1,5 +1,5 @@
 interface:
-  display_name: "Multi-Harness Sweep"
-  short_description: "Run blind, quote-verified multi-harness repository sweeps"
+  display_name: "Multi-Harness Sweep (assay pointer)"
+  short_description: "Thin pointer to the standalone assay CLI for blind cross-family verification"
 policy:
   allow_implicit_invocation: false

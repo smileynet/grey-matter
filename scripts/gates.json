@@ -142,14 +142,6 @@
       "timeout_s": 60
     },
     {
-      "id": "multi-harness-sweep",
-      "stage": "pre-merge",
-      "catches": "regressions in multi-harness-sweep packet filtering, redaction, citation verification, license fingerprinting, and report generation",
-      "scope": ["skills/engineering/multi-harness-sweep/"],
-      "run": ["node", "skills/engineering/multi-harness-sweep/scripts/self-test.mjs"],
-      "timeout_s": 30
-    },
-    {
       "id": "line-craft-shapes",
       "stage": "pre-merge",
       "catches": "broken or drifting patterns/examples in the portable line-craft shapes.json v2 catalog",
