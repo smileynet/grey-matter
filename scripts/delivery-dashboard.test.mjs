@@ -118,6 +118,27 @@ test("rejects non-string details and warns on legacy area without workstreams", 
   const goodEntry = check(dashboard(t, [entry(4, { details: "p1\n\np2", workstreams: ["Core"] })]).file, { strict: true });
   assert.equal(goodEntry.ok, true, goodEntry.errors.concat(goodEntry.warnings).join("; "));
 });
+
+test("warns on raw Markdown tokens in plain-text entry fields and blocks addEntry", (t) => {
+  const tickDetails = check(dashboard(t, [entry(1, { details: "Ran `foo --bar`." })]).file);
+  assert.equal(tickDetails.ok, true);
+  assert.match(tickDetails.warnings.join("\n"), /details contains raw Markdown syntax/);
+  assert.equal(check(dashboard(t, [entry(1, { details: "Ran `foo --bar`." })]).file, { strict: true }).ok, false);
+
+  const boldSummary = check(dashboard(t, [entry(2, { summary: "Now **much faster**." })]).file, { strict: true });
+  assert.equal(boldSummary.ok, false);
+  assert.match(boldSummary.warnings.join("\n"), /summary contains raw Markdown syntax/);
+
+  const file = dashboard(t, []).file;
+  const rejected = addEntry(file, entry(3, { details: "Flag `--strict` left raw." }));
+  assert.equal(rejected.ok, false);
+  assert.equal(rejected.inserted, false);
+  assert.match(rejected.warnings.join("\n"), /raw Markdown syntax/);
+
+  const plain = check(dashboard(t, [entry(4, { details: "It's fine -- plain hyphens and user's text pass." })]).file, { strict: true });
+  assert.equal(plain.ok, true, plain.errors.concat(plain.warnings).join("; "));
+  assert.equal(plain.warnings.length, 0);
+});
 test("export includes pending selections and alternative text while preserving status", () => {
   const decisions = [decision, { ...decision, id: "old", status: "answered", answer: "Confirmed" }];
   const reply = api().decisionReply("Test", decisions, { scope: { choice: "large", notes: "  Another approach\nwith conditions  " } });

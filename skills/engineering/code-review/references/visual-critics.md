@@ -29,6 +29,15 @@ device. [Screenshots](https://playwright.dev/mcp/tools/screenshots) ·
 [Emulation](https://playwright.dev/docs/emulation) ·
 [Locators](https://playwright.dev/docs/api/class-locator)
 
+## Static-HTML and strict-CSP Playwright checks
+
+When reviewing static HTML guides or dashboards under strict CSP, apply these four checks:
+
+- **Serve over loopback HTTP with production CSP injected:** test strict static HTML guides over a local HTTP server sending the real CSP header (for example `sandbox allow-scripts; default-src 'self'; frame-ancestors 'none'`) instead of `file://`, so copy buttons, classic deferred scripts, and local assets are exercised under real sandbox constraints.
+- **Reset scroll before full-page captures:** call `window.scrollTo(0, 0)` after exercising lower-page controls and wait briefly before taking `fullPage` screenshots so `position: sticky` headers and sub-bars do not freeze mid-page.
+- **Exempt intentional object-fit boxes from distortion heuristics:** skip elements whose computed `object-fit` is `cover` or `contain` when comparing natural vs. rendered aspect ratios, preventing false positives on letterboxed or cropped media slots.
+- **Pair DOM sweeps with pixel reads:** run automated overflow, console, HTTP, CSP, control-overlap, and raw-token checks across every page, then inspect captured desktop and mobile screenshots with an image-capable reader on every flagged or newly authored page to catch layout issues DOM metrics miss (such as odd-card orphan grids, badge wrapping, and hyphen-split inline identifiers).
+
 ## Harness routes checked on 2026-11-05
 
 The table records documented routes and separately identifies local observations.

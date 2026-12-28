@@ -24,6 +24,7 @@ const SAUSAGE = [
   [/\b[\w.-]+\/[\w./-]+\.(?:m?js|ts|py|rs|md|json|ya?ml|html|css)\b/i, "file path"],
   [/\b(refactor\w*|lint\w*|typecheck\w*|merge conflict|dependency bump)\b/i, "internal mechanics"],
 ];
+const RAW_MARKDOWN = /(\*\*[^*\n]{2,}\*\*|`[^`\n]+`)/;
 
 export function validateEntry(e, { base = process.cwd(), ids = new Set(), index = 0 } = {}) {
   const errors = [], warnings = [];
@@ -64,6 +65,9 @@ export function validateEntry(e, { base = process.cwd(), ids = new Set(), index 
   }
   for (const [field, text] of [["title", e.title], ["summary", e.summary], ...((Array.isArray(e.changes) ? e.changes : []).map((c) => ["changes", c]))]) {
     for (const [re, what] of SAUSAGE) if (typeof text === "string" && re.test(text)) warn(`${at}: ${field} mentions ${what}; keep it in details`);
+  }
+  for (const [field, text] of [["title", e.title], ["summary", e.summary], ["details", e.details], ...((Array.isArray(e.changes) ? e.changes : []).map((c) => ["changes", c]))]) {
+    if (typeof text === "string" && RAW_MARKDOWN.test(text)) warn(`${at}: ${field} contains raw Markdown syntax; dashboard fields render as plain text`);
   }
   const v = e.visual;
   if (v) {
