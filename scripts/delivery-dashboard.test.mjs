@@ -101,6 +101,23 @@ test("decision checker accepts valid choices and rejects malformed decisions", (
   }
   assert.equal(check(dashboard(t, [], withDecisions([decision, decision])).file).ok, false);
 });
+
+test("rejects non-string details and warns on legacy area without workstreams", (t) => {
+  const badDetails = check(dashboard(t, [entry(1, { details: ["a", "b"] })]).file);
+  assert.equal(badDetails.ok, false);
+  assert.match(badDetails.errors.join("\n"), /details must be a string/);
+
+  const badStream = check(dashboard(t, [entry(2, { workstreams: ["", 42] })]).file);
+  assert.equal(badStream.ok, false);
+  assert.match(badStream.errors.join("\n"), /workstreams must be a list/);
+
+  const legacyArea = check(dashboard(t, [entry(3, { area: "Core" })]).file);
+  assert.equal(legacyArea.ok, true);
+  assert.match(legacyArea.warnings.join("\n"), /legacy 'area' field/);
+
+  const goodEntry = check(dashboard(t, [entry(4, { details: "p1\n\np2", workstreams: ["Core"] })]).file, { strict: true });
+  assert.equal(goodEntry.ok, true, goodEntry.errors.concat(goodEntry.warnings).join("; "));
+});
 test("export includes pending selections and alternative text while preserving status", () => {
   const decisions = [decision, { ...decision, id: "old", status: "answered", answer: "Confirmed" }];
   const reply = api().decisionReply("Test", decisions, { scope: { choice: "large", notes: "  Another approach\nwith conditions  " } });

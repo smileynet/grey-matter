@@ -52,6 +52,9 @@ export function validateEntry(e, { base = process.cwd(), ids = new Set(), index 
   if (e.fidelity !== undefined && !RUNGS.includes(e.fidelity)) err(`${at}: fidelity must be ${RUNGS.join(", ")}`);
   if (!e.title) err(`${at}: title required`); else if (e.title.length > LIMITS.title) err(`${at}: title is ${e.title.length} characters (limit ${LIMITS.title})`);
   if (!e.summary) err(`${at}: summary required`); else if (e.summary.length > LIMITS.summary) err(`${at}: summary is ${e.summary.length} characters (limit ${LIMITS.summary})`);
+  if (e.details !== undefined && typeof e.details !== "string") err(`${at}: details must be a string (join paragraphs with \\n\\n)`);
+  if (e.workstreams !== undefined && !(Array.isArray(e.workstreams) && e.workstreams.every((w) => typeof w === "string" && w.trim()))) err(`${at}: workstreams must be a list of nonempty strings`);
+  if (e.area !== undefined && e.workstreams === undefined) warn(`${at}: legacy 'area' field is ignored by History filter; use workstreams: ['...']`);
   if (e.changes) {
     if (!Array.isArray(e.changes) || e.changes.length > LIMITS.changes) err(`${at}: at most ${LIMITS.changes} visible changes; move the rest into details`);
     else e.changes.forEach((c) => {
