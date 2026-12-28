@@ -3,7 +3,7 @@
 Where each move in `../SKILL.md` comes from. Source study: all fifteen LucasArts adventures
 (1986-2000), read by research agents in October 2026 and independently audited (medium-high
 trust). The full cited findings live in the writing workspace:
-`D:\code\writing\_spikes\research\lucasarts-dialogue-findings.md`, with its audit next to it. This
+`<writing-workspace>/_spikes/research/lucasarts-dialogue-findings.md`, with its audit next to it. This
 summary paraphrases; it quotes no game text.
 
 | Move | What the games do | Where |

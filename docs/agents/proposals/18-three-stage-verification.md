@@ -62,7 +62,7 @@ line as `speed`; `conformance-audit` reports a missing line.
 
 | | Speed phase (default) | Stability phase (owner-declared) |
 |---|---|---|
-| Entry point | one `check` command (npm script, `just`, `mise`, `make`, `bin/ci`) | the same command, now with `--stage` |
+| Entry point | one `check` command (npm script, `just`, `mise`, `make`, `bin/ci`) | the same command, now with a positional `<stage>` arg (`pre-push`, `pre-merge`, `pre-release`) |
 | Contents | tier 0 (format, lint, typecheck, data-file parse); unit tests only where the author or agent has actually been wrong or the logic is tangled; one headless smoke that boots the app or steps the game loop | adds: a regression test for every shipped bug fix at the lowest tier that reproduces it (Google's Beyoncé Rule); migration tests over previous save versions; the pre-release stage |
 | Always, from day one | a round-trip test for anything persisted: save files, schemas, wire formats | same |
 | Not yet | prototype code (promote to tested code when it survives), coverage targets, a device matrix, any Git hook or agent hook, hosted CI | hosted CI still only by explicit request or the four needs above |
@@ -156,8 +156,24 @@ runs them.
   stage. Unknown history selects more, never less.
 - `SKIP=<id,...>` skips named checks and prints them as `skipped (SKIP)`; `git push --no-verify`
   stays the whole-Git-hook escape hatch (pre-commit prior art).
-- `--include <id>` or `--stage pre-release` runs a later stage's checks early for a risky change
-  (Chromium's opt-in CQ prior art).
+- `--include <id>` or positional `pre-release` runs a later stage's checks early for a risky change
+  (Chromium's opt-in CQ prior art). `gate.mjs` rejects `--stage` as an unknown argument.
+- `verdict` subcommand (`node scripts/gate.mjs verdict <stage>`) prints a single `PASS` / `NOT-READY`
+  line: `PASS` only when at least one check was selected, ran, and passed with zero skips, failures,
+  timeouts, or infrastructure errors.
+- `--record` updates only passed checks' `measured` objects (`s`, `date`, `host` for `win`/`mac`/`linux`)
+  in place while preserving surrounding manifest bytes; requires a UTF-8 manifest and aborts if the
+  manifest changed during the run.
+- `ELECTRON_RUN_AS_NODE=1` is rejected with exit `2` so subprocesses do not crash under Electron's
+  ICU descriptor (run with standalone Node 22+ instead).
+- `GM_GATE_RANGES` passes each judged tip's exact Git revision arguments as JSON to every check (`null`
+  means unknown range, so checks widen scope rather than silently skipping).
+- URL-to-`remoteName` fallback: when Git passes `--remote <url>` instead of a configured remote name
+  (as URL-based pushes do), `remoteName()` resolves the matching remote so published tracking refs
+  are not treated as unpublished.
+- Windows `node_modules` linking uses `symlinkSync(..., "junction")` with retry-based cleanup
+  (`EBUSY`/`EPERM`/`ENOTEMPTY`) before removing the detached worktree, so removal never reaches into
+  the main checkout's `node_modules`.
 - Output: each check's time and outcome class, and a warning when time exceeds `measured`.
 
 `catches` and `measured` have no precedent in the manifests read (pre-commit, lefthook,

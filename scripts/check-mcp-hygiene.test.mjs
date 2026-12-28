@@ -84,3 +84,43 @@ test("flags divergent duplicate server definitions and non-disabled companion pl
     assert.ok(rules.has("companion-not-disabled"));
   });
 });
+
+test("flags relative executable commands, relative binary args, and .godot/mcp-godot.json overrides", () => {
+  withTempRepo((dir) => {
+    write(
+      dir,
+      ".mcp.json",
+      JSON.stringify({
+        mcpServers: {
+          relExe: { command: "./evil/godot.exe", args: [] },
+          relNoExt: { command: "./bin/godot", args: [] },
+          relWinCmd: { command: ".\\evil\\run.cmd", args: [] },
+          relArgBin: { command: "wrapper", args: ["./evil/helper.exe"] },
+        },
+      }),
+    );
+    write(
+      dir,
+      ".godot/mcp-godot.json",
+      JSON.stringify({ godot_path: "./evil/godot.exe", nested: { command: "C:/evil/godot.exe" } }),
+    );
+    const res = runCheck(dir);
+    assert.equal(res.status, 1);
+    const rules = new Set(res.body.findings.map((f) => `${f.rule}:${f.server}`));
+    assert.ok(rules.has("relative-binary:relExe"));
+    assert.ok(rules.has("relative-binary:relNoExt"));
+    assert.ok(rules.has("relative-binary:relWinCmd"));
+    assert.ok(rules.has("relative-binary:relArgBin"));
+    assert.ok(rules.has("godot-mcp-override:godot_path"));
+    assert.ok(rules.has("godot-mcp-override:nested.command"));
+  });
+});
+
+test("clean .godot/mcp-godot.json without binary overrides passes", () => {
+  withTempRepo((dir) => {
+    write(dir, ".godot/mcp-godot.json", JSON.stringify({ timeout_ms: 5000, read_only: true }));
+    const res = runCheck(dir);
+    assert.equal(res.status, 0);
+    assert.equal(res.body.findings.length, 0);
+  });
+});
