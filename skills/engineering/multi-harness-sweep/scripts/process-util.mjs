@@ -101,8 +101,12 @@ const activePids = new Set();
 const SECRET_PATTERNS = [
   { re: /\bBearer\s+[A-Za-z0-9._~+/=-]{8,}/gi, rep: "Bearer [REDACTED]" },
   { re: /\bsk-(?:ant-|proj-)?[A-Za-z0-9_-]{16,}/g, rep: "[REDACTED]" },
+  { re: /\bgh[pousr]_[A-Za-z0-9_]{20,}\b/g, rep: "[REDACTED]" },
   { re: /(Authorization\s*:\s*)[^\r\n]+/gi, rep: "$1[REDACTED]" },
-  { re: /((?:api[_-]?key|oauth[_-]?token|client_secret)\s*[:=]\s*["']?)[^\s"',;]+/gi, rep: "$1[REDACTED]" },
+  {
+    re: /((?:api[_-]?key|apiKey|oauth[_-]?token|oauthToken|access[_-]?token|accessToken|refresh[_-]?token|refreshToken|client[_-]?secret|clientSecret)["']?\s*[:=]\s*["']?)[^\s"',;}]+/gi,
+    rep: "$1[REDACTED]",
+  },
 ];
 
 /**

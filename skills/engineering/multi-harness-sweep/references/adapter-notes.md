@@ -23,15 +23,26 @@ Only non-obvious runtime behaviors that `--help` does not confess (verified live
 
 ## `agy` (`1.6.4`)
 - **No `--safe-mode`, `--ignore-user-config`, `--tools`, or `--no-mcp` flags.** Keep Packet-Mode-only (never pass `--add-dir <target>`).
-- **`agy models` serves both Gemini and Claude.** Pin a `gemini-*` model explicitly and rely on `plan`'s vendor-family deduplication check.
+- **`--mode plan` is NOT a read-only boundary.** Verified live (2026-12-27): `--disable-slash-commands` warns `--mode plan has no effect`, and even *without* `--disable-slash-commands`, `agy` still called `read_file` on a mundane sibling file outside `cwd`. `adapters/agy.mjs` detects `step_update` rows with `step_type === "tool"` and **fails closed** with `outcome: "tool_violation"` (non-retriable).
+- **`agy acp --stdio --sandbox` writes files in-workspace without prompting.** Only use `agy` ACP inside an empty disposable `tempCwd` (as `structured-session.mjs` enforces).
+- **`agy models` and ACP `availableModels` serve both Gemini and Claude.** Pin a `gemini-*` model explicitly (via `--model` or `session/set_config_option`) and rely on vendor-family deduplication.
 - Use BOM-free UTF-8 NDJSON `--input-format stream-json --output-format stream-json` with `{"event":"user","message":{"role":"user","content":"..."}}` — eliminates Windows' 28 KB `--print=` argv cap and exposes `init.model` for verified identity.
+- Filter ACP `session/update` strictly to `sessionUpdate === "agent_message_chunk"` (never concatenate `agent_thought_chunk`).
+
+## Structured Multi-Turn Sessions (`structured-session.mjs`, v1.4)
+- **`qwen` ACP:** Filters strictly on `agent_message_chunk`; honors `session/request_permission` denials; supports `session/cancel` (`~22 ms`). Redact `_meta.qwenModelSwitch` (contains masked `apiKey`).
+- **`codex` `app-server --stdio`:** Runs with a disposable `CODEX_HOME` copying `auth.json` only (omitting `hooks.json` so user-global hooks never run); supports `turn/interrupt` (`~30 ms`) and exposes `thread/start` `model`.
+- **`claude` `stream-json`:** Uses a `5000 ms` graceful stdin-EOF close before tree-kill. Auth warning escalates to `expirySeverity: "high"` when `loginExpiresAt < 3d`.
+- **No unconditional 2-turn escalation:** Seeded A/B testing showed `+103%`–`+154%` latency with zero gain on clear cases. Use `sweep.mjs escalate` strictly for contested items.
 
 ## Sparse / Partial Git Clones & Sensitive Files (`packet.mjs`)
 - Pass `--no-lazy-fetch -c gc.auto=0` on every Git call and omit `-l` from `git ls-tree`. Otherwise sparse/blobless partial clones (`--filter=blob:none`, e.g., `eq-bench-*`, `lechmazur-writing`, `sam-paech-slop-forensics`, `kristopolous-humor-evals`) trigger network downloads of excluded benchmark blobs and auto-GC stalls. Query sizes strictly offline with `git cat-file --batch-check` and record missing blobs under `omittedByReason.sparse_not_fetched`.
 - Sensitive dotfiles/keys (`.env`, `.npmrc`, `.pem`, `.key`, etc.) and arbitrary extensionless files are skipped before bundling; filenames containing control chars/newlines are skipped and sanitized in prompt headers; root license files allow up to `64 KB` (LGPL/AGPL matched before GPL).
 - **`codex`, `qwen`, and `agy` auth probing:** Unlike `claude` (`claude auth status`), these CLIs expose no offline auth-status command, so `plan` verifies availability via `--version` rather than spending live calls. Expired auth surfaces on first `run` call and trips the harness circuit breaker (`skipped_auth`).
 
-## `herdr` (`0.9.5`)
-- Use `herdr --session <name> pane run` strictly as an optional **outer host** for `sweep.mjs` persistence/notifications. Do **not** use unattended interactive `herdr agent prompt` on Windows 11 (trust dialogs on `claude`/`agy`, `codex` `os error 5`, `qwen` `agent_prompt_stalled` + missed `composer_idle`).
-- Known Windows bugs in upstream `herdr` (tickets `027`/`028`/`029`): `027` (`signal_processes` omits `PROCESS_TERMINATE`, orphaned detached children), `028` (`qwen.toml` `composer_idle` mismatch + `300 ms` Windows ConPTY submit stall), `029` (`claude.toml` misses first-run theme-picker onboarding modal).
-- Every pane inherits `HERDR_SOCKET_PATH`; `buildScrubbedEnv()` strips it from child sweeps.
+## `herdr` (`0.9.5`) vs `wezterm` (`20240203`) on Windows 11
+- Use `herdr --session <name> pane run` strictly as an optional **outer host** for `sweep.mjs` persistence/notifications (beats `wezterm-mux-server` on detached-child teardown once `027` is applied, native agent state, and named-pipe push events; `wezterm` leaks detached grandchildren on `kill-pane`).
+- When hosting inside an isolated `herdr` test build that redirects `XDG_CONFIG_HOME`/`XDG_STATE_HOME`, forward `MISE_CONFIG_DIR`, `MISE_STATE_DIR`, and `MISE_DATA_DIR` to avoid `mise` trust prompts on shims (tracked in `herdr` ticket `030`).
+- Every `herdr` pane inherits `HERDR_SOCKET_PATH` and `HERDR_ENV=1` (empty `--env` does not clear them until ticket `031`); `buildScrubbedEnv()` strips them from child sweeps.
+- Named-pipe `events.subscribe` for `pane.agent_status_changed` currently requires `pane_id` (ticket `033`).
+- `herdr` tickets `027` (Windows `PROCESS_TERMINATE` + Job Object), `028` (`qwen` `composer_idle` + `800 ms` submit delay), and `029` (`claude` theme-picker `blocked` rule) passed live isolated verification on Windows 11. Follow-up tickets `030`–`034` cover app-scoped config dirs, `--no-control`, bracketed-paste `\x1b[201~` sanitization, optional `pane_id`, and strict Job Object breakaway policy.

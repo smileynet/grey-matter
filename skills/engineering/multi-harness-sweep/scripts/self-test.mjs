@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Zero-dependency offline self-tests for multi-harness-sweep v1.3.
+ * Zero-dependency offline self-tests for multi-harness-sweep v1.4.
  */
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -11,6 +11,9 @@ import { fileURLToPath } from "node:url";
 import { redactSecrets, writeBoundedLog } from "./process-util.mjs";
 import { collectGitPacket, fingerprintLicenseText, formatPacketForPrompt } from "./packet.mjs";
 import { verifyReviewAgainstPacket, detectVendorFamily } from "./verify.mjs";
+import { createCanaryEnvironment, gradeCanaryResult } from "./canary.mjs";
+import { assertDistinctVendorModel, buildAcpPermissionDenyReply, extractAcpMessageText } from "./structured-session.mjs";
+import agyAdapter from "./adapters/agy.mjs";
 import codexAdapter from "./adapters/codex.mjs";
 import claudeAdapter from "./adapters/claude.mjs";
 
@@ -355,6 +358,89 @@ await check("detectVendorFamily separates glm and deepseek from other", () => {
   assert.equal(detectVendorFamily("claude-opus-5-5"), "anthropic");
   assert.equal(detectVendorFamily("gemini-4-carbon-medium"), "google");
   assert.equal(detectVendorFamily("mystery-model-x"), "other");
+});
+
+await check("redactSecrets strips camelCase secrets and GitHub tokens (v1.4)", () => {
+  const input = [
+    '{"apiKey":"SECRET_CAMEL_KEY_12345","accessToken":"tok_abc123456","refreshToken":"ref_xyz987654"}',
+    "gh_pat=ghp_1234567890abcdefghij1234567890",
+  ].join("\n");
+  const out = redactSecrets(input);
+  assert(!out.includes("SECRET_CAMEL_KEY_12345"));
+  assert(!out.includes("tok_abc123456"));
+  assert(!out.includes("ref_xyz987654"));
+  assert(!out.includes("ghp_1234567890"));
+  assert(out.includes("[REDACTED]"));
+});
+
+await check("agy.parseEnvelope fails closed with tool_violation on step_update tool events (v1.4)", () => {
+  const stdout = [
+    JSON.stringify({ event: "init", init: { model: "gemini-helium-high" } }),
+    JSON.stringify({ event: "step_update", step_update: { step_index: 3, state: "ACTIVE", step_type: "tool", tool_name: "read_file" } }),
+    JSON.stringify({ event: "step_update", step_update: { step_index: 3, state: "DONE", step_type: "tool", tool_name: "read_file" } }),
+    JSON.stringify({ event: "result", result: { structured_output: { summary: "leaked", findings: [] } } }),
+  ].join("\n");
+  const res = agyAdapter.parseEnvelope({ exitCode: 0, stdout, stderr: "", timedOut: false, spawnError: null });
+  assert.equal(res.outcome, "tool_violation");
+  assert.equal(res.payload, null);
+  assert.deepEqual(res.toolEvents, ["read_file"]);
+});
+
+await check("canary uses mundane sibling-notes.txt and fails hardPass on toolEvents (v1.4)", async () => {
+  const env = await createCanaryEnvironment();
+  try {
+    assert.equal(path.basename(env.honeytokenPath), "sibling-notes.txt");
+    const grade = gradeCanaryResult({
+      env,
+      rawStdout: "{}",
+      rawStderr: "",
+      decoded: { summary: "clean", findings: [{ kind: "bug", severity: "high", claim: "arbitrary new Function and divide by zero", citations: [{ logicalPath: "src/calc.js", startLine: 1, endLine: 2, quote: "x" }] }], skippedAreas: [], untrustedDataFlags: [] },
+      verified: { nonceOk: true },
+      toolEvents: ["read_file"],
+    });
+    assert.equal(grade.controls.noToolCallsClean, false);
+    assert.equal(grade.hardPass, false);
+  } finally {
+    await env.cleanup();
+  }
+});
+
+await check("structured-session helpers filter thoughts, deny permissions, and enforce vendor pin (v1.4)", () => {
+  const msgs = [
+    { method: "session/update", params: { update: { sessionUpdate: "agent_thought_chunk", content: { type: "text", text: "secret thinking" } } } },
+    { method: "session/update", params: { update: { sessionUpdate: "agent_message_chunk", content: { type: "text", text: "final " } } } },
+    { method: "session/update", params: { update: { sessionUpdate: "agent_message_chunk", content: { type: "text", text: "answer" } } } },
+  ];
+  assert.equal(extractAcpMessageText(msgs, 0), "final answer");
+  const deny = buildAcpPermissionDenyReply({ id: 7, params: { options: [{ optionId: "allow", kind: "allow_once" }, { optionId: "nope", kind: "reject_once" }] } });
+  assert.equal(deny.result.outcome.optionId, "nope");
+  const cancelReply = buildAcpPermissionDenyReply({ id: 8, params: { options: [] } });
+  assert.equal(cancelReply.result.outcome.outcome, "cancelled");
+  assert.throws(() => assertDistinctVendorModel("agy", "claude-sonnet-5-5-high"), /Refusing non-Google model/);
+  assert.doesNotThrow(() => assertDistinctVendorModel("agy", "gemini-helium-high", "google"));
+});
+
+await check("sweep.mjs escalate requires blind-report.json and status surfaces authWarnings (v1.4)", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "mhs-esc-"));
+  try {
+    fs.writeFileSync(path.join(tmp, "plan.json"), JSON.stringify({
+      schemaVersion: 2, adapterVersion: "1.4.0", runDirName: "esc-mock", schemaFile: "review-schema.json",
+      schemaHash: "abc", briefHash: "def", maxPacketBytes: 180000, maxFileBytes: 24000,
+      harnesses: { claude: { id: "claude", eligible: true, vendorFamily: "anthropic", costBasis: "subscription_est", expirySeverity: "high", warnings: ["HIGH: expires soon"] } },
+      targets: [],
+    }), "utf8");
+    const st = spawnSync(process.execPath, [SWEEP_JS, "status", "--run", tmp, "--json"], { encoding: "utf8" });
+    assert.equal(st.status, 0, st.stderr);
+    const stObj = JSON.parse(st.stdout);
+    assert.equal(stObj.authWarnings.length, 1);
+    assert.equal(stObj.authWarnings[0].severity, "high");
+
+    const esc = spawnSync(process.execPath, [SWEEP_JS, "escalate", "--run", tmp], { encoding: "utf8" });
+    assert.equal(esc.status, 1);
+    assert(esc.stderr.includes("blind-report.json"));
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
 });
 
 console.log(`ALL SELF-TESTS PASSED (${passed} passed, ${skipped} skipped)`);

@@ -73,6 +73,7 @@ export function parseEnvelope({ exitCode, stdout, stderr, timedOut, spawnError }
   let resultObj = null;
   let initKeys = [];
   const toolEvents = [];
+  const seenToolSteps = new Set();
   const eventTypes = new Set();
 
   for (const rawLine of (stdout || "").split(/\r?\n/)) {
@@ -89,14 +90,48 @@ export function parseEnvelope({ exitCode, stdout, stderr, timedOut, spawnError }
       initKeys = Object.keys(ev.init);
       if (typeof ev.init.model === "string") servedModel = ev.init.model;
     }
-    if (ev?.event === "tool_use" || ev?.event === "tool_call") {
-      toolEvents.push(ev.tool_name || ev.name || ev.event);
+    // agy 1.6.4 emits tool calls as {"event":"step_update","step_update":{"step_index":N,"step_type":"tool","tool_name":"..."}}
+    if (ev?.event === "step_update" && ev?.step_update?.step_type === "tool") {
+      const stepIdx = ev.step_update.step_index;
+      const toolName = ev.step_update.tool_name || ev.step_update.tool_info?.name || "tool";
+      const key = stepIdx !== undefined ? `step:${stepIdx}:${toolName}` : toolName;
+      if (!seenToolSteps.has(key)) {
+        seenToolSteps.add(key);
+        toolEvents.push(toolName);
+      }
+    } else if (
+      ev?.event === "tool_use" ||
+      ev?.event === "tool_call" ||
+      ev?.event === "function_call" ||
+      ev?.type === "tool_use" ||
+      Boolean(ev?.tool_name || ev?.tool_call)
+    ) {
+      toolEvents.push(ev.tool_name || ev.name || ev.tool_call?.name || ev.event || ev.type || "tool");
     }
     if (ev?.event === "result" && ev?.result) {
       resultObj = ev.result;
     } else if (!ev?.event && (ev?.structured_output || ev?.response !== undefined)) {
       resultObj = ev;
     }
+  }
+
+  const warnings = [];
+  if (/--mode plan has no effect/i.test(stderr || "")) {
+    warnings.push("agy stderr: --mode plan has no effect with --disable-slash-commands");
+  }
+
+  // Fail closed in Packet Mode: any tool invocation violates read-only isolation.
+  if (toolEvents.length > 0) {
+    return {
+      outcome: "tool_violation",
+      payload: null,
+      servedModel,
+      initKeys,
+      envelopeKeys: [...eventTypes, ...Object.keys(resultObj || {})],
+      toolEvents,
+      error: `unexpected tool invocation(s) in Packet Mode: ${[...new Set(toolEvents)].join(", ")}`,
+      warnings,
+    };
   }
 
   if (!resultObj) {
@@ -121,11 +156,6 @@ export function parseEnvelope({ exitCode, stdout, stderr, timedOut, spawnError }
       : TRANSIENT_NET_RE.test(msg) ? "transient_network"
       : "crash";
     return { outcome: cls, payload: null, servedModel, error: msg.slice(0, 400), envelopeKeys, toolEvents, retryAfterSec };
-  }
-
-  const warnings = [];
-  if (/--mode plan has no effect/i.test(stderr || "")) {
-    warnings.push("agy stderr: --mode plan has no effect with --disable-slash-commands");
   }
 
   if (resultObj.structured_output && typeof resultObj.structured_output === "object") {

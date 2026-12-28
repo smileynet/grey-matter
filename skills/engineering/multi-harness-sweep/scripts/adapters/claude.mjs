@@ -35,11 +35,18 @@ export async function probeAuth(exe) {
   }
   const warnings = [];
   let daysUntilExpiry = null;
+  let expirySeverity = null;
   if (parsed?.loginExpiresAt) {
     const expMs = Date.parse(parsed.loginExpiresAt);
     if (Number.isFinite(expMs)) {
       daysUntilExpiry = (expMs - Date.now()) / (1000 * 60 * 60 * 24);
-      if (daysUntilExpiry < 7) {
+      if (daysUntilExpiry < 3) {
+        expirySeverity = "high";
+        warnings.push(
+          `HIGH: Claude OAuth expires in ${daysUntilExpiry.toFixed(1)}d (${parsed.loginExpiresAt}). Run 'claude auth login' or 'claude setup-token' before unattended sweeps.`,
+        );
+      } else if (daysUntilExpiry < 7) {
+        expirySeverity = "warn";
         warnings.push(`OAuth login expires in ${daysUntilExpiry.toFixed(1)}d (${parsed.loginExpiresAt})`);
       }
     }
@@ -60,6 +67,7 @@ export async function probeAuth(exe) {
     costBasis,
     loginExpiresAt: parsed?.loginExpiresAt || null,
     daysUntilExpiry,
+    expirySeverity,
     warnings,
     rawExit: res.exitCode,
   };
