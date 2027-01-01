@@ -18,7 +18,7 @@ Target specs: MCP Authorization and Streamable HTTP (`2025-06-18` / `2025-11-25`
   1. authorization request (`/authorize`),
   2. `authorization_code` token exchange,
   3. `refresh_token` grant.
-- [ ] Bind stored client credentials and tokens to the issuer they were registered with, and never send them to a different authorization server that an MCP server advertises (`CVE-2026-115563`). With the MCP Python SDK, use 1.30.0 / 2.2.0 or later and set `issuer=` on the unattended providers.
+- [ ] Bind stored client credentials and tokens to the issuer they were registered with, and never send them to a different authorization server that an MCP server advertises (`CVE-2026-115563`). With the MCP Python SDK, use 1.30.0 / 2.2.0 or later set `issuer=` on `ClientCredentialsOAuthProvider` and `PrivateKeyJWTOAuthProvider`, and replace the deprecated `RFC7523OAuthClientProvider`, which has no issuer option.
 - [ ] Discover authorization server metadata through both RFC 8414 and OpenID Connect Discovery well-known URLs; some providers publish only the second.
 - [ ] Enforce **exact** issuer string equality (RFC 8414 §3.3 & RFC 9207 §2.4). Never normalize away trailing slashes with `.rstrip("/")`.
 - [ ] Enforce `https://` for all non-loopback MCP targets, metadata URLs, and authorization/token/registration endpoints.

@@ -627,7 +627,7 @@ footer strong{color:var(--muted)}
             <text x="82" y="34" text-anchor="middle" fill="#eef4ff" font-size="13.5" font-weight="800">Lock Secrets</text>
             <text x="82" y="51" text-anchor="middle" fill="#eef4ff" font-size="13.5" font-weight="800">Before Saving</text>
             <text x="82" y="74" text-anchor="middle" fill="#a3b5d1" font-size="11">Set private permissions</text>
-            <text x="82" y="90" text-anchor="middle" fill="#67e8f9" font-size="10.5" font-weight="700">before swapping live</text>
+            <text x="82" y="90" text-anchor="middle" fill="#67e8f9" font-size="10.5" font-weight="700">before writing the secret</text>
           </g>
 
           <!-- 3 -->
@@ -808,8 +808,8 @@ footer strong{color:var(--muted)}
         </details>
 
         <figure class="shot">
-          <button type="button" class="shot-btn" data-full="images/mcp-build-and-harden/02-redirect-and-file-lock.png" data-caption="Traps 02 &amp; 04 — Cross-origin capitalized API key stripping (top) and atomic lock-before-swap storage with Windows System32 safeguards (bottom).">
-            <img src="images/mcp-build-and-harden/02-redirect-and-file-lock.png" alt="Visual comparison of cross-origin redirect API key stripping and lock-before-swap private token file handling on POSIX and Windows">
+          <button type="button" class="shot-btn" data-full="images/mcp-build-and-harden/02-redirect-and-file-lock.png" data-caption="Traps 02 &amp; 04 — Cross-origin capitalized API key stripping (top) and lock-before-write storage with Windows System32 safeguards (bottom).">
+            <img src="images/mcp-build-and-harden/02-redirect-and-file-lock.png" alt="Visual comparison of cross-origin redirect API key stripping and lock-before-write private token file handling on POSIX and Windows">
             <span class="zoom-hint">Click to zoom</span>
           </button>
           <figcaption><strong>Traps 02 &amp; 04 side by side:</strong> Two subtle bugs caught by negative tests and Windows shell checks—both invisible on a happy-path run.</figcaption>
@@ -919,7 +919,7 @@ footer strong{color:var(--muted)}
 
         <div class="chk-group" style="--accent:var(--mint)">
           <h3>3 · Secrets &amp; Clean Exit</h3>
-          <label class="chk-item"><input type="checkbox" data-k="lock"><span>Token files locked privately <em>before</em> swapping live (POSIX &amp; Windows).</span></label>
+          <label class="chk-item"><input type="checkbox" data-k="lock"><span>Token files locked privately <em>before</em> the secret is written (POSIX &amp; Windows).</span></label>
           <label class="chk-item"><input type="checkbox" data-k="redact"><span>Errors scrubbed before trimming; health checks strip URL secrets.</span></label>
           <label class="chk-item"><input type="checkbox" data-k="close"><span>Sessions always close on failure, and looping tool lists fail loudly.</span></label>
         </div>

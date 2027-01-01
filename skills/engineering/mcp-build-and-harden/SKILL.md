@@ -12,7 +12,7 @@ Design and verify MCP servers, OAuth 2.1 client bridges, and paid third-party HT
 - **Wrong skill?** Deciding whether a surface should be CLI vs MCP, bloat audits, or retirement belongs to `tool-surface-audit`. Interactive MCP UI apps are out of scope.
 - Read these one-hop references as needed:
   - [oauth-and-transport-checklist.md](references/oauth-and-transport-checklist.md): MCP `2025-06-18`/`2025-11-25` OAuth 2.1, discovery, RFC `8414`/`8707`/`9207`/`9728`, CIMD vs DCR, Streamable HTTP, and `stdio` framing.
-  - [client-hygiene-and-windows.md](references/client-hygiene-and-windows.md): alias canonicalization, billing-safe retries, pre-hop redirect SSRF, zero-TOCTOU private token files (POSIX + Windows), and secret redaction.
+  - [client-hygiene-and-windows.md](references/client-hygiene-and-windows.md): alias canonicalization, billing-safe retries, pre-hop redirect SSRF, private token files locked before writing (POSIX + Windows), and secret redaction.
   - [security-test-matrix.md](references/security-test-matrix.md): mandatory offline negative test fixtures covering real regressions that escaped first-draft fixes.
 - Repo-level pointers:
   - Agent bridge reference: [mcp-engineering-and-hardening.md](../../../docs/agents/mcp-engineering-and-hardening.md)
