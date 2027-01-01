@@ -1,12 +1,13 @@
 ---
 id: "326"
 title: "Document the Qwen Code extension install and record live 0.32.0 results"
-status: open
+status: in_progress
 blocked_by: []
 validation_criteria:
   - "README has a Qwen install section that warns against installing the repository directly"
   - "Research note and maintainer docs carry live Qwen 0.32.0 results"
 tags: ["kind:enhancement", "stream:tooling"]
+assignee: "claude"
 ---
 ## What to build
 
