@@ -67,7 +67,8 @@ node scripts/deploy.mjs qwen install
 
 This builds `dist/qwen-extension` and links it. Check it with `qwen extensions list`, then start
 a new chat; skills are named `/grey-matter:<skill>`. After pulling changes, run
-`node scripts/deploy.mjs` to refresh it.
+`node scripts/deploy.mjs` to refresh it. Use Qwen Code 0.29.10 or later: on 0.28.4 the skills load
+but the session-start notice does not.
 
 Do not run `qwen extensions install` on this repository. Qwen converts the Claude plugin and
 reports success, but loads none of the skills. Releases after 0.2.0 attach
