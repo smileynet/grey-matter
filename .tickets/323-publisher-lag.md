@@ -1,7 +1,7 @@
 ---
 id: "323"
 title: "Release publisher waits for GitHub to catch up and retries failed reads"
-status: in_progress
+status: done
 blocked_by: []
 validation_criteria:
   - "A fake GitHub whose release list, asset list or immutable flag lags no longer stops publication, and never yields a second draft"
@@ -21,6 +21,15 @@ Both stops are resumable, so 0.3.0 ships without this (#321). Prior art: tkt com
 
 ## Acceptance criteria
 
-- [ ] Lagging lists and flags are waited for, with a bound.
-- [ ] Failed reads are retried; writes are not.
-- [ ] tkt uses the shared version.
+- [x] Lagging lists and flags are waited for, with a bound.
+- [x] Failed reads are retried; writes are not.
+- [x] tkt uses the shared version.
+
+## Resolution (2027-01-01)
+
+Reads retry, the draft is created through the API so its ID is known, and the publisher waits up to three minutes for GitHub to catch up. A create whose response is lost still needs the draft confirmed by hand before a retry.
+
+### Verification
+1. ✓ A fake GitHub whose release list, asset list or immutable flag lags no longer stops publication, and never yields a second draft — "release-publish.test.mjs: lagging lists, flags and uploads are waited for, with one create, two uploads and one publish"
+2. ✓ A failed read is retried a bounded number of times; a write is never repeated — "release-github.test.mjs: a read is tried at most 4 times, POST and PATCH once"
+3. ✓ tkt has synced the shared files and removed its own workaround — "tkt #353 synced the files and removed its retry, draft, upload and publish overrides"
