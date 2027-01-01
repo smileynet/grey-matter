@@ -221,6 +221,68 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
 [
   {
     "date": "2027-01-01",
+    "kind": "progress",
+    "fidelity": "mocked",
+    "id": "2027-01-01-release-prep",
+    "tickets": [
+      "322",
+      "323",
+      "331"
+    ],
+    "title": "The first public release is ready to build",
+    "summary": "Publishing now waits for GitHub to catch up instead of stopping halfway. A skill that needed a private project is left out, and the list of what is new covers every added skill.",
+    "visual": {
+      "type": "steps",
+      "mode": "sequence",
+      "items": [
+        {
+          "label": "Fix publishing"
+        },
+        {
+          "label": "Settle what ships"
+        },
+        {
+          "label": "Build and test"
+        },
+        {
+          "label": "You approve"
+        },
+        {
+          "label": "Publish"
+        }
+      ]
+    },
+    "details": "tar is at 8.2.4 with no open advisories. multi-harness-sweep is removed because it points at a private repository; assay ships its own plugin. Nothing is published yet."
+  },
+  {
+    "date": "2027-01-01",
+    "kind": "shipped",
+    "fidelity": "live",
+    "id": "2027-01-01-app-not-in-use",
+    "tickets": [
+      "330"
+    ],
+    "title": "Tell updates to skip an app you no longer use",
+    "summary": "Mark an app as not in use once, and updates stop refreshing it and stop listing it as out of date. Kiro Crew is marked that way on all four machines.",
+    "visual": {
+      "type": "steps",
+      "mode": "sequence",
+      "items": [
+        {
+          "label": "Mark the app"
+        },
+        {
+          "label": "Updates skip it"
+        },
+        {
+          "label": "Ask by name to bring it back"
+        }
+      ]
+    },
+    "details": "The setting is ~/.config/grey-matter/harnesses.json with {\"notInUse\": [\"kirocrew\"]}. An installed copy stays where it is."
+  },
+  {
+    "date": "2027-01-01",
     "kind": "shipped",
     "fidelity": "live",
     "id": "2027-01-01-qwen-hooks-windows",
@@ -6634,8 +6696,8 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
 <!-- Ticket snapshot for the Plan tab. Generated: run scripts/snapshot-tickets.mjs; do not edit by hand. -->
 <script type="application/json" id="gm-tickets">
 {
-  "generated": "2027-01-01T17:59:39.425Z",
-  "frontier": ["87","89","107","143","144","164","212","247","254","256","265","308","322","323"],
+  "generated": "2027-01-01T18:36:56.238Z",
+  "frontier": ["87","89","107","143","144","164","212","247","254","256","265","308"],
   "executionOrder": ["307","312","306","308","309","310","311","68","67","69","77","78","70","71","104","106","114","112","115","117","113","116","120","98","121","132","133","184","182","183","181","195","105","119","137","152","176","177","178","122","175","131","192","196","197","198","145","149","148","140","141","139","118","166","201","202","203","204","208","210","179","231","232","233","234","235","242","243","236","237","238","205","206","207","156","158","157","159","160","161","188","189","190","193","194","173","174","199","200","167","168","169","170","171","172","187","124","125","126","127","128","129","111","95","154","155","185","162","186","107","108","92","90","109","87","89","94","04","06","09","10","11","12","15","16","18","19","20","21","23","24","33","43","44","96","110","130","142","143","144","146","147","150","164","180","191","209","211","212","213","215","216","217","219","220","221","222","223","224","225","226","227","228","229","230","245","246","247","250","251","253","254","255","256","257","258","259","260","261","262","263","264","265","266","267","268","273","274","276","277","278","279","292","302","305","315","317","318","319","320","321"],
   "tickets": [
     {"id":"01","title":"Adapt tkt as the ticket system and define required features","status":"done","priority":"high","blocked_by":[],"tags":[],"body_id":"64ad753c82e7b4cb8cab50b22939d8d299084ede"},
@@ -6891,8 +6953,8 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
     {"id":"32","title":"Retire/trim the global frontier-work steering rule now that orient owns session-start","status":"done","priority":"low","blocked_by":[],"tags":["type:decision","stream:tooling"],"body_id":"9517e18c4b8f1d0fc418b7b746bbe923fef1e5ed"},
     {"id":"320","title":"Align grey-matter with tkt 0.6.0","status":"done","priority":"high","blocked_by":[],"tags":["stream:tooling","kind:enhancement"],"body_id":"4192e49aa9c8f560a33467e0e2514cdea3bd4fff"},
     {"id":"321","title":"Release grey-matter 0.3.0 after tkt 0.6.0 and feat 0.8.0","status":"in_progress","priority":"high","blocked_by":[],"tags":["kind:enhancement","stream:tooling"],"body_id":"c4f208250f7413583677e960a2f3f8c234722557"},
-    {"id":"322","title":"Move the packaging scripts to a tar release without the open advisories","status":"open","blocked_by":[],"tags":["stream:tooling","kind:bug"],"body_id":"9e05dec92413be832f9d251054c8735beb6640fd"},
-    {"id":"323","title":"Release publisher waits for GitHub to catch up and retries failed reads","status":"open","blocked_by":[],"tags":["stream:tooling","kind:bug"],"body_id":"37ca11e38ddfc6d0f75b9783429d704edc53193f"},
+    {"id":"322","title":"Move the packaging scripts to a tar release without the open advisories","status":"done","blocked_by":[],"tags":["stream:tooling","kind:bug"],"body_id":"2ad708f462cd5b80eccd8df5b395e566782957fb"},
+    {"id":"323","title":"Release publisher waits for GitHub to catch up and retries failed reads","status":"done","blocked_by":[],"tags":["stream:tooling","kind:bug"],"body_id":"97b651d735fe292ac6664a474977734620fec2f0"},
     {"id":"324","title":"Canonicalize line-craft shapes.json v2, fix check-shapes guard, sync probe-critic-model, and split glm/deepseek families","status":"done","blocked_by":[],"tags":["type:chore","triage:ready-for-agent","kind:bug","stream:tooling"],"body_id":"1fa333929656168cbc87c0821b423d6f215d27b7"},
     {"id":"325","title":"Review and integrate spike/gs-adopt-2026-12-27 (GS-23/27/31/40/61/64/66/71/72 fixes & helpers)","status":"done","priority":"high","blocked_by":[],"tags":["type:review","stream:tooling"],"body_id":"83e5083d6f35e37273cb6aef62bc9e846baf0220"},
     {"id":"326","title":"Document the Qwen Code extension install and record live 0.32.0 results","status":"done","blocked_by":[],"tags":["kind:enhancement","stream:tooling"],"body_id":"fca1d3c1615c5675dbec8356da318643f8f48bbb"},
@@ -6900,6 +6962,8 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
     {"id":"328","title":"Qwen extension build includes a pack's conditional rules","status":"done","priority":"medium","blocked_by":[],"tags":["kind:bug","stream:tooling"],"body_id":"bdf02393ed3f8b893317008c6a5ac33772b0f2fa"},
     {"id":"329","title":"Qwen hooks run on Windows without Git Bash","status":"done","priority":"high","blocked_by":[],"tags":["kind:bug","stream:tooling"],"body_id":"cbe85bebec38789a17e7f8eb8a58918de45f99ea"},
     {"id":"33","title":"tkt: allow checking ACs on a superseded/closed ticket (or validate --fix to repair unchecked-acs-on-done)","status":"done","priority":"low","blocked_by":[],"tags":["type:chore","stream:tooling"],"body_id":"b5ee993ae7b3bb045c86b6aae28ea1ab13b25d1b"},
+    {"id":"330","title":"Let a user mark a harness as not in use so deploys skip it","status":"done","blocked_by":[],"tags":[],"body_id":"6f6877fba884e678840a0e877b1cb17b94888563"},
+    {"id":"331","title":"Leave multi-harness-sweep out of 0.3.0 and complete the changelog","status":"done","blocked_by":[],"tags":[],"body_id":"815480087c82f156415f846cf2401400ad588afc"},
     {"id":"34","title":"Wire check-repo.mjs into CI (run the consistency checks on push/PR)","status":"done","priority":"low","blocked_by":[],"tags":["kind:enhancement","stream:tooling"],"body_id":"af8658d5068f04e131642a3f02d19624fb05218d"},
     {"id":"35","title":"Add a pre-push (or pre-commit) hook running check-repo.mjs for fast local feedback","status":"done","priority":"low","blocked_by":[],"tags":["kind:enhancement","stream:tooling"],"body_id":"92c744165c21f624de4e186b15873dbac15058be"},
     {"id":"36","title":"Add a short agent-facing note on Windows/PowerShell command gotchas","status":"done","priority":"low","blocked_by":[],"tags":["stream:tooling"],"body_id":"2922030c155513235cadb38e894f8236f6c19471"},
