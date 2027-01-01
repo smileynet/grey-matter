@@ -223,6 +223,33 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
     "date": "2027-01-01",
     "kind": "shipped",
     "fidelity": "live",
+    "id": "2027-01-01-qwen-hooks-windows",
+    "tickets": [
+      "329"
+    ],
+    "title": "Qwen start-up notices work from any Windows terminal",
+    "summary": "Notices at the start of a Qwen Code chat used to go missing unless Qwen was opened from Git Bash. They now appear from PowerShell and Command Prompt too.",
+    "visual": {
+      "type": "steps",
+      "mode": "sequence",
+      "items": [
+        {
+          "label": "Open any terminal"
+        },
+        {
+          "label": "Start Qwen"
+        },
+        {
+          "label": "See the notice"
+        }
+      ]
+    },
+    "details": "Checked on Windows with Qwen Code 0.32.0 and a scripted local model, with and without a space in the install path. The release check now fails if the start-up hook does not succeed. macOS and Linux not run. Antigravity and Kiro Crew on this PC are still on an older copy."
+  },
+  {
+    "date": "2027-01-01",
+    "kind": "shipped",
+    "fidelity": "live",
     "id": "2027-01-01-qwen-extension-rules",
     "tickets": [
       "328"
