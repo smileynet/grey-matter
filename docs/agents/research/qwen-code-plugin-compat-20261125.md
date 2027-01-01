@@ -127,9 +127,27 @@ Confidence: **high** (`skill-manager.ts:338, 1080`, `storage.ts:17`).
 - `SkillManager.collectCachedSkills()` deduplicates strictly on `skill.name`. Because `'tdd' !== 'grey-matter:tdd'`, **both survive into `<available_skills>`** — loading 2x every skill (~2,750 wasted tokens/session for 50 skills).
 - **Direct impact on [scripts/deploy.mjs](../../../scripts/deploy.mjs):** `qwen` must be added to `HARNESSES()` with `reads: [~/.qwen/skills, ~/.agents/skills]` and `plugin: qwenPlugin` so `chooseRoots()` never puts bare copies into `~/.agents/skills` when Qwen has the extension enabled.
 
+## Live results on 0.32.0 (2027-01-01)
+
+Run on Windows with a disposable `QWEN_HOME` and a local fake OpenAI endpoint that captured the model request, so these are observed, not read from source.
+
+| Check | Result |
+| --- | --- |
+| `qwen extensions link` on the staged build | all 54 skills listed |
+| Slash commands in a headless session | 54, all as `grey-matter:<skill>` |
+| Skills in the model request | 36; the 18 with `disable-model-invocation: true` are absent |
+| `SessionStart` hook | fired; its plain-text output reached the model request |
+| `QWEN.md` name bridge | present in the model request |
+| `qwen extensions install` of the repo root (Claude converter) | exits 0 and says "installed successfully", loads 0 skills |
+| `qwen extensions install` of a `.tar.gz` of the staged build | all 54 skills listed |
+
+The official docs (`QwenLM/qwen-code` main, `docs/users/extension/` and `docs/users/features/skills.md`, read the same day) agree on `<extension>:<name>` naming without a bare alias. They do not list `hooks` as a manifest field, do not mention `dependencies`, and describe no validation command. They say an extension without `contextFileName` loads its root `QWEN.md` and `AGENTS.md`; observed live, the linked `tkt` extension lists its repository `AGENTS.md` (11.5 KB) as a context file.
+
+GitHub Release installs pick an asset named `{platform}.{arch}.{name}`, then `{platform}.{name}`, then the only asset if there is just one (`extension-releasing.md`).
+
 ## Couldn't verify
 
-1. **Live CLI/Desktop runtime execution:** `qwen` is not installed on this machine; all findings were verified statically from `QwenLM/qwen-code@v0.28.4` source and docs. Live smoke tests (`qwen extensions link`, `/skills`, `/hooks`, `SessionStart` firing, `disable-model-invocation` exclusion) remain to be run once `qwen` is installed.
+1. **Desktop, Web Shell and IDE surfaces:** the live results above cover the CLI only. A GitHub Release install is documented but was not run.
 2. **QwenPaw primary repository:** secondary web search mentioned an AgentScope-maintained personal assistant ("QwenPaw" / CoPaw), not under `QwenLM`; no primary repository was located or inspected (out of scope).
 3. **Future `config.skills` wiring:** whether a post-`v0.28.4` release will honor `config.skills` in `extensionManager.ts:2014` is unknown.
 4. **Live Discover UI rendering** of `grey-matter`'s `.claude-plugin/marketplace.json` with `allowCrossMarketplaceDependenciesOn`.

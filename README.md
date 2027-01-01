@@ -57,6 +57,22 @@ The dependency installs tkt's workflow skills. Install the
 skills use commands that older versions do not have. The plugin adds one session-start
 hook, which only shows notices left by this repo's auto-sync.
 
+### Qwen Code extension
+
+From a clone of this repo, with `qwen` on your PATH:
+
+```sh
+node scripts/deploy.mjs qwen install
+```
+
+This builds `dist/qwen-extension` and links it. Check it with `qwen extensions list`, then start
+a new chat; skills are named `/grey-matter:<skill>`. After pulling changes, run
+`node scripts/deploy.mjs` to refresh it.
+
+Do not run `qwen extensions install` on this repository. Qwen converts the Claude plugin and
+reports success, but loads none of the skills. For ticket workflows, install the `tkt` CLI (0.6.0
+or later) and tkt's own extension (`qwen extensions install smileynet/tkt`).
+
 ### Kimi plugin
 
 Build the self-contained, skill-only package:
@@ -123,7 +139,7 @@ Native validation, source-documentation audits, and update procedures are descri
 
 ## Status
 
-The set contains 53 skills, with Claude, Codex, Antigravity and Kimi plugin packaging
+The set contains 53 skills, with Claude, Codex, Antigravity, Kimi and Qwen Code plugin packaging
 plus deployment for the other supported harnesses. Kimi installation, discovery, linked
 resources and user/model invocation are verified; update behavior remains unprobed.
 Release preparation, verification and recovery are implemented; each release still needs

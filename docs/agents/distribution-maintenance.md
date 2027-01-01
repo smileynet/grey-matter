@@ -248,10 +248,10 @@ so rank-400 copies never silently shadow the rank-600 bundle. See
 Packs with flat `skills/` and a root `qwen-extension.json` (`tkt`) link directly via
 `qwen extensions link <checkout>`; bucketed packs (`grey-matter`) stage a flat extension under
 `dist/qwen-extension/` with a generated `QWEN.md` (`contextFileName: "QWEN.md"`) that bridges bare
-skill names to `<ext>:<skill>` because Qwen `v0.28.4` hardcodes depth-1
+skill names to `<ext>:<skill>` because Qwen (`v0.28.4` source, still true live on `0.32.0`) hardcodes depth-1
 `<extRoot>/skills/<name>/SKILL.md` and registers no bare aliases for extension skills.
 Do not install through Qwen's Claude Code converter (bucketed skills land at depth 2 and load 0
-skills; hooks trigger a global `.claude/` -> `.qwen/` rewrite across `.md` files). Default
+skills, while the install still reports success; hooks trigger a global `.claude/` -> `.qwen/` rewrite across `.md` files). Default
 `deploy.mjs` refreshes `dist/qwen-extension/` when enabled and avoids `~/.agents/skills` /
 `~/.qwen/skills` to prevent `<ext>:<name>` + bare `<name>` 2x duplication. See
 [qwen-code-plugin-compat-20261125](research/qwen-code-plugin-compat-20261125.md) and
