@@ -42,7 +42,7 @@ aims to follow Semantic Versioning (pre-1.0: breaking changes bump the minor).
 - `line-craft` skill: write fiction prose and dialogue so feeling is carried by acts and errands. It includes a revision pass and a self-testing catalog of sentimental shapes, which grows from lines the author rejects, plus a standalone checker. The moves come from a study of LucasArts adventure dialogue.
 
 ### Changed
-- kiro-cli and Kiro Crew are no longer actively tested. The deployer still supports both.
+- kiro-cli, Kiro Crew, Crush and OpenCode are no longer actively tested. The deployer still supports them.
 - The ticket skills need the tkt CLI 0.6.0 or later: `triage` uses `tkt cancel` and `orient` uses `tkt unclaim`, which older versions do not have. Upgrade everyone who shares a project's tickets together, because tkt 0.4.0 cannot read cancelled tickets.
 - `status-report` explains how to ask for a decision: check it is still open, show the choices side by side with one recommended, use plain names and ask once.
 - `delivery-dashboard` compares every sentence of a feature with the answer being recorded, and keeps an answered decision marked "Planned" until someone has seen the result.

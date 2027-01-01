@@ -15,8 +15,8 @@ which roots each harness reads. Keep that table in step with the per-harness not
 ## Per-harness reference
 
 Tier reflects the project's priority: secondary (codex), ancillary (the rest). kiro-cli was
-primary until 2027-01-01; it and Kiro Crew are no longer actively tested, so their notes are
-kept as last verified.
+primary until 2027-01-01; it, Kiro Crew, Crush and OpenCode are no longer actively tested, so
+their notes are kept as last verified.
 
 ### kiro-cli (no longer actively tested)
 
@@ -223,7 +223,7 @@ kept as last verified.
 - Test: `kirocrew app info grey-matter` shows `"enabled": true`; in a new dashboard chat,
   `skill_search` finds `compass`.
 
-### Crush (ancillary, Charm)
+### Crush (Charm, no longer actively tested)
 
 - Binary `crush`; `crush --version` reported v0.93.1 on this Windows host on 2026-11-04,
   matching `versions.json` (0.93.1 recorded 2026-11-01). Native skills, **no config needed**.
@@ -237,7 +237,7 @@ kept as last verified.
   [source](https://github.com/charmbracelet/crush/blob/main/internal/shell/run.go)), not the
   login shell, and no rc files: the zsh traps don't apply.
 
-### OpenCode (ancillary)
+### OpenCode (no longer actively tested)
 
 - Binary `opencode`, `v2.4.1` observed locally 2026-11-25 (upgraded from V1.18.21; breaking changes documented in [opencode-v2-breaking-changes-20261125](./research/opencode-v2-breaking-changes-20261125.md)). Native skills **exposed as a runtime tool (`skill`), not a top-level command** (`opencode debug skill` was removed in V2).
 - **Roots**: user `~/.config/opencode/skills`, `~/.claude/skills`, `~/.agents/skills`; project `.opencode/skills`, `.claude/skills`, `.agents/skills`. **Install**: default set (`node scripts/deploy.mjs`), `--project`, or `--root ~/.config/opencode/skills`.
