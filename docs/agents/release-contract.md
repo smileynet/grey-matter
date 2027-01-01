@@ -30,12 +30,12 @@ The shared deploy engine's internal version is a vendor-compatibility identifier
 not a product release. A tkt skills-only release still bumps tkt and builds its
 normal release assets. Exact tested grey-matter/tkt pairs belong in release metadata;
 Claude's `tkt@tkt` dependency remains unversioned until a separate policy change.
-Codex, agy and Kimi do not inherit that Claude dependency; their documented tkt CLI
+Codex, agy, Kimi and Qwen do not inherit that Claude dependency; their documented tkt CLI
 prerequisite remains explicit. Kimi ticket workflows also require the `tkt-core` skill.
 
 Kimi currently uses local personal-market registration, not GitHub marketplace installation.
 The shared version tools include `.kimi-plugin/kimi.plugin.json`, and the artifact tools build
-and verify its self-contained host archive alongside Codex, Claude and agy. Also rebuild
+and verify its self-contained host archive alongside Codex, Claude, agy and Qwen. Also rebuild
 `dist/kimi-plugin` and run its package and native checks. A GitHub release does not publish
 or refresh a Kimi personal registration.
 

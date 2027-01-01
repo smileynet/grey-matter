@@ -106,7 +106,7 @@ tkt uses the same arguments through `node tools/release.mjs verify` or
 `bash tools/release.sh verify`. The default validates checkout/bundle identity and
 reports both gate plans. `--execute` runs the product gate first, then native gates,
 in new child evidence directories. Install the candidate's maintainer dependencies
-before execution. Native binary overrides are `--codex`, `--claude` and `--agy`.
+before execution. Native binary overrides are `--codex`, `--claude`, `--agy` and `--qwen`.
 
 The checkout must be clean at the full requested SHA; product/version/commit must
 match the sealed metadata before any verification output is created. A product
@@ -161,7 +161,7 @@ node scripts/release-native.mjs --artifacts /path/to/bundles --out /path/to/nati
 
 The default verifies bundle structure and reports the native plan without launching
 harnesses or creating the evidence output. `--execute` uses a fresh home/config and
-workspace for each host. `--codex`, `--claude` and `--agy` select explicit binaries;
+workspace for each host. `--codex`, `--claude`, `--agy` and `--qwen` select explicit binaries;
 Claude must be at least 2.1.289. The tool records actual CLI versions, sealed asset
 hashes, source SHA, probe-script hashes, commands/results and host details.
 
@@ -193,6 +193,19 @@ comment/lock/notes handling, eight interrupted phases, real CLI termination, app
 worktrees, symlink/junction alias protection, paths with spaces, Git environment scoping,
 foreign edits and corrupted artifacts. Fixture evidence does not validate a candidate;
 each candidate needs its own product, native and staging evidence.
+
+## Qwen package validation
+
+The native check installs the archive in a disposable `QWEN_HOME`, compares every installed
+file, then runs one headless session against a loopback stub (no account, no model quota). It
+requires the exact slash commands and the exact set of skills offered to the model, so a lost
+skill or a leaked user-only skill fails.
+
+On Windows, npm installs `qwen` as a `.cmd` shim that Node cannot start directly: pass
+`--qwen /path/to/@qwen-code/qwen-code/cli.js`. Qwen keeps self-updates in the real
+`~/.qwen/updates`, so a disposable home runs the npm base version. To check the version in
+use, pass the `cli.js` inside its folder under `~/.qwen/updates/npm`. The evidence records
+the version that ran.
 
 ## Kimi package validation
 

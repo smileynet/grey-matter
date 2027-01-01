@@ -1,12 +1,13 @@
 import "./test-git-env.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { tmpdir } from "node:os";
 import { buildArtifacts } from "./release-artifacts.mjs";
-import { validateKimiPackage, verifyNative, isolatedEnvironment, requireNativeSuccess, requireExactNames } from "./release-native.mjs";
+import { validateKimiPackage, validateQwenPackage, verifyNative, isolatedEnvironment, requireNativeSuccess, requireExactNames } from "./release-native.mjs";
 const good = () => ({ status: "pass", seed: { detected: true }, readmeControl: { detected: true }, runs: Array.from({ length: 3 }, () => ({ exit: 0, result: { success: true, directory: { findings: [] } } })) });
 test("exact-name gate rejects missing, extra and duplicated skills despite equal totals", () => {
   requireExactNames(["b", "a"], ["a", "b"]);
@@ -72,6 +73,33 @@ test("output aliases cannot write inside sealed artifacts", () => fixture(async 
   const alias = join(dir, "alias"); symlinkSync(artifacts, alias, process.platform === "win32" ? "junction" : "dir");
   await assert.rejects(run({ execute: true, out: join(alias, "evidence") }), /outside sealed/); assert.equal(existsSync(join(artifacts, "evidence")), false);
 }));
+
+for (const defect of ["none", "hidden skill offered", "skill missing", "changed bytes"]) test(`Qwen native check: ${defect}`, async () => {
+  const root = mkdtempSync(join(tmpdir(), "qwen native ")), pack = join(root, "pack"), home = join(root, "home"), files = {};
+  const skills = { open: "", hidden: "disable-model-invocation: true\n" };
+  try {
+    for (const [name, policy] of Object.entries(skills)) {
+      const bytes = `---\nname: ${name}\ndescription: Fixture\n${policy}---\nBody\n`;
+      mkdirSync(join(pack, "skills", name), { recursive: true }); writeFileSync(join(pack, "skills", name, "SKILL.md"), bytes);
+      files[`skills/${name}/SKILL.md`] = { sha256: createHash("sha256").update(bytes).digest("hex") };
+    }
+    const env = { HOME: home };
+    const run = async (args) => {
+      if (args[0] === "extensions") {
+        cpSync(args[2], join(env.QWEN_HOME, "extensions", "fixture"), { recursive: true });
+        if (defect === "changed bytes") writeFileSync(join(env.QWEN_HOME, "extensions/fixture/skills/open/SKILL.md"), "rewritten");
+        return "";
+      }
+      const offered = defect === "hidden skill offered" ? ["open", "hidden"] : ["open"];
+      const content = "Use fixture:<skill> names.\n" + offered.map((name) => `<skill>\n<name>\nfixture:${name}\n</name>\n</skill>`).join("\n");
+      await (await fetch(`${env.OPENAI_BASE_URL}/chat/completions`, { method: "POST", body: JSON.stringify({ messages: [{ role: "system", content }] }) })).text();
+      return JSON.stringify({ type: "system", subtype: "init", slash_commands: ["help", "fixture:open", ...(defect === "skill missing" ? [] : ["fixture:hidden"])] }) + "\n";
+    };
+    const check = validateQwenPackage({ pack, name: "fixture", expected: ["hidden", "open"], files, env, run });
+    if (defect === "none") assert.deepEqual((await check).offeredToModel, ["fixture:open"]);
+    else await assert.rejects(check, defect === "changed bytes" ? /Qwen installed bytes differ/ : /native skill names differ/);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
 
 test("Kimi requires a separate validator and records only package validation", async () => {
   const root = mkdtempSync(join(tmpdir(), "kimi validator "));

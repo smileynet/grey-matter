@@ -70,7 +70,9 @@ a new chat; skills are named `/grey-matter:<skill>`. After pulling changes, run
 `node scripts/deploy.mjs` to refresh it.
 
 Do not run `qwen extensions install` on this repository. Qwen converts the Claude plugin and
-reports success, but loads none of the skills. For ticket workflows, install the `tkt` CLI (0.6.0
+reports success, but loads none of the skills. Releases after 0.2.0 attach
+`grey-matter-<version>-qwen.tar.gz`, which needs no clone: download it and run
+`qwen extensions install <path to the archive>`. For ticket workflows, install the `tkt` CLI (0.6.0
 or later) and tkt's own extension (`qwen extensions install smileynet/tkt:tkt`).
 
 ### Kimi plugin

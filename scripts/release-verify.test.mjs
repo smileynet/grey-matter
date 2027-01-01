@@ -185,7 +185,7 @@ test("staging reader binds a committed index, six receipts, notes and complete a
   const stage = stagingFixture(f), sha = stage.save(), result = stage.read(sha);
   assert.equal(result.product, "grey-matter"); assert.equal(result.candidateSha, f.sha);
   assert.deepEqual(result.gates.pending, []); assert.equal(result.staging.reviewSha, sha);
-  assert.equal(result.assets.length, 6); assert.ok(result.assets.some((a) => a.name === "SHA256SUMS"));
+  assert.equal(result.assets.length, 7); assert.ok(result.assets.some((a) => a.name === "SHA256SUMS"));
   put(join(f.repo, "staging/notes.md"), "Unreviewed changes");
   assert.equal(stage.read(sha).notes, "Reviewed fixture notes\n");
 }));
@@ -360,7 +360,7 @@ test("tkt staging joins pinned plugin and CI bytes, retaining the original stage
   const reviewSha = stage.save();
   const options = { reviewRepo: f.repo, reviewSha, indexFile: "staging/index.json", artifacts: f.artifacts, evidence: f.out, api: ci.api };
   const result = await readStagedTktCandidate(options);
-  assert.equal(result.assets.length, 9);
+  assert.equal(result.assets.length, 10);
   const seal = result.assets.find((asset) => asset.name === "tkt-stage.json");
   assert.equal(hash(seal.bytes), ci.expected.sealSha256);
   assert.equal(seal.bytes.toString(), JSON.stringify(ci.record));
@@ -420,7 +420,7 @@ async function tktCiFixture(f, mutate = () => {}) {
 
 test("tkt CI entry: dry-run validates reviewed build bytes without credentials or ref changes", () => fixture(async (f) => {
   const ci = await tktCiFixture(f), before = tree(f.temp), result = await ci.run();
-  assert.equal(result.mode, "dry-run"); assert.equal(result.assetNames.length, 9); assert.deepEqual(ci.events, []); assert.deepEqual(tree(f.temp), before);
+  assert.equal(result.mode, "dry-run"); assert.equal(result.assetNames.length, 10); assert.deepEqual(ci.events, []); assert.deepEqual(tree(f.temp), before);
 }, undefined, "tkt"));
 
 test("tkt CI entry: reviewed tag, build bytes, intent and delayed transport are connected", () => fixture(async (f) => {

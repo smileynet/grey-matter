@@ -37,7 +37,7 @@ are checked independently against their sealed hashes.
 ## Result and limits
 
 The reader returns the reconciler's candidate identity, reviewed notes and six
-plugin-release assets: four host archives, metadata and `SHA256SUMS`. It derives
+plugin-release assets: five host archives, metadata and `SHA256SUMS`. It derives
 an empty pending-gate list only after checking all six receipts for the selected
 product. It does not certify the other product's local artifacts, run missing checks,
 or generate passing receipts.

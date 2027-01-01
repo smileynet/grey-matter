@@ -21,7 +21,7 @@ The commit must contain a supported pack and its deploy engine. `verify` uses an
 isolated extraction directory and needs no source checkout. Both return structured
 JSON: pass/0, known validation failure/1, unexpected operational error/2.
 
-The directory contains four host tar.gz files, release-metadata.json and SHA256SUMS.
+The directory contains five host tar.gz files, release-metadata.json and SHA256SUMS.
 Metadata records the candidate SHA, version, tag name, skill count, per-file hashes
 and executable bits, asset hashes and compatibility/verification status. The native
 and platform fields remain `not-run`/empty until the candidate verification layer
@@ -38,8 +38,9 @@ changed indexes and unresolved extracted Markdown links fail verification.
 Each host bundle has a generated README with its version, source SHA, skill count,
 local install commands and prerequisite guidance. Codex and Claude bundles retain source skill paths and their compatibility manifests
 and catalogs. Required legal files and transitive Markdown resources are included.
-AGY builds through the committed source's canonical deploy engine, preserving its
-resource projection and flat names. `metadata.deploy.runtimeFiles` declares helper
+AGY and Qwen build through the committed source's canonical deploy engine, preserving its
+resource projection and flat names. The Qwen bundle also carries the pack's Claude
+session-start hook files, which Qwen runs unchanged. `metadata.deploy.runtimeFiles` declares helper
 files needed by commands or dynamic lookups that Markdown links cannot express.
 The deploy engine exports its pack/resource logic for this shared construction path;
 its CLI remains dependency-free and tkt vendors identical bytes.
@@ -51,7 +52,7 @@ smoke bundle after documentation changes and before committing candidate version
 link-existence checks alone do not verify package exclusions.
 
 Only the computed resource set and manifests/catalogs enter source-layout bundles;
-AGY's generated tree is checked in full. Development directories, environment files,
+the generated AGY and Qwen trees are checked in full. Development directories, environment files,
 common credential filenames and non-regular files are rejected. Archives reject
 absolute/traversing/ambiguous paths, links, duplicates and oversized entries before
 extraction into a private temporary directory. Extracted bytes, executable modes

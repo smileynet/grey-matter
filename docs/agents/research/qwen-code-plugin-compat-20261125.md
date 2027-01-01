@@ -131,6 +131,8 @@ Confidence: **high** (`skill-manager.ts:338, 1080`, `storage.ts:17`).
 
 Run on Windows with a disposable `QWEN_HOME` and a local fake OpenAI endpoint that captured the model request, so these are observed, not read from source.
 
+Qwen updates itself under `$QWEN_HOME/updates`, so `qwen` with a disposable `QWEN_HOME` runs the older npm base version (0.31.1 here) even when `qwen --version` says 0.32.0. The first pass ran 0.31.1 for that reason. Every row below was then run on 0.32.0 through its own `cli.js`, with the same results.
+
 | Check | Result |
 | --- | --- |
 | `qwen extensions link` on the staged build | all 54 skills listed |
@@ -139,7 +141,7 @@ Run on Windows with a disposable `QWEN_HOME` and a local fake OpenAI endpoint th
 | `SessionStart` hook | fired; its plain-text output reached the model request |
 | `QWEN.md` name bridge | present in the model request |
 | `qwen extensions install` of the repo root (Claude converter) | exits 0 and says "installed successfully", loads 0 skills |
-| `qwen extensions install` of a `.tar.gz` of the staged build | all 54 skills listed |
+| `qwen extensions install` of the release archive (#327) | all 54 skills registered; extracted and installed, all 366 files byte-identical |
 
 The official docs (`QwenLM/qwen-code` main, `docs/users/extension/` and `docs/users/features/skills.md`, read the same day) agree on `<extension>:<name>` naming without a bare alias. They do not list `hooks` as a manifest field, do not mention `dependencies`, and describe no validation command. They say an extension without `contextFileName` loads its root `QWEN.md` and `AGENTS.md`; observed live, the linked `tkt` extension lists its repository `AGENTS.md` (11.5 KB) as a context file.
 

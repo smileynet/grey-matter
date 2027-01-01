@@ -65,9 +65,9 @@ function fixture(fn) {
   finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
-test("four bundles retain resources/notices/modes, exclude unrelated files, and verify after source removal", () => fixture(({ repo, out, build }) => {
+test("five bundles retain resources/notices/modes, exclude unrelated files, and verify after source removal", () => fixture(({ repo, out, build }) => {
   const metadata = build();
-  assert.equal(metadata.assets.length, 4);
+  assert.equal(metadata.assets.length, 5);
   assert.equal(metadata.skills, 1);
   assert.equal(metadata.verification.native, "not-run");
   for (const asset of metadata.assets) {
@@ -102,7 +102,7 @@ for (const [kind, guide] of [
   assert.equal(verifyArtifacts(out).candidateSha, metadata.candidateSha);
 }));
 
-test("Claude-only hooks ship closed in Claude and are absent from other host bundles", () => fixture(({ dir, repo, commit, build }) => {
+test("hooks declared for Claude ship in the Claude and Qwen bundles and are absent from the others", () => fixture(({ dir, repo, commit, build }) => {
   const manifestPath = join(repo, ".claude-plugin/plugin.json");
   const manifest = JSON.parse(readFileSync(manifestPath));
   manifest.hooks = "./.claude-plugin/claude-hooks.json";
@@ -113,7 +113,7 @@ test("Claude-only hooks ship closed in Claude and are absent from other host bun
   commit();
   const metadata = build();
   for (const asset of metadata.assets) {
-    for (const path of manifest.metadata.deploy.claudeFiles) assert.equal(Boolean(asset.files[path]), asset.host === "claude", `${asset.host}: ${path}`);
+    for (const path of manifest.metadata.deploy.claudeFiles) assert.equal(Boolean(asset.files[path]), ["claude", "qwen"].includes(asset.host), `${asset.host}: ${path}`);
     assert.equal(Boolean(asset.files["hooks/hooks.json"]), false);
     assert.equal(Boolean(asset.files["hooks.json"]), false);
     if (asset.host !== "codex") continue;
@@ -123,6 +123,16 @@ test("Claude-only hooks ship closed in Claude and are absent from other host bun
     assert.equal(compatibilityManifest.hooks, undefined);
     assert.equal(compatibilityManifest.metadata.deploy.claudeFiles, undefined);
   }
+}));
+
+test("Qwen bundle has a native manifest, name bridge and no unresolved declared file", () => fixture(({ dir, out, build }) => {
+  const metadata = build(), asset = metadata.assets.find((item) => item.host === "qwen");
+  const tree = join(dir, "qwen-extracted");
+  extractArtifact(join(out, asset.name), tree, asset.files);
+  const manifest = JSON.parse(readFileSync(join(tree, "qwen-extension.json")));
+  assert.deepEqual([manifest.name, manifest.version, manifest.contextFileName], ["example", "0.2.0", "QWEN.md"]);
+  assert.match(readFileSync(join(tree, "QWEN.md"), "utf8"), /example:<skill>/);
+  assert.match(readFileSync(join(tree, "README.md"), "utf8"), /qwen extensions install/);
 }));
 
 test("build uses committed bytes and repeats without changing output or git state", () => fixture(({ repo, out, build }) => {
