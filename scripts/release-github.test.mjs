@@ -1,14 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { githubReleaseApi } from "./release-github.mjs";
+import { githubReleaseApi, retryReads } from "./release-github.mjs";
 
 function fixture(responses, execute = false) {
   const calls = [];
-  const api = githubReleaseApi({ execute, run(args, input) {
+  const api = githubReleaseApi({ execute, sleep() {}, run(args, input) {
     const file = args[args.indexOf("--input") + 1];
     calls.push({ args, input, file, uploaded: args.includes("--input") && file !== "-" ? readFileSync(file) : undefined });
-    const value = responses.shift();
+    const value = responses.length > 1 || !(responses[0] instanceof Error) ? responses.shift() : responses[0];
     if (value instanceof Error) return { status: 1, stderr: value.message };
     return { status: 0, stdout: typeof value === "string" ? value : JSON.stringify(value) };
   } });
@@ -51,11 +51,12 @@ test("GitHub writes require opt-in and use verified tags, exact bytes and typed 
   const readonly = fixture([]);
   assert.throws(() => readonly.api.publish("owner/repo", 1), /read-only/);
   assert.equal(readonly.calls.length, 0);
-  const f = fixture(["https://example.invalid/draft", {}, {}], true);
+  const draft = { id: 1, draft: true, tag_name: "v1.0.0" };
+  const f = fixture([draft, {}, {}], true);
   const notes = "notes with $(literal) and `text`\n";
-  f.api.createDraft("owner/repo", { tag: "v1.0.0", title: "Release", notes });
-  assert.ok(f.calls[0].args.includes("--verify-tag")); assert.ok(f.calls[0].args.includes("--draft"));
-  assert.equal(f.calls[0].input, notes);
+  assert.deepEqual(f.api.createDraft("owner/repo", { tag: "v1.0.0", title: "Release", notes }), draft);
+  assert.deepEqual(JSON.parse(f.calls[0].input), { tag_name: "v1.0.0", name: "Release", body: notes, draft: true });
+  assert.throws(() => fixture([{ ...draft, draft: false }], true).api.createDraft("owner/repo", { tag: "v1.0.0", title: "Release", notes }), /not confirmed/);
   const bytes = Buffer.from([0, 255, 10]);
   f.api.upload("owner/repo", 1, { name: "bundle.tgz", bytes });
   assert.deepEqual(f.calls[1].uploaded, bytes); assert.equal(f.calls[1].input, undefined);
@@ -63,4 +64,12 @@ test("GitHub writes require opt-in and use verified tags, exact bytes and typed 
   assert.match(f.calls[1].args.at(-1), /^https:\/\/uploads.github.com\/repos\/owner\/repo\//);
   f.api.publish("owner/repo", 1);
   assert.ok(f.calls[2].args.includes("PATCH")); assert.deepEqual(JSON.parse(f.calls[2].input), { draft: false });
+});
+
+test("a failed read is repeated a bounded number of times and a write never is", () => {
+  const tries = (args, failures) => { let calls = 0; const result = retryReads(() => ({ status: (calls += 1) > failures ? 0 : 1 }), () => {})(args); return [calls, result.status]; };
+  assert.deepEqual(tries(["api", "--method", "GET", "repos/x"], 1), [2, 0]);
+  assert.deepEqual(tries(["api", "--method", "GET", "repos/x"], 9), [4, 1]);
+  for (const method of ["POST", "PATCH"]) assert.deepEqual(tries(["api", "--method", method, "repos/x/releases"], 1), [1, 1]);
+  assert.equal(typeof githubReleaseApi().wait, "function");
 });

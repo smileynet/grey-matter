@@ -184,3 +184,34 @@ test("draft-only staging refuses non-boolean flags and changed final asset inven
   f.api.assets = async (...args) => { const items = await assets(...args); if (items.length === 2 && ++completeReads === 2) return items.slice(1); return items; };
   await assert.rejects(f.run({ execute: true, publish: false }), /assets changed/); assert.equal(f.writes.some(([action]) => action === "publish"), false);
 });
+
+// The list never shows the draft, and the publish flags and asset state trail their writes.
+function lagging(f) {
+  let waits = 0, flags = 0, starter = true;
+  const create = f.api.createDraft, assets = f.api.assets;
+  f.api.wait = async () => { waits += 1; };
+  f.api.releases = async () => [];
+  f.api.createDraft = async (...args) => { await create(...args); return { id: 10 }; };
+  f.api.release = async () => {
+    const release = structuredClone(f.state.releases[0]);
+    if (!release.draft && (flags += 1) < 3) return { ...release, draft: flags === 1, immutable: false };
+    return release;
+  };
+  f.api.assets = async (...args) => { const items = await assets(...args); if (items.length && starter) { starter = false; items[0].state = "starter"; } return items; };
+  return () => waits;
+}
+test("lagging lists, flags and uploads are waited for without repeating a write", async () => {
+  const f = fixture(), waits = lagging(f), result = await f.run({ execute: true });
+  assert.deepEqual([result.phase, result.releaseId, result.immutable], ["published", 10, true]);
+  assert.deepEqual(f.writes.map(([action]) => action), ["create", "upload", "upload", "publish"]);
+  assert.equal(waits(), 3);
+});
+test("waiting is bounded and a real mismatch stops at once", async () => {
+  const silent = fixture(); let waits = 0;
+  silent.api.wait = async () => { waits += 1; }; silent.api.createDraft = async () => {};
+  await assert.rejects(silent.run({ execute: true }), /not observed/); assert.equal(waits, 90);
+  const changed = fixture(), upload = changed.api.upload; waits = 0;
+  changed.api.wait = async () => { waits += 1; };
+  changed.api.upload = async (...args) => { await upload(...args); changed.state.assets[0].digest = "sha256:0"; };
+  await assert.rejects(changed.run({ execute: true }), /refusing to clobber/); assert.equal(waits, 0);
+});
