@@ -40,7 +40,7 @@ local install commands and prerequisite guidance. Codex and Claude bundles retai
 and catalogs. Required legal files and transitive Markdown resources are included.
 AGY and Qwen build through the committed source's canonical deploy engine, preserving its
 resource projection and flat names. The Qwen bundle also carries the pack's Claude
-session-start hook files, which Qwen runs unchanged. `metadata.deploy.runtimeFiles` declares helper
+hook scripts and declares them inline, so Qwen starts them without a shell. `metadata.deploy.runtimeFiles` declares helper
 files needed by commands or dynamic lookups that Markdown links cannot express.
 The deploy engine exports its pack/resource logic for this shared construction path;
 its CLI remains dependency-free and tkt vendors identical bytes.

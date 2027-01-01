@@ -74,7 +74,7 @@ test("output aliases cannot write inside sealed artifacts", () => fixture(async 
   await assert.rejects(run({ execute: true, out: join(alias, "evidence") }), /outside sealed/); assert.equal(existsSync(join(artifacts, "evidence")), false);
 }));
 
-for (const defect of ["none", "hidden skill offered", "skill missing", "changed bytes"]) test(`Qwen native check: ${defect}`, async () => {
+for (const defect of ["none", "hidden skill offered", "skill missing", "changed bytes", "hook failed", "hook never ran"]) test(`Qwen native check: ${defect}`, async () => {
   const root = mkdtempSync(join(tmpdir(), "qwen native ")), pack = join(root, "pack"), home = join(root, "home"), files = {};
   const skills = { open: "", hidden: "disable-model-invocation: true\n" };
   try {
@@ -83,6 +83,7 @@ for (const defect of ["none", "hidden skill offered", "skill missing", "changed 
       mkdirSync(join(pack, "skills", name), { recursive: true }); writeFileSync(join(pack, "skills", name, "SKILL.md"), bytes);
       files[`skills/${name}/SKILL.md`] = { sha256: createHash("sha256").update(bytes).digest("hex") };
     }
+    writeFileSync(join(pack, "qwen-extension.json"), JSON.stringify({ hooks: { SessionStart: [] } }));
     const env = { HOME: home };
     const run = async (args) => {
       if (args[0] === "extensions") {
@@ -90,6 +91,8 @@ for (const defect of ["none", "hidden skill offered", "skill missing", "changed 
         if (defect === "changed bytes") writeFileSync(join(env.QWEN_HOME, "extensions/fixture/skills/open/SKILL.md"), "rewritten");
         return "";
       }
+      mkdirSync(join(env.QWEN_HOME, "debug"));
+      if (defect !== "hook never ran") writeFileSync(join(env.QWEN_HOME, "debug/session.txt"), `Hook node ended for event SessionStart: ${defect === "hook failed" ? "failed" : "success"}\n`);
       const offered = defect === "hidden skill offered" ? ["open", "hidden"] : ["open"];
       const content = "Use fixture:<skill> names.\n" + offered.map((name) => `<skill>\n<name>\nfixture:${name}\n</name>\n</skill>`).join("\n");
       await (await fetch(`${env.OPENAI_BASE_URL}/chat/completions`, { method: "POST", body: JSON.stringify({ messages: [{ role: "system", content }] }) })).text();
@@ -97,7 +100,7 @@ for (const defect of ["none", "hidden skill offered", "skill missing", "changed 
     };
     const check = validateQwenPackage({ pack, name: "fixture", expected: ["hidden", "open"], files, env, run });
     if (defect === "none") assert.deepEqual((await check).offeredToModel, ["fixture:open"]);
-    else await assert.rejects(check, defect === "changed bytes" ? /Qwen installed bytes differ/ : /native skill names differ/);
+    else await assert.rejects(check, defect === "changed bytes" ? /Qwen installed bytes differ/ : defect.startsWith("hook") ? /session-start hook did not succeed/ : /native skill names differ/);
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
 

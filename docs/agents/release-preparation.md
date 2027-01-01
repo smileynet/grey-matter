@@ -199,7 +199,7 @@ each candidate needs its own product, native and staging evidence.
 The native check installs the archive in a disposable `QWEN_HOME`, compares every installed
 file, then runs one headless session against a loopback stub (no account, no model quota). It
 requires the exact slash commands and the exact set of skills offered to the model, so a lost
-skill or a leaked user-only skill fails.
+skill or a leaked user-only skill fails. A declared session-start hook must also succeed.
 
 On Windows, npm installs `qwen` as a `.cmd` shim that Node cannot start directly: pass
 `--qwen /path/to/@qwen-code/qwen-code/cli.js`. Qwen keeps self-updates in the real

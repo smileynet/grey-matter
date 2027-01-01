@@ -1640,12 +1640,16 @@ test("qwen: build stages claudeFiles when hooks are declared and stays idempoten
     const r1 = runWithEnv(["qwen", "build", "--pack", pack, "--out", out], sb.env);
     assert.equal(r1.status, 0, r1.stdout + r1.stderr);
     const manifest = JSON.parse(readFileSync(join(out, "qwen-extension.json"), "utf8"));
-    assert.equal(manifest.hooks, "./.claude-plugin/claude-hooks.json");
+    assert.deepEqual(manifest.hooks, { SessionStart: [{ hooks: [{ type: "command", command: "node", args: ["${extensionPath}/.claude-plugin/hooks/session-start.mjs"] }] }] });
     assert.ok(existsSync(join(out, ".claude-plugin", "claude-hooks.json")));
     assert.ok(existsSync(join(out, ".claude-plugin", "hooks", "session-start.mjs")));
     const r2 = runWithEnv(["qwen", "build", "--pack", pack, "--out", out], sb.env);
     assert.equal(r2.status, 0, r2.stdout + r2.stderr);
     assert.match(r2.stdout, /build is up to date/);
+    writeFileSync(join(pack, ".claude-plugin", "claude-hooks.json"), JSON.stringify({ hooks: { SessionStart: [{ hooks: [{ type: "command", command: "bash run.sh" }] }] } }));
+    const r3 = runWithEnv(["qwen", "build", "--pack", pack, "--out", out], sb.env);
+    assert.notEqual(r3.status, 0);
+    assert.match(r3.stdout + r3.stderr, /qwen hook command must be node/);
   } finally { removeTree(sb.home); }
 });
 

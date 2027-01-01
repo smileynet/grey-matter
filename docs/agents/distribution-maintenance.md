@@ -252,6 +252,10 @@ skill names to `<ext>:<skill>` because Qwen (`v0.28.4` source, still true live o
 `<extRoot>/skills/<name>/SKILL.md` and registers no bare aliases for extension skills.
 Qwen also loads conditional rules from `<extRoot>/rules/`. Declare them in `metadata.deploy.qwenRules`
 (paths under `rules/`) so the staged extension and the release archive carry them.
+Hooks are declared inline in `qwen-extension.json` as `command: "node"` plus `args`, generated from
+the shared Claude hooks file, so each hook must be `node "${CLAUDE_PLUGIN_ROOT}/<script>"`. Outside
+Git Bash on Windows, Qwen `0.32.0` passes a shell-string command's quotes to node and the hook fails
+silently. `"shell": "bash"` is no fix: it starts the first `bash` on PATH, usually WSL's.
 Do not install through Qwen's Claude Code converter (bucketed skills land at depth 2 and load 0
 skills, while the install still reports success; hooks trigger a global `.claude/` -> `.qwen/` rewrite across `.md` files). Default
 `deploy.mjs` refreshes `dist/qwen-extension/` when enabled and avoids `~/.agents/skills` /
