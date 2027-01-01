@@ -1,7 +1,7 @@
 ---
 id: "330"
 title: "Let a user mark a harness as not in use so deploys skip it"
-status: in_progress
+status: done
 blocked_by: []
 assignee: "claude"
 ---
@@ -13,6 +13,10 @@ A file, not an environment variable or mise: the auto-sync timers and GUI-starte
 
 ## Acceptance criteria
 
-- [ ] A listed app is skipped with one line saying why and is never listed as stale.
-- [ ] `deploy.mjs kirocrew build|install` still works when asked for by name.
-- [ ] An unknown name or unreadable file warns and changes nothing else.
+- [x] A listed app is skipped with one line saying why and is never listed as stale.
+- [x] `deploy.mjs kirocrew build|install` still works when asked for by name.
+- [x] An unknown name or unreadable file warns and changes nothing else.
+
+## Resolution (2027-01-01)
+
+harnesses.json notInUse skips agy, kirocrew, dsh or qwen on install; set on all four machines. Deploy tests: 90 tests, 88 pass, 0 fail, 2 skipped; live deploy no longer lists Kiro Crew.
