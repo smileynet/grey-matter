@@ -14,10 +14,11 @@ which roots each harness reads. Keep that table in step with the per-harness not
 
 ## Per-harness reference
 
-Tier reflects the project's priority: primary (kiro-cli), secondary (codex), ancillary
-(the rest).
+Tier reflects the project's priority: secondary (codex), ancillary (the rest). kiro-cli was
+primary until 2027-01-01; it and Kiro Crew are no longer actively tested, so their notes are
+kept as last verified.
 
-### kiro-cli (primary)
+### kiro-cli (no longer actively tested)
 
 - Binary `kiro-cli`; `kiro-cli --version` reported 2.37.1 on this Windows host on
   2026-11-04. The tracked manifest records 2.37.0 from 2026-11-01; the installed version
@@ -212,7 +213,7 @@ Tier reflects the project's priority: primary (kiro-cli), secondary (codex), anc
 - **Shell**: unverified (closed source; nothing conclusive in the binary). Run the live shell
   probe in [proposal 11](proposals/11-agent-shell-baseline.md) before assuming either way.
 
-### Kiro Crew (ancillary, app)
+### Kiro Crew (app, no longer actively tested)
 
 - Skills reach Kiro Crew agents only through an enabled app's `skill://` entries. `deploy.mjs`
   builds and installs the `grey-matter` app; details in

@@ -130,6 +130,9 @@ roots differ per harness; project-level `.agents/skills/` is the shared root for
 Crush, OpenCode, and Claude. Full results and the per-harness root table:
 `docs/agents/research/harness-behavior-probes.md`.
 
+**No longer actively tested:** kiro-cli and Kiro Crew, since January 2027. The deployer still
+supports both, but new releases are not checked against them.
+
 ## Maintainer checks
 
 Use Node 22+ and run `npm ci --ignore-scripts` after cloning, then
