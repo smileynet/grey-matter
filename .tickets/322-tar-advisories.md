@@ -1,7 +1,7 @@
 ---
 id: "322"
 title: "Move the packaging scripts to a tar release without the open advisories"
-status: in_progress
+status: done
 blocked_by: []
 validation_criteria:
   - "npm audit reports no high severity finding for the locked dependencies"
@@ -17,5 +17,13 @@ Found while preparing 0.3.0 (#321).
 
 ## Acceptance criteria
 
-- [ ] npm audit is clean at high severity.
-- [ ] Release artifact and integration tests pass.
+- [x] npm audit is clean at high severity.
+- [x] Release artifact and integration tests pass.
+
+## Resolution (2027-01-01)
+
+tar 8.2.4 in grey-matter and tkt (#353).
+
+### Verification
+1. ✓ npm audit reports no high severity finding for the locked dependencies — "npm audit: found 0 vulnerabilities with tar 8.2.4"
+2. ✓ Release artifact and integration tests pass with the new version, and rebuilt archives are reproducible — "release-artifacts and release-ci-artifacts tests pass with 8.2.4 (96 tests, 94 pass, 0 fail, 2 skipped), including the reproducible-archive check"
