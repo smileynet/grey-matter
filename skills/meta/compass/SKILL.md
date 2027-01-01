@@ -57,6 +57,7 @@ Not feature work, just upkeep.
 - **curate-docs** keeps the knowledge base tended: promote a mature note into a skill, move a skill's private reference into its `references/`, prune stale docs. (It also owns keeping this map honest.)
 - **conformance-audit** measures a repo's skills, tool scripts, agent guidance, and docs against grey-matter's *current* standards, then applies the mechanically-safe fixes behind an approval gate (judgment calls are surfaced, not auto-applied). Standalone it re-conforms a repo as the guidance drifts; `adopt-project` calls it as a pipeline step.
 - **tool-surface-audit** audits MCP tool bloat, decides CLI vs. MCP, converts stateless servers into agent-first JSON CLIs, and verifies/retires deprecated agent tools across repos and machines.
+- **mcp-build-and-harden** builds, audits, and hardens MCP servers (`stdio` or Streamable HTTP), OAuth 2.1 clients/CLI bridges, and paid HTTP/API clients (SSRF, redirects, retries, private token storage, secret redaction).
 - **repository-artifact-hygiene** classifies source assets, generated evidence and reproducible inputs before choosing Git, LFS or bundles. Inspect staged candidates during work; use a selected tree or bounded history for an explicit audit. It owns storage/retention/retrieval assessment and the close-time rule for a ticket's scratch and build artifacts (promote, keep with a lifecycle scope, or delete), while report format, Git operations, billing and machine-wide cleanup retain their owners.
 
 ## Vocabulary underneath
@@ -67,6 +68,7 @@ References that run *beneath* the other skills, each the single source of truth 
 - **codebase-design**: the deep-module vocabulary (module, interface, depth, seam, adapter, leverage, locality) for a module's *shape*. **game-native-design**: the game-native philosophy (the loop, simulation state, determinism, feel) that keeps game code from feeling like a web app. tdd and improve-codebase-architecture speak both, routed by project type.
 - **data-modeling**: the *shape of data*, so invalid states can't be constructed (sum types, wrapper types, parse at the boundary, one fact in one place), and when to stop. codebase-design calls it when an interface carries data; code-review passes its review lens when a diff changes types or schemas.
 - **tool-surface-design.md** (`docs/agents/tool-surface-design.md`): the single source of truth for choosing CLI vs. opt-in MCP, the agent-first CLI contract (`--schema`, `--out-json`, semantic exit codes), cross-OS config hygiene, and tool retirement.
+- **mcp-engineering-and-hardening.md** (`docs/agents/mcp-engineering-and-hardening.md`): agent pointer to the `mcp-build-and-harden` checklists and the human-facing visual field guide (`docs/mcp-build-and-harden-guide.html`).
 
 ## Phase boundaries
 

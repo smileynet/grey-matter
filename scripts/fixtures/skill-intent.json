@@ -38,6 +38,7 @@
   ],
   "addedImplicit": [
     "game-project-audit",
+    "mcp-build-and-harden",
     "tool-surface-audit"
   ],
   "addedExplicit": [],

@@ -1,0 +1,1077 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Building &amp; Hardening Safe MCP Connections — Field Guide</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#060913;
+  --panel:#0d1426;
+  --card:#131d35;
+  --card-hi:#172442;
+  --line:rgba(148,163,184,.18);
+  --line-hi:rgba(148,163,184,.32);
+  --text:#eef4ff;
+  --muted:#a3b5d1;
+  --dim:#6f83a6;
+  --cyan:#22d3ee;
+  --mint:#34d399;
+  --violet:#a855f7;
+  --rose:#fb7185;
+  --amber:#fbbf24;
+  --r:18px;
+  --r-sm:12px;
+  --shadow:0 22px 54px rgba(0,0,0,.42);
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth;max-width:100%;overflow-x:hidden}
+body{
+  margin:0;
+  color:var(--text);
+  font:16px/1.62 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:
+    radial-gradient(960px 460px at 8% -4%,rgba(168,85,247,.16),transparent 62%),
+    radial-gradient(900px 440px at 92% -6%,rgba(34,211,238,.15),transparent 60%),
+    radial-gradient(760px 380px at 50% 102%,rgba(52,211,153,.11),transparent 60%),
+    var(--bg);
+  max-width:100%;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+code{
+  font:0.88em/1.4 ui-monospace,"Cascadia Code","Consolas",SFMono-Regular,Menlo,monospace;
+  background:rgba(148,163,184,.12);
+  color:#d9f3ff;
+  padding:2px 6px;
+  border-radius:6px;
+}
+
+/* Sticky topbar */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:rgba(6,9,19,.86);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{
+  max-width:1100px;margin:0 auto;
+  padding:12px clamp(16px,3.2vw,28px);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;letter-spacing:-.01em}
+.brand-dot{
+  width:10px;height:10px;border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 12px var(--cyan),0 0 24px rgba(34,211,238,.6);
+}
+.nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.nav a{
+  font-size:13px;font-weight:600;color:var(--muted);
+  padding:6px 12px;border-radius:999px;border:1px solid transparent;
+  transition:background .15s,color .15s,border-color .15s;
+}
+.nav a:hover{
+  color:var(--text);
+  background:rgba(34,211,238,.1);
+  border-color:rgba(34,211,238,.32);
+  text-decoration:none;
+}
+
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(16px,3.2vw,28px)}
+
+/* Hero */
+.hero{padding:46px 0 24px;scroll-margin-top:68px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--cyan);margin-bottom:14px;
+}
+.eyebrow::before{
+  content:"";width:7px;height:7px;border-radius:50%;
+  background:var(--cyan);box-shadow:0 0 10px var(--cyan);
+}
+h1{
+  margin:0 0 14px;
+  font-size:clamp(32px,5vw,52px);
+  line-height:1.08;
+  letter-spacing:-.03em;
+  max-width:19ch;
+  background:linear-gradient(120deg,#f8fafc 22%,#a5f3fc 62%,#d8b4fe 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.lead{
+  margin:0;
+  font-size:clamp(16px,2.1vw,19px);
+  color:var(--muted);
+  max-width:60ch;
+}
+.tldr{
+  margin-top:24px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+}
+@media(max-width:740px){.tldr{grid-template-columns:1fr}}
+.stat-pill{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r-sm);
+  padding:14px 16px;display:flex;align-items:center;gap:12px;
+}
+.stat-badge{
+  flex:0 0 38px;height:38px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:16px;
+}
+.stat-badge.cyan{background:rgba(34,211,238,.14);color:var(--cyan);box-shadow:0 0 18px rgba(34,211,238,.16)}
+.stat-badge.mint{background:rgba(52,211,153,.14);color:var(--mint);box-shadow:0 0 18px rgba(52,211,153,.16)}
+.stat-badge.rose{background:rgba(251,113,133,.14);color:var(--rose);box-shadow:0 0 18px rgba(251,113,133,.16)}
+.stat-pill strong{display:block;font-size:14.5px;color:var(--text)}
+.stat-pill > div > span{display:block;font-size:12.5px;color:var(--muted);line-height:1.35}
+
+/* JTBD Path Picker */
+.picker{margin-top:34px}
+.picker-label{
+  font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--violet);margin-bottom:12px;
+}
+.jtbd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:780px){.jtbd-grid{grid-template-columns:1fr}}
+.jtbd-card{
+  text-align:left;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  padding:18px 20px;
+  color:var(--text);
+  position:relative;overflow:hidden;
+  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.jtbd-card::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:3px;
+  background:var(--accent,var(--cyan));opacity:.7;transition:opacity .16s;
+}
+.jtbd-card:hover{transform:translateY(-2px);border-color:var(--line-hi)}
+.jtbd-card.active{
+  background:var(--card);
+  border-color:var(--accent,var(--cyan));
+  box-shadow:0 0 28px color-mix(in srgb,var(--accent,var(--cyan)) 26%,transparent),var(--shadow);
+}
+.jtbd-card.active::before{opacity:1;box-shadow:0 0 16px var(--accent,var(--cyan))}
+.jtbd-card.cyan{--accent:var(--cyan)}
+.jtbd-card.violet{--accent:var(--violet)}
+.jtbd-card.rose{--accent:var(--rose)}
+.jtbd-kicker{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.jtbd-title{font-size:17px;font-weight:800;margin:0 0 6px;letter-spacing:-.01em}
+.jtbd-desc{font-size:13.5px;color:var(--muted);margin:0;line-height:1.45}
+
+.jtbd-banner{
+  margin-top:14px;
+  background:linear-gradient(135deg,rgba(19,29,53,.96),rgba(13,20,38,.96));
+  border:1px solid var(--line-hi);
+  border-radius:var(--r);
+  padding:18px 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  box-shadow:var(--shadow);
+}
+.banner-steps{display:flex;gap:16px;flex-wrap:wrap;align-items:center;flex:1;min-width:260px}
+.b-step{display:flex;align-items:center;gap:9px;font-size:13.5px;color:#e2e8f0}
+.b-num{
+  width:24px;height:24px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:900;
+  background:rgba(34,211,238,.18);color:var(--cyan);border:1px solid rgba(34,211,238,.45);
+}
+.cta{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 18px;border-radius:999px;font-weight:800;font-size:13.5px;
+  background:var(--mint);color:#042419;border:none;
+  box-shadow:0 0 22px rgba(52,211,153,.32);
+  transition:transform .12s,background .12s;
+  white-space:nowrap;
+}
+.cta:hover{background:#52eab3;transform:translateY(-1px);text-decoration:none}
+
+/* Sections */
+section.block{padding-top:64px;scroll-margin-top:68px}
+.sec-eyebrow{
+  font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent,var(--cyan));margin-bottom:6px;
+}
+h2{
+  margin:0 0 10px;
+  font-size:clamp(24px,3.2vw,34px);
+  line-height:1.15;
+  letter-spacing:-.02em;
+}
+.sec-lead{margin:0 0 24px;color:var(--muted);font-size:16px;max-width:64ch}
+
+/* Section 1: 3-lane shape comparison */
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.lanes{grid-template-columns:1fr}}
+.lane{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  padding:22px;display:flex;flex-direction:column;gap:14px;
+  position:relative;overflow:hidden;
+}
+.lane.recommended{
+  border-color:rgba(52,211,153,.5);
+  box-shadow:0 0 32px rgba(52,211,153,.12),var(--shadow);
+}
+.lane-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap}
+.lane h3{margin:0;font-size:18px;font-weight:800;white-space:nowrap}
+.pill{
+  font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+  padding:3px 9px;border-radius:999px;white-space:nowrap;flex-shrink:0;
+}
+.pill.mint{color:#6ee7b7;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.4)}
+.pill.cyan{color:#67e8f9;background:rgba(34,211,238,.14);border:1px solid rgba(34,211,238,.38)}
+.pill.amber{color:#fde68a;background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.4)}
+.pill.rose{color:#fda4af;background:rgba(251,113,133,.14);border:1px solid rgba(251,113,133,.4)}
+.pill.violet{color:#e9d5ff;background:rgba(168,85,247,.14);border:1px solid rgba(168,85,247,.4)}
+.lane-summary{margin:0;font-size:14px;color:var(--muted);min-height:46px}
+.meter-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.meter-row{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.meter{height:8px;border-radius:999px;background:#0a1020;overflow:hidden}
+.meter > span{display:block;height:100%;border-radius:999px}
+.lane-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13.5px}
+.lane-list li{display:flex;gap:8px;align-items:flex-start;color:#d6e2f5}
+.lane-list strong{color:var(--text)}
+.dot-ok{color:var(--mint);font-weight:900}
+.dot-no{color:var(--rose);font-weight:900}
+.rule-strip{
+  margin-top:16px;padding:14px 18px;border-radius:var(--r-sm);
+  background:rgba(34,211,238,.07);border:1px solid rgba(34,211,238,.28);
+  font-size:14px;color:#dff7ff;
+}
+.rule-strip strong{color:#ffffff}
+
+/* Section 2: Hero SVG Architecture */
+.schematic-panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  padding:22px;box-shadow:var(--shadow);max-width:100%;overflow:hidden;
+}
+.svg-scroll{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.svg-scroll svg{display:block;width:100%;height:auto;min-width:680px}
+.schematic-caption{
+  margin:12px 0 0;font-size:13px;color:var(--dim);text-align:center;
+}
+
+/* Section 3: The 5 Traps */
+.traps{display:flex;flex-direction:column;gap:22px}
+.trap{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  padding:24px;box-shadow:var(--shadow);
+}
+.trap-top{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-bottom:8px;
+}
+.trap-num{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent,var(--rose))}
+.trap h3{margin:0 0 10px;font-size:clamp(20px,2.4vw,24px);letter-spacing:-.015em}
+.trap-takeaway{margin:0 0 16px;font-size:15.5px;color:#dce8fa;max-width:68ch}
+
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:740px){.ba-grid{grid-template-columns:1fr}}
+.ba{
+  border-radius:var(--r-sm);padding:14px 16px;
+  font-size:13.5px;display:flex;flex-direction:column;gap:8px;
+}
+.ba.bad{background:rgba(251,113,133,.07);border:1px solid rgba(251,113,133,.38)}
+.ba.good{background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.38)}
+.ba-tag{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.ba.bad .ba-tag{color:#fda4af}
+.ba.good .ba-tag{color:#6ee7b7}
+.mini-flow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-weight:600;color:#f1f5f9}
+.chip{
+  font-size:12px;padding:3px 9px;border-radius:7px;
+  background:#0a1020;border:1px solid var(--line);color:#e2e8f0;
+}
+.chip.rose{border-color:rgba(251,113,133,.5);color:#ffe4e6;background:rgba(251,113,133,.14)}
+.chip.mint{border-color:rgba(52,211,153,.5);color:#d1fae5;background:rgba(52,211,153,.14)}
+.chip.amber{border-color:rgba(251,191,36,.5);color:#fef3c7;background:rgba(251,191,36,.14)}
+.chip.cyan{border-color:rgba(34,211,238,.5);color:#cffafe;background:rgba(34,211,238,.14)}
+.ba p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+
+details.hood{
+  margin-top:14px;
+  background:rgba(7,12,24,.7);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:0;
+  overflow:hidden;
+}
+details.hood summary{
+  list-style:none;
+  padding:10px 14px;
+  font-size:12.5px;font-weight:700;color:var(--muted);
+  cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+}
+details.hood summary::-webkit-details-marker{display:none}
+details.hood summary::after{content:"Show spec details +";color:var(--cyan);font-size:11.5px}
+details.hood[open] summary::after{content:"Hide details −"}
+details.hood[open] summary{border-bottom:1px solid var(--line);color:var(--text)}
+.hood-body{padding:12px 14px;font-size:13px;color:var(--muted);line-height:1.55}
+
+/* Embedded Screenshot Figures */
+figure.shot{
+  margin:22px 0 6px;
+  background:#080d1a;
+  border:1px solid var(--line-hi);
+  border-radius:var(--r);
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.shot-btn{
+  display:block;width:100%;padding:0;border:none;background:transparent;
+  cursor:zoom-in;position:relative;
+}
+.shot-btn img{width:100%;height:auto}
+.zoom-hint{
+  position:absolute;right:12px;bottom:12px;
+  font-size:11.5px;font-weight:700;
+  padding:5px 10px;border-radius:999px;
+  background:rgba(6,9,19,.86);border:1px solid rgba(34,211,238,.45);color:#cffafe;
+  backdrop-filter:blur(6px);
+}
+figure.shot figcaption{
+  padding:12px 18px;font-size:13.5px;color:var(--muted);
+  border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;
+}
+figure.shot figcaption strong{color:var(--text)}
+
+/* Section 4: Proof cards */
+.proof-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}
+@media(max-width:760px){.proof-grid{grid-template-columns:1fr}}
+.proof-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  padding:18px 20px;
+}
+.proof-val{font-size:34px;font-weight:900;letter-spacing:-.025em;line-height:1.1}
+.proof-val.mint{color:var(--mint)}
+.proof-val.cyan{color:var(--cyan)}
+.proof-val.violet{color:var(--violet)}
+.proof-lbl{font-size:13.5px;color:var(--muted);margin-top:4px}
+
+/* Section 5: Interactive Pre-Flight Checklist */
+.ship-panel{
+  background:var(--panel);border:1px solid var(--line-hi);border-radius:var(--r);
+  padding:24px;box-shadow:var(--shadow);
+}
+.ship-top{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.ship-status{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.readiness-pill{
+  font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  padding:5px 12px;border-radius:999px;
+}
+.readiness-pill.low{color:#fda4af;background:rgba(251,113,133,.16);border:1px solid rgba(251,113,133,.45)}
+.readiness-pill.mid{color:#fde68a;background:rgba(251,191,36,.16);border:1px solid rgba(251,191,36,.45)}
+.readiness-pill.high{color:#6ee7b7;background:rgba(52,211,153,.16);border:1px solid rgba(52,211,153,.48);box-shadow:0 0 18px rgba(52,211,153,.28)}
+.prog-wrap{height:10px;border-radius:999px;background:#080d1a;border:1px solid var(--line);overflow:hidden;margin-bottom:20px}
+.prog-bar{
+  height:100%;width:0%;border-radius:999px;
+  background:linear-gradient(90deg,var(--rose),var(--amber),var(--mint));
+  transition:width .24s ease;
+}
+.chk-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.chk-groups{grid-template-columns:1fr}}
+.chk-group{background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);padding:16px}
+.chk-group h3{
+  margin:0 0 12px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent,var(--cyan));
+}
+.chk-item{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:8px 8px;border-radius:9px;cursor:pointer;font-size:13.5px;color:#dce8fa;
+  transition:background .12s;
+}
+.chk-item:hover{background:rgba(148,163,184,.08)}
+.chk-item input{margin-top:3px;accent-color:var(--mint);width:16px;height:16px;flex-shrink:0}
+.chk-item.done span{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(52,211,153,.55)}
+.ship-actions{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ghost-btn{
+  padding:9px 15px;border-radius:999px;font-size:13px;font-weight:700;
+  color:var(--muted);background:var(--card);border:1px solid var(--line);
+}
+.ghost-btn:hover{color:var(--text);border-color:rgba(34,211,238,.45)}
+#copyFallback{
+  display:none;margin-top:14px;padding:14px;border-radius:12px;
+  background:#050811;border:1px solid rgba(52,211,153,.4);
+  font:12.5px/1.5 ui-monospace,"Cascadia Code",Consolas,monospace;
+  color:#d1fae5;white-space:pre-wrap;
+}
+
+@media(max-width:600px){
+  .eyebrow{font-size:11px;letter-spacing:.09em;flex-wrap:wrap}
+  .lane-head{flex-wrap:wrap}
+  .lane h3{white-space:normal}
+  .lane-summary{min-height:0}
+  .topbar-in{padding:10px 14px}
+  .nav{gap:2px}
+  .nav a{font-size:12px;padding:5px 8px}
+}
+/* Footer */
+footer{
+  margin-top:64px;padding:28px 0 48px;
+  border-top:1px solid var(--line);
+  color:var(--dim);font-size:13.5px;
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+footer strong{color:var(--muted)}
+
+/* Lightbox */
+.lightbox{
+  position:fixed;inset:0;z-index:90;
+  background:rgba(3,5,12,.92);backdrop-filter:blur(10px);
+  display:none;align-items:center;justify-content:center;padding:24px;
+}
+.lightbox.open{display:flex}
+.lightbox-in{max-width:1180px;width:100%;display:flex;flex-direction:column;gap:10px;align-items:center}
+.lightbox img{max-height:84vh;width:auto;border-radius:14px;border:1px solid var(--line-hi);box-shadow:0 30px 70px rgba(0,0,0,.7)}
+.lightbox-bar{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#e2e8f0;font-size:13.5px}
+.lightbox-close{
+  padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line-hi);
+  color:#ffffff;font-weight:700;font-size:13px;
+}
+.lightbox-close:hover{border-color:var(--cyan)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><span class="brand-dot"></span>MCP Field Guide · Build &amp; Harden</div>
+    <nav class="nav" aria-label="Guide sections">
+      <a href="#start">Start Here</a>
+      <a href="#shape">Pick Your Shape</a>
+      <a href="#traps">The 5 Traps</a>
+      <a href="#proof">Proof</a>
+      <a href="#ship">Ship Check</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HERO + JTBD PATH PICKER -->
+  <section class="hero" id="start">
+    <div class="eyebrow">Practical Field Guide · Safe Tool Connections</div>
+    <h1>Connect AI tools without leaks, broken logins, or double bills</h1>
+    <p class="lead">
+      Most tool connections work on the happy path—then quietly break when a login redirects, a token refreshes twice, or a paid request times out. Here is the short, visual playbook for getting it right the first time.
+    </p>
+
+    <div class="tldr">
+      <div class="stat-pill">
+        <span class="stat-badge cyan">3</span>
+        <div><strong>Pick the leanest shape</strong><span>Most tools belong in a tiny CLI, not an always-on server.</span></div>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-badge rose">5</span>
+        <div><strong>Spot the silent traps</strong><span>Real bugs that pass demos and bite you in everyday use.</span></div>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-badge mint">10</span>
+        <div><strong>Check before shipping</strong><span>A 2-minute interactive gate you can copy into your review.</span></div>
+      </div>
+    </div>
+
+    <div class="picker">
+      <div class="picker-label">What brings you here today? Pick a path</div>
+      <div class="jtbd-grid" role="group" aria-label="Choose your situation">
+        <button type="button" class="jtbd-card cyan active" data-path="build">
+          <div class="jtbd-kicker">New Connection</div>
+          <h3 class="jtbd-title">Building a new tool</h3>
+          <p class="jtbd-desc">Choose between a CLI, a sign-in bridge, or a live server—and avoid costly rework.</p>
+        </button>
+        <button type="button" class="jtbd-card violet" data-path="harden">
+          <div class="jtbd-kicker">Security Pass</div>
+          <h3 class="jtbd-title">Hardening what exists</h3>
+          <p class="jtbd-desc">Check an existing integration for hidden leaks, unsafe retries, and loose file locks.</p>
+        </button>
+        <button type="button" class="jtbd-card rose" data-path="fix">
+          <div class="jtbd-kicker">Active Fire</div>
+          <h3 class="jtbd-title">Fixing a login or bill bug</h3>
+          <p class="jtbd-desc">Jump straight to destination-locked sign-in, redirect leaks, and duplicate charges.</p>
+        </button>
+      </div>
+
+      <div class="jtbd-banner" id="jtbdBanner">
+        <div class="banner-steps" id="bannerSteps"></div>
+        <a class="cta" id="bannerCta" href="#shape">Start with Pick Your Shape →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: 15-SECOND DECISION MATRIX -->
+  <section class="block" id="shape" style="--accent:var(--cyan)">
+    <div class="sec-eyebrow">Decision 01 · 15-Second Matrix</div>
+    <h2>Pick the right shape before writing code</h2>
+    <p class="sec-lead">
+      Every always-on tool eats attention on every single prompt. Start on the left and move right only when you genuinely need the extra machinery.
+    </p>
+
+    <div class="lanes">
+      <article class="lane recommended">
+        <div class="lane-head">
+          <h3>Simple CLI</h3>
+          <span class="pill mint">Default Pick</span>
+        </div>
+        <p class="lane-summary">A focused command that returns clean JSON and exits immediately.</p>
+        <div class="meter-box">
+          <div class="meter-row"><span>Ongoing prompt cost</span><span style="color:var(--mint)">Tiny</span></div>
+          <div class="meter"><span style="width:14%;background:linear-gradient(90deg,var(--mint),var(--cyan))"></span></div>
+        </div>
+        <ul class="lane-list">
+          <li><span class="dot-ok">✓</span><span><strong>Best when:</strong> tasks are one-shot, read-only, or wrap local scripts and files.</span></li>
+          <li><span class="dot-ok">✓</span><span><strong>Big win:</strong> zero background servers, easy to test offline, zero wasted context.</span></li>
+          <li><span class="dot-no">✕</span><span><strong>Skip when:</strong> the provider requires browser sign-in or live editor state.</span></li>
+        </ul>
+      </article>
+
+      <article class="lane">
+        <div class="lane-head">
+          <h3>On-Demand Bridge</h3>
+          <span class="pill cyan">Bridge</span>
+        </div>
+        <p class="lane-summary">A lightweight CLI that handles sign-in and calls a remote server only when asked.</p>
+        <div class="meter-box">
+          <div class="meter-row"><span>Ongoing prompt cost</span><span style="color:var(--cyan)">Very Low</span></div>
+          <div class="meter"><span style="width:28%;background:linear-gradient(90deg,var(--cyan),var(--violet))"></span></div>
+        </div>
+        <ul class="lane-list">
+          <li><span class="dot-ok">✓</span><span><strong>Best when:</strong> connecting to a hosted service with user login, credits, or 50+ tools.</span></li>
+          <li><span class="dot-ok">✓</span><span><strong>Big win:</strong> keeps huge tool catalogs out of memory until you actually call one.</span></li>
+          <li><span class="dot-no">✕</span><span><strong>Skip when:</strong> your host has no shell access to run commands.</span></li>
+        </ul>
+      </article>
+
+      <article class="lane">
+        <div class="lane-head">
+          <h3>Always-On Server</h3>
+          <span class="pill amber">Opt-In</span>
+        </div>
+        <p class="lane-summary">A persistent connection kept open inside your assistant for live interactive work.</p>
+        <div class="meter-box">
+          <div class="meter-row"><span>Ongoing prompt cost</span><span style="color:var(--amber)">High</span></div>
+          <div class="meter"><span style="width:86%;background:linear-gradient(90deg,var(--amber),var(--rose))"></span></div>
+        </div>
+        <ul class="lane-list">
+          <li><span class="dot-ok">✓</span><span><strong>Best when:</strong> driving a live app, streaming canvas, or a shell-less chat host.</span></li>
+          <li><span class="dot-ok">✓</span><span><strong>Big win:</strong> instant tool visibility with no command wrapper needed.</span></li>
+          <li><span class="dot-no">✕</span><span><strong>Skip when:</strong> it sits idle most sessions—turn it into an opt-in add-on instead.</span></li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="rule-strip">
+      <strong>Quick rule of thumb:</strong> If someone passes a raw web address directly instead of a friendly server name, translate it back to your known name <em>first</em>—so your safety checks and spend approvals still fire every time.
+    </div>
+  </section>
+
+  <!-- SECTION 2: HERO SVG SCHEMATIC -->
+  <section class="block" id="checkpoints" style="--accent:var(--violet)">
+    <div class="sec-eyebrow">Architecture at a Glance</div>
+    <h2>The 5 checkpoints of a safe connection</h2>
+    <p class="sec-lead">
+      Whether you build a bridge, a server, or a plain API wrapper, every request should pass through these five checkpoints from start to finish.
+    </p>
+
+    <div class="schematic-panel">
+      <div class="svg-scroll">
+        <svg viewBox="0 0 1040 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five checkpoints of a safe MCP connection">
+          <defs>
+            <linearGradient id="wireGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#a855f7"/>
+              <stop offset="30%" stop-color="#22d3ee"/>
+              <stop offset="65%" stop-color="#fbbf24"/>
+              <stop offset="100%" stop-color="#34d399"/>
+            </linearGradient>
+            <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="4" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- Background rail -->
+          <rect x="18" y="18" width="1004" height="194" rx="18" fill="#080d1a" stroke="rgba(148,163,184,0.16)" stroke-width="1"/>
+          <text x="42" y="46" fill="#6f83a6" font-size="11" font-weight="700" letter-spacing="1.4">REQUEST LIFECYCLE — ONE UNBROKEN CHAIN</text>
+
+          <!-- Glowing connecting line -->
+          <line x1="115" y1="116" x2="925" y2="116" stroke="url(#wireGrad)" stroke-width="3.5" stroke-linecap="round" filter="url(#glow)" opacity="0.85"/>
+
+          <!-- Nodes -->
+          <!-- 1 -->
+          <g transform="translate(42,68)">
+            <rect width="164" height="106" rx="14" fill="#111a31" stroke="#a855f7" stroke-width="1.6"/>
+            <circle cx="82" cy="0" r="14" fill="#1b1230" stroke="#a855f7" stroke-width="2"/>
+            <text x="82" y="4.5" text-anchor="middle" fill="#e9d5ff" font-size="12" font-weight="800">1</text>
+            <text x="82" y="34" text-anchor="middle" fill="#eef4ff" font-size="13.5" font-weight="800">Name the</text>
+            <text x="82" y="51" text-anchor="middle" fill="#eef4ff" font-size="13.5" font-weight="800">Destination</text>
+            <text x="82" y="74" text-anchor="middle" fill="#a3b5d1" font-size="11">Lock login &amp; refresh</text>
+            <text x="82" y="90" text-anchor="middle" fill="#d8b4fe" font-size="10.5" font-weight="700">to one exact server</text>
+          </g>
+
+          <!-- 2 -->
+          <g transform="translate(240,68)">
+            <rect width="164" height="106" rx="14" fill="#111a31" stroke="#22d3ee" stroke-width="1.6"/>
+            <circle cx="82" cy="0" r="14" fill="#0d2230" stroke="#22d3ee" stroke-width="2"/>
+            <text x="82" y="4.5" text-anchor="middle" fill="#cffafe" font-size="12" font-weight="800">2</text>
+            <text x="82" y="34" text-anchor="middle" fill="#eef4ff" font-size="13.5" font-weight="800">Lock Secrets</text>
+            <text x="82" y="51" text-anchor="middle" fill="#eef4ff" font-size="13.5" font-weight="800">Before Saving</text>
+            <text x="82" y="74" text-anchor="middle" fill="#a3b5d1" font-size="11">Set private permissions</text>
+            <text x="82" y="90" text-anchor="middle" fill="#67e8f9" font-size="10.5" font-weight="700">before swapping live</text>
+          </g>
+
+          <!-- 3 -->
+          <g transform="translate(438,68)">
+            <rect width="164" height="106" rx="14" fill="#111a31" stroke="#fb7185" stroke-width="1.6"/>
+            <circle cx="82" cy="0" r="14" fill="#2d131d" stroke="#fb7185" stroke-width="2"/>
+            <text x="82" y="4.5" text-anchor="middle" fill="#ffe4e6" font-size="12" font-weight="800">3</text>
+            <text x="82" y="34" text-anchor="middle" fill="#eef4ff" font-size="13.5" font-weight="800">Check Every</text>
+            <text x="82" y="51" text-anchor="middle" fill="#eef4ff" font-size="13.5" font-weight="800">Redirect</text>
+            <text x="82" y="74" text-anchor="middle" fill="#a3b5d1" font-size="11">Stop downgrades &amp;</text>
+            <text x="82" y="90" text-anchor="middle" fill="#fda4af" font-size="10.5" font-weight="700">strip keys on hops</text>
+          </g>
+
+          <!-- 4 -->
+          <g transform="translate(636,68)">
+            <rect width="164" height="106" rx="14" fill="#111a31" stroke="#fbbf24" stroke-width="1.6"/>
+            <circle cx="82" cy="0" r="14" fill="#2b210c" stroke="#fbbf24" stroke-width="2"/>
+            <text x="82" y="4.5" text-anchor="middle" fill="#fef3c7" font-size="12" font-weight="800">4</text>
+            <text x="82" y="34" text-anchor="middle" fill="#eef4ff" font-size="13.5" font-weight="800">Guard Paid</text>
+            <text x="82" y="51" text-anchor="middle" fill="#eef4ff" font-size="13.5" font-weight="800">Retries</text>
+            <text x="82" y="74" text-anchor="middle" fill="#a3b5d1" font-size="11">Reuse request IDs &amp;</text>
+            <text x="82" y="90" text-anchor="middle" fill="#fde68a" font-size="10.5" font-weight="700">never retry blind</text>
+          </g>
+
+          <!-- 5 -->
+          <g transform="translate(834,68)">
+            <rect width="164" height="106" rx="14" fill="#111a31" stroke="#34d399" stroke-width="1.6"/>
+            <circle cx="82" cy="0" r="14" fill="#0d2920" stroke="#34d399" stroke-width="2"/>
+            <text x="82" y="4.5" text-anchor="middle" fill="#d1fae5" font-size="12" font-weight="800">5</text>
+            <text x="82" y="34" text-anchor="middle" fill="#eef4ff" font-size="13.5" font-weight="800">Scrub Logs</text>
+            <text x="82" y="51" text-anchor="middle" fill="#eef4ff" font-size="13.5" font-weight="800">&amp; Hang Up</text>
+            <text x="82" y="74" text-anchor="middle" fill="#a3b5d1" font-size="11">Hide secrets first,</text>
+            <text x="82" y="90" text-anchor="middle" fill="#6ee7b7" font-size="10.5" font-weight="700">always close sessions</text>
+          </g>
+
+          <!-- Bottom reassurance -->
+          <text x="520" y="196" text-anchor="middle" fill="#94a3b8" font-size="11.5">Fail closed at any checkpoint — never fall back to weaker defaults just to make a demo pass.</text>
+        </svg>
+      </div>
+      <p class="schematic-caption">Each checkpoint protects a different failure mode: identity confusion, local file exposure, secret leakage in transit, accidental charges, and messy cleanup.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 3: THE 5 REAL-WORLD TRAPS -->
+  <section class="block" id="traps" style="--accent:var(--rose)">
+    <div class="sec-eyebrow">Field Notes · Before &amp; After</div>
+    <h2>The 5 real traps that slip past demos</h2>
+    <p class="sec-lead">
+      Every trap below passed a normal first run and only surfaced under real servers, Windows shells, or adversarial tests. Expand any “Under the hood” drawer if you want the technical spec details.
+    </p>
+
+    <div class="traps">
+      <!-- Trap 1 -->
+      <article class="trap" id="trap-1" style="--accent:var(--violet)">
+        <div class="trap-top">
+          <span class="trap-num">Trap 01 · Sign-In</span>
+          <span class="pill violet">Breaks First Login</span>
+        </div>
+        <h3>Tokens minted without naming the destination server</h3>
+        <p class="trap-takeaway">
+          Modern providers refuse to hand out “blank check” tokens. Tell them the exact service you are logging into on every step—initial login, code exchange, and renewal.
+        </p>
+        <div class="ba-grid">
+          <div class="ba bad">
+            <span class="ba-tag">✕ Broken pattern</span>
+            <div class="mini-flow"><span class="chip">Browser login</span><span>→</span><span class="chip rose">No target sent</span><span>→</span><span class="chip rose">Rejected</span></div>
+            <p>Trailing slashes get stripped loosely, stray headers confuse discovery, and two tabs refreshing at once can kill the login.</p>
+          </div>
+          <div class="ba good">
+            <span class="ba-tag">✓ Safe pattern</span>
+            <div class="mini-flow"><span class="chip cyan">Read 401 hint</span><span>→</span><span class="chip mint">Exact match</span><span>→</span><span class="chip mint">All 3 legs locked</span></div>
+            <p>Require exact server matching, lock refreshes so only one process rotates a token, and support providers without auto-registration.</p>
+          </div>
+        </div>
+        <details class="hood">
+          <summary>Under the hood</summary>
+          <div class="hood-body">
+            Read <code>WWW-Authenticate</code> (all headers via <code>get_all</code>, parsing only the <code>Bearer</code> challenge, ignoring <code>Basic realm="Bearer"</code>) before path-scoped <code>/.well-known/oauth-protected-resource{path}</code> → root fallback. Fail closed if PRM omits <code>resource</code> or has query/fragment; send RFC 8707 <code>resource</code> on authorize, <code>authorization_code</code> exchange, and <code>refresh_token</code>. Compare issuers strictly (no <code>.rstrip("/")</code>), require <code>S256</code> PKCE, compare <code>state</code> as UTF-8 bytes with <code>hmac.compare_digest</code>, lock concurrent refreshes with <code>failed_token</code> double-checking, never replay received <code>scope</code> on refresh, and allow HTTPS CIMD <code>--client-id</code> when DCR is absent.
+          </div>
+        </details>
+
+        <figure class="shot">
+          <button type="button" class="shot-btn" data-full="images/mcp-build-and-harden/01-signin-before-after.png" data-caption="Trap 01 — Annotated before/after terminal view showing the destination-required error vs. locked 3-step login.">
+            <img src="images/mcp-build-and-harden/01-signin-before-after.png" alt="Before and after terminal comparison showing invalid_target resource is required fixed by locking the destination across authorize, exchange, and refresh">
+            <span class="zoom-hint">Click to zoom</span>
+          </button>
+          <figcaption><strong>Trap 01 in practice:</strong> Locking the target service on authorize, token exchange, and refresh eliminates the opaque login failure and stops cross-service token replay.</figcaption>
+        </figure>
+      </article>
+
+      <!-- Trap 2 -->
+      <article class="trap" id="trap-2" style="--accent:var(--cyan)">
+        <div class="trap-top">
+          <span class="trap-num">Trap 02 · Transit</span>
+          <span class="pill cyan">Silent Key Leak</span>
+        </div>
+        <h3>Redirects quietly carry your secret key to other servers</h3>
+        <p class="trap-takeaway">
+          Default HTTP helpers happily follow redirects—even down to unencrypted HTTP or to a different domain—while carrying your credentials along for the ride.
+        </p>
+        <div class="ba-grid">
+          <div class="ba bad">
+            <span class="ba-tag">✕ Broken pattern</span>
+            <div class="mini-flow"><span class="chip">Provider API</span><span>→ 302 →</span><span class="chip rose">Other host</span><span class="chip rose">+ secret key</span></div>
+            <p>Even a careful check can miss a header whose capitalization changed inside the HTTP library.</p>
+          </div>
+          <div class="ba good">
+            <span class="ba-tag">✓ Safe pattern</span>
+            <div class="mini-flow"><span class="chip mint">Check hop first</span><span>→</span><span class="chip cyan">Strip keys (any case)</span><span>→</span><span class="chip mint">Follow safely</span></div>
+            <p>Validate every redirect target before connecting, block downgrades or sneaky shorthand local addresses, and drop secrets regardless of letter casing.</p>
+          </div>
+        </div>
+        <details class="hood">
+          <summary>Under the hood</summary>
+          <div class="hood-body">
+            Install a custom <code>HTTPRedirectHandler</code> that blocks <code>https → http</code> downgrades and non-canonical IPv4 literals (<code>127.1</code>, <code>2130706433</code>, <code>0x7f000001</code>) before opening sockets. Strip <code>authorization</code>, <code>proxy-authorization</code>, <code>cookie</code>, and vendor keys (<code>xi-api-key</code>, <code>x-api-key</code>) case-insensitively—Python’s <code>urllib.request.Request</code> capitalizes <code>"xi-api-key"</code> to <code>"Xi-api-key"</code>.
+          </div>
+        </details>
+      </article>
+
+      <!-- Trap 3 -->
+      <article class="trap" id="trap-3" style="--accent:var(--amber)">
+        <div class="trap-top">
+          <span class="trap-num">Trap 03 · Billing</span>
+          <span class="pill amber">Double-Charge Risk</span>
+        </div>
+        <h3>Retrying a timed-out paid request charges you twice</h3>
+        <p class="trap-takeaway">
+          A slow timeout does not mean the server ignored you. It often means the work already started—and retrying blindly sends a second billable job.
+        </p>
+        <div class="ba-grid">
+          <div class="ba bad">
+            <span class="ba-tag">✕ Broken pattern</span>
+            <div class="mini-flow"><span class="chip">Paid request</span><span>→ timeout →</span><span class="chip rose">Blind retry</span><span>→</span><span class="chip rose">2× billed</span></div>
+            <p>One-size-fits-all retry loops treat generating a song or video the same as fetching a status page.</p>
+          </div>
+          <div class="ba good">
+            <span class="ba-tag">✓ Safe pattern</span>
+            <div class="mini-flow"><span class="chip mint">Safe reads retry</span><span>·</span><span class="chip amber">Paid creates: wait or tag ID</span></div>
+            <p>Only auto-retry safe reads freely. On paid creation calls, retry only explicit “busy/conflict” signals and attach a reusable request ID across login renewals.</p>
+          </div>
+        </div>
+        <details class="hood">
+          <summary>Under the hood</summary>
+          <div class="hood-body">
+            Infer retry safety from HTTP method: <code>GET</code>/<code>HEAD</code>/<code>OPTIONS</code> may retry transient <code>5xx</code> and network errors; non-idempotent <code>POST</code> retries only <code>409</code> and <code>429</code>—never <code>500</code>/<code>502</code>/<code>503</code>/<code>504</code>, <code>URLError</code>, or <code>TimeoutError</code>. Auto-mint an <code>idempotency_key</code> for mutating calls (skipping <code>dry_run: true</code>), normalize caller keys so sent matches logged, and reuse the exact key on reactive <code>401</code> retry.
+          </div>
+        </details>
+      </article>
+
+      <!-- Trap 4 -->
+      <article class="trap" id="trap-4" style="--accent:var(--violet)">
+        <div class="trap-top">
+          <span class="trap-num">Trap 04 · Local Storage</span>
+          <span class="pill violet">Windows &amp; POSIX</span>
+        </div>
+        <h3>Locking a token file <em>after</em> you put it in place leaves a window</h3>
+        <p class="trap-takeaway">
+          Save secrets to a temp file, lock permissions exclusively to your account first, and swap it into place atomically—so the live file is never exposed for even a moment.
+        </p>
+        <div class="ba-grid">
+          <div class="ba bad">
+            <span class="ba-tag">✕ Broken pattern</span>
+            <div class="mini-flow"><span class="chip">Write temp</span><span>→</span><span class="chip rose">Swap live (open)</span><span>→</span><span class="chip">Lock later</span></div>
+            <p>On Windows, calling bare command names can accidentally hit Unix-style tools inside Git Bash and fail silently.</p>
+          </div>
+          <div class="ba good">
+            <span class="ba-tag">✓ Safe pattern</span>
+            <div class="mini-flow"><span class="chip">Write temp</span><span>→</span><span class="chip mint">Lock private first</span><span>→</span><span class="chip cyan">Atomic swap</span></div>
+            <p>Point explicitly at Windows system utilities, use valid full-control owner permissions, and surface warnings if locking ever fails.</p>
+          </div>
+        </div>
+        <details class="hood">
+          <summary>Under the hood</summary>
+          <div class="hood-body">
+            POSIX: call <code>os.fchmod(fd, 0o600)</code> on the temp descriptor before closing and calling <code>os.replace</code>. Windows: inside a <code>before_replace</code> hook, invoke <code>%SystemRoot%\System32\whoami.exe /user /fo csv /nh</code> (avoiding Git Bash <code>/usr/bin/whoami</code> shadowing) followed by <code>%SystemRoot%\System32\icacls.exe &lt;tmp&gt; /inheritance:r /grant:r *&lt;SID&gt;:F</code> (valid simple right <code>:F</code> including Delete; never invalid <code>:(R,W)</code>). Catch <code>(OSError, subprocess.SubprocessError)</code> and warn on non-zero exit.
+          </div>
+        </details>
+
+        <figure class="shot">
+          <button type="button" class="shot-btn" data-full="images/mcp-build-and-harden/02-redirect-and-file-lock.png" data-caption="Traps 02 &amp; 04 — Cross-origin capitalized API key stripping (top) and atomic lock-before-swap storage with Windows System32 safeguards (bottom).">
+            <img src="images/mcp-build-and-harden/02-redirect-and-file-lock.png" alt="Visual comparison of cross-origin redirect API key stripping and lock-before-swap private token file handling on POSIX and Windows">
+            <span class="zoom-hint">Click to zoom</span>
+          </button>
+          <figcaption><strong>Traps 02 &amp; 04 side by side:</strong> Two subtle bugs caught by negative tests and Windows shell checks—both invisible on a happy-path run.</figcaption>
+        </figure>
+      </article>
+
+      <!-- Trap 5 -->
+      <article class="trap" id="trap-5" style="--accent:var(--mint)">
+        <div class="trap-top">
+          <span class="trap-num">Trap 05 · Cleanup &amp; Logs</span>
+          <span class="pill mint">Fail Cleanly</span>
+        </div>
+        <h3>Truncating before scrubbing leaks half a secret—and broken handshakes leak sessions</h3>
+        <p class="trap-takeaway">
+          Always scrub error messages <em>before</em> shortening them, close open sessions even when setup fails halfway through, and fail loudly if a tool list ever loops instead of silently showing half of it.
+        </p>
+        <div class="ba-grid">
+          <div class="ba bad">
+            <span class="ba-tag">✕ Broken pattern</span>
+            <div class="mini-flow"><span class="chip rose">Cut at 500 chars</span><span>→</span><span class="chip rose">Scrub too late</span></div>
+            <p>A key straddling the cut boundary slips straight into logs. Meanwhile, failed startups abandon open sessions and partial tool lists.</p>
+          </div>
+          <div class="ba good">
+            <span class="ba-tag">✓ Safe pattern</span>
+            <div class="mini-flow"><span class="chip mint">Scrub full text</span><span>→</span><span class="chip cyan">Trim safely</span><span>·</span><span class="chip mint">Always close</span></div>
+            <p>Keep keys out of command-line arguments, strip passwords/query tokens from health-check URLs, and always hang up sessions in cleanup.</p>
+          </div>
+        </div>
+        <details class="hood">
+          <summary>Under the hood</summary>
+          <div class="hood-body">
+            Run <code>redact(body)[:500]</code> (covering <code>sk[-_]</code>, <code>mzk_</code>, <code>eyJ</code>, <code>Bearer</code>/<code>Basic</code>, <code>cookie</code>, <code>id_token</code>, and signed URL params like <code>token</code>, <code>sig</code>, <code>X-Amz-*</code>, <code>X-Goog-Signature</code>). Strip URL userinfo, query, and fragment in health checks. Send negotiated <code>MCP-Protocol-Version</code> on every post-<code>initialize</code> call, fire best-effort <code>DELETE</code> with <code>Mcp-Session-Id</code> inside <code>finally:</code> (even if <code>notifications/initialized</code> fails), and raise loudly on <code>nextCursor</code> cycles or <code>max_pages</code> exhaustion.
+          </div>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 4: PROOF -->
+  <section class="block" id="proof" style="--accent:var(--mint)">
+    <div class="sec-eyebrow">Verification · Real Evidence</div>
+    <h2>What “actually verified” looks like</h2>
+    <p class="sec-lead">
+      You should be able to confirm every security rule in seconds without spending a single paid API credit—and inspect health status without ever printing a secret on screen.
+    </p>
+
+    <div class="proof-grid">
+      <div class="proof-card">
+        <div class="proof-val mint">929</div>
+        <div class="proof-lbl">Offline automated tests passing across auth, transport, redirects, and storage</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-val cyan">0</div>
+        <div class="proof-lbl">Live paid API calls needed to prove every safety check works</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-val violet">100%</div>
+        <div class="proof-lbl">Secrets scrubbed before logs, status checks, or errors reach the screen</div>
+      </div>
+    </div>
+
+    <figure class="shot">
+      <button type="button" class="shot-btn" data-full="images/mcp-build-and-harden/03-health-check-and-tests.png" data-caption="Live sanitized health check output showing connection state, scopes, and clean server URLs—paired with the offline attack-fixture matrix.">
+        <img src="images/mcp-build-and-harden/03-health-check-and-tests.png" alt="Sanitized mh doctor mcp_oauth JSON output paired with 929 passing offline tests and 8 verified attack fixtures">
+        <span class="zoom-hint">Click to zoom</span>
+      </button>
+      <figcaption><strong>Real sanitized capture:</strong> Health output confirms what is signed in and where it points—with zero tokens, zero query strings, and zero credentials exposed.</figcaption>
+    </figure>
+  </section>
+
+  <!-- SECTION 5: INTERACTIVE PRE-FLIGHT CHECKLIST -->
+  <section class="block" id="ship" style="--accent:var(--mint)">
+    <div class="sec-eyebrow">Interactive Gate · 2-Minute Review</div>
+    <h2>Is your integration ready to ship?</h2>
+    <p class="sec-lead">
+      Tick each check you have verified offline. Your progress updates live, and you can copy the summary straight into a PR or review note.
+    </p>
+
+    <div class="ship-panel">
+      <div class="ship-top">
+        <div class="ship-status">
+          <strong style="font-size:18px"><span id="doneCount">0</span> / 10 checks verified</strong>
+          <span class="readiness-pill low" id="readyPill">Needs Hardening</span>
+        </div>
+        <div class="ship-actions" style="margin-top:0">
+          <button type="button" class="cta" id="copyBtn">Copy checklist summary</button>
+          <button type="button" class="ghost-btn" id="resetBtn">Reset</button>
+        </div>
+      </div>
+      <div class="prog-wrap" aria-hidden="true"><div class="prog-bar" id="progBar"></div></div>
+
+      <div class="chk-groups" id="chkGroups">
+        <div class="chk-group" style="--accent:var(--violet)">
+          <h3>1 · Sign-In &amp; Trust</h3>
+          <label class="chk-item"><input type="checkbox" data-k="dest"><span>Exact target server attached to login, code exchange, and renewal.</span></label>
+          <label class="chk-item"><input type="checkbox" data-k="issuer"><span>Server identity matched strictly (no fuzzy trailing-slash guessing).</span></label>
+          <label class="chk-item"><input type="checkbox" data-k="refresh"><span>Concurrent renewals locked so two runs never kill one login.</span></label>
+        </div>
+
+        <div class="chk-group" style="--accent:var(--amber)">
+          <h3>2 · Network &amp; Spend</h3>
+          <label class="chk-item"><input type="checkbox" data-k="alias"><span>Raw web addresses mapped back to known names before safety checks.</span></label>
+          <label class="chk-item"><input type="checkbox" data-k="redirect"><span>Redirects checked before connecting; keys stripped regardless of casing.</span></label>
+          <label class="chk-item"><input type="checkbox" data-k="retry"><span>Paid creation calls never blindly retry timeouts or server errors.</span></label>
+          <label class="chk-item"><input type="checkbox" data-k="idem"><span>Mutating calls attach a reusable request ID across login retries.</span></label>
+        </div>
+
+        <div class="chk-group" style="--accent:var(--mint)">
+          <h3>3 · Secrets &amp; Clean Exit</h3>
+          <label class="chk-item"><input type="checkbox" data-k="lock"><span>Token files locked privately <em>before</em> swapping live (POSIX &amp; Windows).</span></label>
+          <label class="chk-item"><input type="checkbox" data-k="redact"><span>Errors scrubbed before trimming; health checks strip URL secrets.</span></label>
+          <label class="chk-item"><input type="checkbox" data-k="close"><span>Sessions always close on failure, and looping tool lists fail loudly.</span></label>
+        </div>
+      </div>
+
+      <pre id="copyFallback"></pre>
+    </div>
+  </section>
+
+  <footer>
+    <div><strong>Use the skill:</strong> Ask your agent for <code>mcp-build-and-harden</code> to build or audit an integration, or <code>tool-surface-audit</code> to decide CLI vs. MCP first.</div>
+    <div>Self-contained offline guide · Zero external trackers or CDNs</div>
+  </footer>
+</main>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Zoomed screenshot">
+  <div class="lightbox-in">
+    <div class="lightbox-bar">
+      <span id="lbCaption"></span>
+      <button type="button" class="lightbox-close" id="lbClose">Close (Esc)</button>
+    </div>
+    <img id="lbImg" src="" alt="">
+  </div>
+</div>
+
+<script>
+(() => {
+  // Interactive JTBD Path Picker
+  const paths = {
+    build: {
+      steps: [
+        "Pick the leanest shape (CLI, bridge, or server)",
+        "Wire the 5 checkpoints from day one",
+        "Run the 10-point ship gate offline"
+      ],
+      cta: "Start with Pick Your Shape →",
+      href: "#shape"
+    },
+    harden: {
+      steps: [
+        "Scan against the 5 real-world traps",
+        "Add offline tests for every attack case",
+        "Confirm clean status output with zero secrets"
+      ],
+      cta: "Jump to The 5 Traps →",
+      href: "#traps"
+    },
+    fix: {
+      steps: [
+        "Check Trap 01 for destination-locked login",
+        "Check Trap 02 for redirect key leaks",
+        "Check Trap 03 to stop duplicate charges"
+      ],
+      cta: "Fix Trap 01 now →",
+      href: "#trap-1"
+    }
+  };
+  const cards = [...document.querySelectorAll(".jtbd-card")];
+  const stepsEl = document.getElementById("bannerSteps");
+  const ctaEl = document.getElementById("bannerCta");
+
+  function renderPath(key) {
+    const p = paths[key] || paths.build;
+    cards.forEach(c => c.classList.toggle("active", c.dataset.path === key));
+    stepsEl.innerHTML = p.steps
+      .map((s, i) => `<div class="b-step"><span class="b-num">${i + 1}</span><span>${s}</span></div>`)
+      .join("");
+    ctaEl.textContent = p.cta;
+    ctaEl.setAttribute("href", p.href);
+  }
+  cards.forEach(c => c.addEventListener("click", () => renderPath(c.dataset.path)));
+  renderPath("build");
+
+  // Interactive Pre-Flight Ship Checklist
+  const boxes = [...document.querySelectorAll("#chkGroups input[type=checkbox]")];
+  const doneCount = document.getElementById("doneCount");
+  const progBar = document.getElementById("progBar");
+  const readyPill = document.getElementById("readyPill");
+  const copyBtn = document.getElementById("copyBtn");
+  const resetBtn = document.getElementById("resetBtn");
+  const fallback = document.getElementById("copyFallback");
+
+  function updateChecklist() {
+    let done = 0;
+    boxes.forEach(b => {
+      b.closest(".chk-item").classList.toggle("done", b.checked);
+      if (b.checked) done++;
+    });
+    const pct = Math.round((done / boxes.length) * 100);
+    doneCount.textContent = String(done);
+    progBar.style.width = `${pct}%`;
+    readyPill.classList.remove("low", "mid", "high");
+    if (done === boxes.length) {
+      readyPill.textContent = "Ship-Safe";
+      readyPill.classList.add("high");
+    } else if (done >= 6) {
+      readyPill.textContent = "Almost Ready";
+      readyPill.classList.add("mid");
+    } else {
+      readyPill.textContent = "Needs Hardening";
+      readyPill.classList.add("low");
+    }
+  }
+  boxes.forEach(b => b.addEventListener("change", updateChecklist));
+  resetBtn.addEventListener("click", () => {
+    boxes.forEach(b => { b.checked = false; });
+    fallback.style.display = "none";
+    updateChecklist();
+  });
+  copyBtn.addEventListener("click", async () => {
+    const lines = [
+      `MCP Ship Check — ${readyPill.textContent} (${doneCount.textContent}/${boxes.length})`,
+      ...boxes.map(b => `- [${b.checked ? "x" : " "}] ${b.nextElementSibling.textContent.trim()}`)
+    ];
+    const text = lines.join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      const prev = copyBtn.textContent;
+      copyBtn.textContent = "Copied ✓";
+      setTimeout(() => { copyBtn.textContent = prev; }, 1600);
+      fallback.style.display = "none";
+    } catch {
+      fallback.textContent = text;
+      fallback.style.display = "block";
+    }
+  });
+  updateChecklist();
+
+  // Screenshot Lightbox
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lbImg");
+  const lbCaption = document.getElementById("lbCaption");
+  const lbClose = document.getElementById("lbClose");
+
+  function openLb(src, caption) {
+    lbImg.src = src;
+    lbImg.alt = caption;
+    lbCaption.textContent = caption;
+    lb.classList.add("open");
+  }
+  function closeLb() {
+    lb.classList.remove("open");
+    lbImg.src = "";
+  }
+  document.querySelectorAll(".shot-btn").forEach(btn => {
+    btn.addEventListener("click", () => openLb(btn.dataset.full, btn.dataset.caption));
+  });
+  lbClose.addEventListener("click", closeLb);
+  lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeLb(); });
+})();
+</script>
+</body>
+</html>

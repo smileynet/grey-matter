@@ -61,6 +61,13 @@ for the cases where a shell command is genuinely the right tool (git, Node, tkt,
   reached Python as `C:/Program Files/Git/api/chat/slots`, and `kiro-cli chat /usage` reached the
   model as a prompt naming `C:/Program Files/Git/usage`, which spent a turn. Prefix the command with
   `MSYS_NO_PATHCONV=1`, or run it from PowerShell.
+- **Git Bash `/usr/bin/whoami` shadows Windows `whoami.exe`.** Running bare `whoami /user /fo csv /nh`
+  under Git Bash fails with `extra operand '/user'`. Resolve both `whoami.exe` and `icacls.exe`
+  explicitly under `%SystemRoot%\System32\`.
+- **`icacls` rejects `:(R,W)` in simple-rights grants.** When locking a private temp file before
+  `os.replace`, pass a valid simple right such as `*<SID>:F` (`/inheritance:r /grant:r *<SID>:F`)
+  so Full Control (including Delete for atomic swap/cleanup) succeeds, and catch
+  `(OSError, subprocess.SubprocessError)` with a warning on non-zero exit.
 - **A scrub chained to a push needs its own exit test.** `grep -c pattern *.md | grep -v ":0" && git commit && git push`
   pushes when the scrub *failed*, because the grep that finds leftovers succeeds. Check that the count is
   zero first (`! grep -q pattern files && git commit`). `scripts/check-home-path.mjs`, a pre-push gate, now

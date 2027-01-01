@@ -25,6 +25,7 @@ sync by [`curate-docs`](../meta/curate-docs/SKILL.md).
 - [tdd](./tdd/SKILL.md): the red-green agent feedback loop.
 - [code-review](./code-review/SKILL.md): two-axis (Standards + Spec) review of a diff, files findings as tickets.
 - [tool-surface-audit](./tool-surface-audit/SKILL.md): audit MCP bloat, decide CLI vs MCP, convert stateless servers to CLIs, and retire stale agent tools.
+- [mcp-build-and-harden](./mcp-build-and-harden/SKILL.md): build and harden MCP servers, OAuth 2.1 bridges, and paid HTTP API clients.
 - [game-project-audit](./game-project-audit/SKILL.md): say "run a game project audit" to audit a whole game (not an app) through several lenses, then recheck, reconcile and rank the findings.
 - [pr](./pr/SKILL.md): shape a PR body (smallest visual, evidence, merge-danger call).
 - [diagnosing-bugs](./diagnosing-bugs/SKILL.md): a tight-feedback-loop method for the hard bugs.
