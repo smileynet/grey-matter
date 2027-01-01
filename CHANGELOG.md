@@ -6,6 +6,8 @@ aims to follow Semantic Versioning (pre-1.0: breaking changes bump the minor).
 
 ## [Unreleased]
 
+## [0.3.0] - 2027-01-01
+
 ### Added
 - `coordinate-delivery` runs an agreed outcome across several tickets: scoped work for isolated agents, an independent review, and one owner who integrates the result.
 - `tool-surface-audit` measures what each MCP server costs in context and how much it is used, then recommends keeping it, turning it off or replacing it with a command-line tool. It changes nothing until you approve. `node scripts/check-mcp-hygiene.mjs` checks a repository's MCP configuration for machine-specific paths, missing scripts and conflicting definitions.

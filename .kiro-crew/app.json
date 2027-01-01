@@ -1,6 +1,6 @@
 {
   "name": "grey-matter",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "displayName": "grey-matter",
   "description": "Agent skills for game-centric and app development: engineering (build), productivity (think/communicate), and meta (tend the set). Start with the compass router.",
   "author": "smileynet",
