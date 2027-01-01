@@ -1649,6 +1649,24 @@ test("qwen: build stages claudeFiles when hooks are declared and stays idempoten
   } finally { removeTree(sb.home); }
 });
 
+test("qwen: build includes declared conditional rules and refuses a missing one", () => {
+  const sb = homeSandbox();
+  try {
+    const pack = smallPack(sb.home), out = join(sb.home, "qwen-rules-out"), rule = join(pack, "rules", "tickets.md");
+    const text = "---\npaths:\n  - \".tickets/**/*.md\"\n---\nRule\n";
+    mkdirSync(dirname(rule)); writeFileSync(rule, text);
+    writeFileSync(join(pack, ".claude-plugin", "plugin.json"), JSON.stringify({ name: "example", version: "1.0.0", metadata: { deploy: { qwenRules: ["rules/tickets.md"] } } }) + "\n");
+    const build = () => runWithEnv(["qwen", "build", "--pack", pack, "--out", out], sb.env);
+    const built = build();
+    assert.equal(built.status, 0, built.stdout + built.stderr);
+    assert.equal(readFileSync(join(out, "rules", "tickets.md"), "utf8"), text);
+    rmSync(rule);
+    const missing = build();
+    assert.notEqual(missing.status, 0);
+    assert.match(missing.stdout + missing.stderr, /qwen extension file missing: rules\/tickets\.md/);
+  } finally { removeTree(sb.home); }
+});
+
 test("package boundary excludes repo history, rewrites links to GitHub, preserves sameAppContent, and enforces size budget", async () => {
   const { sameAppContent } = await import("./deploy.mjs");
   const sb = homeSandbox();

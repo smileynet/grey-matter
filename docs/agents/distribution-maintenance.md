@@ -250,6 +250,8 @@ Packs with flat `skills/` and a root `qwen-extension.json` (`tkt`) link directly
 `dist/qwen-extension/` with a generated `QWEN.md` (`contextFileName: "QWEN.md"`) that bridges bare
 skill names to `<ext>:<skill>` because Qwen (`v0.28.4` source, still true live on `0.32.0`) hardcodes depth-1
 `<extRoot>/skills/<name>/SKILL.md` and registers no bare aliases for extension skills.
+Qwen also loads conditional rules from `<extRoot>/rules/`. Declare them in `metadata.deploy.qwenRules`
+(paths under `rules/`) so the staged extension and the release archive carry them.
 Do not install through Qwen's Claude Code converter (bucketed skills land at depth 2 and load 0
 skills, while the install still reports success; hooks trigger a global `.claude/` -> `.qwen/` rewrite across `.md` files). Default
 `deploy.mjs` refreshes `dist/qwen-extension/` when enabled and avoids `~/.agents/skills` /
