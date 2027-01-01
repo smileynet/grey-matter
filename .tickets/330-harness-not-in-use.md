@@ -1,8 +1,9 @@
 ---
 id: "330"
 title: "Let a user mark a harness as not in use so deploys skip it"
-status: open
+status: in_progress
 blocked_by: []
+assignee: "claude"
 ---
 ## What to build
 
