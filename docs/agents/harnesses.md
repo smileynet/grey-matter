@@ -65,17 +65,17 @@ their notes are kept as last verified.
 - Packaging reference: [OpenAI plugin documentation](https://developers.openai.com/plugins/build/plugins).
 
 
-- Binary `codex`; `codex --version` reported `codex-cli 0.166.0` on this Windows host
-  (updated 2026-12-03). `Get-Command` resolves `PATH` to `~/.bun/bin/codex.exe`, which
-  is now Bun's 15 KB `.bunx` shim delegating to `@openai/codex` `0.166.0` (earlier
+- Binary `codex`; `codex --version` reported `codex-cli 0.180.0` on this Windows host
+  (updated 2027-01-01). `Get-Command` resolves `PATH` to `~/.bun/bin/codex.exe`, which
+  is Bun's 15 KB `.bunx` shim delegating to `@openai/codex` `0.180.0` (earlier
   2026-11-04 probes saw a 371 MB standalone copy shadowing the shim).
   `--help` and `exec --help` confirm `-m/--model`, `exec` and its JSON mode.
   Auto-scans its root. Uses the `agents/openai.yaml` sidecar for invocation policy.
 - **User root**: `~/.codex/skills/`. **Install**: default set, or `--root ~/.codex/skills`.
 - **Windows launch.** `PATH` resolves to Bun's 15 KB `~/.bun/bin/codex.exe` `.bunx` shim
   (manual `~/.bun/bin/codex.cmd` / `codex` wrappers were removed on 2026-12-03), and
-  `codex --version` returns `0.166.0`. The manifest's first candidate is the vendored
-  package binary; both invoke the same `0.166.0` build with `codex-code-mode-host.exe`.
+  `codex --version` returns `0.180.0`. The manifest's first candidate is the vendored
+  package binary; both invoke the same `0.180.0` build with `codex-code-mode-host.exe`.
   For npm/mise installs that still emit `.cmd` shims, Node's `spawnSync` does not launch a
   PATH `.cmd` shim directly. The critic probe resolves the `codex` application with Windows
   PowerShell, then passes argv as JSON data for array invocation; it does not construct
@@ -286,11 +286,16 @@ their notes are kept as last verified.
 
 ### Qwen Code (`qwen`, ancillary)
 
-- Binary `qwen` (`@qwen-code/qwen-code`, `0.32.0` observed 2027-01-01; covers CLI, Desktop, Web Shell, VS Code, and Zed). Research: [qwen-code-plugin-compat-20261125](./research/qwen-code-plugin-compat-20261125.md).
+- Binary `qwen` (`@qwen-code/qwen-code`, `0.36.0` observed 2027-01-01; covers CLI, Desktop, Web Shell, VS Code, and Zed). Note: built-in CLI image generation is text-to-image only and subject to weekly credit caps. Research: [qwen-code-plugin-compat-20261125](./research/qwen-code-plugin-compat-20261125.md).
 - **Native extension install**: `tkt` ships a zero-build root `qwen-extension.json` (`qwen extensions link <tkt>` or `qwen extensions install smileynet/tkt:tkt`, including native `SessionStart` hook). `grey-matter` stages flat `dist/qwen-extension/` via `node scripts/deploy.mjs qwen install` because Qwen hardcodes depth-1 `<extRoot>/skills/<name>/SKILL.md` (do not install via the Claude Code converter), and writes a small `QWEN.md` (`contextFileName: "QWEN.md"`) bridging bare skill references to `<ext>:<skill>` names.
 - **Roots**: user `~/.qwen/skills`, `~/.agents/skills`; project `.qwen/skills`, `.agents/skills` (`~/.claude/skills` is not scanned). Extension skills register as `<ext>:<name>` while `~/.agents/skills` registers bare `<name>`, causing 2x discovery if both exist — `deploy.mjs` avoids `~/.agents/skills` and `~/.qwen/skills` when the Qwen extension is enabled.
 - **Invocation filter**: honors `disable-model-invocation: true` and `user-invocable`.
 - **Global rules**: `~/.qwen/QWEN.md` (`$QWEN_HOME/QWEN.md`), installed by `scripts/install-agents-md.mjs` (never write both `QWEN.md` and `AGENTS.md`, since Qwen loads both by default).
+
+## Visual & canvas MCP bridges (2027-01-01)
+
+- **Kimi Code CLI (`kimi-code 2.12+`):** Replaces archived Python `kimi-cli`. Kimi's image, slides, and 3D Make generators are GUI-only (no public image API or `kimi-code` image tool).
+- **External canvas MCP tools (`pen.dev`, `Brilliant`, Claude `/design-sync`):** Probed `@pen.dev/cli@0.3.26` on Windows 11 (`SPK-H5`). While the CLI runs and exposes an interactive MCP tool shell (`execute`, `get_app_state`, `browser`, `read_skill`), it requires `pen login` / `PEN_CLI_KEY` even for headless `--export` and `--version`. For zero-account, offline, Git-native, strict-CSP UI and review pages, **stay on plain HTML/SVG + `design-tokens.json`**.
 
 ## Critic model
 

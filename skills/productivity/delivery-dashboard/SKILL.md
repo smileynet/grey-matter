@@ -149,6 +149,11 @@ expected identity separately from the worker packet. A failed or stale preflight
 publication; this helper neither authorizes nor performs it. Confirm delivery from actual
 deployment output.
 
+## Depot boundary & spatial pins
+
+- **Depot guides never carry "Decide Next" entries:** Keep decision pickers local to the owning repository on a dedicated page attached to its `docs/status.html` — never embedded inside shared Depot reference HTML guides.
+- **Spatial-pin review comments (optional):** Offline review galleries may attach numbered SVG pins (`viewBox="0 0 100 100"`, zero inline styles) exported in Copy-to-Chat as `[item-id @ x=42%, y=18% | hash] note`. For UI/poster consistency, pair live HTML/SVG frames with a Git-tracked `design-tokens.json`.
+
 The full field list, writing rules, accessibility and size limits are in the
 [dashboard contract](references/dashboard-contract.md). Use this for the evolving status view;
 use changelog for release history and the implementation workflows for building the work.

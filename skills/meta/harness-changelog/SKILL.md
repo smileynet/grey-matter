@@ -1,6 +1,6 @@
 ---
 name: harness-changelog
-description: "Detect harness CLI/desktop upgrades (Claude Code, Codex, Kiro, Kiro Crew, agy, Crush, OpenCode, DSH, Qwen) against the hashed baseline, read changelogs, and propose adaptations. Use after upgrades, flag surprises, or periodic audits."
+description: "Detect harness CLI/desktop upgrades (Claude Code, Codex, Kiro, Kiro Crew, agy, Crush, OpenCode, DSH, Qwen, Kimi Code, Civitai, ElevenLabs) against the hashed baseline, read changelogs, and propose adaptations. Use after upgrades, flag surprises, or periodic audits."
 ---
 
 # Harness Changelog
@@ -84,6 +84,8 @@ Windows `--update` leaves affected entries unrecorded unless confirmed.
 These checks qualify the standalone CLI only, without launching a native worker.
 
 ## Adding a harness or surface
+
+Track active coding and media CLIs (`codex`, `kimi-code` replacing archived Python `kimi-cli`, `qwen-code`, `civitai`, and `elevenlabs`) and flag upcoming provider model retirements alongside CLI flags (for example `music_v1` retiring `2027-01-31` and `eleven_text_to_sound_v2` retiring `2027-03-01`).
 
 Add an entry to the manifest:
 - **CLI:** `bin` candidates, `help` keys for the subcommands an agent uses, `changelog` and `reference`.

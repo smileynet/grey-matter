@@ -41,6 +41,8 @@ template, a short overview over a searchable history, and a checker.
   `node <delivery-dashboard-skill>/scripts/serve-hub.mjs --url . [--path <rel>] [--hash decisions|overview|plan] [--markdown]`
   (see [hub serving](../../skills/productivity/delivery-dashboard/references/hub-serving.md))
   and return both links (using `markdown` or `links.lan` + `links.tailscale`) instead of spawning a per-session HTTP server.
+- **Keep Depot guides decision-free.** Shared reference guides (such as Studio Depot HTML docs) never embed "Decide Next" pickers or approval queues. Put decision sheets on a dedicated repo-local page attached to the owning project's `docs/status.html`.
+- **Spatial-pin review contract (optional).** Visual galleries and review benches may support strict-CSP click-to-pin SVG annotations (`viewBox="0 0 100 100"`, zero inline styles) exported in Copy-to-Chat as `[item-id @ x=42%, y=18% | hash] note`. For UI/poster workflows, drive shared colors and typography from a Git-tracked `design-tokens.json` file alongside live editable HTML/SVG frames.
 
 - **Offline opening contract.** A portable deliverable may remain one self-contained
   file. An evolving dashboard can ship with separately versioned local assets to
