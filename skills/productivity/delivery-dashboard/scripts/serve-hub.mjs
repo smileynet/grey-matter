@@ -14,7 +14,7 @@
 
 import { createServer } from "node:http";
 import { randomBytes } from "node:crypto";
-import { existsSync, readFileSync, watch } from "node:fs";
+import { createReadStream, existsSync, readFileSync, watch } from "node:fs";
 import { mkdir, readdir, readFile, realpath, rename, stat, writeFile } from "node:fs/promises";
 import { basename, extname, isAbsolute, join, relative, resolve } from "node:path";
 import { homedir } from "node:os";
@@ -474,6 +474,22 @@ const MIME = {
   ".jpeg": "image/jpeg",
   ".webp": "image/webp",
   ".gif": "image/gif",
+  ".avif": "image/avif",
+  ".ico": "image/x-icon",
+  ".mp3": "audio/mpeg",
+  ".wav": "audio/wav",
+  ".ogg": "audio/ogg",
+  ".oga": "audio/ogg",
+  ".m4a": "audio/mp4",
+  ".flac": "audio/flac",
+  ".opus": "audio/opus",
+  ".aac": "audio/aac",
+  ".weba": "audio/webm",
+  ".mid": "audio/midi",
+  ".midi": "audio/midi",
+  ".mp4": "video/mp4",
+  ".webm": "video/webm",
+  ".vtt": "text/vtt; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -534,31 +550,37 @@ export function linkedFiles(html, root) {
   const { config, entries, tickets } = parseDashboardBlocks(html);
   visit(config); visit(entries); visit(tickets);
 
-  const attrRx = /(?:href|src)=["']([^"']+)["']/gi;
+  const attrRx = /(?:href|src|poster)=["']([^"']+)["']/gi;
+  const jsonAssetRx = /["']?(?:src|href|url|audio|video|file|poster|track)["']?\s*:\s*(["'])([^"'\\\r\n]+)\1/gi;
+  function registerDocRef(urlPath, filePath, depth, rawRef) {
+    const raw = rawRef.trim();
+    if (!raw || raw.startsWith("#") || raw.startsWith("/") || raw.includes("${") || /^[a-z][a-z0-9+.-]*:/i.test(raw)) return;
+    try {
+      const targetUrl = new URL(raw, `http://dashboard.invalid${urlPath}`);
+      const targetFile = fileURLToPath(new URL(raw, pathToFileURL(filePath)));
+      const ext = extname(targetFile).toLowerCase();
+      if (!MIME[ext] || !isAllowedPath(root, targetFile) || !isAllowedPath(docsRoot, targetFile)) return;
+      if (files.has(targetUrl.pathname)) return;
+      files.set(targetUrl.pathname, targetFile);
+      if (ext === ".html" && depth < 3) {
+        queue.push([targetUrl.pathname, targetFile, depth + 1]);
+      }
+    } catch { /* ignore malformed relative URL */ }
+  }
   while (queue.length > 0) {
     const [urlPath, filePath, depth] = queue.shift();
-    if (depth > 2) continue;
+    if (depth > 3) continue;
     let docText;
     try {
       docText = readFileSync(filePath, "utf8");
     } catch {
       continue;
     }
-    let m;
-    while ((m = attrRx.exec(docText)) !== null) {
-      const raw = m[1].trim();
-      if (!raw || raw.startsWith("#") || raw.startsWith("/") || /^[a-z][a-z0-9+.-]*:/i.test(raw)) continue;
-      try {
-        const targetUrl = new URL(raw, `http://dashboard.invalid${urlPath}`);
-        const targetFile = fileURLToPath(new URL(raw, pathToFileURL(filePath)));
-        const ext = extname(targetFile).toLowerCase();
-        if (!MIME[ext] || !isAllowedPath(root, targetFile) || !isAllowedPath(docsRoot, targetFile)) continue;
-        if (files.has(targetUrl.pathname)) continue;
-        files.set(targetUrl.pathname, targetFile);
-        if (ext === ".html" && depth < 2) {
-          queue.push([targetUrl.pathname, targetFile, depth + 1]);
-        }
-      } catch { /* ignore malformed relative URL */ }
+    for (const m of docText.matchAll(attrRx)) {
+      registerDocRef(urlPath, filePath, depth, m[1]);
+    }
+    for (const m of docText.matchAll(jsonAssetRx)) {
+      registerDocRef(urlPath, filePath, depth, m[2]);
     }
   }
   return files;
@@ -705,6 +727,28 @@ ${cards}
 </body>
 </html>
 `;
+}
+
+export function parseByteRange(rangeHeader, size) {
+  if (typeof rangeHeader !== "string" || !rangeHeader.trim()) return null;
+  const trimmed = rangeHeader.trim();
+  if (!/^bytes=/i.test(trimmed)) return null;
+  const spec = trimmed.slice(6).trim();
+  if (!spec || spec.includes(",")) return null;
+  const match = /^(\d*)-(\d*)$/.exec(spec);
+  if (!match || (match[1] === "" && match[2] === "")) return { invalid: true };
+  if (size <= 0) return { invalid: true };
+  if (match[1] === "") {
+    const suffix = Number(match[2]);
+    if (!Number.isSafeInteger(suffix) || suffix <= 0) return { invalid: true };
+    const start = Math.max(0, size - suffix);
+    return { start, end: size - 1 };
+  }
+  const start = Number(match[1]);
+  if (!Number.isSafeInteger(start) || start >= size) return { invalid: true };
+  const end = match[2] === "" ? size - 1 : Number(match[2]);
+  if (!Number.isSafeInteger(end) || end < start) return { invalid: true };
+  return { start, end: Math.min(end, size - 1) };
 }
 
 export function createHubServer(options = {}) {
@@ -855,15 +899,48 @@ export function createHubServer(options = {}) {
       if (!target) { res.writeHead(404); res.end("Not found"); return; }
       const [realRoot, realTarget] = await Promise.all([realpath(proj.root), realpath(target)]);
       if (!isAllowedPath(realRoot, realTarget)) { res.writeHead(404); res.end("Not found"); return; }
-      let body = await readFile(realTarget);
+      const contentType = MIME[extname(realTarget).toLowerCase()] || "application/octet-stream";
       if (subPath === "/docs/status.html" && inboxEnabled && auth.userAllowed) {
+        let body = await readFile(realTarget);
         const text = body.toString("utf8");
         const inject = `<script src="/_hub/inbox.js" defer></script></body>`;
         body = Buffer.from(text.includes("</body>") ? text.replace("</body>", inject) : text + inject);
+        res.writeHead(200, { "Content-Type": contentType, "Content-Length": body.length });
+        res.end(req.method === "HEAD" ? undefined : body);
+        return;
       }
-      const contentType = MIME[extname(realTarget).toLowerCase()] || "application/octet-stream";
-      res.writeHead(200, { "Content-Type": contentType, "Content-Length": body.length });
-      res.end(req.method === "HEAD" ? undefined : body);
+      const fileStat = await stat(realTarget);
+      if (!fileStat.isFile()) { res.writeHead(404); res.end("Not found"); return; }
+      const size = fileStat.size;
+      const range = parseByteRange(req.headers.range, size);
+      if (range?.invalid) {
+        res.writeHead(416, {
+          "Accept-Ranges": "bytes",
+          "Content-Range": `bytes */${size}`,
+        });
+        res.end();
+        return;
+      }
+      const streamOpts = range ? { start: range.start, end: range.end } : undefined;
+      const length = range ? (range.end - range.start + 1) : size;
+      const headers = {
+        "Content-Type": contentType,
+        "Content-Length": length,
+        "Accept-Ranges": "bytes",
+        ...(range ? { "Content-Range": `bytes ${range.start}-${range.end}/${size}` } : {}),
+      };
+      res.writeHead(range ? 206 : 200, headers);
+      if (req.method === "HEAD" || length === 0) {
+        res.end();
+        return;
+      }
+      const stream = createReadStream(realTarget, streamOpts);
+      stream.on("error", () => {
+        if (!res.headersSent) res.writeHead(500);
+        res.destroy();
+      });
+      res.on("close", () => { if (!stream.destroyed) stream.destroy(); });
+      stream.pipe(res);
     } catch (error) {
       const missing = ["ENOENT", "ENOTDIR", "EISDIR"].includes(error.code);
       res.writeHead(missing ? 404 : 500);

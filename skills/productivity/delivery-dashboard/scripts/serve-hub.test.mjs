@@ -413,3 +413,111 @@ test("serve-hub resolves subfolder slugs under roots, allows transitive docs HTM
     assert.equal(failStatus, 2);
   });
 });
+
+test("serve-hub serves allowlisted media MIME types, depth-3 JSON/JS refs, and HTTP 206 byte ranges", async () => {
+  await withHub(({ root, outside }) => {
+    const assetsDir = join(root, "audio-lab", "docs", "examples", "assets");
+    mkdirSync(join(root, "audio-lab", "docs", "research"), { recursive: true });
+    mkdirSync(assetsDir, { recursive: true });
+    mkdirSync(join(root, "audio-lab", ".scratch"), { recursive: true });
+
+    writeFileSync(join(assetsDir, "take.mp3"), Buffer.from("0123456789ABCDEF"));
+    writeFileSync(join(assetsDir, "stem.mp3"), Buffer.from("STEM-AUDIO-BYTES"));
+    writeFileSync(join(assetsDir, "seed.wav"), Buffer.from("RIFFDATA"));
+    writeFileSync(join(assetsDir, "caps.vtt"), "WEBVTT\n\n00:00.000 --> 00:01.000\nHi\n");
+    writeFileSync(join(assetsDir, "unlinked.mp3"), Buffer.from("NOPE"));
+    writeFileSync(join(root, "audio-lab", ".scratch", "priv.mp3"), Buffer.from("PRIV"));
+    writeFileSync(join(root, "audio-lab", ".env"), "SECRET=1\n");
+    writeFileSync(join(outside, "ext.mp3"), Buffer.from("EXTERNAL"));
+    symlinkSync(join(outside, "ext.mp3"), join(assetsDir, "ext.mp3"));
+
+    // Depth 3: status.html -> index.html -> research/doc.html -> examples/bench.html -> assets/*
+    writeFileSync(
+      join(root, "audio-lab", "docs", "examples", "bench.html"),
+      `<!doctype html><html><body>
+<audio controls src="assets/take.mp3"></audio>
+<audio controls src="assets/seed.wav"></audio>
+<track src="assets/caps.vtt">
+<a href="assets/ext.mp3">escape</a>
+<a href="../../.scratch/priv.mp3">scratch</a>
+<script>
+const TRACKS = [{ id: "s1", "url": "assets/stem.mp3" }, { id: "bad", "url": "../../.env" }, { id: "tpl", "url": "assets/\${name}.mp3" }];
+</script>
+</body></html>`,
+    );
+    writeFileSync(
+      join(root, "audio-lab", "docs", "research", "doc.html"),
+      '<!doctype html><html><body><a href="../examples/bench.html">Bench</a></body></html>',
+    );
+    writeFileSync(
+      join(root, "audio-lab", "docs", "index.html"),
+      '<!doctype html><html><body><a href="research/doc.html">Doc</a></body></html>',
+    );
+    writeFileSync(
+      join(root, "audio-lab", "docs", "status.html"),
+      makeDashboard({
+        project: "Audio Lab",
+        entries: [{ id: "1", date: "2027-01-01", title: "Bench", links: [{ href: "index.html" }] }],
+      }),
+    );
+  }, async ({ base }) => {
+    const takeUrl = `${base}/audio-lab/docs/examples/assets/take.mp3`;
+    const stemUrl = `${base}/audio-lab/docs/examples/assets/stem.mp3`;
+    const wavUrl = `${base}/audio-lab/docs/examples/assets/seed.wav`;
+    const vttUrl = `${base}/audio-lab/docs/examples/assets/caps.vtt`;
+
+    // Full 200 OK exposes Accept-Ranges and proper MIME types.
+    const full = await fetch(takeUrl);
+    assert.equal(full.status, 200);
+    assert.equal(full.headers.get("content-type"), "audio/mpeg");
+    assert.equal(full.headers.get("accept-ranges"), "bytes");
+    assert.equal(await full.text(), "0123456789ABCDEF");
+
+    // JSON/JS-declared audio URL inside depth-3 HTML page is allowlisted.
+    const stem = await fetch(stemUrl);
+    assert.equal(stem.status, 200);
+    assert.equal(stem.headers.get("content-type"), "audio/mpeg");
+    assert.equal(await stem.text(), "STEM-AUDIO-BYTES");
+
+    assert.equal((await fetch(wavUrl)).headers.get("content-type"), "audio/wav");
+    assert.equal((await fetch(vttUrl)).headers.get("content-type"), "text/vtt; charset=utf-8");
+
+    // Single byte range -> 206 Partial Content.
+    const part = await fetch(takeUrl, { headers: { Range: "bytes=0-3" } });
+    assert.equal(part.status, 206);
+    assert.equal(part.headers.get("content-type"), "audio/mpeg");
+    assert.equal(part.headers.get("accept-ranges"), "bytes");
+    assert.equal(part.headers.get("content-range"), "bytes 0-3/16");
+    assert.equal(part.headers.get("content-length"), "4");
+    assert.equal(await part.text(), "0123");
+
+    // Suffix byte range -> 206 Partial Content.
+    const suffix = await fetch(takeUrl, { headers: { Range: "bytes=-4" } });
+    assert.equal(suffix.status, 206);
+    assert.equal(suffix.headers.get("content-range"), "bytes 12-15/16");
+    assert.equal(await suffix.text(), "CDEF");
+
+    // HEAD with Range returns headers without body.
+    const head = await fetch(takeUrl, { method: "HEAD", headers: { Range: "bytes=2-5" } });
+    assert.equal(head.status, 206);
+    assert.equal(head.headers.get("content-range"), "bytes 2-5/16");
+    assert.equal(head.headers.get("content-length"), "4");
+    assert.equal(await head.text(), "");
+
+    // Out-of-bounds range -> 416 Range Not Satisfiable.
+    const oob = await fetch(takeUrl, { headers: { Range: "bytes=9999-10000" } });
+    assert.equal(oob.status, 416);
+    assert.equal(oob.headers.get("accept-ranges"), "bytes");
+    assert.equal(oob.headers.get("content-range"), "bytes */16");
+
+    // Security boundaries stay closed.
+    for (const bad of [
+      "/audio-lab/docs/examples/assets/unlinked.mp3",
+      "/audio-lab/docs/examples/assets/ext.mp3",
+      "/audio-lab/.scratch/priv.mp3",
+      "/audio-lab/.env",
+    ]) {
+      assert.equal((await fetch(`${base}${bad}`)).status, 404, `expected 404 for ${bad}`);
+    }
+  });
+});
