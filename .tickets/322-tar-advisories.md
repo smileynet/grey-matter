@@ -1,12 +1,13 @@
 ---
 id: "322"
 title: "Move the packaging scripts to a tar release without the open advisories"
-status: open
+status: in_progress
 blocked_by: []
 validation_criteria:
   - "npm audit reports no high severity finding for the locked dependencies"
   - "Release artifact and integration tests pass with the new version, and rebuilt archives are reproducible"
 tags: ["stream:tooling", "kind:bug"]
+assignee: "claude"
 ---
 ## What to build
 
