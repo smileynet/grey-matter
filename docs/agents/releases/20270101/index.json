@@ -6,38 +6,38 @@
     {
       "product": "grey-matter",
       "version": "0.3.0",
-      "candidateSha": "6b8e3676e28afd824b91f2ffbfde7f2bf48be067",
+      "candidateSha": "ff41c792fe9618192982433425da2cecc462092f",
       "repository": "smileynet/grey-matter",
-      "metadataSha256": "791f69bfa9f9183f208bf1c5ffef91306203a18cce1af5addb0a1011407a77e3",
-      "verificationSha256": "9416e37844fec3e4680e22382b9dc54453f87161f601923c00fbc430208a0694",
+      "metadataSha256": "192dcae3f4804a1c661785a8978aa37568a45e040a8e55952a9e815953a1953e",
+      "verificationSha256": "04a08f2ddd4d5a07e93b92e606b16014cc8160a514a7d62d743c6b5769323dfe",
       "notes": {
         "file": "docs/agents/releases/20270101/grey-matter/release-notes.md",
-        "sha256": "d2eadb75affe32650b1388d1f373516469499acb0006186e22c851906a932901"
+        "sha256": "d37d0a16232c10d2956f83f611ad45573c2d45ccb79f95b939891b6195e8ba64"
       },
       "gates": {
         "scope": {
           "file": "docs/agents/releases/20270101/gates/grey-matter-scope.json",
-          "sha256": "cd050faaed3eebae902630efc774b43add94707de1021e48eed56cdeeee86acb"
+          "sha256": "e60dec8dc33e6f8934a00251b34fbfb3fad8f8a0bc612b35ea65569c1e334d3b"
         },
         "compatibility": {
           "file": "docs/agents/releases/20270101/gates/grey-matter-compatibility.json",
-          "sha256": "f456a985a28c4101b477953cc5a2379fe0b51c621042102f074f3fe56516778d"
+          "sha256": "978ded057ca704aeba7bcaa6dce109a329c437c59d744216eeaa300e4f8c04ae"
         },
         "upgrade": {
           "file": "docs/agents/releases/20270101/gates/grey-matter-upgrade.json",
-          "sha256": "714a63ea628ceb4aa09b059277f5a38128b19c47fc8f1f8b4d8145d273c88696"
+          "sha256": "e58aeac4bb79af77230293c3924292a214e751f0efa31ced2c3328720d495585"
         },
         "platform-approval": {
           "file": "docs/agents/releases/20270101/gates/grey-matter-platform-approval.json",
-          "sha256": "a3e0470b8839a0175e3fae5b7e12d5739024f17bd3650876f60730ea2b82ccd5"
+          "sha256": "e6493026f369f49060eb905c67c4e5d8e8f3618d26ca29bcff1cf83cba89a772"
         },
         "final-audit": {
           "file": "docs/agents/releases/20270101/gates/grey-matter-final-audit.json",
-          "sha256": "8f87b44cad030fe563a4e1ffee58fc52714fbe6f224007a792d3f46dd82eb10b"
+          "sha256": "2b77a068b5b80099341e10c501ec61515ecbdeb79fe7a1f30dacf28591a056ec"
         },
         "staging": {
           "file": "docs/agents/releases/20270101/gates/grey-matter-staging.json",
-          "sha256": "0800d903ce466d86afe4b8b3dfb3f1f7877c2fc236f979824f249d28e9f4c043"
+          "sha256": "9e7b7f0019b1caef9c90dbb79a04743b36fbec6f36bb75cccfbcf93ba9cee8c1"
         }
       }
     },

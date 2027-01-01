@@ -3,7 +3,7 @@
 Two checked release candidates. The owner approved publishing both once every check passed.
 
 - tkt: `43941d85b080eaff610c0fb2acd58f006f27797f`, built by [GitHub Actions run 53193190505](https://github.com/smileynet/tkt/actions/runs/53193190505). [Notes](tkt/release-notes.md)
-- grey-matter: `6b8e3676e28afd824b91f2ffbfde7f2bf48be067`. [Notes](grey-matter/release-notes.md)
+- grey-matter: `ff41c792fe9618192982433425da2cecc462092f`. [Notes](grey-matter/release-notes.md)
 - Six gate receipts for each in `gates/`, with evidence and limits
 
 Publish tkt first. To check the tkt candidate, in a clean checkout of this branch:

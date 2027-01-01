@@ -4,13 +4,13 @@
   "gate": "compatibility",
   "product": "grey-matter",
   "version": "0.3.0",
-  "candidateSha": "6b8e3676e28afd824b91f2ffbfde7f2bf48be067",
+  "candidateSha": "ff41c792fe9618192982433425da2cecc462092f",
   "status": "pass",
   "blockers": [],
   "summary": "The skills match the tkt 0.7.1 program. tkt 0.6.0 and feat 0.8.0 or later are already released.",
   "evidence": [
     "verify-tkt-usage passed against the sealed tkt 0.7.1 program: 31 commands, 0 findings.",
-    "tkt v0.6.0 is on GitHub. feat v0.10.0 is released on its own host and installed here."
+    "tkt v0.7.1 was published on GitHub and crates.io before this release. feat v0.10.0 is released on its own host and installed here."
   ],
   "limits": "Kimi was checked with its package validator, not in the Kimi app. Kiro, Kiro Crew, Crush and OpenCode are no longer tested. On Windows only the Codex upgrade was run.",
   "publicationPerformed": false

@@ -4,12 +4,12 @@
   "gate": "final-audit",
   "product": "grey-matter",
   "version": "0.3.0",
-  "candidateSha": "6b8e3676e28afd824b91f2ffbfde7f2bf48be067",
+  "candidateSha": "ff41c792fe9618192982433425da2cecc462092f",
   "status": "pass",
   "blockers": [],
-  "summary": "An independent review of this exact candidate found no blocker.",
+  "summary": "Independent reviews of 6b8e367 and of every change since then found no blocker.",
   "evidence": [
-    "Archive hashes match, files match source, and no tickets, secrets or private home paths were found. All 705 pinned links resolve inside the candidate.",
+    "6b8e3676e28afd824b91f2ffbfde7f2bf48be067 was reviewed in full: archive hashes and files match source, and no tickets, secrets or private home paths were found. The MCP guidance added after it was reviewed twice, corrected, and checked against the MCP specification, RFC 9728 and local runs. Minor wording points remain.",
     "npm audit reported 0 vulnerabilities.",
     "Known limit: retrying a stopped run while GitHub's release list lags can create a second draft. Confirm the draft shows in the release list before any retry."
   ],

@@ -4,7 +4,7 @@
   "gate": "staging",
   "product": "grey-matter",
   "version": "0.3.0",
-  "candidateSha": "6b8e3676e28afd824b91f2ffbfde7f2bf48be067",
+  "candidateSha": "ff41c792fe9618192982433425da2cecc462092f",
   "status": "pass",
   "blockers": [],
   "summary": "The index binds the sealed archives, evidence and notes of this exact candidate by digest.",

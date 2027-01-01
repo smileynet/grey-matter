@@ -10,37 +10,37 @@
     {
       "file": "docs/agents/releases/20270101/README.md",
       "size": 670,
-      "sha256": "a79fd80ea7292dbd31c571b89f6a9029dab6d584656f079d8b2de8153fa0b5a7"
+      "sha256": "0c20c9c0f7d0e5def8149085bd439d2737ef4adef02aab2528f9cfc2a32f8bef"
     },
     {
       "file": "docs/agents/releases/20270101/gates/grey-matter-compatibility.json",
-      "size": 755,
-      "sha256": "f456a985a28c4101b477953cc5a2379fe0b51c621042102f074f3fe56516778d"
+      "size": 800,
+      "sha256": "978ded057ca704aeba7bcaa6dce109a329c437c59d744216eeaa300e4f8c04ae"
     },
     {
       "file": "docs/agents/releases/20270101/gates/grey-matter-final-audit.json",
-      "size": 902,
-      "sha256": "8f87b44cad030fe563a4e1ffee58fc52714fbe6f224007a792d3f46dd82eb10b"
+      "size": 1087,
+      "sha256": "2b77a068b5b80099341e10c501ec61515ecbdeb79fe7a1f30dacf28591a056ec"
     },
     {
       "file": "docs/agents/releases/20270101/gates/grey-matter-platform-approval.json",
       "size": 776,
-      "sha256": "a3e0470b8839a0175e3fae5b7e12d5739024f17bd3650876f60730ea2b82ccd5"
+      "sha256": "e6493026f369f49060eb905c67c4e5d8e8f3618d26ca29bcff1cf83cba89a772"
     },
     {
       "file": "docs/agents/releases/20270101/gates/grey-matter-scope.json",
-      "size": 824,
-      "sha256": "cd050faaed3eebae902630efc774b43add94707de1021e48eed56cdeeee86acb"
+      "size": 979,
+      "sha256": "e60dec8dc33e6f8934a00251b34fbfb3fad8f8a0bc612b35ea65569c1e334d3b"
     },
     {
       "file": "docs/agents/releases/20270101/gates/grey-matter-staging.json",
       "size": 714,
-      "sha256": "0800d903ce466d86afe4b8b3dfb3f1f7877c2fc236f979824f249d28e9f4c043"
+      "sha256": "9e7b7f0019b1caef9c90dbb79a04743b36fbec6f36bb75cccfbcf93ba9cee8c1"
     },
     {
       "file": "docs/agents/releases/20270101/gates/grey-matter-upgrade.json",
       "size": 712,
-      "sha256": "714a63ea628ceb4aa09b059277f5a38128b19c47fc8f1f8b4d8145d273c88696"
+      "sha256": "e58aeac4bb79af77230293c3924292a214e751f0efa31ced2c3328720d495585"
     },
     {
       "file": "docs/agents/releases/20270101/gates/tkt-compatibility.json",
@@ -74,13 +74,13 @@
     },
     {
       "file": "docs/agents/releases/20270101/grey-matter/release-notes.md",
-      "size": 17861,
-      "sha256": "d2eadb75affe32650b1388d1f373516469499acb0006186e22c851906a932901"
+      "size": 18180,
+      "sha256": "d37d0a16232c10d2956f83f611ad45573c2d45ccb79f95b939891b6195e8ba64"
     },
     {
       "file": "docs/agents/releases/20270101/index.json",
       "size": 4207,
-      "sha256": "904929243c9b5c38e74ec5429694efb2c22a261a71ec13f9be5628ef4b55dec4"
+      "sha256": "a3b44f1d4fb9da4cae4120a919f50f393f2bdb0f0c914f71f076149f2a70607c"
     },
     {
       "file": "docs/agents/releases/20270101/tkt/annotated-tag.txt",
