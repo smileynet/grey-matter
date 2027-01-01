@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "mode": "product-evidence",
+  "publishable": false,
+  "candidateSha": "ff41c792fe9618192982433425da2cecc462092f",
+  "product": "grey-matter",
+  "version": "0.3.0",
+  "platform": {
+    "os": "win32",
+    "release": "10.0.26300",
+    "arch": "x64",
+    "node": "v24.22.3"
+  },
+  "commands": [
+    [
+      "D:\\code\\release-tools-20270101\\node\\node.exe",
+      "scripts/gate.mjs",
+      "pre-release"
+    ]
+  ],
+  "checks": [
+    {
+      "command": [
+        "D:\\code\\release-tools-20270101\\node\\node.exe",
+        "scripts/gate.mjs",
+        "pre-release"
+      ],
+      "started": "2027-01-01T20:38:09.761Z",
+      "finished": "2027-01-01T20:46:39.625Z",
+      "exit": 0,
+      "signal": null,
+      "error": null,
+      "log": "1-product.log",
+      "sha256": "09024bfa4b87bb1c56278a4178029485aa37487b15a1b13a6b1c37ae3e0e8bdd"
+    }
+  ],
+  "pending": [
+    "native",
+    "scope",
+    "compatibility",
+    "remaining-platforms"
+  ]
+}

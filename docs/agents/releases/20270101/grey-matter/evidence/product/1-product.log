@@ -1,0 +1,44 @@
+gate pre-release: 43 of 43 check(s) selected (every check in the stage)
+  [ok  ]    0.4s  plugin-manifest
+  [ok  ]    0.7s  crew-app
+  [ok  ]    5.0s  kimi-plugin-package
+  [ok  ]    0.1s  skill-syntax
+  [ok  ]    0.1s  invocation-policy
+  [ok  ]    0.3s  doc-links
+  [ok  ]    0.1s  provider-fallback
+  [ok  ]    0.2s  home-path
+  [ok  ]    0.1s  mcp-hygiene
+  [ok  ]    0.5s  mcp-hygiene-test
+  [ok  ]    0.1s  skill-sanitation
+  [ok  ]    0.2s  skill-sanitation-test
+  [ok  ]    0.1s  retired-skills
+  [ok  ]    0.1s  retired-skills-test
+  [ok  ]    4.8s  gs-reference-helpers
+  [ok  ]    0.1s  line-craft-shapes
+  [ok  ]    0.1s  gates-coverage
+  [ok  ]    0.6s  git-fixture-isolation
+  [ok  ]   48.6s  gate-runner (measured 16.7s on 2026-11-01)
+  [ok  ]    0.1s  ticket-graph
+  [ok  ]    0.2s  skill-intent
+  [ok  ]    0.3s  skill-syntax-fixtures
+  [ok  ]    0.2s  test-fixtures
+  [ok  ]    2.2s  knowledge-relocation
+  [ok  ]    1.3s  agent-guidance
+  [ok  ]    1.2s  crew-uninstall
+  [ok  ]    1.5s  repo-survey
+  [ok  ]   10.4s  artifact-hygiene
+  [ok  ]    0.2s  agent-shell-probe
+  [ok  ]    1.4s  dashboard-contract
+  [ok  ]    1.6s  dashboard-hub
+  [ok  ]    0.9s  review-receipt
+  [ok  ]    8.9s  critic-model-probe (measured 0.3s on 2026-11-01)
+  [ok  ]    0.4s  orchestrate-spike-fixture
+  [ok  ]    3.9s  harness-versions
+  [ok  ]    1.9s  static-check-fixtures
+  [ok  ]    5.3s  home-path-fixtures (measured 0.5s on 2026-11-01)
+  [ok  ]    0.1s  provider-fallback-fixtures
+  [ok  ]    0.4s  release-units
+  [ok  ]    6.4s  tkt-usage-compatibility
+  [ok  ]   97.1s  deployer
+  [ok  ]   19.8s  auto-sync (measured 2.5s on 2026-11-25)
+  [ok  ]  280.5s  release-integration

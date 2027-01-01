@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "mode": "candidate-verification",
+  "publishable": false,
+  "candidateSha": "ff41c792fe9618192982433425da2cecc462092f",
+  "product": "grey-matter",
+  "version": "0.3.0",
+  "metadataSha256": "192dcae3f4804a1c661785a8978aa37568a45e040a8e55952a9e815953a1953e",
+  "phases": {
+    "product": "pass",
+    "native": "pass"
+  },
+  "plan": {
+    "product": [
+      [
+        "D:\\code\\release-tools-20270101\\node\\node.exe",
+        "scripts/gate.mjs",
+        "pre-release"
+      ]
+    ],
+    "native": [
+      {
+        "host": "codex",
+        "asset": "grey-matter-0.3.0-codex.tar.gz",
+        "sha256": "988e69eb2539f593c0a453bab8b995851af749b4f2a01d0be354ec70bce2c1b5",
+        "binary": "codex"
+      },
+      {
+        "host": "claude",
+        "asset": "grey-matter-0.3.0-claude.tar.gz",
+        "sha256": "6a417530b13bfa65e34bec14e9d87b0e376ef8cf672a5ffb8850a3cd319ad97c",
+        "binary": "claude"
+      },
+      {
+        "host": "agy",
+        "asset": "grey-matter-0.3.0-agy.tar.gz",
+        "sha256": "c6614970037f06b485eb19b5cf35d1bd0970c10e6d5c3c524874d6ae1f156100",
+        "binary": "agy"
+      },
+      {
+        "host": "kimi",
+        "asset": "grey-matter-0.3.0-kimi.tar.gz",
+        "sha256": "06682d6a3cf9711d67ecf66371ca893eb9717cae06fd3ec385f11d928771386e",
+        "binary": "D:/code/release-tools-20270101/kimi/scripts/validate_plugin.py"
+      },
+      {
+        "host": "qwen",
+        "asset": "grey-matter-0.3.0-qwen.tar.gz",
+        "sha256": "56f24a77e8d6aba331b34d0a6e461fd9bc08c06b6255be2028ecbc3bcd71a95a",
+        "binary": "D:/code/release-tools-20270101/qwen/node_modules/@qwen-code/qwen-code/cli-entry.js"
+      }
+    ]
+  },
+  "pending": [
+    "scope",
+    "compatibility",
+    "upgrade",
+    "platform-approval",
+    "final-audit",
+    "staging"
+  ],
+  "started": "2027-01-01T20:38:09.439Z",
+  "productEvidence": {
+    "file": "product/product-evidence.json",
+    "sha256": "9440c15d26ce246d0d48824fddfd6c0613e52562654135321bc796231c1265f3",
+    "platform": {
+      "os": "win32",
+      "release": "10.0.26300",
+      "arch": "x64",
+      "node": "v24.22.3"
+    }
+  },
+  "nativeEvidence": {
+    "file": "native/native-evidence.json",
+    "sha256": "69361aae9f94a0480612d190101e84f9a959a58f0e2445206858c018d245ecc2",
+    "platform": {
+      "os": "win32",
+      "release": "10.0.26300",
+      "arch": "x64"
+    },
+    "isolation": {
+      "homes": "disposable",
+      "credentials": "environment allowlist; no user configuration",
+      "network": "not-enforced"
+    }
+  },
+  "finished": "2027-01-01T20:46:58.937Z"
+}
