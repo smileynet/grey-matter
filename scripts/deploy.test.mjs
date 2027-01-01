@@ -1515,6 +1515,31 @@ test("kirocrew: --no-kirocrew skips the app even when ~/.kiro/crew exists", () =
   } finally { removeTree(sb.home); }
 });
 
+test("kirocrew: notInUse in harnesses.json skips the app on install but not when asked for by name", () => {
+  const sb = homeSandbox({ harnesses: ["kiro"] });
+  try {
+    const kc = fakeKirocrew(sb), dir = join(sb.home, ".config", "grey-matter"), file = join(dir, "harnesses.json");
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(file, JSON.stringify({ notInUse: ["kirocrew", "typo"] }));
+    const r = runWithEnv(["--no-agy"], kc.env);
+    assert.equal(r.status, 0, r.stdout);
+    assert.match(r.stdout, /kirocrew skipped: marked not in use/);
+    assert.match(r.stdout + r.stderr, /unknown harness "typo"/);
+    assert.doesNotMatch(r.stdout, /kirocrew app:|older copy/);
+    assert.deepEqual(kc.calls(), []);
+
+    const named = runWithEnv(["kirocrew", "install", "--out", join(sb.home, "app")], kc.env);
+    assert.equal(named.status, 0, named.stdout);
+    assert.ok(kc.calls().length > 0);
+
+    writeFileSync(file, "{ broken");
+    const broken = runWithEnv(["--no-agy", "--dry-run"], kc.env);
+    assert.equal(broken.status, 0, broken.stdout);
+    assert.match(broken.stdout + broken.stderr, /ignoring .*harnesses\.json/);
+    assert.match(broken.stdout, /kirocrew app:/);
+  } finally { removeTree(sb.home); }
+});
+
 test("kirocrew: win32 .cmd shim resolves ahead of broken .exe and handles spaces and & in PATH", {
   skip: process.platform !== "win32",
 }, () => {

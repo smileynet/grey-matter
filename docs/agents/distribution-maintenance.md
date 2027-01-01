@@ -209,6 +209,14 @@ Verified 2026-11-08 (tickets 273-281): validate passed on the checkout as-is; in
 yielded 50 skills with bare-name aliases; the same-version refresh recipe and prune were
 exercised live (plugin moved 0.1.0 → 0.2.0, three stale cache dirs removed).
 
+### Apps you no longer use
+
+List them in `~/.config/grey-matter/harnesses.json` and every install skips them without
+reporting a stale copy: `{"notInUse": ["kirocrew"]}`. Accepted names: `agy`, `kirocrew`, `dsh`,
+`qwen`. It is a file because auto-sync timers and GUI-started agents do not read shell
+profiles; it holds no machine identity, so dotfiles may sync it. A copy already installed
+stays where it is, and `deploy.mjs <name> install` still works when you ask for it.
+
 ### Kiro Crew app
 
 Kiro Crew agents load a skill only through a `skill://` entry an enabled app registers; they
