@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "status": "staged",
+  "files": [
+    {
+      "file": "docs/agents/releases/20270101/.gitattributes",
+      "size": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "file": "docs/agents/releases/20270101/README.md",
+      "size": 670,
+      "sha256": "a79fd80ea7292dbd31c571b89f6a9029dab6d584656f079d8b2de8153fa0b5a7"
+    },
+    {
+      "file": "docs/agents/releases/20270101/gates/grey-matter-compatibility.json",
+      "size": 755,
+      "sha256": "f456a985a28c4101b477953cc5a2379fe0b51c621042102f074f3fe56516778d"
+    },
+    {
+      "file": "docs/agents/releases/20270101/gates/grey-matter-final-audit.json",
+      "size": 902,
+      "sha256": "8f87b44cad030fe563a4e1ffee58fc52714fbe6f224007a792d3f46dd82eb10b"
+    },
+    {
+      "file": "docs/agents/releases/20270101/gates/grey-matter-platform-approval.json",
+      "size": 776,
+      "sha256": "a3e0470b8839a0175e3fae5b7e12d5739024f17bd3650876f60730ea2b82ccd5"
+    },
+    {
+      "file": "docs/agents/releases/20270101/gates/grey-matter-scope.json",
+      "size": 824,
+      "sha256": "cd050faaed3eebae902630efc774b43add94707de1021e48eed56cdeeee86acb"
+    },
+    {
+      "file": "docs/agents/releases/20270101/gates/grey-matter-staging.json",
+      "size": 714,
+      "sha256": "0800d903ce466d86afe4b8b3dfb3f1f7877c2fc236f979824f249d28e9f4c043"
+    },
+    {
+      "file": "docs/agents/releases/20270101/gates/grey-matter-upgrade.json",
+      "size": 712,
+      "sha256": "714a63ea628ceb4aa09b059277f5a38128b19c47fc8f1f8b4d8145d273c88696"
+    },
+    {
+      "file": "docs/agents/releases/20270101/gates/tkt-compatibility.json",
+      "size": 874,
+      "sha256": "231cb4815498c8c99c865f602511ac2a8be13629b1b67a7b1af78114181425d7"
+    },
+    {
+      "file": "docs/agents/releases/20270101/gates/tkt-final-audit.json",
+      "size": 1137,
+      "sha256": "6a0e181913bff53f7ae345c8d5a5542176c9289b51f2fb7b9cc26c3a1f4ab2b1"
+    },
+    {
+      "file": "docs/agents/releases/20270101/gates/tkt-platform-approval.json",
+      "size": 1075,
+      "sha256": "037dab271b648aadb41caa393701f70cd67dfbb231140d26b61ba03507f9a497"
+    },
+    {
+      "file": "docs/agents/releases/20270101/gates/tkt-scope.json",
+      "size": 888,
+      "sha256": "d376ecad77082f0787445ce4e0285296b505d1317184e6bfba9cace55b11366e"
+    },
+    {
+      "file": "docs/agents/releases/20270101/gates/tkt-staging.json",
+      "size": 797,
+      "sha256": "fab1605f1bb3a42f667592737e2057202c953d8b3e847493830825d562c53922"
+    },
+    {
+      "file": "docs/agents/releases/20270101/gates/tkt-upgrade.json",
+      "size": 1077,
+      "sha256": "f725f815eeb62d266180a77193ae9482db97461eb83afd45adbf0f48087f745b"
+    },
+    {
+      "file": "docs/agents/releases/20270101/grey-matter/release-notes.md",
+      "size": 17861,
+      "sha256": "d2eadb75affe32650b1388d1f373516469499acb0006186e22c851906a932901"
+    },
+    {
+      "file": "docs/agents/releases/20270101/index.json",
+      "size": 4207,
+      "sha256": "904929243c9b5c38e74ec5429694efb2c22a261a71ec13f9be5628ef4b55dec4"
+    },
+    {
+      "file": "docs/agents/releases/20270101/tkt/annotated-tag.txt",
+      "size": 443,
+      "sha256": "eeb8505a78b3f338beab2274a230e9fcc3cecb01bf0cf11d5d01c7665985aa43"
+    },
+    {
+      "file": "docs/agents/releases/20270101/tkt/artifacts/SHA256SUMS",
+      "size": 530,
+      "sha256": "5192cf6ac9335fbed4923fcedb25bab0b5a93e011d9a88f84c180685f6fc28dc"
+    },
+    {
+      "file": "docs/agents/releases/20270101/tkt/artifacts/release-metadata.json",
+      "size": 47426,
+      "sha256": "07e39ee54394224c2dc9b2c697e409420325d33a7f0f74fbf98d81461daafc2e"
+    },
+    {
+      "file": "docs/agents/releases/20270101/tkt/artifacts/tkt-0.7.1-agy.tar.gz",
+      "size": 140404,
+      "sha256": "76f0d5814bde63f4c7124d8fe1333c24e4289053fb14f0643721b16d62c0b414"
+    },
+    {
+      "file": "docs/agents/releases/20270101/tkt/artifacts/tkt-0.7.1-claude.tar.gz",
+      "size": 141768,
+      "sha256": "9c2dc62a5198f2a920dceb14ff31e1426ac7fff767670a0311ef4e20752dc5ac"
+    },
+    {
+      "file": "docs/agents/releases/20270101/tkt/artifacts/tkt-0.7.1-codex.tar.gz",
+      "size": 139318,
+      "sha256": "71ae3671afe22b4e04bb62c8cdfc23b7cdd723423f8c232bf37fc041753d3afa"
+    },
+    {
+      "file": "docs/agents/releases/20270101/tkt/artifacts/tkt-0.7.1-kimi.tar.gz",
+      "size": 151171,
+      "sha256": "366e37ade54f9ca72358b3f686544a0cbd3f9b4d7fd6f5b71e97288e09835a70"
+    },
+    {
+      "file": "docs/agents/releases/20270101/tkt/artifacts/tkt-0.7.1-qwen.tar.gz",
+      "size": 141381,
+      "sha256": "7832ade4f110bed67ccb6bfe53890156b28deb693d109b716e8646bbbff0c85d"
+    },
+    {
+      "file": "docs/agents/releases/20270101/tkt/ci-identity.json",
+      "size": 468,
+      "sha256": "fca480e35e23df468571a1328a9f54cb59b476855564ff9a3843ad75ff4cabb8"
+    },
+    {
+      "file": "docs/agents/releases/20270101/tkt/evidence/native/native-evidence.json",
+      "size": 57815,
+      "sha256": "32337b6a267764fa08d21f72159d81b4ca02277e41f0602443c4df7bc0dc0b39"
+    },
+    {
+      "file": "docs/agents/releases/20270101/tkt/evidence/product/1-product.log",
+      "size": 58909,
+      "sha256": "79f248e88bd5f93ec563d81b4f2d3e39bd4a39d5bc42b37f496981518b08bdc9"
+    },
+    {
+      "file": "docs/agents/releases/20270101/tkt/evidence/product/product-evidence.json",
+      "size": 861,
+      "sha256": "97e36a3a812d03305ab7d7dfc377463456353288c8b3e60f6a2295de6cf51450"
+    },
+    {
+      "file": "docs/agents/releases/20270101/tkt/evidence/verification.json",
+      "size": 2489,
+      "sha256": "223d6221f4859078f69c1d305e5f0ff97fa6f1c625e219898f72e6cc9e6612d3"
+    },
+    {
+      "file": "docs/agents/releases/20270101/tkt/release-notes.md",
+      "size": 2088,
+      "sha256": "ea3e67b8f91fdd7bf4d99d10520361be2858c51454b5ce6e58649f13739b1a91"
+    },
+    {
+      "file": "docs/agents/releases/20270101/verify.mjs",
+      "size": 2188,
+      "sha256": "700e39d55d9b6dc0d0a8ef6ca13fca9a88778c6070cb99f7b30565b7451216fa"
+    }
+  ]
+}

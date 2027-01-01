@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "kind": "release-gate",
+  "gate": "scope",
+  "product": "tkt",
+  "version": "0.7.1",
+  "candidateSha": "43941d85b080eaff610c0fb2acd58f006f27797f",
+  "status": "pass",
+  "blockers": [],
+  "summary": "0.7.1 contains everything on the recorded source commit, including the 0.6.1 and 0.7.0 changes that were not published on GitHub. Every other open ticket waits until after this release.",
+  "evidence": [
+    "Owner, 2027-01-01, approved the prep scope and the deferral of all other open tickets. Recorded on tkt ticket 356.",
+    "Owner, 2027-01-01: \"publish both releases once everything passes\"."
+  ],
+  "limits": "Linux arm64 was built but not run. Kimi was checked with its package validator, not in the Kimi app. The installers ran against a local server, not the real download address. Kiro and OpenCode are no longer tested.",
+  "publicationPerformed": false
+}

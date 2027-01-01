@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "kind": "release-gate",
+  "gate": "final-audit",
+  "product": "grey-matter",
+  "version": "0.3.0",
+  "candidateSha": "6b8e3676e28afd824b91f2ffbfde7f2bf48be067",
+  "status": "pass",
+  "blockers": [],
+  "summary": "An independent review of this exact candidate found no blocker.",
+  "evidence": [
+    "Archive hashes match, files match source, and no tickets, secrets or private home paths were found. All 705 pinned links resolve inside the candidate.",
+    "npm audit reported 0 vulnerabilities.",
+    "Known limit: retrying a stopped run while GitHub's release list lags can create a second draft. Confirm the draft shows in the release list before any retry."
+  ],
+  "limits": "Kimi was checked with its package validator, not in the Kimi app. Kiro, Kiro Crew, Crush and OpenCode are no longer tested. On Windows only the Codex upgrade was run.",
+  "publicationPerformed": false
+}

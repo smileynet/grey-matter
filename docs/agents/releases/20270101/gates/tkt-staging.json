@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "kind": "release-gate",
+  "gate": "staging",
+  "product": "tkt",
+  "version": "0.7.1",
+  "candidateSha": "43941d85b080eaff610c0fb2acd58f006f27797f",
+  "status": "pass",
+  "blockers": [],
+  "summary": "The carrier holds the sealed plugin archives, evidence, notes and tag text, and binds the GitHub build by its run, file and seal digests.",
+  "evidence": [
+    "inventory.json hashes every carrier file.",
+    "verify.mjs reads the pushed commit with the publication reader and checks the live GitHub build."
+  ],
+  "limits": "Linux arm64 was built but not run. Kimi was checked with its package validator, not in the Kimi app. The installers ran against a local server, not the real download address. Kiro and OpenCode are no longer tested.",
+  "publicationPerformed": false
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "kind": "release-gate",
+  "gate": "platform-approval",
+  "product": "tkt",
+  "version": "0.7.1",
+  "candidateSha": "43941d85b080eaff610c0fb2acd58f006f27797f",
+  "status": "pass",
+  "blockers": [],
+  "summary": "All five platform builds succeeded, and the product and plugin checks passed on Windows, macOS and Linux.",
+  "evidence": [
+    "GitHub Actions run 53193190505: every job succeeded for the exact candidate.",
+    "tkt/evidence (Windows 11 x64): product checks and the Codex, Claude Code, Antigravity, Kimi and Qwen Code packages passed. The same checks passed on macOS arm64 and Ubuntu x64.",
+    "Installers from the sealed files: install over 0.6.0, reinstall, custom folder, missing file and altered file behaved correctly in Windows PowerShell 5.1 and 7, macOS and Linux."
+  ],
+  "limits": "Linux arm64 was built but not run. Kimi was checked with its package validator, not in the Kimi app. The installers ran against a local server, not the real download address. Kiro and OpenCode are no longer tested.",
+  "publicationPerformed": false
+}

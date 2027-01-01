@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "kind": "release-gate",
+  "gate": "compatibility",
+  "product": "tkt",
+  "version": "0.7.1",
+  "candidateSha": "43941d85b080eaff610c0fb2acd58f006f27797f",
+  "status": "pass",
+  "blockers": [],
+  "summary": "The built Windows program works with feat 0.10.0, and its commands match what the tkt and grey-matter 0.3.0 skills use.",
+  "evidence": [
+    "feat's tests/paired.py passed on Windows with feat 0.10.0 and the sealed 0.7.1 program.",
+    "grey-matter's verify-tkt-usage passed with the same program: 100 commands in the tkt pack and 31 in the grey-matter 0.3.0 pack, 0 findings."
+  ],
+  "limits": "Linux arm64 was built but not run. Kimi was checked with its package validator, not in the Kimi app. The installers ran against a local server, not the real download address. Kiro and OpenCode are no longer tested.",
+  "publicationPerformed": false
+}

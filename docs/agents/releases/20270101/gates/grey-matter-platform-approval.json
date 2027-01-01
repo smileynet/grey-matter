@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "kind": "release-gate",
+  "gate": "platform-approval",
+  "product": "grey-matter",
+  "version": "0.3.0",
+  "candidateSha": "6b8e3676e28afd824b91f2ffbfde7f2bf48be067",
+  "status": "pass",
+  "blockers": [],
+  "summary": "All 43 product checks and all five plugin packages passed on Windows, macOS and Linux.",
+  "evidence": [
+    "gate.mjs pre-release: 43 of 43 on each system.",
+    "Native install and load: Codex, Claude Code, Antigravity, Kimi and Qwen Code, each on Windows 11 x64, macOS arm64 and Ubuntu x64. Qwen Code was 0.36.0."
+  ],
+  "limits": "Kimi was checked with its package validator, not in the Kimi app. Kiro, Kiro Crew, Crush and OpenCode are no longer tested. On Windows only the Codex upgrade was run.",
+  "publicationPerformed": false
+}

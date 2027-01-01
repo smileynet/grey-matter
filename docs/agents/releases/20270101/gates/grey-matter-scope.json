@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "kind": "release-gate",
+  "gate": "scope",
+  "product": "grey-matter",
+  "version": "0.3.0",
+  "candidateSha": "6b8e3676e28afd824b91f2ffbfde7f2bf48be067",
+  "status": "pass",
+  "blockers": [],
+  "summary": "0.3.0 is the first GitHub release and contains everything on the recorded source commit. multi-harness-sweep was removed because it needs a private tool.",
+  "evidence": [
+    "Owner, 2027-01-01, approved the prep scope and the deferral of all other open tickets. Recorded on grey-matter ticket 321.",
+    "Owner, 2027-01-01: \"publish both releases once everything passes\"."
+  ],
+  "limits": "Kimi was checked with its package validator, not in the Kimi app. Kiro, Kiro Crew, Crush and OpenCode are no longer tested. On Windows only the Codex upgrade was run.",
+  "publicationPerformed": false
+}

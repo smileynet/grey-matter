@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "mode": "candidate-verification",
+  "publishable": false,
+  "candidateSha": "43941d85b080eaff610c0fb2acd58f006f27797f",
+  "product": "tkt",
+  "version": "0.7.1",
+  "metadataSha256": "07e39ee54394224c2dc9b2c697e409420325d33a7f0f74fbf98d81461daafc2e",
+  "phases": {
+    "product": "pass",
+    "native": "pass"
+  },
+  "plan": {
+    "product": [
+      [
+        "mise",
+        "run",
+        "check:release"
+      ]
+    ],
+    "native": [
+      {
+        "host": "codex",
+        "asset": "tkt-0.7.1-codex.tar.gz",
+        "sha256": "71ae3671afe22b4e04bb62c8cdfc23b7cdd723423f8c232bf37fc041753d3afa",
+        "binary": "codex"
+      },
+      {
+        "host": "claude",
+        "asset": "tkt-0.7.1-claude.tar.gz",
+        "sha256": "9c2dc62a5198f2a920dceb14ff31e1426ac7fff767670a0311ef4e20752dc5ac",
+        "binary": "claude"
+      },
+      {
+        "host": "agy",
+        "asset": "tkt-0.7.1-agy.tar.gz",
+        "sha256": "76f0d5814bde63f4c7124d8fe1333c24e4289053fb14f0643721b16d62c0b414",
+        "binary": "agy"
+      },
+      {
+        "host": "kimi",
+        "asset": "tkt-0.7.1-kimi.tar.gz",
+        "sha256": "366e37ade54f9ca72358b3f686544a0cbd3f9b4d7fd6f5b71e97288e09835a70",
+        "binary": "D:/code/release-tools-20270101/kimi/scripts/validate_plugin.py"
+      },
+      {
+        "host": "qwen",
+        "asset": "tkt-0.7.1-qwen.tar.gz",
+        "sha256": "7832ade4f110bed67ccb6bfe53890156b28deb693d109b716e8646bbbff0c85d",
+        "binary": "D:/code/release-tools-20270101/qwen/node_modules/@qwen-code/qwen-code/cli-entry.js"
+      }
+    ]
+  },
+  "pending": [
+    "scope",
+    "compatibility",
+    "upgrade",
+    "platform-approval",
+    "final-audit",
+    "staging"
+  ],
+  "started": "2027-01-01T19:58:18.600Z",
+  "productEvidence": {
+    "file": "product/product-evidence.json",
+    "sha256": "97e36a3a812d03305ab7d7dfc377463456353288c8b3e60f6a2295de6cf51450",
+    "platform": {
+      "os": "win32",
+      "release": "10.0.26300",
+      "arch": "x64",
+      "node": "v24.22.3"
+    }
+  },
+  "nativeEvidence": {
+    "file": "native/native-evidence.json",
+    "sha256": "32337b6a267764fa08d21f72159d81b4ca02277e41f0602443c4df7bc0dc0b39",
+    "platform": {
+      "os": "win32",
+      "release": "10.0.26300",
+      "arch": "x64"
+    },
+    "isolation": {
+      "homes": "disposable",
+      "credentials": "environment allowlist; no user configuration",
+      "network": "not-enforced"
+    }
+  },
+  "finished": "2027-01-01T20:02:24.829Z"
+}

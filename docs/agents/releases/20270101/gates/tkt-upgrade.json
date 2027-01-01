@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "kind": "release-gate",
+  "gate": "upgrade",
+  "product": "tkt",
+  "version": "0.7.1",
+  "candidateSha": "43941d85b080eaff610c0fb2acd58f006f27797f",
+  "status": "pass",
+  "blockers": [],
+  "summary": "A project made with the published 0.6.0 program opens unchanged in the built 0.7.1 program and keeps working.",
+  "evidence": [
+    "Windows x64, macOS arm64, macOS x64 (Rosetta) and Linux x64, using the sealed files: same four tickets and fields, reading changed no files, and note, close, ready, claim, new, cancel, init and validate worked.",
+    "Plugin upgrades from earlier packages (Antigravity, Claude, Codex) passed on macOS and Linux, and Codex on Windows.",
+    "Mixed 0.6.0 and 0.7.1 use of batch --input tickets can block a close; the release notes say to upgrade together."
+  ],
+  "limits": "Linux arm64 was built but not run. Kimi was checked with its package validator, not in the Kimi app. The installers ran against a local server, not the real download address. Kiro and OpenCode are no longer tested.",
+  "publicationPerformed": false
+}

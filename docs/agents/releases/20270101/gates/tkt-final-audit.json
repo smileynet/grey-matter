@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "kind": "release-gate",
+  "gate": "final-audit",
+  "product": "tkt",
+  "version": "0.7.1",
+  "candidateSha": "43941d85b080eaff610c0fb2acd58f006f27797f",
+  "status": "pass",
+  "blockers": [],
+  "summary": "An independent review found no blocker. Its text findings were fixed in this candidate.",
+  "evidence": [
+    "Full review of 5212a474562a855f8ebdf3e0c439ea0b0e6fedae. This candidate differs from it only in README.md, CHANGELOG.md and ticket files.",
+    "The publisher was simulated with slow and stale GitHub responses: no wrong bytes were published and the crate was never sent twice.",
+    "npm audit reported 0 vulnerabilities and OSV listed none for the 73 locked crates.",
+    "Known limit: retrying a stopped run while GitHub's release list lags can create a second draft. Confirm the draft shows in the release list before any retry."
+  ],
+  "limits": "Linux arm64 was built but not run. Kimi was checked with its package validator, not in the Kimi app. The installers ran against a local server, not the real download address. Kiro and OpenCode are no longer tested.",
+  "publicationPerformed": false
+}

@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "kind": "release-staging",
+  "status": "staged",
+  "entries": [
+    {
+      "product": "grey-matter",
+      "version": "0.3.0",
+      "candidateSha": "6b8e3676e28afd824b91f2ffbfde7f2bf48be067",
+      "repository": "smileynet/grey-matter",
+      "metadataSha256": "791f69bfa9f9183f208bf1c5ffef91306203a18cce1af5addb0a1011407a77e3",
+      "verificationSha256": "9416e37844fec3e4680e22382b9dc54453f87161f601923c00fbc430208a0694",
+      "notes": {
+        "file": "docs/agents/releases/20270101/grey-matter/release-notes.md",
+        "sha256": "d2eadb75affe32650b1388d1f373516469499acb0006186e22c851906a932901"
+      },
+      "gates": {
+        "scope": {
+          "file": "docs/agents/releases/20270101/gates/grey-matter-scope.json",
+          "sha256": "cd050faaed3eebae902630efc774b43add94707de1021e48eed56cdeeee86acb"
+        },
+        "compatibility": {
+          "file": "docs/agents/releases/20270101/gates/grey-matter-compatibility.json",
+          "sha256": "f456a985a28c4101b477953cc5a2379fe0b51c621042102f074f3fe56516778d"
+        },
+        "upgrade": {
+          "file": "docs/agents/releases/20270101/gates/grey-matter-upgrade.json",
+          "sha256": "714a63ea628ceb4aa09b059277f5a38128b19c47fc8f1f8b4d8145d273c88696"
+        },
+        "platform-approval": {
+          "file": "docs/agents/releases/20270101/gates/grey-matter-platform-approval.json",
+          "sha256": "a3e0470b8839a0175e3fae5b7e12d5739024f17bd3650876f60730ea2b82ccd5"
+        },
+        "final-audit": {
+          "file": "docs/agents/releases/20270101/gates/grey-matter-final-audit.json",
+          "sha256": "8f87b44cad030fe563a4e1ffee58fc52714fbe6f224007a792d3f46dd82eb10b"
+        },
+        "staging": {
+          "file": "docs/agents/releases/20270101/gates/grey-matter-staging.json",
+          "sha256": "0800d903ce466d86afe4b8b3dfb3f1f7877c2fc236f979824f249d28e9f4c043"
+        }
+      }
+    },
+    {
+      "product": "tkt",
+      "version": "0.7.1",
+      "candidateSha": "43941d85b080eaff610c0fb2acd58f006f27797f",
+      "repository": "smileynet/tkt",
+      "metadataSha256": "07e39ee54394224c2dc9b2c697e409420325d33a7f0f74fbf98d81461daafc2e",
+      "verificationSha256": "223d6221f4859078f69c1d305e5f0ff97fa6f1c625e219898f72e6cc9e6612d3",
+      "notes": {
+        "file": "docs/agents/releases/20270101/tkt/release-notes.md",
+        "sha256": "ea3e67b8f91fdd7bf4d99d10520361be2858c51454b5ce6e58649f13739b1a91"
+      },
+      "gates": {
+        "scope": {
+          "file": "docs/agents/releases/20270101/gates/tkt-scope.json",
+          "sha256": "d376ecad77082f0787445ce4e0285296b505d1317184e6bfba9cace55b11366e"
+        },
+        "compatibility": {
+          "file": "docs/agents/releases/20270101/gates/tkt-compatibility.json",
+          "sha256": "231cb4815498c8c99c865f602511ac2a8be13629b1b67a7b1af78114181425d7"
+        },
+        "upgrade": {
+          "file": "docs/agents/releases/20270101/gates/tkt-upgrade.json",
+          "sha256": "f725f815eeb62d266180a77193ae9482db97461eb83afd45adbf0f48087f745b"
+        },
+        "platform-approval": {
+          "file": "docs/agents/releases/20270101/gates/tkt-platform-approval.json",
+          "sha256": "037dab271b648aadb41caa393701f70cd67dfbb231140d26b61ba03507f9a497"
+        },
+        "final-audit": {
+          "file": "docs/agents/releases/20270101/gates/tkt-final-audit.json",
+          "sha256": "6a0e181913bff53f7ae345c8d5a5542176c9289b51f2fb7b9cc26c3a1f4ab2b1"
+        },
+        "staging": {
+          "file": "docs/agents/releases/20270101/gates/tkt-staging.json",
+          "sha256": "fab1605f1bb3a42f667592737e2057202c953d8b3e847493830825d562c53922"
+        }
+      },
+      "ci": {
+        "file": "docs/agents/releases/20270101/tkt/ci-identity.json",
+        "sha256": "fca480e35e23df468571a1328a9f54cb59b476855564ff9a3843ad75ff4cabb8"
+      },
+      "publication": {
+        "workflowSha": "43941d85b080eaff610c0fb2acd58f006f27797f",
+        "workflowId": 394865280,
+        "branch": "refs/heads/codex/release-tkt-0.7.1-6dfc4c5e",
+        "tag": {
+          "file": "docs/agents/releases/20270101/tkt/annotated-tag.txt",
+          "objectSha": "af029468696990f115b3d19ddb8d4d1539c41220"
+        }
+      }
+    }
+  ]
+}

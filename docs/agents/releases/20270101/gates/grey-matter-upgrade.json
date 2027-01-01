@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "kind": "release-gate",
+  "gate": "upgrade",
+  "product": "grey-matter",
+  "version": "0.3.0",
+  "candidateSha": "6b8e3676e28afd824b91f2ffbfde7f2bf48be067",
+  "status": "pass",
+  "blockers": [],
+  "summary": "Upgrades from earlier installs passed and left one copy of each skill.",
+  "evidence": [
+    "macOS and Linux: Antigravity, Claude, Codex and plain skill folders, installed together with the tkt 0.7.1 candidate.",
+    "Windows: Codex, with all 58 skills listed."
+  ],
+  "limits": "Kimi was checked with its package validator, not in the Kimi app. Kiro, Kiro Crew, Crush and OpenCode are no longer tested. On Windows only the Codex upgrade was run.",
+  "publicationPerformed": false
+}
