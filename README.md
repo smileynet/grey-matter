@@ -131,7 +131,7 @@ Crush, OpenCode, and Claude. Full results and the per-harness root table:
 `docs/agents/research/harness-behavior-probes.md`.
 
 **No longer actively tested:** kiro-cli, Kiro Crew, Crush and OpenCode, since January 2027. The
-deployer still supports them, but new releases are not checked against them.
+skills should still load there, but new releases are not checked against them.
 
 ## Maintainer checks
 
