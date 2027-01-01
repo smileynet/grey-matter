@@ -28,3 +28,15 @@ Upgrade tests start from 0.1.0, the only published version, and from the local 0
 - [ ] Checks pass for the exact candidate on Windows, macOS and Linux.
 - [ ] tkt v0.6.0 and feat v0.8.0 are out before publication.
 - [ ] v0.3.0 is published and verified, and stable points at it.
+
+## Note — 2027-01-01
+
+By: claude
+
+<!-- tkt-note:v1 35624-1798830870237043100 -->
+2027-01-01: candidate 9036bdac3308e9daf18ef19f2a2a778c3f13d798 (branch codex/release-grey-matter-0.3.0-cd48de3c, local only) replaces 431198f. Files and logs: D:/code/grey-matter-release-0.3.0-05.
+Product (43 of 43) and native (Codex, Claude, Antigravity, Kimi, Qwen) pass on Windows, macOS and Linux. Qwen was 0.32.0 on Windows and 0.36.0 on macOS and Linux.
+Upgrade probes, run with the tkt 0.7.1 candidate: Linux agy, bare, Claude, Codex, Kiro pass; macOS agy, bare, Claude, Codex, Crush pass; Windows Codex passes.
+Gaps: Kiro on macOS (not signed in), Crush on Linux (not installed), other upgrade probes on Windows (none exist).
+First runs that failed and why: c9382ef had a stale OpenCode model in a POSIX-only fixture (fixed in cd48de3) and a bundle without main and v0.1.0; Qwen 0.28.4 ignores hook args (README now asks for 0.29.10 or later); Qwen 1.0.0-preview.2 has no --consent; two macOS probes timed out during Spotlight indexing and passed alone.
+Publish after tkt 0.7.1. Not tagged, pushed or published; waiting for the owner's approval.
