@@ -1,6 +1,6 @@
 # Skill `SECURITY.md` Template (Elevated-Capability Skills)
 
-Elevated-capability skills (those that spawn subprocesses, invoke external CLIs/APIs, mutate Git refs, publish packages, or coordinate workers — for example `multi-harness-sweep`, `release`, `coordinate-delivery`, and `adopt-project`) should carry a concise `SECURITY.md` beside `SKILL.md`.
+Elevated-capability skills (those that spawn subprocesses, invoke external CLIs/APIs, mutate Git refs, publish packages, or coordinate workers — for example `release`, `coordinate-delivery`, and `adopt-project`) should carry a concise `SECURITY.md` beside `SKILL.md`.
 
 Do **not** bloat `SKILL.md` frontmatter `description` with security prose; keep trigger descriptions within the pack index budget and place the disclosure in `SECURITY.md`.
 

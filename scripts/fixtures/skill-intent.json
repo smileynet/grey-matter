@@ -40,9 +40,7 @@
     "game-project-audit",
     "tool-surface-audit"
   ],
-  "addedExplicit": [
-    "multi-harness-sweep"
-  ],
+  "addedExplicit": [],
   "explicit": [
     "adopt-project",
     "curate-docs",

@@ -7,6 +7,11 @@ aims to follow Semantic Versioning (pre-1.0: breaking changes bump the minor).
 ## [Unreleased]
 
 ### Added
+- `coordinate-delivery` runs an agreed outcome across several tickets: scoped work for isolated agents, an independent review, and one owner who integrates the result.
+- `tool-surface-audit` measures what each MCP server costs in context and how much it is used, then recommends keeping it, turning it off or replacing it with a command-line tool. It changes nothing until you approve. `node scripts/check-mcp-hygiene.mjs` checks a repository's MCP configuration for machine-specific paths, missing scripts and conflicting definitions.
+- `harness-changelog` notices when an agent app has updated itself, reads what changed and proposes adaptations.
+- `reconcile-tickets` ends a session by bringing every open ticket up to date and filing untracked work.
+- `changelog` and `readme` keep those two files current and written for users.
 - `game-project-audit` (say "run a game project audit") looks at a whole game project from several angles at once (architecture, interface, art and 3D assets, performance, tests, approved behavior) without changing it. It is for games, not apps or services. A coordinator rechecks the main claims, resolves where the audits overlap or disagree, and gives you one ranked list with the decisions only you can make. It ships shared audit rules, a catalogue of lenses with a worked finding for each main one, and a summary template. The art lens covers textures, materials and meshes built in code, and asks for a list of everything it did and did not look at.
 - Mark an app you no longer use in `~/.config/grey-matter/harnesses.json`, for example `{"notInUse": ["kirocrew"]}`, and every deploy skips it instead of reporting an outdated copy.
 - Qwen Code: `node scripts/deploy.mjs qwen install` builds and links an extension with every skill, and the README covers setup. Installing the repository directly with `qwen extensions install` reports success but loads no skills, so use the command instead. Each release also attaches a Qwen archive that installs without a clone. Its session-start notice works from any Windows shell, not only Git Bash.
