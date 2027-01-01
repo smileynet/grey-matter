@@ -1,7 +1,7 @@
 ---
 id: "329"
 title: "Qwen hooks run on Windows without Git Bash"
-status: open
+status: in_progress
 blocked_by: []
 priority: high
 validation_criteria:
@@ -10,6 +10,7 @@ validation_criteria:
   - "The native Qwen release check fails when a session-start hook does not succeed"
   - "The applicable gates and tests pass"
 tags: ["kind:bug", "stream:tooling"]
+assignee: "claude"
 ---
 The Qwen extension reuses Claude's hooks file, whose command is a quoted shell string. Started from cmd or PowerShell, Qwen 0.32.0 passes the quotes literally to node and every hook fails as a warning (tkt ticket 352).
 
