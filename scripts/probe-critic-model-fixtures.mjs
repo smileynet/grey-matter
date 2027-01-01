@@ -57,7 +57,7 @@ case "$*" in *no-such-model*) ${opts.accepts ? "" : `echo '{"type":"error","erro
 case "$*" in *#high*) ;; *) echo "missing #high variant" >&2; exit 1;; esac
 echo '{"type":"text","sessionID":"ses_fake","part":{"text":"OK"}}'` : `
 [ "$1" = "--version" ] && { echo "${opts.opencodeVersion ?? "1.99.9"}"; exit 0; }
-if [ "$1" = "export" ]; then echo '{"messages":[{"info":{"role":"assistant","providerID":"zai-coding-plan","modelID":"${opts.opencodeModel ?? "glm-5.3"}","variant":"high"}}]}'; exit 0; fi
+if [ "$1" = "export" ]; then echo '{"messages":[{"info":{"role":"assistant","providerID":"zai-coding-plan","modelID":"${opts.opencodeModel ?? "glm-5.4"}","variant":"high"}}]}'; exit 0; fi
 case "$*" in *no-such-model*) ${opts.accepts ? "" : `echo '{"type":"error","error":{"name":"UnknownError"}}'; exit 1`};; esac
 echo '{"type":"text","sessionID":"ses_fake","part":{"text":"OK"}}'`);
   }
