@@ -1,13 +1,14 @@
 ---
 id: "323"
 title: "Release publisher waits for GitHub to catch up and retries failed reads"
-status: open
+status: in_progress
 blocked_by: []
 validation_criteria:
   - "A fake GitHub whose release list, asset list or immutable flag lags no longer stops publication, and never yields a second draft"
   - "A failed read is retried a bounded number of times; a write is never repeated"
   - "tkt has synced the shared files and removed its own workaround"
 tags: ["stream:tooling", "kind:bug"]
+assignee: "claude"
 ---
 ## What to build
 
