@@ -1,7 +1,7 @@
 ---
 id: "321"
 title: "Release grey-matter 0.3.0 after tkt 0.6.0 and feat 0.8.0"
-status: in_progress
+status: done
 blocked_by: []
 priority: high
 validation_criteria:
@@ -25,9 +25,9 @@ Upgrade tests start from 0.1.0, the only published version, and from the local 0
 
 ## Acceptance criteria
 
-- [ ] Checks pass for the exact candidate on Windows, macOS and Linux.
-- [ ] tkt v0.6.0 and feat v0.8.0 are out before publication.
-- [ ] v0.3.0 is published and verified, and stable points at it.
+- [x] Checks pass for the exact candidate on Windows, macOS and Linux.
+- [x] tkt v0.6.0 and feat v0.8.0 are out before publication.
+- [x] v0.3.0 is published and verified, and stable points at it.
 
 ## Note — 2027-01-01
 
@@ -40,3 +40,12 @@ Upgrade probes, run with the tkt 0.7.1 candidate: Linux agy, bare, Claude, Codex
 Gaps: Kiro on macOS (not signed in), Crush on Linux (not installed), other upgrade probes on Windows (none exist).
 First runs that failed and why: c9382ef had a stale OpenCode model in a POSIX-only fixture (fixed in cd48de3) and a bundle without main and v0.1.0; Qwen 0.28.4 ignores hook args (README now asks for 0.29.10 or later); Qwen 1.0.0-preview.2 has no --consent; two macOS probes timed out during Spotlight indexing and passed alone.
 Publish after tkt 0.7.1. Not tagged, pushed or published; waiting for the owner's approval.
+
+## Resolution (2027-01-01)
+
+grey-matter 0.3.0 is published on GitHub with 54 skills. Approval record: branch codex/stage-20270101.
+
+### Verification
+1. ✓ Product, native and upgrade checks pass on Windows, macOS and Linux for the exact candidate, with any accepted gap recorded — "ff41c792: 43 of 43 product checks, five plugin installs and upgrade tests pass on Windows, macOS and Linux. Accepted gaps: Kimi checked by validator only; Windows upgrade covers Codex only; Kiro, Crush and OpenCode no longer tested"
+2. ✓ tkt v0.6.0 and feat v0.8.0 are observed published before grey-matter is published — "tkt v0.7.1 published 2027-01-01T20:34Z on GitHub and crates.io (v0.6.0 earlier); feat v0.8.0 to v0.10.0 tags observed on Forgejo"
+3. ✓ v0.3.0 is published on GitHub with verified assets and stable points at the candidate — "v0.3.0 published 2027-01-01T20:51Z, immutable, 7 of 7 assets match the tested files, main, stable and the tag point at ff41c792"
