@@ -5,8 +5,11 @@ Every rule below maps to a real defect that slipped past a first-draft implement
 | Area | Negative / Attack Fixture | Expected Outcome |
 | --- | --- | --- |
 | **RFC 9728 / `WWW-Authenticate`** | Multi-header `401`: `Basic realm="Bearer"` plus a valid `Bearer resource_metadata="...", scope="..."` | Parses only the `Bearer` challenge; ignores `Basic` spoof |
-| **RFC 9728 `resource` binding** | PRM omits `resource`, adds `?q=1`, adds `#frag`, or mismatches target host/port/path prefix | Fails closed before launching browser or sending tokens |
+| **RFC 9728 `resource` binding** | PRM omits `resource`, adds `?q=1`, adds `#frag`, mismatches target host/port/path, or only shares a prefix (`/mcp` vs `/mcp-evil`) | Fails closed before launching browser or sending tokens |
 | **RFC 8707 `resource` on all legs** | Authorize, `authorization_code` exchange, and `refresh_token` request payloads | Exact `resource` parameter present on all three requests |
+| **Advertised authorization server swap** | MCP server metadata names a different authorization server from the one the stored credentials belong to | No secret, code, verifier or refresh token is sent to it |
+| **Token audience (server side)** | Valid token minted for another resource | Rejected with `401`; never forwarded upstream |
+| **`Origin` check (server side)** | Request with `Origin: https://evil.example` | Rejected with `403` |
 | **Exact issuer match** | AS metadata or callback `iss` differs only by trailing `/` (e.g. `https://auth.ex/` vs `https://auth.ex`) | Rejected; never normalized with `.rstrip("/")` |
 | **Non-ASCII OAuth `state`** | Callback includes `state=%C3%A9` (UTF-8 non-ASCII bytes) | Returns clean mismatch error; no `TypeError` in `hmac.compare_digest` |
 | **PKCE downgrade** | AS metadata omits `"S256"` from `code_challenge_methods_supported` | Aborts before opening browser or printing authorize URL |
@@ -19,6 +22,6 @@ Every rule below maps to a real defect that slipped past a first-draft implement
 | **Cross-origin redirect header strip** | `302` redirects to another origin while request carries `"xi-api-key"` (normalized by `urllib` to `"Xi-api-key"`) | `Xi-api-key`, `Authorization`, and `Cookie` all stripped case-insensitively |
 | **Redirect SSRF & downgrade** | `302` redirects `https -> http` or to `127.1` / `2130706433` / `0x7f000001` | Blocked before opening connection |
 | **Paid `POST` retry safety** | Paid `POST` returns `500`, `502`, `503`, `504`, `URLError`, or `TimeoutError` vs `409`/`429` | Zero retry on `5xx`/network/timeout; bounded retry allowed on `409`/`429` |
-| **Windows ACL lock before swap** | Mocked Windows `before_replace` hook on temp file | Invokes `%SystemRoot%\System32\whoami.exe` + `icacls.exe <tmp> /inheritance:r /grant:r *<SID>:F`; catches `SubprocessError` / warns on non-zero exit |
+| **Windows ACL lock before write** | Mocked lock step on the empty temp file | Invokes `%SystemRoot%\System32\whoami.exe` + `icacls.exe <tmp> /inheritance:r /grant:r *<SID>:F`; on `SubprocessError` or non-zero exit the secret is never written and the old file stays |
 | **Redact before truncate** | Secret token sits past byte 500 or straddles the 500-byte slice boundary | Redacted completely before slicing; no partial token prefix leaks |
 | **`doctor` URL sanitization** | Stored/error URL contains `user:pass@host/path?token=secret#frag` | Summary strips userinfo, query, and fragment |

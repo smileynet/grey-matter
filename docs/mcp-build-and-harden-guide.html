@@ -714,7 +714,7 @@ footer strong{color:var(--muted)}
             <img src="images/mcp-build-and-harden/01-signin-before-after.png" alt="Before and after terminal comparison showing invalid_target resource is required fixed by locking the destination across authorize, exchange, and refresh">
             <span class="zoom-hint">Click to zoom</span>
           </button>
-          <figcaption><strong>Trap 01 in practice:</strong> Locking the target service on authorize, token exchange, and refresh eliminates the opaque login failure and stops cross-service token replay.</figcaption>
+          <figcaption><strong>Trap 01 in practice:</strong> Locking the target service on authorize, token exchange, and refresh fixes the opaque login failure. Servers must still check that each token was issued for them; that check is what stops a token being replayed elsewhere.</figcaption>
         </figure>
       </article>
 
@@ -786,7 +786,7 @@ footer strong{color:var(--muted)}
         </div>
         <h3>Locking a token file <em>after</em> you put it in place leaves a window</h3>
         <p class="trap-takeaway">
-          Save secrets to a temp file, lock permissions exclusively to your account first, and swap it into place atomically—so the live file is never exposed for even a moment.
+          Create an empty temp file, lock it to your account, then write the secret and swap it into place—so the secret never sits in a file others can read.
         </p>
         <div class="ba-grid">
           <div class="ba bad">
@@ -796,14 +796,14 @@ footer strong{color:var(--muted)}
           </div>
           <div class="ba good">
             <span class="ba-tag">✓ Safe pattern</span>
-            <div class="mini-flow"><span class="chip">Write temp</span><span>→</span><span class="chip mint">Lock private first</span><span>→</span><span class="chip cyan">Atomic swap</span></div>
-            <p>Point explicitly at Windows system utilities, use valid full-control owner permissions, and surface warnings if locking ever fails.</p>
+            <div class="mini-flow"><span class="chip">Empty temp</span><span>→</span><span class="chip mint">Lock, then write</span><span>→</span><span class="chip cyan">Atomic swap</span></div>
+            <p>Point explicitly at Windows system utilities, use valid full-control owner permissions, and stop without saving if locking fails.</p>
           </div>
         </div>
         <details class="hood">
           <summary>Under the hood</summary>
           <div class="hood-body">
-            POSIX: call <code>os.fchmod(fd, 0o600)</code> on the temp descriptor before closing and calling <code>os.replace</code>. Windows: inside a <code>before_replace</code> hook, invoke <code>%SystemRoot%\System32\whoami.exe /user /fo csv /nh</code> (avoiding Git Bash <code>/usr/bin/whoami</code> shadowing) followed by <code>%SystemRoot%\System32\icacls.exe &lt;tmp&gt; /inheritance:r /grant:r *&lt;SID&gt;:F</code> (valid simple right <code>:F</code> including Delete; never invalid <code>:(R,W)</code>). Catch <code>(OSError, subprocess.SubprocessError)</code> and warn on non-zero exit.
+            POSIX: call <code>os.fchmod(fd, 0o600)</code> on the empty temp file before writing, then close it and call <code>os.replace</code>. Windows: before writing, invoke <code>%SystemRoot%\System32\whoami.exe /user /fo csv /nh</code> (avoiding Git Bash <code>/usr/bin/whoami</code> shadowing) followed by <code>%SystemRoot%\System32\icacls.exe &lt;tmp&gt; /inheritance:r /grant:r *&lt;SID&gt;:F</code> (a comma list needs parentheses: bare <code>:R,W</code> fails and leaves the file open). On an exception or non-zero exit, delete the temp file and keep the old one.
           </div>
         </details>
 

@@ -8,9 +8,9 @@ Target specs: MCP Authorization and Streamable HTTP (`2025-06-18` / `2025-11-25`
 - [ ] Preserve **all** `WWW-Authenticate` headers (`get_all()` / multi-value list); do not collapse them with a single-value getter.
 - [ ] Parse **only** the `Bearer` challenge segment. Ignore unrelated schemes such as `Basic realm="Bearer"` or `DPoP`.
 - [ ] Fallback order when `resource_metadata` is absent: path-scoped `/.well-known/oauth-protected-resource{path}` first, then root `/.well-known/oauth-protected-resource`.
-- [ ] Require `resource` in Protected Resource Metadata (fail closed if missing per RFC 9728 §3).
+- [ ] Require `resource` in Protected Resource Metadata (fail closed if missing per RFC 9728 §2).
 - [ ] Reject PRM `resource` values containing query strings or fragments.
-- [ ] Bind PRM `resource` to the target endpoint `(scheme, host, effective_port)` and path prefix.
+- [ ] Require PRM `resource` to equal the resource identifier the metadata URL was built from (RFC 9728 §3.3). If you accept root-level metadata for a path endpoint, match `(scheme, host, effective_port)` and whole path segments, so `/mcp` never matches `/mcp-evil`.
 
 ## 2. Resource Indicator & Authorization Server Trust (RFC 8707 / 8414 / 9207 / `CVE-2026-115563`)
 
@@ -18,6 +18,8 @@ Target specs: MCP Authorization and Streamable HTTP (`2025-06-18` / `2025-11-25`
   1. authorization request (`/authorize`),
   2. `authorization_code` token exchange,
   3. `refresh_token` grant.
+- [ ] Bind stored client credentials and tokens to the issuer they were registered with, and never send them to a different authorization server that an MCP server advertises (`CVE-2026-115563`). With the MCP Python SDK, use 1.30.0 / 2.2.0 or later and set `issuer=` on the unattended providers.
+- [ ] Discover authorization server metadata through both RFC 8414 and OpenID Connect Discovery well-known URLs; some providers publish only the second.
 - [ ] Enforce **exact** issuer string equality (RFC 8414 §3.3 & RFC 9207 §2.4). Never normalize away trailing slashes with `.rstrip("/")`.
 - [ ] Enforce `https://` for all non-loopback MCP targets, metadata URLs, and authorization/token/registration endpoints.
 - [ ] Require `"S256" in code_challenge_methods_supported` **before** launching the browser or issuing an auth URL.
@@ -40,6 +42,8 @@ Target specs: MCP Authorization and Streamable HTTP (`2025-06-18` / `2025-11-25`
 
 ## 5. Streamable HTTP Transport (`2025-06-18`+)
 
+- [ ] Servers: validate `Origin` on every request and answer `403` when it is present and not allowed (DNS rebinding), and bind local servers to `127.0.0.1`, not `0.0.0.0`.
+- [ ] Servers: reject tokens whose audience is not this server, and never forward a client's token upstream. Sending `resource` only helps when the server checks the audience.
 - [ ] Offer the latest supported `protocolVersion` in `initialize`.
 - [ ] Validate the server's negotiated `protocolVersion` against an explicit client allowlist; fail loudly on unsupported versions.
 - [ ] Include `MCP-Protocol-Version: <negotiated>` on every post-`initialize` HTTP request.
