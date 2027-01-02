@@ -1,12 +1,13 @@
 ---
 id: "333"
 title: "Guide for scripting Blender and Inkscape without silent failures"
-status: open
+status: in_progress
 blocked_by: []
 priority: medium
 validation_criteria:
   - "The guide says how to detect a failed Blender or Inkscape run, and marks which claims were tested"
   - "Every harness package includes it and repository checks pass"
+assignee: "claude"
 ---
 ## What to build
 
