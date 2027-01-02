@@ -58,6 +58,7 @@ Not feature work, just upkeep.
 - **conformance-audit** measures a repo's skills, tool scripts, agent guidance, and docs against grey-matter's *current* standards, then applies the mechanically-safe fixes behind an approval gate (judgment calls are surfaced, not auto-applied). Standalone it re-conforms a repo as the guidance drifts; `adopt-project` calls it as a pipeline step.
 - **tool-surface-audit** audits MCP tool bloat, decides CLI vs. MCP, converts stateless servers into agent-first JSON CLIs, and verifies/retires deprecated agent tools across repos and machines.
 - **mcp-build-and-harden** builds, audits, and hardens MCP servers (`stdio` or Streamable HTTP), OAuth 2.1 clients/CLI bridges, and paid HTTP/API clients (SSRF, redirects, retries, private token storage, secret redaction).
+- **blender-inkscape-cli** scripts headless Blender and Inkscape: launch flags that catch failures, export and import traps, and proof of the output.
 - **repository-artifact-hygiene** classifies source assets, generated evidence and reproducible inputs before choosing Git, LFS or bundles. Inspect staged candidates during work; use a selected tree or bounded history for an explicit audit. It owns storage/retention/retrieval assessment and the close-time rule for a ticket's scratch and build artifacts (promote, keep with a lifecycle scope, or delete), while report format, Git operations, billing and machine-wide cleanup retain their owners.
 
 ## Vocabulary underneath

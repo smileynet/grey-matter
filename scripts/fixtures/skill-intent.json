@@ -37,6 +37,7 @@
     "writing-for-agents"
   ],
   "addedImplicit": [
+    "blender-inkscape-cli",
     "game-project-audit",
     "mcp-build-and-harden",
     "tool-surface-audit"

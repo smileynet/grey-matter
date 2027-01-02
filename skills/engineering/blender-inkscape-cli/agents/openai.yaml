@@ -1,0 +1,3 @@
+interface:
+  display_name: "Blender and Inkscape CLI"
+  short_description: "Script headless Blender and Inkscape without silent failures"

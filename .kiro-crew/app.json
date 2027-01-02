@@ -17,6 +17,7 @@
     "api": []
   },
   "skills": [
+    "skills/blender-inkscape-cli",
     "skills/code-review",
     "skills/codebase-design",
     "skills/coordinate-delivery",

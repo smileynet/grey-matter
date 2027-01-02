@@ -6,6 +6,9 @@ aims to follow Semantic Versioning (pre-1.0: breaking changes bump the minor).
 
 ## [Unreleased]
 
+### Added
+- `blender-inkscape-cli` helps you script Blender and Inkscape without silent failures. Both can report success after a failed run. The guide shows how to catch that, avoid exports that quietly lose data, and check the finished files.
+
 ## [0.3.0] - 2027-01-01
 
 ### Added
